@@ -1,0 +1,42 @@
+[
+ {
+  "name": "RoA3-ACE-frames-16610.zip",
+  "bytes": 16917294,
+  "sha256": "3b8ca6259564ded84682d172cf6fe27f65a0587a62e634c82c8d4a4301d5f157"
+ },
+ {
+  "name": "RoA3-Borderless-1.1-vortex.zip",
+  "bytes": 9232,
+  "sha256": "195c7a889b8e3a89b957018a5d07458ef6fbd0293d26578ceae6a31d1898fdea"
+ },
+ {
+  "name": "RoA3-Borderless-1.1.zip",
+  "bytes": 9241,
+  "sha256": "dac66e7b6e787d13c1a1beda2780b1ad069830ee6f5cfc4b525973eff2538efa"
+ },
+ {
+  "name": "RoA3-Fix-DE-1.0.zip",
+  "bytes": 2271591,
+  "sha256": "bf82b848960018999f8eaea0b7a231c3cfec018c0a910b1e95fc0fb3a344c452"
+ },
+ {
+  "name": "RoA3-Vortex-Extension-1.0.zip",
+  "bytes": 1864,
+  "sha256": "95b6fad7d3686c5b1c1b8c5432ca7eb137cd27c0120eb4c244c6c6f6cb728693"
+ },
+ {
+  "name": "Sombra-Sobre-Riva-ES-1.0-vortex.zip",
+  "bytes": 24830907,
+  "sha256": "5e5fde05730ef9e0fd91f1cfc47a4ed9d95d02c9621ffce543627dfd82ad3737"
+ },
+ {
+  "name": "Sombra-Sobre-Riva-ES-1.0.zip",
+  "bytes": 24831308,
+  "sha256": "023b417dfb0f89cdd4d634599811c853f5437bf48f26716045d5e0ac1780dd57"
+ },
+ {
+  "name": "roa3-sonido-294-wav.zip",
+  "bytes": 9206345,
+  "sha256": "30407233280de13b322ebc41efac369fd38ca68cd89c02147cb143175f69f56b"
+ }
+]
