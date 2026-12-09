@@ -67,8 +67,15 @@ afterwards.</p>
       with a full inventory it refunded only half (<code>R037</code>).</li>
 </ul>
 
-<p class="muted small">Pending (see PLAN.md): full item list with prices and stats, mined from the
-engine tables.</p>
+<h2 id="all">All 477 items, with their real numbers</h2>
+<p>The engine's item table is decoded: <strong>477 records</strong> in <code>ITEMS.DAT</code>, joined index by
+index to the <strong>477 names</strong> in <code>ITEMNAME.LXT</code>. Each record carries its icon id, flags,
+equipment slot, item class, weight in ounces, base price and the coin multiplier. Every one has its own page.</p>
+<p><a class="card" style="display:inline-block" href="/objetos/lista/"><span class="icon">⚔</span>
+<h3>The full table</h3><p>Name, price, weight, slot and class for all 477</p></a></p>
+<p class="muted small">The field meanings come from the reconstructed source's own accessors, not from
+guesswork: <code>sa</code> weight in ounces, <code>sc</code> base price, <code>ce</code> coin multiplier.
+See <a href="https://github.com/Cha0smagick/realms-of-arkania-3-shadows-over-riva-wiki/blob/main/docs/items.md">docs/items.md</a>.</p>
 `,
   },
   {

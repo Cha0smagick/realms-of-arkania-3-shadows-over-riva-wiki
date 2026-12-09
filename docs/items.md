@@ -7,76 +7,72 @@
 | `ITEMS.DAT` | 7.632 B | **477 registros × 16 B** (7.632 / 16 = 477, exacto) |
 | `ITEMNAME.LXT` | 12.312 B | **477 nombres** separados por `\0` (+1 terminador vacío) |
 
-El emparejamiento es **por índice**: registro *i* ↔ nombre *i*. Comprobado por conteo exacto, no por
-parecido.
+El emparejamiento es **por índice**: registro *i* ↔ nombre *i*. Comprobado por conteo exacto.
 
 ### Formato del nombre
 
-Los nombres vienen comprimidos como `base.sufijo_plural.final_plural`:
+`base.sufijo.plural`, comprimido para ahorrar los sufijos repetidos:
 
 | Crudo | Singular | Plural |
 |---|---|---|
-| `espada..s` | espada | espada**s** |
-| `puñal..es` | puñal | puñal**es** |
-| `arco. corto.s cortos` | arco corto | arco**s** cortos |
-| `mano. inerme.s inermes` | mano inerme | mano**s** inermes |
+| `espada..s` | espada | espadas |
+| `puñal..es` | puñal | puñales |
+| `arco. corto.s cortos` | arco corto | arcos cortos |
+| `mano. inerme.s inermes` | mano inerme | manos inermes |
 
-Regla: singular = `parte0 + parte1`; plural = `parte0 + "s" + parte2`.
+Regla: singular = `parte0 + parte1`; plural = `parte0 + parte2`. **No** se añade una `s` extra: la `s` ya
+está dentro de `parte2` (por eso `espada..s` → `espadas`, no `espadass`).
 
-## El registro
+## El registro: 16 bytes, semántica confirmada
 
-`RIVAITEM.H` da el tipo y el binario confirma 16 B:
+La reconstrucción documenta cada accesor (`gz_0a77f0_neu_P1.CPP`), así que la semántica **no** es una
+conjetura mía. Los offsets son del registro en fichero (sin el puntero de nombre, que ocupa los 4 primeros
+bytes en memoria):
 
-```c
-struct RivaItemRecord { long v[4]; };      // 16 B
-struct RivaItemDefinition { char *name; RivaItemRecord rec; };   // 20 B en memoria
-```
-
-Visto como 8 palabras de 16 bits (`w0..w7`), con los accesores del binario:
-
-| Palabra | Offset | Accesor | Campo en la cabecera |
+| Offset | Bytes | Campo | Significado |
 |---|---|---|---|
-| w0 | +0 | `f_0a7800` (u16) | `s4` |
-| w1 | +2 | `f_0a78e0` (u16) | `u6` (16 bits de flags) |
-| w2 | +4 | `f_0a7800`? → lectura `mov ax,[eax+4]` | — |
-| w3 | +6 | — | — |
-| w4 | +8 | `f_0a78b0` (u8) / `f_0a78a0` (+9) | `c8` / `c9` |
-| w5 | +10 | `f_0a7810` (u16, +0xa) | `sa` |
-| w6 | +12 | `f_0a7820` (u16, +0xc) | `sc` |
-| w7 | +14 | `f_0a7830` (i8, +0xe) | `ce` |
+| +0 | u16 | `s4` | **id de icono** |
+| +2 | u16 | `u6` | palabra de **flags** (16 bits) |
+| +4 | u8 | `c8` | **ranura** de equipamiento |
+| +5 | u8 | `c9` | **clase** de objeto (tipo de arma/armadura) |
+| +6 | u16 | `sa` | **peso en onzas** |
+| +8 | u16 | `sc` | **precio base** |
+| +10 | i8 | `ce` | **multiplicador de moneda** (1 cobre, 10 plata, 100 oro) |
+| +11 | u8 | `cf` | sin identificar |
+| +12 | i8 | `c10` | sin identificar |
+| +13 | u8 | `c11` | **fila** en la tabla de armas/armaduras |
+| +14 | i8 | `c12` | sin identificar |
+| +15 | i8 | `c13` | sin identificar |
 
-> Los nombres de campo de `RIVAITEM.H` son **posicionales** (`sa`, `sc`, `ce`…), no semánticos: la propia
-> cabecera dice "Offsetnamen bleiben bis zur fachlichen Benennung erhalten" — los nombres de offset se
-> mantienen hasta que se identifique su significado.
+Fuente: comentarios de catálogo de la unidad reconstruida —
+`data.s4` "Grafik- oder Icon-ID", `data.sa` "Einzelgewicht des Gegenstands in Unzen",
+`data.sc` "Grundpreis bzw. Wert", `data.ce` "Preiseinheit bzw. Münzmultiplikator",
+`data.c9` "Gegenstandskategorie", `data.c8` "Ausrüstungsplatz", `data.c11` "Tabellenindex".
 
-## Lo que **no** está verificado
+## Comprobación de coherencia
 
-**El significado de cada palabra.** Tengo los offsets y los accesores, no la semántica. Por eso no publico
-"precio / peso / daño / ranura": sería inventarlo.
+Los valores resultantes se comportan como deben:
 
-Muestra de lo que hay (índice, nombre, 8 palabras):
+| Objeto | Precio | Peso (oz) | Moneda |
+|---|---|---|---|
+| `mano inerme` (puños) | **0** | 0 | — |
+| `espada` | 85 | 80 | plata |
+| `ballesta` | 123 | 200 | plata |
+| `flecha` | 5 | 4 | cobre |
+| `loriga` | 480 | 480 | oro |
+| `libro de los demonios` | 10.000 | 100 | oro |
+| `piedra preciosa` | 2.000 | 1 | oro |
 
-```
-  1 espada              [0, 2, 3, 80, 85, 4874, 256, 0]
-  4 cuchillo            [3, 2, 770, 10, 5, 5130, 0, 0]
-  7 escudo              [6, 1, 9, 140, 25, 4618, 0, 0]
- 12 ballesta            [11, 2, 2311, 200, 123, 3594, 256, 0]
- 22 antorcha            [22, 4, 1536, 20, 5, 1, 256, 0]
-199 espada (mágica)     [0, 2, 15363, 80, 20, 100, 257, 0]
-```
+Sólo **un** objeto en los 477 tiene precio 0: los puños. Sólo uno tiene peso 0. Eso es exactamente lo que
+debe pasar si el mapeo es correcto.
 
-Observaciones que **no** convierto en conclusiones:
+## Lo que queda
 
-- `w3` se comporta como peso (flecha 4, ballesta 200, antorcha 20), pero no está probado.
-- `w5` sólo toma valores con el byte bajo en `0x0A`, `0x09`, `0x01`… huele a campo de bits empaquetado.
-- Los nombres se repiten (`espada` en 1, 199, 340, 424): son variantes mágicas con los mismos campos base.
-
-## Siguiente experimento
-
-Encontrar el **precio**: la tienda (`shop`, `f_1094e0`/`f_109800`) lo calcula. Desensamblar dónde lee el
-registro y qué palabra multiplica resuelve también, por descarte, las demás.
+- **`cf`, `c10`, `c12`, `c13`**: offsets conocidos, significado no.
+- **Iconos**: `ITEMS.NVF` (94.217 B) debería contener los iconos que indexa `s4`. Sin decodificar.
+- **Las otras lenguas**: `ITEMNAME.LXT` existe en los tres ALF; sólo he cruzado el español.
 
 ## Datos
 
-`docs/re/items.py` genera `items_raw.json` (477 filas con id, nombre, crudo y 8 palabras). Copia publicada en
-`_src/data/objetos.json`.
+`docs/re/items2.py` genera `items.json`; copia publicada en `_src/data/objetos.json`.
+Páginas: `/objetos/lista` y una por objeto (`/objetos/<nombre>`).

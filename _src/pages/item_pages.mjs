@@ -1,0 +1,79 @@
+import { readFileSync } from "node:fs";
+
+const items = JSON.parse(readFileSync(new URL("../data/objetos.json", import.meta.url), "utf8"));
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const slug = (s) =>
+  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const seen = {};
+const links = items.map((it) => {
+  const s = slug(it.name) || "item";
+  seen[s] = (seen[s] || 0) + 1;
+  const href = `/objetos/${seen[s] === 1 ? s : `${s}-${it.i}`}`;
+  return { it, href };
+});
+
+const COINS = { 1: "copper", 10: "silver", 100: "gold" };
+
+const pages = links.map(({ it, href }) => ({
+  path: href,
+  section: "objetos",
+  title: it.name,
+  tagline: `Item #${it.i} — ${it.price} ${COINS[it.coin] || "units"}, ${it.weight} oz.`,
+  description: `${it.name} in Shadows over Riva: price, weight, slot and type, from record ${it.i} of ITEMS.DAT.`,
+  keywords: ["objeto", "item", it.name, "precio", "peso"],
+  body: `
+<p class="lead">Record <code>${it.i}</code> of <code>ITEMS.DAT</code>, joined to its name in
+<code>ITEMNAME.LXT</code>. The game stores <strong>${esc(it.plural)}</strong> in the plural.</p>
+
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td>Name</td><td><strong>${esc(it.name)}</strong> · plural <em>${esc(it.plural)}</em></td></tr>
+<tr><td>Price</td><td>${it.price} ${COINS[it.coin] || `(unit ${it.coin})`}</td></tr>
+<tr><td>Weight</td><td>${it.weight} oz.</td></tr>
+<tr><td>Equipment slot</td><td>${it.slot}</td></tr>
+<tr><td>Item class</td><td>${it.cat}</td></tr>
+<tr><td>Weapon / armour table row</td><td>${it.tbl}</td></tr>
+<tr><td>Icon id</td><td>${it.icon}</td></tr>
+<tr><td>Flags word</td><td><code>0x${it.flags.toString(16).padStart(4, "0")}</code> (${it.flags})</td></tr>
+</table>
+
+<h2 id="raw">The raw record</h2>
+<p>16 bytes, eight 16-bit words:</p>
+<pre><code>${it.words.map((w) => String(w).padStart(5)).join(" ")}</code></pre>
+<p class="muted small">Name string in the file: <code>${esc(it.raw)}</code> — the compact
+<code>base.singular.plural</code> form the engine expands.</p>
+
+<p class="small"><a href="/objetos/">← all items</a> · <a href="/objetos/lista/">the full table</a></p>
+`,
+}));
+
+const rows = links
+  .map(
+    ({ it, href }) => `<tr><td><a href="${href}">${esc(it.name)}</a></td>
+<td>${it.price} ${COINS[it.coin] || "?"}</td><td>${it.weight}</td>
+<td class="muted">${it.slot}</td><td class="muted">${it.cat}</td></tr>`
+  )
+  .join("\n");
+
+pages.push({
+  path: "/objetos/lista",
+  section: "objetos",
+  title: "All 477 items",
+  tagline: "Every record of ITEMS.DAT with its price, weight, slot and class, one page each.",
+  description:
+    "Complete item table of Shadows over Riva: 477 records from ITEMS.DAT joined to the 477 names of ITEMNAME.LXT, with price, weight, equipment slot and item class.",
+  keywords: ["items", "objetos", "tabla", "precio", "peso", "completa"],
+  body: `
+<p class="lead">${items.length} records, ${new Set(items.map((x) => x.name)).size} distinct names (the rest
+are magic variants of the same base object). Prices are the base price the record stores, and the coin column
+is its multiplier: 1 copper, 10 silver, 100 gold.</p>
+<table>
+<tr><th>Item</th><th>Price</th><th>Weight (oz)</th><th>Slot</th><th>Class</th></tr>
+${rows}
+</table>
+<p class="small"><a href="/objetos/">← gear overview</a></p>
+`,
+});
+
+export default pages;

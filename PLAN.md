@@ -33,12 +33,13 @@
 2. **M12.3b** — Regenerar `monstruos.json` y crear **una página por criatura**.
 3. **M12.1** — Índice `/bestiario` como rejilla de tarjetas.
 4. **M6.2** — AE, duración y efecto por hechizo → **una página por hechizo** (84).
-- [~] **M6.1** Tabla de objetos: **477 registros × 16 B** (`ITEMS.DAT`, 7.632 B) emparejados **por índice** con
-      los **477 nombres** de `ITEMNAME.LXT` (conteo exacto; formato `base.sufijo.plural` descifrado).
-      Registro documentado en `docs/items.md` con offsets y accesores del binario.
-      **Falta:** la semántica de cada palabra — sin asignar a propósito, para no inventar precio/peso/daño.
-      Siguiente experimento: desensamblar la tienda (`f_1094e0`) y ver qué palabra multiplica para el precio.
-      *Evidencia:* `docs/items.md`, `_src/data/objetos.json`, `docs/re/items.py`.
+- [x] **M6.1** Tabla de objetos: **477 registros × 16 B** (`ITEMS.DAT`) emparejados por índice con los
+      **477 nombres** de `ITEMNAME.LXT`. Semántica **confirmada por los accesores reconstruidos**:
+      `s4` icono, `u6` flags, `c8` ranura, `c9` clase, `sa` **peso en onzas**, `sc` **precio base**,
+      `ce` **multiplicador de moneda**, `c11` fila de tabla. Publicadas **478 páginas** (`/objetos/lista`
+      + una por objeto) y `docs/items.md`. Quedan sin identificar `cf`, `c10`, `c12`, `c13`, y los iconos
+      de `ITEMS.NVF`.
+      *Evidencia:* `docs/items.md`, `_src/data/objetos.json`, `docs/re/items2.py`.
 6. **M12.4** — Clases × sexo (`M_*`/`W_*`) con su página.
 7. **M6.3** — Talentos con sus tres atributos → tabla y páginas.
 8. **M10.6** — Sesión de captura (tú juegas, yo grabo) y frames reales por beat.
