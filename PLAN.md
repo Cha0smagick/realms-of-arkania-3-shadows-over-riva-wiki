@@ -102,6 +102,26 @@
 - [ ] M12.3 una página por criatura (tras M3).
 - [ ] M12.4 clases × sexo · M12.5 ítems · M12.6 hechizos · M12.7 índices de tarjetas.
 
+## M13 — Ingeniería inversa completa y análisis de bugs por versión
+
+Programa formal de RE sobre los tres binarios y todos los contenedores. Inventario en `docs/formats.md`
+(las 1.304 entradas del ALF, comprobadas formato por formato).
+
+- [x] **M13.1** Inventario de contenedores: 26 combinaciones extensión→magic con estado.
+- [x] **M13.2** `.ASF` descifrado: audio PCM u8 mono 22.050 Hz, cabecera de 20 B (3 WAV generados).
+- [ ] **M13.3** Extraer los **294 `.ASF`** a WAV y publicar catálogo de sonido.
+- [ ] **M13.4** `.ACE`: portar `AceExtractor` y sacar animaciones por clase/sexo.
+- [ ] **M13.5** `.MST`/`.MSK`/`.APA`: máscaras de colisión y niebla.
+- [ ] **M13.6** `.MOF`/`.MOV`: objetos colocados en los mapas.
+- [ ] **M13.7** `.BOB`: desensamblar el cargador (bloqueo conocido).
+- [ ] **M13.8** **Análisis cruzado DE/EN/ES**: mapa de funciones por firma, funciones exclusivas y
+      divergencias sospechosas → `docs/cross-version.md`.
+- [ ] **M13.9** **Bugs por versión**: para cada fix alemán, localizar o declarar ausente el sitio en EN/ES;
+      clasificar "portable / cueva / no existe" → tabla 52 × 2.
+- [ ] **M13.10** Publicar `/fixes/de`, `/fixes/en`, `/fixes/es`.
+
+> Orden: M13.3 → M13.8 → M13.9 → M13.4–M13.6.
+
 ## Muros abiertos y su porqué
 
 | Muro | Por qué | Vía |
