@@ -14,15 +14,17 @@ function kindOf(n) {
   return "Building";
 }
 
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 const lugares = raw
-  .filter((l) => l.n && !/[>!]/.test(l.n) && !/^Dummy/i.test(l.n))
+  .filter((l) => l.n && !l.n.includes("!") && !/^Dummy/i.test(l.n))
   .map((l) => ({ ...l, tipo: kindOf(l.n) }))
   .sort((a, b) => a.tipo.localeCompare(b.tipo) || a.n.localeCompare(b.n));
 
 const rows = lugares
   .map(
     (l) =>
-      `<tr><td>${l.n}</td><td><span class="badge">${l.tipo}</span></td><td class="muted">${l.x}, ${l.y}</td></tr>`
+      `<tr><td>${esc(l.n)}</td><td><span class="badge">${l.tipo}</span></td><td class="muted">${l.x}, ${l.y}</td></tr>`
   )
   .join("\n");
 
