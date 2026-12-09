@@ -216,3 +216,11 @@ table .warn{color:#e8b06a}
 @media (max-width:1100px){ .site-header .deco{ height:48px; } }
 @media (max-width:760px){ .site-header .deco{ display:none; } }
 @media (prefers-reduced-motion:reduce){ .site-header .deco{ display:none; } }
+
+.site-header .brandlogo{
+  flex:0 0 auto;
+  height:72px;width:auto;
+  image-rendering:auto;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));
+}
+@media (max-width:760px){ .site-header .brandlogo{ height:52px; } }

@@ -83,6 +83,8 @@ export function layout({ title, description, section, body, toc, root = "/" }) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="brand">
+    <img class="brandlogo" src="/assets/img/brand/logo.png" alt="Realms of Arkania 3 — Shadows over Riva"
+         width="171" height="72">
     <div class="logo">
       <span class="small">Das Schwarze Auge · Attic 1996</span>
       <span class="big">Shadows over Riva</span>

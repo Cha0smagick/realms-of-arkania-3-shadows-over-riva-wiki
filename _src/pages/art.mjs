@@ -56,6 +56,18 @@ ${["attic","fanpro","halle","magic","riva01","riva02","tisch","vorgartn"]
   .join("\n")}
 </div>
 
+<h2 id="brand">The official cover</h2>
+<p>The game ships its own cover art as <code>game.ico</code> in the installation folder — the GOG release's
+icon, 171×241. It is the only official brand art that comes with the files we have, so it is the one used in
+the header, unmodified.</p>
+<div style="display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start">
+  <figure style="margin:0"><img src="/assets/img/brand/cover.png" alt="Official cover of Realms of Arkania 3" style="height:300px;border:1px solid rgba(201,162,74,.35)"><figcaption class="small muted">cover.png · 171×241</figcaption></figure>
+  <figure style="margin:0"><img src="/assets/img/brand/logo.png" alt="Official logo, cropped from the cover" style="height:140px;border:1px solid rgba(201,162,74,.35);background:#120a0b"><figcaption class="small muted">logo.png · top of the cover, used in the header</figcaption></figure>
+  <figure style="margin:0"><img src="/assets/img/brand/emblem.png" alt="Emblem cropped from the cover" style="height:140px;border:1px solid rgba(201,162,74,.35)"><figcaption class="small muted">emblem.png · the queen</figcaption></figure>
+</div>
+<p class="small muted">Artwork © Attic Entertainment Software / the rights holders. Shown for identification and
+study, at the size it ships in; not redrawn, upscaled or recoloured.</p>
+
 <h2 id="pending">What is still locked</h2>
 <ul>
   <li><strong>Large dialogue portraits:</strong> not in the NVF or AIF sets. They live in the
