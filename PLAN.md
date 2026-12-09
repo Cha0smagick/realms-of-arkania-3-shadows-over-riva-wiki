@@ -86,8 +86,10 @@ Todo lo que sigue sale del propio juego; nada inventado.
 
 ## FASE D — Arte real (sin generar nada)
 
-- [ ] **D1.** Documentar el formato `.BOB` (¿contenedor? ¿sprites?) a partir de OpenShadows.
-      *Criterio:* nota técnica con la estructura y un fichero decodificado.
+- [x] **D1.** Localizado el decodificador de `.BOB`: unidad **`fz_15ec70` (0x15EC70–0x15F1B4)**, con
+      formatos 0–1 sin comprimir, 2–5 LZ vía `f_147ef0`, RLE con escape 127 y espejo horizontal.
+      Los retratos de PNJ son 90 ficheros nombrados (`DHANA.BOB`, `STORANIO.BOB`, `ERAION.BOB`…).
+      *Criterio pendiente:* portar `f_147ef0` y extraer un retrato legible.
 - [ ] **D2.** Decodificar retratos grandes de diálogo (los que se ven al hablar con un PNJ).
       *Criterio:* ≥ 20 retratos extraídos y visibles en `/antagonists` y `/ciudad/npcs`.
 - [ ] **D3.** Decodificar `.ACE` (animaciones) para sprites de combate.
