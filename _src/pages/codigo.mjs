@@ -69,6 +69,19 @@ ${gaps}
 ${runs}
 </table>
 
+<h2 id="download">The whole thing, disassembled</h2>
+<p>Every instruction in the paged image, address by address, plus the index of known function starts:</p>
+<p><a class="card" style="display:inline-block" href="/downloads/RoA3-disassembly-547k.zip"><span class="icon">⬇</span>
+<h3>RoA3-disassembly-547k.zip</h3><p>547,437 instructions · 29.4 MB of text · plus 6,136 function starts · 3.6 MB</p></a></p>
+<pre><code>00010003  90                        nop
+00010004  90                        nop
+; and RIVA-functions.txt:
+00104B0   ace_t1
+00104B0   ace_t2a1</code></pre>
+<p class="small muted">Generated with Capstone in 32-bit mode; bytes that do not decode are skipped, not
+invented. The listing covers the <em>whole paged image</em> (code object + data object), so it also contains
+data that the disassembler renders as instructions where it does not align.</p>
+
 <h2 id="why">Why it matters</h2>
 <p>Coverage is not a score. It tells you where the reconstruction can be read as C, and where you must fall back
 to disassembly: the LZ decompressor, the <code>.BOB</code> loader and the timer helpers all sit in gaps, which is
