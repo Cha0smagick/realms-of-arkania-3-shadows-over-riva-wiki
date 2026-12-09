@@ -37,10 +37,21 @@ const lugares = raw
   .map((l) => ({ ...l, tipo: kindOf(l.n) }))
   .sort((a, b) => a.tipo.localeCompare(b.tipo) || a.n.localeCompare(b.n));
 
+const placeCell = (l) => {
+  const href = `/ciudad/${byName[l.n] || ""}`;
+  const m = l.n.match(/^(.*?)<([^>]+)>$/);
+  if (!m) return `<a href="${href}">${esc(l.n)}</a>`;
+  const base = esc(m[1].trim());
+  const hit = m[2].split(/\s+/).find((p) => npcSet.has(slugify(p)));
+  const own = hit
+    ? `<a href="/npcs/${slugify(hit)}/">${esc(m[2])}</a>`
+    : esc(m[2]);
+  return `<a href="${href}">${base}</a> <span class="muted">&lt;${own}&gt;</span>`;
+};
 const rows = lugares
   .map(
     (l) =>
-      `<tr><td><a href="/ciudad/${byName[l.n] || ""}">${linkOwner(l.n)}</a></td><td><span class="badge">${l.tipo}</span></td><td class="muted">${l.x}, ${l.y}</td></tr>`
+      `<tr><td>${placeCell(l)}</td><td><span class="badge">${l.tipo}</span></td><td class="muted">${l.x}, ${l.y}</td></tr>`
   )
   .join("\n");
 
