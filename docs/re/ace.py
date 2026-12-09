@@ -40,7 +40,7 @@ def parse(d):
             seqs.append(dict(idx=i, off=o, w=w, h=h, n=n, mode=mode))
     else:
         w, = struct.unpack_from("<h", d, 8)
-        h = struct.unpack_from("<b", d, 10)
+        h = struct.unpack_from("<b", d, 10)[0]
         n = d[12]
         mode = struct.unpack_from("<b", d, 13)[0]
         seqs.append(dict(idx=0, off=0x0E, w=w, h=h, n=n, mode=mode))

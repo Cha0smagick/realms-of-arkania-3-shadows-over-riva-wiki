@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 
 const ace = JSON.parse(readFileSync(new URL("../data/ace.json", import.meta.url), "utf8"));
+const animList = JSON.parse(readFileSync(new URL("../data/anim.json", import.meta.url), "utf8"));
+const animCount = animList.length;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const totalFrames = ace.reduce((a, x) => a + x.ok, 0);
 
@@ -117,7 +119,13 @@ ${cards}
 ${rows}
 </table>
 
-<p class="small"><a href="/art/">← extracted art</a> · <a href="/versions/">the three builds</a></p>
+<h2 id="moving">They move</h2>
+<p>The same ${totalFrames.toLocaleString("en-US")} frames, played: every multi-frame sequence rendered as a GIF,
+one page per ACE file.</p>
+<p><a class="card" style="display:inline-block" href="/animaciones/"><span class="icon">▶</span>
+<h3>Animations, moving</h3><p>${animCount.toLocaleString("en-US")} animated sequences</p></a></p>
+
+<p class="small"><a href="/art/">extracted art</a> · <a href="/versions/">the three builds</a></p>
 `,
   },
 ];

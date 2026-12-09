@@ -1,6 +1,16 @@
 import { readFileSync } from "node:fs";
 
 const clases = JSON.parse(readFileSync(new URL("../data/clases.json", import.meta.url), "utf8"));
+const anim = JSON.parse(readFileSync(new URL("../data/anim.json", import.meta.url), "utf8"));
+
+// primera secuencia animada de cada fichero (la 0 puede ser un pose fijo sin GIF)
+const firstGif = {};
+for (const a of anim) {
+  const k = a.file.replace(".ACE", "").toLowerCase();
+  if (!(k in firstGif) || a.seq < firstGif[k]) firstGif[k] = a.seq;
+}
+const gifOf = (stem) =>
+  stem in firstGif ? `/assets/img/anim/${stem}_s${String(firstGif[stem]).padStart(2, "0")}.gif` : null;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const slug = (s) =>
   s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -31,6 +41,23 @@ sprite set: there is no separate <code>M_AUELF.ACE</code>. Only the class list d
   <img src="/assets/img/ace/m_${c.ace.toLowerCase()}.png" alt="${esc(c.de_m)} combat frames" loading="lazy"></a>
   <figcaption>First frame of every sequence in <code>M_${c.ace}.ACE</code>. Click to open full size.</figcaption>
 </figure>
+
+<h2 id="anim">Animation</h2>
+<p>The same frames, moving: one page per file, one GIF per sequence.</p>
+<div style="display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start">
+  <figure style="margin:0">
+    <a href="/animaciones/m_${c.ace.toLowerCase()}/">
+      <img src="${gifOf("m_" + c.ace.toLowerCase()) || "/assets/img/ace/m_" + c.ace.toLowerCase() + ".png"}" alt="male animation" loading="lazy"
+           style="image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.3)"></a>
+    <figcaption class="small muted">Male · <a href="/animaciones/m_${c.ace.toLowerCase()}/">all sequences</a></figcaption>
+  </figure>
+  <figure style="margin:0">
+    <a href="/animaciones/w_${c.ace.toLowerCase()}/">
+      <img src="${gifOf("w_" + c.ace.toLowerCase()) || "/assets/img/ace/w_" + c.ace.toLowerCase() + ".png"}" alt="female animation" loading="lazy"
+           style="image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.3)"></a>
+    <figcaption class="small muted">Female · <a href="/animaciones/w_${c.ace.toLowerCase()}/">all sequences</a></figcaption>
+  </figure>
+</div>
 
 <h2 id="female">Female</h2>
 <figure><a href="/assets/img/ace/w_${c.ace.toLowerCase()}.png">

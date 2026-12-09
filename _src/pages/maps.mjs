@@ -100,6 +100,9 @@ The three maps have <strong>zero overlapping labels</strong>.</p>
 where the Spanish build lists the <strong>Ruppert-Knorre well</strong> (1730, 1865) — the two tables are not
 identical, so each map shows its own build's places.</p>
 
+<p><a class="card" style="display:inline-block" href="/maskas/"><span class="icon">▦</span>
+<h3>Terrain masks</h3><p>The engine's own 424×424 grid of Riva, and the 26 other maps</p></a></p>
+
 <div class="grid" style="grid-template-columns:repeat(3,1fr)">
   <figure><a href="/assets/img/maps/riva-overlay-de.png"><img src="/assets/img/maps/riva-overlay-de.png" alt="Riva map, German labels" loading="lazy" style="width:100%"></a><figcaption>German</figcaption></figure>
   <figure><a href="/assets/img/maps/riva-overlay-en.png"><img src="/assets/img/maps/riva-overlay-en.png" alt="Riva map, English labels" loading="lazy" style="width:100%"></a><figcaption>English</figcaption></figure>
