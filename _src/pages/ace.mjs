@@ -6,10 +6,16 @@ const animCount = animList.length;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const totalFrames = ace.reduce((a, x) => a + x.ok, 0);
 
+const gif = (f) => {
+  const stem = f.replace(".ACE", "").toLowerCase();
+  const first = animList.filter((a) => a.file === f).sort((a, b) => a.seq - b.seq)[0];
+  return first ? `/assets/img/anim/${stem}_s${String(first.seq).padStart(2, "0")}.gif` : null;
+};
+
 const cards = ace
   .map(
     (f) => `<a class="card" href="/assets/img/ace/${f.sheet}.png" style="display:block">
-<img src="/assets/img/ace/${f.sheet}.png" alt="${esc(f.name)}" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<img src="${gif(f.name) || `/assets/img/ace/${f.sheet}.png`}" alt="${esc(f.name)}" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
 <h3>${esc(f.name.replace(".ACE", ""))}</h3>
 <p>${f.seqs} sequences · ${f.ok} frames</p></a>`
   )

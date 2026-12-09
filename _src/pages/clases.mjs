@@ -73,7 +73,7 @@ sprite set: there is no separate <code>M_AUELF.ACE</code>. Only the class list d
 const cards = clases
   .map(
     (c) => `<a class="card" href="/clases/${slug(c.de_m)}/">
-<img src="/assets/img/ace/m_${c.ace.toLowerCase()}.png" alt="${esc(c.de_m)}" loading="lazy"
+<img src="${gifOf("m_" + c.ace.toLowerCase()) || "/assets/img/ace/m_" + c.ace.toLowerCase() + ".png"}" alt="${esc(c.de_m)}" loading="lazy"
      style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
 <h3>${esc(c.de_m)}</h3><p>${esc(c.es_m)}</p></a>`
   )
