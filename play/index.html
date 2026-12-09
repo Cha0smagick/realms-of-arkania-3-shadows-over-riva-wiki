@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playthrough captures — Shadows over Riva</title>
+<meta name="description" content="Playthrough captures of Shadows over Riva: real frames taken from a live session with an occlusion-proof window capture.">
+<meta property="og:title" content="Playthrough captures — Shadows over Riva">
+<meta property="og:description" content="Playthrough captures of Shadows over Riva: real frames taken from a live session with an occlusion-proof window capture.">
+<meta property="og:type" content="website">
+<meta name="site-root" content="../">
+<meta name="site-origin" content="https://cha0smagick.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="big">Shadows over Riva</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
+    </div>
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../walkthrough/">Walkthrough</a><a href="../personajes/">Characters</a><a href="../bestiario/">Bestiary</a><a href="../antagonists/">Villains</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../maps/">Maps</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/">Secrets</a><a href="../fixes/">Fixes</a><a href="../mods/">Mods</a><a href="../tecnico/">Tech</a><a href="../galeria/">Gallery</a><a href="../art/">Art</a><a href="../play/" aria-current="page">Play</a><a href="../fuentes/">Sources</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>Playthrough captures</h1>
+    <p class="lead">Real frames from an actual run, captured without disturbing the desktop.</p>
+  </div>
+  <div class="panel">
+<p class="lead">Every image on this page comes from a live session on this machine — not from a gallery, not
+from a video site. The capture method is the interesting part: it works even with the game window covered.</p>
+
+<h2 id="temple">Temple of Travia — first in-game screen</h2>
+<figure>
+  <img src="../assets/img/play/templo-01.jpg" alt="Temple of Travia in Riva, with the difficulty dialogue" loading="lazy">
+  <figcaption>Reached by scripted input: launch, force focus, 55 clicks through the intro, choose the
+  difficulty, and the temple loads. Captured with <code>PrintWindow</code> while another window was in front.</figcaption>
+</figure>
+
+<h2 id="method">How this was captured</h2>
+<table>
+<tr><th>Problem</th><th>Solution</th></tr>
+<tr><td>The intro does not advance without real input</td><td>Input script with focus forced through
+<code>AttachThreadInput</code></td></tr>
+<tr><td><code>gdigrab</code> records whatever is on screen, including the editor</td><td><code>PrintWindow</code>
+with <code>PW_RENDERFULLCONTENT</code> on the emulator window handle</td></tr>
+<tr><td>The game must stay in the foreground</td><td>It does not: the window can be <strong>occluded</strong>
+and the capture still shows the game</td></tr>
+</table>
+
+<p>Tools, in <code>tools/</code>:</p>
+<ul>
+  <li><code>record.ps1</code> — polls mouse and keys at 100 Hz into a JSONL session (tested: 23 events).</li>
+  <li><code>replay.ps1</code> — replays that session with exact timings (tested: 23 events in 5,027 ms).</li>
+  <li><code>shots.ps1</code> — captures the emulator window by handle, occluded or not.</li>
+  <li><code>tas.ps1</code> — orchestrates game + recorder + video.</li>
+</ul>
+
+<h2 id="limits">Honest limits</h2>
+<ul>
+  <li><strong>Not a deterministic TAS.</strong> Input can be replayed; the game state is not guaranteed to
+  repeat, because DOSBox Staging has no savestates or RNG control.</li>
+  <li><strong>Frames are manual beats.</strong> This page grows as more beats are captured: market, cemetery,
+  mine, cart, chieftain, tower, wreck, castle, mirrors, queen.</li>
+  <li><strong>One capture so far.</strong> The pipeline is proven end to end; the coverage is not yet.</li>
+</ul>
+
+<h2 id="next">Next beats to capture</h2>
+<ol>
+  <li>Market and town hall (same session, after the temple).</li>
+  <li>Field of Boron (cemetery) at night.</li>
+  <li>Mine entrance, cart and chieftain chamber.</li>
+  <li>Hoberkian quarter and the tower study.</li>
+  <li>Harbour wreck, castle corridor, mirror chamber, queen.</li>
+</ol>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#temple">Temple of Travia — first in-game screen</a></li><li><a href="#method">How this was captured</a></li><li><a href="#limits">Honest limits</a></li><li><a href="#next">Next beats to capture</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
+    </div>
+    <div>
+      <a href="../fuentes/">Sources and credits</a> ·
+      <a href="../mods/">Mods</a> ·
+      <a href="../tecnico/">Troubleshooting</a>
+    </div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

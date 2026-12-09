@@ -26,11 +26,12 @@ import loredeep from "./pages/loredeep.mjs";
 import art from "./pages/art.mjs";
 import walkthrough from "./pages/walkthrough.mjs";
 import maps from "./pages/maps.mjs";
+import play from "./pages/play.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const pages = [
   ...home, ...lore, ...guia, ...personajes, ...ciudad, ...mazmorras,
-  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes, ...actos, ...exploits, ...porting, ...antagonists, ...loredeep, ...art, ...walkthrough, ...maps,
+  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes, ...actos, ...exploits, ...porting, ...antagonists, ...loredeep, ...art, ...walkthrough, ...maps, ...play,
 ];
 
 const seen = new Set();
