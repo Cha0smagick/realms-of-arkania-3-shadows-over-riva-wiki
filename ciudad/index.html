@@ -48,8 +48,9 @@ it is the establishment directory the game uses for the automap.</p>
 
 <div class="note"><strong>How to use the coordinates.</strong> They are Riva's internal map coordinates,
 the same ones the automap uses (key <strong>F6</strong>). They are not a compass: they place each
-building relative to the others and help when two streets look alike. The origin sits near the centre;
-negative values lie west and north.</div>
+building relative to the others and help when two streets look alike. To put one on the map image:
+<code>pixel = (coordinate − (−1700, −2195)) / 5</code> — five world units per pixel, the engine's own
+transform. Negative values lie west and north.</div>
 
 <h2 id="districts">How the city is organised</h2>
 <ul>

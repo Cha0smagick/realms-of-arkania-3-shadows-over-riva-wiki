@@ -47,10 +47,10 @@ the <strong>overlay</strong> of the game's own shop coordinates on Riva, and the
 shipped with the game.</p>
 
 <h2 id="riva">Coordinates on the real map of Riva</h2>
-<p>All 31 establishments placed with their engine coordinates over the engine's map of the city. The
-transform is a linear fit of the coordinate bounding box to the map: coherent with the streets and the
-temples, but <strong>not</strong> the engine's exact projection — treat it as a labelled guide, not a
-survey.</p>
+<p>All 31 establishments placed with their engine coordinates over the engine's map of the city, using
+<strong>the engine's own projection</strong>: <code>raster = (world − origin) / 5</code>, with the map origin
+<code>(-1700, -2195)</code> read from the map table in <code>RIVA.EXE</code> (<code>d_1a0388[0]</code>).
+One pixel is five world units, and every marker lands on built ground: none on water or grass.</p>
 <figure>
   <a href="../assets/img/maps/riva-overlay.png"><img src="../assets/img/maps/riva-overlay.png" alt="Map of Riva with all establishments plotted" loading="lazy"></a>
   <figcaption>2544×2544. Click to open at full size. Dots: <a href="../ciudad/">the 31 establishments</a>.</figcaption>
@@ -190,9 +190,7 @@ full resolution.</p>
 <ul>
   <li><strong>Revealed automap</strong> (fog of war): the exploration grid lives in the save file
   (<code>fid+6 | 0x40000000</code>); drawing it would need the save format.</li>
-  <li><strong>Exact coordinate projection</strong>: the overlay uses a bounding-box fit, not the engine's
-  own transform.</li>
-  <li><strong>Remaining names</strong>: MA3–MA5, NA1–NA2, MH.</li>
+  <li><strong>Remaining names</strong>: MA3-MA5, NA1-NA2, MH.</li>
 </ul>
 <p class="muted small">No fan-made map is used here. If a floor plan appears, it is either the game's own
 data or a traced capture.</p>
