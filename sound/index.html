@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound effects and voices — Shadows over Riva</title>
+<meta name="description" content="Sound catalogue of Shadows over Riva: 294 ASF files decoded to WAV (8-bit PCM, 22,050 Hz) with durations, and the whole set as a download.">
+<meta property="og:title" content="Sound effects and voices — Shadows over Riva">
+<meta property="og:description" content="Sound catalogue of Shadows over Riva: 294 ASF files decoded to WAV (8-bit PCM, 22,050 Hz) with durations, and the whole set as a download.">
+<meta property="og:type" content="website">
+<meta name="site-root" content="../">
+<meta name="site-origin" content="https://cha0smagick.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="big">Shadows over Riva</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
+    </div>
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../walkthrough/">Walkthrough</a><a href="../personajes/">Characters</a><a href="../bestiario/">Bestiary</a><a href="../antagonists/">Villains</a><a href="../npcs/">NPCs</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../maps/">Maps</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/">Secrets</a><a href="../fixes/">Fixes</a><a href="../mods/">Mods</a><a href="../tecnico/">Tech</a><a href="../galeria/">Gallery</a><a href="../art/">Art</a><a href="../play/">Play</a><a href="../sound/" aria-current="page">Sound</a><a href="../fuentes/">Sources</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>Sound effects and voices</h1>
+    <p class="lead">All 294 sound files, decoded from the .ASF format and catalogued with durations.</p>
+  </div>
+  <div class="panel">
+<p class="lead">The game stores its audio in its own <code>.ASF</code> container. It is not an image format,
+as the name suggests — it is raw 8-bit PCM at 22,050 Hz, and all 294 files are decoded here.</p>
+
+<h2 id="format">The format</h2>
+<table>
+<tr><th>Offset</th><th>Field</th></tr>
+<tr><td>0x00</td><td><code>"ASF "</code></td></tr>
+<tr><td>0x08</td><td><code>u16</code> header size — always <strong>20</strong></td></tr>
+<tr><td>0x0A</td><td><code>"PITC"</code></td></tr>
+<tr><td>0x10</td><td><code>u32</code> sample rate — <strong>22,050 Hz</strong> in every file</td></tr>
+<tr><td>0x14</td><td>PCM samples, unsigned 8-bit, mono</td></tr>
+</table>
+<p>Silence sits at <code>0x80</code>, which is why the payload looks like a grey wash rather than data.</p>
+
+<h2 id="totals">What is inside</h2>
+<table>
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Files</td><td><strong>294</strong></td></tr>
+<tr><td>Total duration</td><td><strong>15.4 minutes</strong></td></tr>
+<tr><td>Format</td><td>WAV, 8-bit unsigned, mono, 22,050 Hz</td></tr>
+<tr><td>Longest</td><td>FX131 — 25.32 s</td></tr>
+</table>
+
+<h2 id="download">Download the whole set</h2>
+<p><a class="card" style="display:inline-block" href="../downloads/roa3-sonido-294-wav.zip"><span class="icon">⬇</span><h3>roa3-sonido-294-wav.zip</h3><p>294 WAV · 8,8 MB</p></a></p>
+
+<h2 id="samples">Samples</h2>
+<figure><figcaption><code>FSP39</code></figcaption><audio controls preload="none" src="../assets/audio/FSP39.wav"></audio></figure>
+<figure><figcaption><code>FX138</code></figcaption><audio controls preload="none" src="../assets/audio/FX138.wav"></audio></figure>
+<figure><figcaption><code>FX008</code></figcaption><audio controls preload="none" src="../assets/audio/FX008.wav"></audio></figure>
+<figure><figcaption><code>FSP12</code></figcaption><audio controls preload="none" src="../assets/audio/FSP12.wav"></audio></figure>
+<figure><figcaption><code>FSP59</code></figcaption><audio controls preload="none" src="../assets/audio/FSP59.wav"></audio></figure>
+<figure><figcaption><code>FX122</code></figcaption><audio controls preload="none" src="../assets/audio/FX122.wav"></audio></figure>
+
+<h2 id="catalogue">Catalogue (294)</h2>
+<table>
+<tr><th>File</th><th>Rate</th><th>Duration</th><th>Size</th></tr>
+<tr><td><code>FX131</code></td><td class="muted">22050</td><td>25.32 s</td><td class="muted">545.2 KB</td></tr>
+<tr><td><code>DEATH4</code></td><td class="muted">22050</td><td>24.91 s</td><td class="muted">536.4 KB</td></tr>
+<tr><td><code>CHAPTER1</code></td><td class="muted">22050</td><td>23.43 s</td><td class="muted">504.6 KB</td></tr>
+<tr><td><code>CHAPTER3</code></td><td class="muted">22050</td><td>23.36 s</td><td class="muted">503.1 KB</td></tr>
+<tr><td><code>CHAPTSP5</code></td><td class="muted">22050</td><td>18.59 s</td><td class="muted">400.4 KB</td></tr>
+<tr><td><code>CHAPTSP4</code></td><td class="muted">22050</td><td>18.08 s</td><td class="muted">389.4 KB</td></tr>
+<tr><td><code>CHAPTSP3</code></td><td class="muted">22050</td><td>13.19 s</td><td class="muted">284.2 KB</td></tr>
+<tr><td><code>FX110</code></td><td class="muted">22050</td><td>12.58 s</td><td class="muted">271 KB</td></tr>
+<tr><td><code>FX091</code></td><td class="muted">11025</td><td>12.49 s</td><td class="muted">134.6 KB</td></tr>
+<tr><td><code>FX092</code></td><td class="muted">11025</td><td>12.33 s</td><td class="muted">132.8 KB</td></tr>
+<tr><td><code>FX142</code></td><td class="muted">22050</td><td>12.27 s</td><td class="muted">264.3 KB</td></tr>
+<tr><td><code>FX071</code></td><td class="muted">22050</td><td>9.39 s</td><td class="muted">202.2 KB</td></tr>
+<tr><td><code>FX112</code></td><td class="muted">22050</td><td>8.51 s</td><td class="muted">183.3 KB</td></tr>
+<tr><td><code>FX088</code></td><td class="muted">11025</td><td>8.45 s</td><td class="muted">91.1 KB</td></tr>
+<tr><td><code>FX090</code></td><td class="muted">11025</td><td>8.42 s</td><td class="muted">90.7 KB</td></tr>
+<tr><td><code>FX111</code></td><td class="muted">22050</td><td>8.37 s</td><td class="muted">180.4 KB</td></tr>
+<tr><td><code>FX087</code></td><td class="muted">11025</td><td>8.19 s</td><td class="muted">88.2 KB</td></tr>
+<tr><td><code>FX089</code></td><td class="muted">11025</td><td>8.06 s</td><td class="muted">86.8 KB</td></tr>
+<tr><td><code>CHAPTSP2</code></td><td class="muted">22050</td><td>7.88 s</td><td class="muted">169.7 KB</td></tr>
+<tr><td><code>FX129</code></td><td class="muted">22050</td><td>7.64 s</td><td class="muted">164.5 KB</td></tr>
+<tr><td><code>FX045</code></td><td class="muted">11025</td><td>7.42 s</td><td class="muted">80 KB</td></tr>
+<tr><td><code>FX104</code></td><td class="muted">22050</td><td>6.41 s</td><td class="muted">138.1 KB</td></tr>
+<tr><td><code>FX035</code></td><td class="muted">22050</td><td>6.26 s</td><td class="muted">134.8 KB</td></tr>
+<tr><td><code>FX039</code></td><td class="muted">22050</td><td>6.01 s</td><td class="muted">129.4 KB</td></tr>
+<tr><td><code>FX101</code></td><td class="muted">22050</td><td>5.87 s</td><td class="muted">126.5 KB</td></tr>
+<tr><td><code>FX033</code></td><td class="muted">22050</td><td>5.82 s</td><td class="muted">125.4 KB</td></tr>
+<tr><td><code>FX036</code></td><td class="muted">22050</td><td>5.71 s</td><td class="muted">123 KB</td></tr>
+<tr><td><code>FX038</code></td><td class="muted">22050</td><td>5.69 s</td><td class="muted">122.6 KB</td></tr>
+<tr><td><code>FX043</code></td><td class="muted">22050</td><td>5.58 s</td><td class="muted">120.3 KB</td></tr>
+<tr><td><code>FX032</code></td><td class="muted">22050</td><td>5.57 s</td><td class="muted">119.9 KB</td></tr>
+<tr><td><code>FX105</code></td><td class="muted">22050</td><td>5.41 s</td><td class="muted">116.5 KB</td></tr>
+<tr><td><code>FX040</code></td><td class="muted">22050</td><td>5.36 s</td><td class="muted">115.4 KB</td></tr>
+<tr><td><code>DEATH1</code></td><td class="muted">22050</td><td>5.28 s</td><td class="muted">113.7 KB</td></tr>
+<tr><td><code>FX134</code></td><td class="muted">22050</td><td>5.27 s</td><td class="muted">113.4 KB</td></tr>
+<tr><td><code>FX002</code></td><td class="muted">22050</td><td>5.21 s</td><td class="muted">112.3 KB</td></tr>
+<tr><td><code>FX031</code></td><td class="muted">22050</td><td>5.20 s</td><td class="muted">112.1 KB</td></tr>
+<tr><td><code>FX116</code></td><td class="muted">22050</td><td>5.06 s</td><td class="muted">109.1 KB</td></tr>
+<tr><td><code>FX123</code></td><td class="muted">22050</td><td>5.04 s</td><td class="muted">108.5 KB</td></tr>
+<tr><td><code>DEATH6</code></td><td class="muted">22050</td><td>4.86 s</td><td class="muted">104.7 KB</td></tr>
+<tr><td><code>FX100</code></td><td class="muted">22050</td><td>4.82 s</td><td class="muted">103.9 KB</td></tr>
+<tr><td><code>FX022</code></td><td class="muted">22050</td><td>4.71 s</td><td class="muted">101.5 KB</td></tr>
+<tr><td><code>FSP56</code></td><td class="muted">11025</td><td>4.53 s</td><td class="muted">48.9 KB</td></tr>
+<tr><td><code>FX113</code></td><td class="muted">22050</td><td>4.50 s</td><td class="muted">96.9 KB</td></tr>
+<tr><td><code>FX102</code></td><td class="muted">22050</td><td>4.47 s</td><td class="muted">96.3 KB</td></tr>
+<tr><td><code>FX148</code></td><td class="muted">22050</td><td>4.44 s</td><td class="muted">95.7 KB</td></tr>
+<tr><td><code>FX128</code></td><td class="muted">22050</td><td>4.39 s</td><td class="muted">94.5 KB</td></tr>
+<tr><td><code>FSP28</code></td><td class="muted">11025</td><td>4.23 s</td><td class="muted">45.6 KB</td></tr>
+<tr><td><code>FSP24</code></td><td class="muted">11025</td><td>4.02 s</td><td class="muted">43.3 KB</td></tr>
+<tr><td><code>FX147</code></td><td class="muted">22050</td><td>3.93 s</td><td class="muted">84.6 KB</td></tr>
+<tr><td><code>FX037</code></td><td class="muted">22050</td><td>3.91 s</td><td class="muted">84.2 KB</td></tr>
+<tr><td><code>FX135</code></td><td class="muted">22050</td><td>3.89 s</td><td class="muted">83.9 KB</td></tr>
+<tr><td><code>FSP22</code></td><td class="muted">11025</td><td>3.74 s</td><td class="muted">40.3 KB</td></tr>
+<tr><td><code>FX047</code></td><td class="muted">11025</td><td>3.61 s</td><td class="muted">38.9 KB</td></tr>
+<tr><td><code>MSP36</code></td><td class="muted">11025</td><td>3.53 s</td><td class="muted">38.1 KB</td></tr>
+<tr><td><code>FX117</code></td><td class="muted">22050</td><td>3.52 s</td><td class="muted">75.8 KB</td></tr>
+<tr><td><code>MSP38</code></td><td class="muted">11025</td><td>3.51 s</td><td class="muted">37.8 KB</td></tr>
+<tr><td><code>FX133</code></td><td class="muted">22050</td><td>3.51 s</td><td class="muted">75.6 KB</td></tr>
+<tr><td><code>FSP47</code></td><td class="muted">11025</td><td>3.50 s</td><td class="muted">37.7 KB</td></tr>
+<tr><td><code>FX149</code></td><td class="muted">22050</td><td>3.38 s</td><td class="muted">72.8 KB</td></tr>
+<tr><td><code>MSP56</code></td><td class="muted">11025</td><td>3.31 s</td><td class="muted">35.7 KB</td></tr>
+<tr><td><code>MSP57</code></td><td class="muted">11025</td><td>3.30 s</td><td class="muted">35.6 KB</td></tr>
+<tr><td><code>MSP76</code></td><td class="muted">11025</td><td>3.30 s</td><td class="muted">35.5 KB</td></tr>
+<tr><td><code>MSP28</code></td><td class="muted">11025</td><td>3.23 s</td><td class="muted">34.8 KB</td></tr>
+<tr><td><code>FSP34</code></td><td class="muted">11025</td><td>3.22 s</td><td class="muted">34.7 KB</td></tr>
+<tr><td><code>FX103</code></td><td class="muted">22050</td><td>3.21 s</td><td class="muted">69.2 KB</td></tr>
+<tr><td><code>FX125</code></td><td class="muted">22050</td><td>3.21 s</td><td class="muted">69.2 KB</td></tr>
+<tr><td><code>FX144</code></td><td class="muted">22050</td><td>3.19 s</td><td class="muted">68.7 KB</td></tr>
+<tr><td><code>MSP20</code></td><td class="muted">11025</td><td>3.18 s</td><td class="muted">34.3 KB</td></tr>
+<tr><td><code>FSP76</code></td><td class="muted">11025</td><td>3.18 s</td><td class="muted">34.2 KB</td></tr>
+<tr><td><code>FSP23</code></td><td class="muted">11025</td><td>3.18 s</td><td class="muted">34.2 KB</td></tr>
+<tr><td><code>MSP21</code></td><td class="muted">11025</td><td>3.17 s</td><td class="muted">34.2 KB</td></tr>
+<tr><td><code>FSP30</code></td><td class="muted">11025</td><td>3.13 s</td><td class="muted">33.8 KB</td></tr>
+<tr><td><code>FX007</code></td><td class="muted">22050</td><td>3.13 s</td><td class="muted">67.4 KB</td></tr>
+<tr><td><code>FX121</code></td><td class="muted">22050</td><td>3.11 s</td><td class="muted">66.9 KB</td></tr>
+<tr><td><code>FSP77</code></td><td class="muted">11025</td><td>3.10 s</td><td class="muted">33.4 KB</td></tr>
+<tr><td><code>MSP18</code></td><td class="muted">11025</td><td>3.08 s</td><td class="muted">33.2 KB</td></tr>
+<tr><td><code>FSP38</code></td><td class="muted">11025</td><td>3.07 s</td><td class="muted">33.1 KB</td></tr>
+<tr><td><code>FX010</code></td><td class="muted">22050</td><td>3.02 s</td><td class="muted">65 KB</td></tr>
+<tr><td><code>FSP20</code></td><td class="muted">11025</td><td>3.01 s</td><td class="muted">32.4 KB</td></tr>
+<tr><td><code>FSP39</code></td><td class="muted">11025</td><td>2.97 s</td><td class="muted">32 KB</td></tr>
+<tr><td><code>FX138</code></td><td class="muted">22050</td><td>2.97 s</td><td class="muted">63.9 KB</td></tr>
+<tr><td><code>FX008</code></td><td class="muted">22050</td><td>2.95 s</td><td class="muted">63.6 KB</td></tr>
+<tr><td><code>FSP12</code></td><td class="muted">11025</td><td>2.95 s</td><td class="muted">31.8 KB</td></tr>
+<tr><td><code>FSP59</code></td><td class="muted">11025</td><td>2.91 s</td><td class="muted">31.3 KB</td></tr>
+<tr><td><code>FX122</code></td><td class="muted">22050</td><td>2.88 s</td><td class="muted">62 KB</td></tr>
+<tr><td><code>FX042</code></td><td class="muted">22050</td><td>2.87 s</td><td class="muted">61.9 KB</td></tr>
+<tr><td><code>FSP52</code></td><td class="muted">11025</td><td>2.86 s</td><td class="muted">30.8 KB</td></tr>
+<tr><td><code>MSP40</code></td><td class="muted">11025</td><td>2.86 s</td><td class="muted">30.8 KB</td></tr>
+<tr><td><code>FSP57</code></td><td class="muted">11025</td><td>2.85 s</td><td class="muted">30.8 KB</td></tr>
+<tr><td><code>MSP22</code></td><td class="muted">11025</td><td>2.85 s</td><td class="muted">30.7 KB</td></tr>
+<tr><td><code>MSP19</code></td><td class="muted">11025</td><td>2.84 s</td><td class="muted">30.6 KB</td></tr>
+<tr><td><code>FX029</code></td><td class="muted">22050</td><td>2.82 s</td><td class="muted">60.8 KB</td></tr>
+<tr><td><code>FX009</code></td><td class="muted">22050</td><td>2.81 s</td><td class="muted">60.6 KB</td></tr>
+<tr><td><code>FX150</code></td><td class="muted">22050</td><td>2.81 s</td><td class="muted">60.5 KB</td></tr>
+<tr><td><code>MSP23</code></td><td class="muted">11025</td><td>2.81 s</td><td class="muted">30.3 KB</td></tr>
+<tr><td><code>FSP36</code></td><td class="muted">11025</td><td>2.78 s</td><td class="muted">30 KB</td></tr>
+<tr><td><code>MSP42</code></td><td class="muted">11025</td><td>2.78 s</td><td class="muted">29.9 KB</td></tr>
+<tr><td><code>FSP75</code></td><td class="muted">11025</td><td>2.77 s</td><td class="muted">29.9 KB</td></tr>
+<tr><td><code>MSP10</code></td><td class="muted">11025</td><td>2.77 s</td><td class="muted">29.8 KB</td></tr>
+<tr><td><code>MSP61</code></td><td class="muted">11025</td><td>2.76 s</td><td class="muted">29.8 KB</td></tr>
+<tr><td><code>FSP72</code></td><td class="muted">11025</td><td>2.75 s</td><td class="muted">29.7 KB</td></tr>
+<tr><td><code>FSP25</code></td><td class="muted">11025</td><td>2.75 s</td><td class="muted">29.7 KB</td></tr>
+<tr><td><code>FSP06</code></td><td class="muted">11025</td><td>2.75 s</td><td class="muted">29.6 KB</td></tr>
+<tr><td><code>FX118</code></td><td class="muted">22050</td><td>2.74 s</td><td class="muted">59 KB</td></tr>
+<tr><td><code>FSP42</code></td><td class="muted">11025</td><td>2.74 s</td><td class="muted">29.5 KB</td></tr>
+<tr><td><code>MSP31</code></td><td class="muted">11025</td><td>2.71 s</td><td class="muted">29.3 KB</td></tr>
+<tr><td><code>FX153</code></td><td class="muted">22050</td><td>2.69 s</td><td class="muted">58 KB</td></tr>
+<tr><td><code>MSP78</code></td><td class="muted">11025</td><td>2.67 s</td><td class="muted">28.8 KB</td></tr>
+<tr><td><code>MSP79</code></td><td class="muted">11025</td><td>2.67 s</td><td class="muted">28.7 KB</td></tr>
+<tr><td><code>FX066</code></td><td class="muted">22050</td><td>2.66 s</td><td class="muted">57.4 KB</td></tr>
+<tr><td><code>MSP25</code></td><td class="muted">11025</td><td>2.64 s</td><td class="muted">28.5 KB</td></tr>
+<tr><td><code>MSP29</code></td><td class="muted">11025</td><td>2.63 s</td><td class="muted">28.4 KB</td></tr>
+<tr><td><code>FSP02</code></td><td class="muted">11025</td><td>2.63 s</td><td class="muted">28.3 KB</td></tr>
+<tr><td><code>FSP50</code></td><td class="muted">11025</td><td>2.60 s</td><td class="muted">28.1 KB</td></tr>
+<tr><td><code>MSP14</code></td><td class="muted">11025</td><td>2.58 s</td><td class="muted">27.9 KB</td></tr>
+<tr><td><code>MSP77</code></td><td class="muted">11025</td><td>2.58 s</td><td class="muted">27.9 KB</td></tr>
+<tr><td><code>MSP65</code></td><td class="muted">11025</td><td>2.57 s</td><td class="muted">27.7 KB</td></tr>
+<tr><td><code>FX120</code></td><td class="muted">22050</td><td>2.53 s</td><td class="muted">54.5 KB</td></tr>
+<tr><td><code>MSP06</code></td><td class="muted">11025</td><td>2.53 s</td><td class="muted">27.2 KB</td></tr>
+<tr><td><code>FX003</code></td><td class="muted">22050</td><td>2.51 s</td><td class="muted">54.1 KB</td></tr>
+<tr><td><code>FSP60</code></td><td class="muted">11025</td><td>2.49 s</td><td class="muted">26.9 KB</td></tr>
+<tr><td><code>MSP35</code></td><td class="muted">11025</td><td>2.48 s</td><td class="muted">26.8 KB</td></tr>
+<tr><td><code>MSP02</code></td><td class="muted">11025</td><td>2.48 s</td><td class="muted">26.8 KB</td></tr>
+<tr><td><code>FSP40</code></td><td class="muted">11025</td><td>2.48 s</td><td class="muted">26.8 KB</td></tr>
+<tr><td><code>MSP39</code></td><td class="muted">11025</td><td>2.48 s</td><td class="muted">26.7 KB</td></tr>
+<tr><td><code>MSP73</code></td><td class="muted">11025</td><td>2.48 s</td><td class="muted">26.7 KB</td></tr>
+<tr><td><code>MSP03</code></td><td class="muted">11025</td><td>2.46 s</td><td class="muted">26.5 KB</td></tr>
+<tr><td><code>FSP41</code></td><td class="muted">11025</td><td>2.45 s</td><td class="muted">26.5 KB</td></tr>
+<tr><td><code>FSP67</code></td><td class="muted">11025</td><td>2.45 s</td><td class="muted">26.4 KB</td></tr>
+<tr><td><code>FSP74</code></td><td class="muted">11025</td><td>2.44 s</td><td class="muted">26.4 KB</td></tr>
+<tr><td><code>FSP09</code></td><td class="muted">11025</td><td>2.44 s</td><td class="muted">26.4 KB</td></tr>
+<tr><td><code>MSP47</code></td><td class="muted">11025</td><td>2.44 s</td><td class="muted">26.3 KB</td></tr>
+<tr><td><code>FX145</code></td><td class="muted">22050</td><td>2.42 s</td><td class="muted">52.2 KB</td></tr>
+<tr><td><code>MSP37</code></td><td class="muted">11025</td><td>2.39 s</td><td class="muted">25.8 KB</td></tr>
+<tr><td><code>FSP18</code></td><td class="muted">11025</td><td>2.39 s</td><td class="muted">25.7 KB</td></tr>
+<tr><td><code>FSP08</code></td><td class="muted">11025</td><td>2.38 s</td><td class="muted">25.7 KB</td></tr>
+<tr><td><code>FSP35</code></td><td class="muted">11025</td><td>2.38 s</td><td class="muted">25.6 KB</td></tr>
+<tr><td><code>FX023</code></td><td class="muted">22050</td><td>2.37 s</td><td class="muted">51.1 KB</td></tr>
+<tr><td><code>MSP66</code></td><td class="muted">11025</td><td>2.35 s</td><td class="muted">25.4 KB</td></tr>
+<tr><td><code>FSP78</code></td><td class="muted">11025</td><td>2.35 s</td><td class="muted">25.4 KB</td></tr>
+<tr><td><code>MSP05</code></td><td class="muted">11025</td><td>2.34 s</td><td class="muted">25.2 KB</td></tr>
+<tr><td><code>FSP49</code></td><td class="muted">11025</td><td>2.30 s</td><td class="muted">24.8 KB</td></tr>
+<tr><td><code>FX140</code></td><td class="muted">22050</td><td>2.29 s</td><td class="muted">49.4 KB</td></tr>
+<tr><td><code>FSP44</code></td><td class="muted">11025</td><td>2.29 s</td><td class="muted">24.7 KB</td></tr>
+<tr><td><code>FSP43</code></td><td class="muted">11025</td><td>2.29 s</td><td class="muted">24.7 KB</td></tr>
+<tr><td><code>MSP11</code></td><td class="muted">11025</td><td>2.28 s</td><td class="muted">24.6 KB</td></tr>
+<tr><td><code>MSP67</code></td><td class="muted">11025</td><td>2.27 s</td><td class="muted">24.5 KB</td></tr>
+<tr><td><code>MSP72</code></td><td class="muted">11025</td><td>2.27 s</td><td class="muted">24.5 KB</td></tr>
+<tr><td><code>FSP37</code></td><td class="muted">11025</td><td>2.26 s</td><td class="muted">24.4 KB</td></tr>
+<tr><td><code>MSP12</code></td><td class="muted">11025</td><td>2.25 s</td><td class="muted">24.2 KB</td></tr>
+<tr><td><code>FX020</code></td><td class="muted">22050</td><td>2.23 s</td><td class="muted">48.1 KB</td></tr>
+<tr><td><code>MSP34</code></td><td class="muted">11025</td><td>2.22 s</td><td class="muted">24 KB</td></tr>
+<tr><td><code>MSP58</code></td><td class="muted">11025</td><td>2.22 s</td><td class="muted">24 KB</td></tr>
+<tr><td><code>MSP32</code></td><td class="muted">11025</td><td>2.22 s</td><td class="muted">23.9 KB</td></tr>
+<tr><td><code>MSP27</code></td><td class="muted">11025</td><td>2.22 s</td><td class="muted">23.9 KB</td></tr>
+<tr><td><code>MSP45</code></td><td class="muted">11025</td><td>2.21 s</td><td class="muted">23.9 KB</td></tr>
+<tr><td><code>FSP10</code></td><td class="muted">11025</td><td>2.21 s</td><td class="muted">23.8 KB</td></tr>
+<tr><td><code>MSP63</code></td><td class="muted">11025</td><td>2.21 s</td><td class="muted">23.8 KB</td></tr>
+<tr><td><code>FSP29</code></td><td class="muted">11025</td><td>2.20 s</td><td class="muted">23.7 KB</td></tr>
+<tr><td><code>MSP24</code></td><td class="muted">11025</td><td>2.20 s</td><td class="muted">23.7 KB</td></tr>
+<tr><td><code>MSP69</code></td><td class="muted">11025</td><td>2.19 s</td><td class="muted">23.6 KB</td></tr>
+<tr><td><code>FX057</code></td><td class="muted">22050</td><td>2.17 s</td><td class="muted">46.8 KB</td></tr>
+<tr><td><code>FSP31</code></td><td class="muted">11025</td><td>2.17 s</td><td class="muted">23.4 KB</td></tr>
+<tr><td><code>MSP13</code></td><td class="muted">11025</td><td>2.17 s</td><td class="muted">23.4 KB</td></tr>
+<tr><td><code>MSP41</code></td><td class="muted">11025</td><td>2.17 s</td><td class="muted">23.4 KB</td></tr>
+<tr><td><code>MSP62</code></td><td class="muted">11025</td><td>2.17 s</td><td class="muted">23.4 KB</td></tr>
+<tr><td><code>FX151</code></td><td class="muted">22050</td><td>2.15 s</td><td class="muted">46.4 KB</td></tr>
+<tr><td><code>FSP14</code></td><td class="muted">11025</td><td>2.15 s</td><td class="muted">23.2 KB</td></tr>
+<tr><td><code>FSP21</code></td><td class="muted">11025</td><td>2.14 s</td><td class="muted">23 KB</td></tr>
+<tr><td><code>FSP61</code></td><td class="muted">11025</td><td>2.13 s</td><td class="muted">23 KB</td></tr>
+<tr><td><code>FSP04</code></td><td class="muted">11025</td><td>2.12 s</td><td class="muted">22.9 KB</td></tr>
+<tr><td><code>MSP68</code></td><td class="muted">11025</td><td>2.11 s</td><td class="muted">22.8 KB</td></tr>
+<tr><td><code>FX004</code></td><td class="muted">22050</td><td>2.09 s</td><td class="muted">45.1 KB</td></tr>
+<tr><td><code>MSP44</code></td><td class="muted">11025</td><td>2.09 s</td><td class="muted">22.5 KB</td></tr>
+<tr><td><code>FX072</code></td><td class="muted">11025</td><td>2.08 s</td><td class="muted">22.5 KB</td></tr>
+<tr><td><code>MSP30</code></td><td class="muted">11025</td><td>2.08 s</td><td class="muted">22.5 KB</td></tr>
+<tr><td><code>FSP62</code></td><td class="muted">11025</td><td>2.08 s</td><td class="muted">22.4 KB</td></tr>
+<tr><td><code>FSP66</code></td><td class="muted">11025</td><td>2.07 s</td><td class="muted">22.3 KB</td></tr>
+<tr><td><code>FX119</code></td><td class="muted">22050</td><td>2.04 s</td><td class="muted">43.9 KB</td></tr>
+<tr><td><code>FX141</code></td><td class="muted">22050</td><td>2.04 s</td><td class="muted">43.9 KB</td></tr>
+<tr><td><code>MSP26</code></td><td class="muted">11025</td><td>2.02 s</td><td class="muted">21.8 KB</td></tr>
+<tr><td><code>FSP54</code></td><td class="muted">11025</td><td>2.02 s</td><td class="muted">21.8 KB</td></tr>
+<tr><td><code>MSP04</code></td><td class="muted">11025</td><td>2.02 s</td><td class="muted">21.8 KB</td></tr>
+<tr><td><code>FX011</code></td><td class="muted">22050</td><td>2.00 s</td><td class="muted">43.2 KB</td></tr>
+<tr><td><code>FSP32</code></td><td class="muted">11025</td><td>2.00 s</td><td class="muted">21.6 KB</td></tr>
+<tr><td><code>MSP08</code></td><td class="muted">11025</td><td>2.00 s</td><td class="muted">21.6 KB</td></tr>
+<tr><td><code>MSP74</code></td><td class="muted">11025</td><td>1.99 s</td><td class="muted">21.5 KB</td></tr>
+<tr><td><code>FX152</code></td><td class="muted">22050</td><td>1.98 s</td><td class="muted">42.7 KB</td></tr>
+<tr><td><code>MSP49</code></td><td class="muted">11025</td><td>1.98 s</td><td class="muted">21.3 KB</td></tr>
+<tr><td><code>MSP09</code></td><td class="muted">11025</td><td>1.96 s</td><td class="muted">21.2 KB</td></tr>
+<tr><td><code>FSP19</code></td><td class="muted">11025</td><td>1.96 s</td><td class="muted">21.2 KB</td></tr>
+<tr><td><code>FSP73</code></td><td class="muted">11025</td><td>1.96 s</td><td class="muted">21.1 KB</td></tr>
+<tr><td><code>FSP26</code></td><td class="muted">11025</td><td>1.96 s</td><td class="muted">21.1 KB</td></tr>
+<tr><td><code>FSP48</code></td><td class="muted">11025</td><td>1.95 s</td><td class="muted">21.1 KB</td></tr>
+<tr><td><code>FSP68</code></td><td class="muted">11025</td><td>1.95 s</td><td class="muted">21.1 KB</td></tr>
+<tr><td><code>FSP65</code></td><td class="muted">11025</td><td>1.94 s</td><td class="muted">20.9 KB</td></tr>
+<tr><td><code>MSP75</code></td><td class="muted">11025</td><td>1.94 s</td><td class="muted">20.9 KB</td></tr>
+<tr><td><code>FX046</code></td><td class="muted">22050</td><td>1.91 s</td><td class="muted">41.1 KB</td></tr>
+<tr><td><code>MSP48</code></td><td class="muted">11025</td><td>1.91 s</td><td class="muted">20.6 KB</td></tr>
+<tr><td><code>FSP03</code></td><td class="muted">11025</td><td>1.89 s</td><td class="muted">20.4 KB</td></tr>
+<tr><td><code>FSP64</code></td><td class="muted">11025</td><td>1.89 s</td><td class="muted">20.4 KB</td></tr>
+<tr><td><code>FSP11</code></td><td class="muted">11025</td><td>1.88 s</td><td class="muted">20.3 KB</td></tr>
+<tr><td><code>FSP63</code></td><td class="muted">11025</td><td>1.88 s</td><td class="muted">20.3 KB</td></tr>
+<tr><td><code>MSP64</code></td><td class="muted">11025</td><td>1.86 s</td><td class="muted">20.1 KB</td></tr>
+<tr><td><code>FSP05</code></td><td class="muted">11025</td><td>1.83 s</td><td class="muted">19.8 KB</td></tr>
+<tr><td><code>FSP58</code></td><td class="muted">11025</td><td>1.82 s</td><td class="muted">19.6 KB</td></tr>
+<tr><td><code>FSP51</code></td><td class="muted">11025</td><td>1.81 s</td><td class="muted">19.6 KB</td></tr>
+<tr><td><code>FX124</code></td><td class="muted">22050</td><td>1.81 s</td><td class="muted">39.1 KB</td></tr>
+<tr><td><code>FX055</code></td><td class="muted">22050</td><td>1.77 s</td><td class="muted">38.1 KB</td></tr>
+<tr><td><code>FSP69</code></td><td class="muted">11025</td><td>1.76 s</td><td class="muted">18.9 KB</td></tr>
+<tr><td><code>FSP46</code></td><td class="muted">11025</td><td>1.75 s</td><td class="muted">18.9 KB</td></tr>
+<tr><td><code>MSP54</code></td><td class="muted">11025</td><td>1.75 s</td><td class="muted">18.9 KB</td></tr>
+<tr><td><code>FSP79</code></td><td class="muted">11025</td><td>1.75 s</td><td class="muted">18.8 KB</td></tr>
+<tr><td><code>FX058</code></td><td class="muted">22050</td><td>1.74 s</td><td class="muted">37.5 KB</td></tr>
+<tr><td><code>MSP15</code></td><td class="muted">11025</td><td>1.73 s</td><td class="muted">18.7 KB</td></tr>
+<tr><td><code>MSP70</code></td><td class="muted">11025</td><td>1.73 s</td><td class="muted">18.7 KB</td></tr>
+<tr><td><code>MSP60</code></td><td class="muted">11025</td><td>1.72 s</td><td class="muted">18.6 KB</td></tr>
+<tr><td><code>MSP51</code></td><td class="muted">11025</td><td>1.71 s</td><td class="muted">18.4 KB</td></tr>
+<tr><td><code>FX050</code></td><td class="muted">22050</td><td>1.70 s</td><td class="muted">36.7 KB</td></tr>
+<tr><td><code>FSP45</code></td><td class="muted">11025</td><td>1.70 s</td><td class="muted">18.3 KB</td></tr>
+<tr><td><code>MSP43</code></td><td class="muted">11025</td><td>1.69 s</td><td class="muted">18.3 KB</td></tr>
+<tr><td><code>MSP50</code></td><td class="muted">11025</td><td>1.69 s</td><td class="muted">18.2 KB</td></tr>
+<tr><td><code>FX130</code></td><td class="muted">22050</td><td>1.67 s</td><td class="muted">35.9 KB</td></tr>
+<tr><td><code>MSP46</code></td><td class="muted">11025</td><td>1.63 s</td><td class="muted">17.6 KB</td></tr>
+<tr><td><code>FSP53</code></td><td class="muted">11025</td><td>1.63 s</td><td class="muted">17.6 KB</td></tr>
+<tr><td><code>MSP33</code></td><td class="muted">11025</td><td>1.58 s</td><td class="muted">17.1 KB</td></tr>
+<tr><td><code>FSP07</code></td><td class="muted">11025</td><td>1.54 s</td><td class="muted">16.6 KB</td></tr>
+<tr><td><code>FX143</code></td><td class="muted">22050</td><td>1.52 s</td><td class="muted">32.8 KB</td></tr>
+<tr><td><code>FX056</code></td><td class="muted">22050</td><td>1.52 s</td><td class="muted">32.8 KB</td></tr>
+<tr><td><code>MSP85</code></td><td class="muted">11025</td><td>1.52 s</td><td class="muted">16.4 KB</td></tr>
+<tr><td><code>FX015</code></td><td class="muted">22050</td><td>1.51 s</td><td class="muted">32.6 KB</td></tr>
+<tr><td><code>FX079</code></td><td class="muted">11025</td><td>1.50 s</td><td class="muted">16.2 KB</td></tr>
+<tr><td><code>MSP07</code></td><td class="muted">11025</td><td>1.49 s</td><td class="muted">16.1 KB</td></tr>
+<tr><td><code>FX115</code></td><td class="muted">22050</td><td>1.48 s</td><td class="muted">31.9 KB</td></tr>
+<tr><td><code>FX053</code></td><td class="muted">11025</td><td>1.48 s</td><td class="muted">16 KB</td></tr>
+<tr><td><code>FSP70</code></td><td class="muted">11025</td><td>1.46 s</td><td class="muted">15.8 KB</td></tr>
+<tr><td><code>MSP59</code></td><td class="muted">11025</td><td>1.45 s</td><td class="muted">15.6 KB</td></tr>
+<tr><td><code>SPEECH34</code></td><td class="muted">22050</td><td>1.44 s</td><td class="muted">31 KB</td></tr>
+<tr><td><code>MSP84</code></td><td class="muted">11025</td><td>1.43 s</td><td class="muted">15.5 KB</td></tr>
+<tr><td><code>FSP27</code></td><td class="muted">11025</td><td>1.42 s</td><td class="muted">15.4 KB</td></tr>
+<tr><td><code>FSP33</code></td><td class="muted">11025</td><td>1.42 s</td><td class="muted">15.3 KB</td></tr>
+<tr><td><code>FSP15</code></td><td class="muted">11025</td><td>1.41 s</td><td class="muted">15.2 KB</td></tr>
+<tr><td><code>FX030</code></td><td class="muted">22050</td><td>1.33 s</td><td class="muted">28.7 KB</td></tr>
+<tr><td><code>FX012</code></td><td class="muted">22050</td><td>1.30 s</td><td class="muted">27.9 KB</td></tr>
+<tr><td><code>MSP83</code></td><td class="muted">11025</td><td>1.29 s</td><td class="muted">14 KB</td></tr>
+<tr><td><code>MSP53</code></td><td class="muted">11025</td><td>1.29 s</td><td class="muted">13.9 KB</td></tr>
+<tr><td><code>MSP82</code></td><td class="muted">11025</td><td>1.29 s</td><td class="muted">13.9 KB</td></tr>
+<tr><td><code>FSP13</code></td><td class="muted">11025</td><td>1.28 s</td><td class="muted">13.8 KB</td></tr>
+<tr><td><code>FX060</code></td><td class="muted">22050</td><td>1.26 s</td><td class="muted">27.1 KB</td></tr>
+<tr><td><code>FSP80</code></td><td class="muted">11025</td><td>1.17 s</td><td class="muted">12.6 KB</td></tr>
+<tr><td><code>MSP17</code></td><td class="muted">11025</td><td>1.16 s</td><td class="muted">12.6 KB</td></tr>
+<tr><td><code>MSP81</code></td><td class="muted">11025</td><td>1.16 s</td><td class="muted">12.6 KB</td></tr>
+<tr><td><code>FX114</code></td><td class="muted">22050</td><td>1.15 s</td><td class="muted">24.9 KB</td></tr>
+<tr><td><code>MSP55</code></td><td class="muted">11025</td><td>1.14 s</td><td class="muted">12.3 KB</td></tr>
+<tr><td><code>FSP85</code></td><td class="muted">11025</td><td>1.13 s</td><td class="muted">12.2 KB</td></tr>
+<tr><td><code>MSP71</code></td><td class="muted">11025</td><td>1.10 s</td><td class="muted">11.9 KB</td></tr>
+<tr><td><code>FX061</code></td><td class="muted">22050</td><td>1.07 s</td><td class="muted">23.1 KB</td></tr>
+<tr><td><code>MSP01</code></td><td class="muted">11025</td><td>1.07 s</td><td class="muted">11.5 KB</td></tr>
+<tr><td><code>FSP82</code></td><td class="muted">11025</td><td>1.07 s</td><td class="muted">11.5 KB</td></tr>
+<tr><td><code>MSP80</code></td><td class="muted">11025</td><td>1.05 s</td><td class="muted">11.3 KB</td></tr>
+<tr><td><code>FSP83</code></td><td class="muted">11025</td><td>1.02 s</td><td class="muted">11.1 KB</td></tr>
+<tr><td><code>MSP52</code></td><td class="muted">11025</td><td>1.02 s</td><td class="muted">11.1 KB</td></tr>
+<tr><td><code>FSP84</code></td><td class="muted">11025</td><td>1.02 s</td><td class="muted">11 KB</td></tr>
+<tr><td><code>SPEECH35</code></td><td class="muted">22050</td><td>1.00 s</td><td class="muted">21.7 KB</td></tr>
+<tr><td><code>FX132</code></td><td class="muted">22050</td><td>0.99 s</td><td class="muted">21.4 KB</td></tr>
+<tr><td><code>FSP17</code></td><td class="muted">11025</td><td>0.99 s</td><td class="muted">10.7 KB</td></tr>
+<tr><td><code>FX080</code></td><td class="muted">11025</td><td>0.99 s</td><td class="muted">10.7 KB</td></tr>
+<tr><td><code>FX049</code></td><td class="muted">22050</td><td>0.98 s</td><td class="muted">21.2 KB</td></tr>
+<tr><td><code>FSP71</code></td><td class="muted">11025</td><td>0.95 s</td><td class="muted">10.3 KB</td></tr>
+<tr><td><code>SPEECH36</code></td><td class="muted">22050</td><td>0.93 s</td><td class="muted">20 KB</td></tr>
+<tr><td><code>FX062</code></td><td class="muted">22050</td><td>0.93 s</td><td class="muted">20 KB</td></tr>
+<tr><td><code>FX052</code></td><td class="muted">22050</td><td>0.91 s</td><td class="muted">19.7 KB</td></tr>
+<tr><td><code>FSP55</code></td><td class="muted">11025</td><td>0.90 s</td><td class="muted">9.8 KB</td></tr>
+<tr><td><code>FX026</code></td><td class="muted">22050</td><td>0.89 s</td><td class="muted">19.2 KB</td></tr>
+<tr><td><code>FSP81</code></td><td class="muted">11025</td><td>0.88 s</td><td class="muted">9.5 KB</td></tr>
+<tr><td><code>FX073</code></td><td class="muted">22050</td><td>0.83 s</td><td class="muted">17.8 KB</td></tr>
+<tr><td><code>FX041</code></td><td class="muted">22050</td><td>0.82 s</td><td class="muted">17.7 KB</td></tr>
+<tr><td><code>FX021</code></td><td class="muted">22050</td><td>0.81 s</td><td class="muted">17.5 KB</td></tr>
+<tr><td><code>FX070</code></td><td class="muted">22050</td><td>0.77 s</td><td class="muted">16.6 KB</td></tr>
+<tr><td><code>FSP01</code></td><td class="muted">11025</td><td>0.76 s</td><td class="muted">8.2 KB</td></tr>
+<tr><td><code>MSP16</code></td><td class="muted">11025</td><td>0.73 s</td><td class="muted">7.9 KB</td></tr>
+<tr><td><code>FSP16</code></td><td class="muted">11025</td><td>0.64 s</td><td class="muted">6.9 KB</td></tr>
+<tr><td><code>FX016</code></td><td class="muted">22050</td><td>0.63 s</td><td class="muted">13.7 KB</td></tr>
+<tr><td><code>FX059</code></td><td class="muted">22050</td><td>0.62 s</td><td class="muted">13.4 KB</td></tr>
+<tr><td><code>FX068</code></td><td class="muted">22050</td><td>0.59 s</td><td class="muted">12.7 KB</td></tr>
+<tr><td><code>FX127</code></td><td class="muted">22050</td><td>0.58 s</td><td class="muted">12.6 KB</td></tr>
+<tr><td><code>FX137</code></td><td class="muted">22050</td><td>0.56 s</td><td class="muted">12.2 KB</td></tr>
+<tr><td><code>FX063</code></td><td class="muted">22050</td><td>0.51 s</td><td class="muted">11.1 KB</td></tr>
+<tr><td><code>FX018</code></td><td class="muted">22050</td><td>0.50 s</td><td class="muted">10.9 KB</td></tr>
+<tr><td><code>FX136</code></td><td class="muted">22050</td><td>0.50 s</td><td class="muted">10.9 KB</td></tr>
+<tr><td><code>FX146</code></td><td class="muted">22050</td><td>0.50 s</td><td class="muted">10.8 KB</td></tr>
+<tr><td><code>FX001</code></td><td class="muted">22050</td><td>0.47 s</td><td class="muted">10.2 KB</td></tr>
+<tr><td><code>FX019</code></td><td class="muted">22050</td><td>0.31 s</td><td class="muted">6.7 KB</td></tr>
+<tr><td><code>FX017</code></td><td class="muted">22050</td><td>0.28 s</td><td class="muted">6 KB</td></tr>
+</table>
+
+<p class="muted small">Names are the internal file names. No mapping between a file and the scene it plays
+in exists yet: that requires the resource table, and is tracked as M13.3-bis in the plan.</p>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#format">The format</a></li><li><a href="#totals">What is inside</a></li><li><a href="#download">Download the whole set</a></li><li><a href="#samples">Samples</a></li><li><a href="#catalogue">Catalogue (294)</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
+    </div>
+    <div>
+      <a href="../fuentes/">Sources and credits</a> ·
+      <a href="../mods/">Mods</a> ·
+      <a href="../tecnico/">Troubleshooting</a>
+    </div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

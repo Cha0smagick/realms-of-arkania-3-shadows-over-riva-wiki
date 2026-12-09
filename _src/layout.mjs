@@ -20,6 +20,7 @@ export const NAV = [
   { id: "galeria",    label: "Gallery",    href: "/galeria/" },
   { id: "art",        label: "Art",        href: "/art/" },
   { id: "play",       label: "Play",       href: "/play/" },
+  { id: "sound",      label: "Sound",      href: "/sound/" },
   { id: "fuentes",    label: "Sources",    href: "/fuentes/" },
 ];
 
