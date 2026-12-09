@@ -106,6 +106,7 @@ export function layout({ title, description, section, body, toc, root = "/" }) {
       <a href="/fuentes/">Sources and credits</a> ·
       <a href="/mods/">Mods</a> ·
       <a href="/descargas/">Downloads</a> ·
+      <a href="/legal/">Legal</a> ·
       <a href="/tecnico/">Troubleshooting</a>
     </div>
     <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>

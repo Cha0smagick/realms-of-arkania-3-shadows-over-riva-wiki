@@ -39,6 +39,9 @@ They fix the cuelgues and the broken mechanics of the German 1.12 release — th
 reconstruction was made from and the only one where the fixes exist as binaries.</p>
 
 <h2 id="download">Download</h2>
+<div class="note"><strong>Credit where it belongs.</strong> These two executables are not my work: they come from
+the German community reconstruction project <code>riva-src</code>, which rebuilt the C/C++ source of the 1.12
+release and published the 52 fixes. This site distributes their builds with the checksums intact.</div>
 <table>
 <tr><th>File</th><th>Contains</th><th>Size</th><th>MD5 (verified)</th></tr>
 <tr><td><a href="/downloads/RoA3-Fix-DE-1.0.zip">RoA3-Fix-DE-1.0.zip</a></td>
