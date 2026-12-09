@@ -4,6 +4,8 @@
 **Método:** cada paso es pequeño, verificable y se marca solo cuando está comprobado en producción o en ejecución.
 **Leyenda:** `[x]` hecho y verificado · `[~]` parcial · `[ ]` pendiente · *(bloqueado)* espera a otro paso.
 
+**Plan detallado por pasos:** [`PLAN-REMAINING.md`](PLAN-REMAINING.md) — 9 bloques (M1–M9), orden de ejecución y definición de terminado.
+
 Regla dura: **no se marca un paso por haberlo escrito, sino por haberlo comprobado** (HTTP 200, salida de
 comando, captura o partida).
 

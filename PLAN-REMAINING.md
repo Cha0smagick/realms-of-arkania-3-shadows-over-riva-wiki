@@ -1,0 +1,149 @@
+# PLAN RESTANTE — pasos atómicos
+
+**Qué es:** todo lo que falta, en pasos pequeños, ordenados y marcables.
+**Cómo se usa:** un paso se marca `[x]` solo cuando su *Evidencia* existe (HTTP 200, fichero extraído,
+captura, salida de comando o partida comprobada).
+**Leyenda:** `[ ]` pendiente · `[x]` hecho · `[~]` parcial · `(bloqueado)` depende de terceros.
+
+Estado de partida: 36 páginas online, mods 1.1/1.0, 52 fixes documentados, atlas de 65 sprites,
+164 nombres, 3 mapas oficiales + esquema SVG, walkthrough de 54 pasos.
+
+---
+
+## M1 — Retratos de PNJ (`.BOB`) · máximo valor
+
+- [ ] **M1.1** Leer entero `Quelle/cpp/fz_15ec70_P1.CPP` y anotar el layout `VC {a,dst,src,idx,off,mode,pw,ph}`.
+      *Evidencia:* notas en `docs/bob-format.md` con offsets.
+- [ ] **M1.2** Extraer la firma y el contrato de `f_147ef0` (LZ) del código reconstruido.
+      *Evidencia:* pseudocódigo del descompresor en el mismo doc.
+- [ ] **M1.3** Portar `f_147ef0` + RLE (escape 127) a Python en `tools/bob.py`.
+      *Evidencia:* `bob.py DHANA.BOB salida.png` produce un PNG del tamaño declarado por el header.
+- [ ] **M1.4** Validar visualmente **DHANA.BOB** contra el retrato de Dhana en partida.
+      *Evidencia:* captura lado a lado en `diagnostico/`.
+- [ ] **M1.5** Si M1.4 falla: probar variantes (orden de planos, espejo horizontal, paleta 6 bits vs 8).
+      *Evidencia:* informe de qué variante coincide.
+- [ ] **M1.6** Extraer los **90 `.BOB`** a PNG con nombre de fichero como identificador.
+      *Evidencia:* `assets/img/npc/` con ≥ 85 ficheros válidos.
+- [ ] **M1.7** Publicar `/npcs` con retrato + nombre de fichero + rol conocido (comerciante, templo, trama).
+      *Evidencia:* página 200 con ≥ 40 retratos y 0 imágenes rotas.
+
+## M2 — Animaciones (`.ACE`)
+
+- [ ] **M2.1** Estudiar `OpenShadows/Images/AceExtractor.cs` y el formato ACE (cabecera `ACE\0`).
+      *Evidencia:* doc con estructura de frames y offsets.
+- [ ] **M2.2** Portar el extractor y sacar una animación completa (`M_KRIEGE.ACE`).
+      *Evidencia:* secuencia de PNG numerados y GIF/WebP de prueba.
+- [ ] **M2.3** Publicar `/art` con 3–5 animaciones reproducibles (GIF o `<video>` con WebP).
+      *Evidencia:* animación visible en el navegador y peso < 2 MB por pieza.
+
+## M3 — Unión nombre ↔ sprite (bestiario real)
+
+- [ ] **M3.1** Leer `Quelle/inc/RIVACDAT.H` y `RIVA_HELD.H` (`sprite_no` en +0x0ad, `portrait` en +0x010).
+      *Evidencia:* tabla de campos con offset y tipo.
+- [ ] **M3.2** Localizar en `MONSTER.DAT` (66 registros × 145 B) el byte de sprite probando contra 5
+      criaturas inequívocas (ogro, esqueleto, arpía, lobo, mantis).
+      *Evidencia:* 5/5 aciertos con el mismo offset.
+- [ ] **M3.3** Regenerar `monstruos.json` con `nombre, sprite_idx, stats` y reescribir `/bestiario`.
+      *Evidencia:* 0 etiquetas "atlas" en las 20 primeras entradas.
+- [ ] **M3.4** Jubilar el atlas numerado a `/art` y dejar `/bestiario` solo con criaturas nombradas.
+      *Evidencia:* atlas ya no enlazado desde el bestiario.
+
+## M4 — Mapas de mazmorra
+
+- [ ] **M4.1** Descifrar `*_PPOS.LST`: cabecera `APAP`, entradas de 7 B (tipo, x, y, índice).
+      *Evidencia:* doc con la tabla de entradas de `KA1_PPOS.LST` sin bytes sobrantes.
+- [ ] **M4.2** Dibujar el grafo de salas de **una** mazmorra (cloacas KA1) como SVG.
+      *Evidencia:* SVG con nodos y aristas, nombres de sala del propio juego.
+- [ ] **M4.3** Contrastar el SVG con la automapa del juego en partida.
+      *Evidencia:* captura de la automapa junto al SVG.
+- [ ] **M4.4** Repetir para minas, torre, castillo y colmena.
+      *Evidencia:* 5 SVG, cada uno con su captura de contraste.
+
+## M5 — Walkthrough milimétrico
+
+- [ ] **M5.1** Barrido web: GameFAQs (todas las FAQ), foros alemanes (crystals-dsa), guías de vídeo con
+      timestamps. Guardar enlaces y extraer soluciones concretas.
+      *Evidencia:* `docs/walkthrough-sources.md` con ≥ 6 fuentes y qué aporta cada una.
+- [ ] **M5.2** Fusionar en `/walkthrough` las soluciones exactas: palancas de la torre, compuertas de
+      cloacas, espejos, vagoneta, cofre 0x489.
+      *Evidencia:* cada solución con pasos numerados y fuente.
+- [ ] **M5.3** Verificar en partida los 10 pasos más frágiles y marcarlos `verified`.
+      *Evidencia:* nota por paso con fecha de comprobación.
+
+## M6 — Datos que faltan
+
+- [ ] **M6.1** Tabla de objetos: nombres, precio, peso, ranura.
+      *Evidencia:* `objetos.json` ≥ 100 entradas; 10 precios contrastados en tienda.
+- [ ] **M6.2** Hechizos: coste AE, duración y efecto.
+      *Evidencia:* `/personajes/hechizos` con 4 columnas nuevas en los 84.
+- [ ] **M6.3** Talentos: nombre + tres atributos.
+      *Evidencia:* `/personajes/talentos` generada del JSON.
+- [ ] **M6.4** Directorio de PNJ: rol, ubicación y servicios.
+      *Evidencia:* `/npcs` con ≥ 40 entradas y coordenada cuando exista.
+
+## M7 — Port EN/ES de los 52 fixes
+
+- [ ] **M7.1** Reconstruir el mapa unidad→dirección desde `Bauen/bauen.py` / `teile_alle`.
+      *Evidencia:* `docs/unit-map.tsv` con 579 unidades y rangos.
+- [ ] **M7.2** Firmas para los 10 fixes más rentables (R010, R030, R055, R068, R076, R052, R026, R042,
+      R021, R044) y escaneo de unicidad en EN/ES.
+      *Evidencia:* informe con 10 firmas y 0/1/2 coincidencias por binario.
+- [ ] **M7.3** Parche local **R010** sobre copia del `RIVA.EXE` inglés.
+      *Evidencia:* partida con dos herreros y armas conservadas.
+- [ ] **M7.4** Parche equivalente en el `RIVA.EXE` español.
+      *Evidencia:* partida con dos herreros en español.
+- [ ] **M7.5** Empaquetar "Fix Pack EN/ES v0.1" con los fixes portados y verificados.
+      *Evidencia:* zip + SHA-256 + notas de versión.
+
+## M8 — Plataforma y publicación
+
+- [ ] **M8.1** GitHub Action de comprobación de enlaces (falla el PR con un 404).
+      *Evidencia:* PR de prueba en rojo y luego en verde.
+- [ ] **M8.2** SHA-256 de cada zip en `/downloads` y página de integridad.
+      *Evidencia:* hashes publicados y verificados con `certutil`.
+- [ ] **M8.3** `LICENSE` (textos CC BY-SA 4.0, scripts MIT) + `CONTRIBUTING.md`.
+      *Evidencia:* ambos ficheros en `main`.
+- [ ] **M8.4** Plantillas de issue: error de dato, enlace roto, aporte de mapa.
+      *Evidencia:* `.github/ISSUE_TEMPLATE/*.yml` activos.
+- [ ] **M8.5** Buscador con anclas internas (hoy indexa 36 páginas, no secciones).
+      *Evidencia:* buscar "R068" lleva a `/fixes/#R068`.
+- [ ] **M8.6** Accesibilidad: foco visible, contraste AA, `prefers-reduced-motion`.
+      *Evidencia:* auditoría con axe o Lighthouse ≥ 95.
+- [ ] **M8.7** (bloqueado) Ficha del juego en Nexus; si no, espejo en ModDB/itch.io.
+      *Evidencia:* URL pública del mod.
+
+## M9 — Refuerzo de contenido
+
+- [ ] **M9.1** Página por PNJ relevante (10–15) con rol en la trama y etiquetas de evidencia.
+      *Evidencia:* 10 páginas enlazadas desde `/npcs`.
+- [ ] **M9.2** Conversaciones: extraer los textos de diálogo del ALF y agrupar por escena.
+      *Evidencia:* `dialogos.json` con ≥ 200 líneas y su contexto.
+- [ ] **M9.3** Reacciones de PNJ: matriz de quién cambia qué según el acto.
+      *Evidencia:* tabla con ≥ 15 PNJ × 5 actos, celdas vacías marcadas.
+- [ ] **M9.4** Finales y condiciones exactas.
+      *Evidencia:* `/finales` con condiciones y captura del desenlace.
+
+---
+
+## Orden recomendado
+
+1. **M1.1–M1.4** (retratos) — desbloquea M1.6, M1.7 y M9.1.
+2. **M3.1–M3.3** (unión nombre↔sprite) — arregla lo que hoy está en atlas.
+3. **M5.1–M5.2** (barrido de guías) — convierte el walkthrough en milimétrico.
+4. **M4.1–M4.2** (un mapa de mazmorra) — valida el formato PPOS.
+5. **M6.1–M6.2** (objetos y hechizos) — rellena las dos tablas más consultadas.
+6. **M7** (port) — el más largo; empezar por M7.1.
+7. **M8.1, M8.2, M8.3** en paralelo: baratos y evitan deuda.
+
+## Próximos 3 pasos
+
+1. **M1.1** — leer `fz_15ec70` y escribir `docs/bob-format.md`.
+2. **M3.1** — leer `RIVACDAT.H` y buscar el byte de sprite.
+3. **M5.1** — barrido de guías con fuentes anotadas.
+
+## Definición de "terminado" por paso
+
+- Fichero o página publicada en `main` y **200**.
+- Cero enlaces o imágenes rotas introducidas.
+- Fuente o evidencia anotada en el propio paso.
+- Si el paso toca datos del juego, el script que lo genera está en `tools/` y es reproducible.
