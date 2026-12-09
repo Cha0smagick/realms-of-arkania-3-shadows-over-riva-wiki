@@ -74,7 +74,25 @@ Leyenda: `[x]` hecho y comprobado en local · `[ ]` pendiente.
 - [ ] Lista completa de objetos con precios (tabla del motor)
 - [ ] Capturas de combate, creación, inventario y automapa
 - [ ] Finales alternativos y condiciones exactas
-- [ ] Versión inglesa
+- [~] Versión inglesa: selector EN/ES con Google Translate operativo (EN por defecto fuera de
+      navegadores en español). Traducción nativa de los cuerpos pendiente.
+
+---
+
+## 6. Publicado después de la primera entrega
+
+- [x] `fixes/` — **crash de la pelea de espejos y de la reina final** analizado y arreglado
+      (memsize 64 + XMS/EMS/UMB off + `DSA3\JEMMEX.EXE load noems`), verificado con salida de `mem`
+      (`JemmEx loaded`, 64 MB XMS, sin EMS/UMB).
+- [x] `fixes/` — los **52 bugs** expuestos uno a uno con ancla propia (`#R010`…), en inglés.
+- [x] Mod borderless **1.1** con el arreglo de memoria; zip y ficha actualizados.
+- [x] `bestiario/` — **arte real extraído de `RIVA.ALF`**: 65 retratos de monstruo (NVF + PP20),
+      35 especies únicas, nombres de `MONNAMES.LXT` en español.
+- [x] `auditoria/` — contraste juego/canon: Borbarad (no «Borborad»), toponimia divina
+      castellanizada, Riva del juego ≠ Riva canónico, Hjalmefjord, lagunas declaradas.
+- [x] Selector de idioma con banderas (Google Translate, `translate.goog` verificado 200).
+- [ ] Traducción nativa al inglés de las 17 páginas antiguas (siguiente tarea grande).
+- [ ] Retratos grandes de diálogo (contenedores `.BOB`/`.ACE`/`.ASF`) y fichas de `MONSTER.DAT`.
 - [ ] Página de enlaces a la comunidad (parches alemanes, OpenShadows)
 
 ---
