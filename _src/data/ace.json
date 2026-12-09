@@ -1,0 +1,359 @@
+[
+ {
+  "name": "A1_1_BO1.ACE",
+  "seqs": 1,
+  "ok": 10,
+  "skip": 0,
+  "sheet": "a1_1_bo1"
+ },
+ {
+  "name": "A1_1_PER.ACE",
+  "seqs": 1,
+  "ok": 10,
+  "skip": 0,
+  "sheet": "a1_1_per"
+ },
+ {
+  "name": "A1_2_WOR.ACE",
+  "seqs": 1,
+  "ok": 26,
+  "skip": 0,
+  "sheet": "a1_2_wor"
+ },
+ {
+  "name": "A1_4_MO1.ACE",
+  "seqs": 1,
+  "ok": 9,
+  "skip": 0,
+  "sheet": "a1_4_mo1"
+ },
+ {
+  "name": "A1_4_MO2.ACE",
+  "seqs": 1,
+  "ok": 9,
+  "skip": 0,
+  "sheet": "a1_4_mo2"
+ },
+ {
+  "name": "A1_5_BOA.ACE",
+  "seqs": 1,
+  "ok": 35,
+  "skip": 0,
+  "sheet": "a1_5_boa"
+ },
+ {
+  "name": "A1_7_CUT.ACE",
+  "seqs": 1,
+  "ok": 14,
+  "skip": 0,
+  "sheet": "a1_7_cut"
+ },
+ {
+  "name": "A1_7_TUR.ACE",
+  "seqs": 1,
+  "ok": 35,
+  "skip": 0,
+  "sheet": "a1_7_tur"
+ },
+ {
+  "name": "A2_1_BAB.ACE",
+  "seqs": 1,
+  "ok": 35,
+  "skip": 0,
+  "sheet": "a2_1_bab"
+ },
+ {
+  "name": "A2_1_DRA.ACE",
+  "seqs": 1,
+  "ok": 15,
+  "skip": 0,
+  "sheet": "a2_1_dra"
+ },
+ {
+  "name": "A2_1_SKE.ACE",
+  "seqs": 1,
+  "ok": 13,
+  "skip": 0,
+  "sheet": "a2_1_ske"
+ },
+ {
+  "name": "A2_2_BO1.ACE",
+  "seqs": 1,
+  "ok": 26,
+  "skip": 0,
+  "sheet": "a2_2_bo1"
+ },
+ {
+  "name": "A2_2_BO2.ACE",
+  "seqs": 1,
+  "ok": 32,
+  "skip": 0,
+  "sheet": "a2_2_bo2"
+ },
+ {
+  "name": "A2_2_BOA.ACE",
+  "seqs": 1,
+  "ok": 35,
+  "skip": 0,
+  "sheet": "a2_2_boa"
+ },
+ {
+  "name": "A2_2_FL2.ACE",
+  "seqs": 1,
+  "ok": 24,
+  "skip": 0,
+  "sheet": "a2_2_fl2"
+ },
+ {
+  "name": "A2_4_WAT.ACE",
+  "seqs": 1,
+  "ok": 9,
+  "skip": 0,
+  "sheet": "a2_4_wat"
+ },
+ {
+  "name": "A2_5_STO.ACE",
+  "seqs": 1,
+  "ok": 20,
+  "skip": 0,
+  "sheet": "a2_5_sto"
+ },
+ {
+  "name": "A2_7_STI.ACE",
+  "seqs": 1,
+  "ok": 32,
+  "skip": 0,
+  "sheet": "a2_7_sti"
+ },
+ {
+  "name": "A3_10_LA.ACE",
+  "seqs": 1,
+  "ok": 32,
+  "skip": 0,
+  "sheet": "a3_10_la"
+ },
+ {
+  "name": "A4_2_PER.ACE",
+  "seqs": 1,
+  "ok": 23,
+  "skip": 0,
+  "sheet": "a4_2_per"
+ },
+ {
+  "name": "A4_6_BAT.ACE",
+  "seqs": 1,
+  "ok": 21,
+  "skip": 0,
+  "sheet": "a4_6_bat"
+ },
+ {
+  "name": "A4_6_ELF.ACE",
+  "seqs": 1,
+  "ok": 19,
+  "skip": 0,
+  "sheet": "a4_6_elf"
+ },
+ {
+  "name": "BWURM.ACE",
+  "seqs": 34,
+  "ok": 2,
+  "skip": 239,
+  "sheet": "bwurm"
+ },
+ {
+  "name": "DOGMAN.ACE",
+  "seqs": 34,
+  "ok": 1,
+  "skip": 244,
+  "sheet": "dogman"
+ },
+ {
+  "name": "FEUERGEI.ACE",
+  "seqs": 34,
+  "ok": 1,
+  "skip": 204,
+  "sheet": "feuergei"
+ },
+ {
+  "name": "FIGHTDIV.ACE",
+  "seqs": 30,
+  "ok": 145,
+  "skip": 0,
+  "sheet": "fightdiv"
+ },
+ {
+  "name": "GARDIST.ACE",
+  "seqs": 34,
+  "ok": 2,
+  "skip": 101,
+  "sheet": "gardist"
+ },
+ {
+  "name": "GHAUPTMA.ACE",
+  "seqs": 34,
+  "ok": 2,
+  "skip": 102,
+  "sheet": "ghauptma"
+ },
+ {
+  "name": "GRWURM.ACE",
+  "seqs": 34,
+  "ok": 2,
+  "skip": 239,
+  "sheet": "grwurm"
+ },
+ {
+  "name": "GWURM.ACE",
+  "seqs": 34,
+  "ok": 2,
+  "skip": 239,
+  "sheet": "gwurm"
+ },
+ {
+  "name": "KAMPFORK.ACE",
+  "seqs": 42,
+  "ok": 1,
+  "skip": 120,
+  "sheet": "kampfork"
+ },
+ {
+  "name": "KMAGIER.ACE",
+  "seqs": 38,
+  "ok": 2,
+  "skip": 129,
+  "sheet": "kmagier"
+ },
+ {
+  "name": "MAG_BOOK.ACE",
+  "seqs": 1,
+  "ok": 41,
+  "skip": 0,
+  "sheet": "mag_book"
+ },
+ {
+  "name": "MENSCH.ACE",
+  "seqs": 34,
+  "ok": 2,
+  "skip": 112,
+  "sheet": "mensch"
+ },
+ {
+  "name": "MINOTAUR.ACE",
+  "seqs": 6,
+  "ok": 64,
+  "skip": 0,
+  "sheet": "minotaur"
+ },
+ {
+  "name": "MORFU.ACE",
+  "seqs": 38,
+  "ok": 216,
+  "skip": 0,
+  "sheet": "morfu"
+ },
+ {
+  "name": "M_DRUIDE.ACE",
+  "seqs": 74,
+  "ok": 3,
+  "skip": 331,
+  "sheet": "m_druide"
+ },
+ {
+  "name": "M_HEXE.ACE",
+  "seqs": 82,
+  "ok": 2,
+  "skip": 324,
+  "sheet": "m_hexe"
+ },
+ {
+  "name": "NECKER.ACE",
+  "seqs": 42,
+  "ok": 4,
+  "skip": 238,
+  "sheet": "necker"
+ },
+ {
+  "name": "NIXE.ACE",
+  "seqs": 42,
+  "ok": 2,
+  "skip": 237,
+  "sheet": "nixe"
+ },
+ {
+  "name": "PRIESTER.ACE",
+  "seqs": 38,
+  "ok": 1,
+  "skip": 133,
+  "sheet": "priester"
+ },
+ {
+  "name": "QUEEN.ACE",
+  "seqs": 7,
+  "ok": 115,
+  "skip": 0,
+  "sheet": "queen"
+ },
+ {
+  "name": "RWURM.ACE",
+  "seqs": 34,
+  "ok": 2,
+  "skip": 239,
+  "sheet": "rwurm"
+ },
+ {
+  "name": "SAILOR.ACE",
+  "seqs": 34,
+  "ok": 173,
+  "skip": 0,
+  "sheet": "sailor"
+ },
+ {
+  "name": "SMAGIER.ACE",
+  "seqs": 38,
+  "ok": 2,
+  "skip": 121,
+  "sheet": "smagier"
+ },
+ {
+  "name": "SPINNE.ACE",
+  "seqs": 38,
+  "ok": 137,
+  "skip": 0,
+  "sheet": "spinne"
+ },
+ {
+  "name": "UZWERG.ACE",
+  "seqs": 34,
+  "ok": 2,
+  "skip": 117,
+  "sheet": "uzwerg"
+ },
+ {
+  "name": "WASSEREL.ACE",
+  "seqs": 34,
+  "ok": 1,
+  "skip": 209,
+  "sheet": "wasserel"
+ },
+ {
+  "name": "WDRAGON.ACE",
+  "seqs": 6,
+  "ok": 58,
+  "skip": 0,
+  "sheet": "wdragon"
+ },
+ {
+  "name": "W_HEXE.ACE",
+  "seqs": 82,
+  "ok": 2,
+  "skip": 326,
+  "sheet": "w_hexe"
+ },
+ {
+  "name": "ZWERG.ACE",
+  "seqs": 35,
+  "ok": 5,
+  "skip": 120,
+  "sheet": "zwerg"
+ }
+]

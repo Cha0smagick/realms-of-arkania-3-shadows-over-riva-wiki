@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animations (.ACE) — Shadows over Riva</title>
+<meta name="description" content="ACE animation format of Shadows over Riva: container layout, the three compression modes with their algorithms, extracted frames, and the LZW decoder still missing.">
+<meta property="og:title" content="Animations (.ACE) — Shadows over Riva">
+<meta property="og:description" content="ACE animation format of Shadows over Riva: container layout, the three compression modes with their algorithms, extracted frames, and the LZW decoder still missing.">
+<meta property="og:type" content="website">
+<meta name="site-root" content="../">
+<meta name="site-origin" content="https://cha0smagick.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="big">Shadows over Riva</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
+    </div>
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../walkthrough/">Walkthrough</a><a href="../personajes/">Characters</a><a href="../bestiario/">Bestiary</a><a href="../antagonists/">Villains</a><a href="../npcs/">NPCs</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../maps/">Maps</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/">Secrets</a><a href="../fixes/">Fixes</a><a href="../versions/">Versions</a><a href="../mods/">Mods</a><a href="../vortex/">Vortex</a><a href="../tecnico/">Tech</a><a href="../galeria/">Gallery</a><a href="../art/" aria-current="page">Art</a><a href="../ace/">Animations</a><a href="../play/">Play</a><a href="../sound/">Sound</a><a href="../fuentes/">Sources</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>Animations (.ACE)</h1>
+    <p class="lead">The game's animation container, decoded: 1,476 frames extracted from 51 files, and the one compressor that blocks the other 15,134.</p>
+  </div>
+  <div class="panel">
+<p class="lead">128 <code>.ACE</code> files hold 4,126 sequences and 16,610 frames: combat animations, cutscenes,
+equipment and location effects. 1476 frames are decoded and published here. The rest are behind one
+compressor, and that is the single most valuable target left in the whole format set.</p>
+
+<h2 id="format">The container</h2>
+<pre><code>0x00  char tag[4]      "ACE\0"
+0x04  u16  version     1
+0x06  u8   sequences   count
+0x07  i8   speed
+0x08  sequences × 16 bytes          (only when count > 1)
+      i32  frame_table_offset
+      i16  width
+      i8   height
+      5 B  padding
+      u8   frames
+      i8   mode
+      ── when count == 1: a 6-byte header instead, frames start at 0x0E ──
+
+frame table: frames × 14 bytes
+      i32  data_size
+      i16  x, y, width, height     ← the frame is a rectangle on the canvas
+      u8   flags
+      u8   compression             ← 1, 2, 50 or raw
+
+last 768 bytes of the file: 256-colour palette, 6-bit VGA values
+</code></pre>
+<p>A frame is <strong>not</strong> a full picture: it is a rectangle with an offset into the sequence's canvas.
+Palette index 0 is the transparent key (a green that never appears in the artwork).</p>
+
+<h2 id="modes">The three compressors</h2>
+<table>
+<tr><th>Mode</th><th>Algorithm</th><th>Frames</th></tr>
+<tr><td><code>1</code></td><td>Row-wise RLE with escape <code>0x7F</code>: <code>7F count value</code> repeats, any other byte is a literal pixel.</td><td>1,472</td></tr>
+<tr><td><code>2</code></td><td>PackBits: control byte with <code>0x80</code> set repeats the next byte <code>1 − value</code> times; otherwise copies <code>value + 1</code> literals.</td><td>4</td></tr>
+<tr><td><code>50</code></td><td>LZW through <code>f_147ef0</code> — <strong>not decoded</strong>.</td><td>15,134</td></tr>
+<tr><td>other</td><td>Uncompressed copy of <code>size</code> bytes.</td><td>0</td></tr>
+</table>
+
+<div class="note"><strong>The wall.</strong> 91% of all animation frames, and every large portrait
+(<code>.BOB</code>), go through the same routine at <code>0x147EF0</code>. It is not in the reconstructed source,
+so it has to be read out of the binary. Decoding it once unlocks both: 15,134 animation frames and the
+portrait set.</div>
+
+<h2 id="gallery">Extracted: 1476 frames, 51 files</h2>
+<p>Each sheet is the first decodable frame of every sequence in that file. Click a sheet to open it full size;
+the frames themselves are in the download.</p>
+<div class="grid">
+<a class="card" href="../assets/img/ace/a1_1_bo1.png" style="display:block">
+<img src="../assets/img/ace/a1_1_bo1.png" alt="A1_1_BO1.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A1_1_BO1</h3>
+<p>1 sequences · 10 frames</p></a>
+<a class="card" href="../assets/img/ace/a1_1_per.png" style="display:block">
+<img src="../assets/img/ace/a1_1_per.png" alt="A1_1_PER.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A1_1_PER</h3>
+<p>1 sequences · 10 frames</p></a>
+<a class="card" href="../assets/img/ace/a1_2_wor.png" style="display:block">
+<img src="../assets/img/ace/a1_2_wor.png" alt="A1_2_WOR.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A1_2_WOR</h3>
+<p>1 sequences · 26 frames</p></a>
+<a class="card" href="../assets/img/ace/a1_4_mo1.png" style="display:block">
+<img src="../assets/img/ace/a1_4_mo1.png" alt="A1_4_MO1.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A1_4_MO1</h3>
+<p>1 sequences · 9 frames</p></a>
+<a class="card" href="../assets/img/ace/a1_4_mo2.png" style="display:block">
+<img src="../assets/img/ace/a1_4_mo2.png" alt="A1_4_MO2.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A1_4_MO2</h3>
+<p>1 sequences · 9 frames</p></a>
+<a class="card" href="../assets/img/ace/a1_5_boa.png" style="display:block">
+<img src="../assets/img/ace/a1_5_boa.png" alt="A1_5_BOA.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A1_5_BOA</h3>
+<p>1 sequences · 35 frames</p></a>
+<a class="card" href="../assets/img/ace/a1_7_cut.png" style="display:block">
+<img src="../assets/img/ace/a1_7_cut.png" alt="A1_7_CUT.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A1_7_CUT</h3>
+<p>1 sequences · 14 frames</p></a>
+<a class="card" href="../assets/img/ace/a1_7_tur.png" style="display:block">
+<img src="../assets/img/ace/a1_7_tur.png" alt="A1_7_TUR.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A1_7_TUR</h3>
+<p>1 sequences · 35 frames</p></a>
+<a class="card" href="../assets/img/ace/a2_1_bab.png" style="display:block">
+<img src="../assets/img/ace/a2_1_bab.png" alt="A2_1_BAB.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A2_1_BAB</h3>
+<p>1 sequences · 35 frames</p></a>
+<a class="card" href="../assets/img/ace/a2_1_dra.png" style="display:block">
+<img src="../assets/img/ace/a2_1_dra.png" alt="A2_1_DRA.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A2_1_DRA</h3>
+<p>1 sequences · 15 frames</p></a>
+<a class="card" href="../assets/img/ace/a2_1_ske.png" style="display:block">
+<img src="../assets/img/ace/a2_1_ske.png" alt="A2_1_SKE.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A2_1_SKE</h3>
+<p>1 sequences · 13 frames</p></a>
+<a class="card" href="../assets/img/ace/a2_2_bo1.png" style="display:block">
+<img src="../assets/img/ace/a2_2_bo1.png" alt="A2_2_BO1.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A2_2_BO1</h3>
+<p>1 sequences · 26 frames</p></a>
+<a class="card" href="../assets/img/ace/a2_2_bo2.png" style="display:block">
+<img src="../assets/img/ace/a2_2_bo2.png" alt="A2_2_BO2.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A2_2_BO2</h3>
+<p>1 sequences · 32 frames</p></a>
+<a class="card" href="../assets/img/ace/a2_2_boa.png" style="display:block">
+<img src="../assets/img/ace/a2_2_boa.png" alt="A2_2_BOA.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A2_2_BOA</h3>
+<p>1 sequences · 35 frames</p></a>
+<a class="card" href="../assets/img/ace/a2_2_fl2.png" style="display:block">
+<img src="../assets/img/ace/a2_2_fl2.png" alt="A2_2_FL2.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A2_2_FL2</h3>
+<p>1 sequences · 24 frames</p></a>
+<a class="card" href="../assets/img/ace/a2_4_wat.png" style="display:block">
+<img src="../assets/img/ace/a2_4_wat.png" alt="A2_4_WAT.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A2_4_WAT</h3>
+<p>1 sequences · 9 frames</p></a>
+<a class="card" href="../assets/img/ace/a2_5_sto.png" style="display:block">
+<img src="../assets/img/ace/a2_5_sto.png" alt="A2_5_STO.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A2_5_STO</h3>
+<p>1 sequences · 20 frames</p></a>
+<a class="card" href="../assets/img/ace/a2_7_sti.png" style="display:block">
+<img src="../assets/img/ace/a2_7_sti.png" alt="A2_7_STI.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A2_7_STI</h3>
+<p>1 sequences · 32 frames</p></a>
+<a class="card" href="../assets/img/ace/a3_10_la.png" style="display:block">
+<img src="../assets/img/ace/a3_10_la.png" alt="A3_10_LA.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A3_10_LA</h3>
+<p>1 sequences · 32 frames</p></a>
+<a class="card" href="../assets/img/ace/a4_2_per.png" style="display:block">
+<img src="../assets/img/ace/a4_2_per.png" alt="A4_2_PER.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A4_2_PER</h3>
+<p>1 sequences · 23 frames</p></a>
+<a class="card" href="../assets/img/ace/a4_6_bat.png" style="display:block">
+<img src="../assets/img/ace/a4_6_bat.png" alt="A4_6_BAT.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A4_6_BAT</h3>
+<p>1 sequences · 21 frames</p></a>
+<a class="card" href="../assets/img/ace/a4_6_elf.png" style="display:block">
+<img src="../assets/img/ace/a4_6_elf.png" alt="A4_6_ELF.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>A4_6_ELF</h3>
+<p>1 sequences · 19 frames</p></a>
+<a class="card" href="../assets/img/ace/bwurm.png" style="display:block">
+<img src="../assets/img/ace/bwurm.png" alt="BWURM.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>BWURM</h3>
+<p>34 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/dogman.png" style="display:block">
+<img src="../assets/img/ace/dogman.png" alt="DOGMAN.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>DOGMAN</h3>
+<p>34 sequences · 1 frames</p></a>
+<a class="card" href="../assets/img/ace/feuergei.png" style="display:block">
+<img src="../assets/img/ace/feuergei.png" alt="FEUERGEI.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>FEUERGEI</h3>
+<p>34 sequences · 1 frames</p></a>
+<a class="card" href="../assets/img/ace/fightdiv.png" style="display:block">
+<img src="../assets/img/ace/fightdiv.png" alt="FIGHTDIV.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>FIGHTDIV</h3>
+<p>30 sequences · 145 frames</p></a>
+<a class="card" href="../assets/img/ace/gardist.png" style="display:block">
+<img src="../assets/img/ace/gardist.png" alt="GARDIST.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>GARDIST</h3>
+<p>34 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/ghauptma.png" style="display:block">
+<img src="../assets/img/ace/ghauptma.png" alt="GHAUPTMA.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>GHAUPTMA</h3>
+<p>34 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/grwurm.png" style="display:block">
+<img src="../assets/img/ace/grwurm.png" alt="GRWURM.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>GRWURM</h3>
+<p>34 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/gwurm.png" style="display:block">
+<img src="../assets/img/ace/gwurm.png" alt="GWURM.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>GWURM</h3>
+<p>34 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/kampfork.png" style="display:block">
+<img src="../assets/img/ace/kampfork.png" alt="KAMPFORK.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>KAMPFORK</h3>
+<p>42 sequences · 1 frames</p></a>
+<a class="card" href="../assets/img/ace/kmagier.png" style="display:block">
+<img src="../assets/img/ace/kmagier.png" alt="KMAGIER.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>KMAGIER</h3>
+<p>38 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/mag_book.png" style="display:block">
+<img src="../assets/img/ace/mag_book.png" alt="MAG_BOOK.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>MAG_BOOK</h3>
+<p>1 sequences · 41 frames</p></a>
+<a class="card" href="../assets/img/ace/mensch.png" style="display:block">
+<img src="../assets/img/ace/mensch.png" alt="MENSCH.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>MENSCH</h3>
+<p>34 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/minotaur.png" style="display:block">
+<img src="../assets/img/ace/minotaur.png" alt="MINOTAUR.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>MINOTAUR</h3>
+<p>6 sequences · 64 frames</p></a>
+<a class="card" href="../assets/img/ace/morfu.png" style="display:block">
+<img src="../assets/img/ace/morfu.png" alt="MORFU.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>MORFU</h3>
+<p>38 sequences · 216 frames</p></a>
+<a class="card" href="../assets/img/ace/m_druide.png" style="display:block">
+<img src="../assets/img/ace/m_druide.png" alt="M_DRUIDE.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>M_DRUIDE</h3>
+<p>74 sequences · 3 frames</p></a>
+<a class="card" href="../assets/img/ace/m_hexe.png" style="display:block">
+<img src="../assets/img/ace/m_hexe.png" alt="M_HEXE.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>M_HEXE</h3>
+<p>82 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/necker.png" style="display:block">
+<img src="../assets/img/ace/necker.png" alt="NECKER.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>NECKER</h3>
+<p>42 sequences · 4 frames</p></a>
+<a class="card" href="../assets/img/ace/nixe.png" style="display:block">
+<img src="../assets/img/ace/nixe.png" alt="NIXE.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>NIXE</h3>
+<p>42 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/priester.png" style="display:block">
+<img src="../assets/img/ace/priester.png" alt="PRIESTER.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>PRIESTER</h3>
+<p>38 sequences · 1 frames</p></a>
+<a class="card" href="../assets/img/ace/queen.png" style="display:block">
+<img src="../assets/img/ace/queen.png" alt="QUEEN.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>QUEEN</h3>
+<p>7 sequences · 115 frames</p></a>
+<a class="card" href="../assets/img/ace/rwurm.png" style="display:block">
+<img src="../assets/img/ace/rwurm.png" alt="RWURM.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>RWURM</h3>
+<p>34 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/sailor.png" style="display:block">
+<img src="../assets/img/ace/sailor.png" alt="SAILOR.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>SAILOR</h3>
+<p>34 sequences · 173 frames</p></a>
+<a class="card" href="../assets/img/ace/smagier.png" style="display:block">
+<img src="../assets/img/ace/smagier.png" alt="SMAGIER.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>SMAGIER</h3>
+<p>38 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/spinne.png" style="display:block">
+<img src="../assets/img/ace/spinne.png" alt="SPINNE.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>SPINNE</h3>
+<p>38 sequences · 137 frames</p></a>
+<a class="card" href="../assets/img/ace/uzwerg.png" style="display:block">
+<img src="../assets/img/ace/uzwerg.png" alt="UZWERG.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>UZWERG</h3>
+<p>34 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/wasserel.png" style="display:block">
+<img src="../assets/img/ace/wasserel.png" alt="WASSEREL.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>WASSEREL</h3>
+<p>34 sequences · 1 frames</p></a>
+<a class="card" href="../assets/img/ace/wdragon.png" style="display:block">
+<img src="../assets/img/ace/wdragon.png" alt="WDRAGON.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>WDRAGON</h3>
+<p>6 sequences · 58 frames</p></a>
+<a class="card" href="../assets/img/ace/w_hexe.png" style="display:block">
+<img src="../assets/img/ace/w_hexe.png" alt="W_HEXE.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>W_HEXE</h3>
+<p>82 sequences · 2 frames</p></a>
+<a class="card" href="../assets/img/ace/zwerg.png" style="display:block">
+<img src="../assets/img/ace/zwerg.png" alt="ZWERG.ACE" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>ZWERG</h3>
+<p>35 sequences · 5 frames</p></a>
+</div>
+
+<h2 id="download">Download</h2>
+<p><a class="card" style="display:inline-block" href="../downloads/RoA3-ACE-frames-1476.zip"><span class="icon">⬇</span>
+<h3>RoA3-ACE-frames-1476.zip</h3><p>1476 PNG, one folder per ACE file, named <code>s&lt;seq&gt;_f&lt;frame&gt;.png</code> · 3.9 MB</p></a></p>
+
+<h2 id="table">Per file</h2>
+<table>
+<tr><th>File</th><th>Sequences</th><th>Frames decoded</th><th>Blocked (LZW)</th></tr>
+<tr><td><code>A1_1_BO1.ACE</code></td><td>1</td><td>10</td><td class="muted">—</td></tr>
+<tr><td><code>A1_1_PER.ACE</code></td><td>1</td><td>10</td><td class="muted">—</td></tr>
+<tr><td><code>A1_2_WOR.ACE</code></td><td>1</td><td>26</td><td class="muted">—</td></tr>
+<tr><td><code>A1_4_MO1.ACE</code></td><td>1</td><td>9</td><td class="muted">—</td></tr>
+<tr><td><code>A1_4_MO2.ACE</code></td><td>1</td><td>9</td><td class="muted">—</td></tr>
+<tr><td><code>A1_5_BOA.ACE</code></td><td>1</td><td>35</td><td class="muted">—</td></tr>
+<tr><td><code>A1_7_CUT.ACE</code></td><td>1</td><td>14</td><td class="muted">—</td></tr>
+<tr><td><code>A1_7_TUR.ACE</code></td><td>1</td><td>35</td><td class="muted">—</td></tr>
+<tr><td><code>A2_1_BAB.ACE</code></td><td>1</td><td>35</td><td class="muted">—</td></tr>
+<tr><td><code>A2_1_DRA.ACE</code></td><td>1</td><td>15</td><td class="muted">—</td></tr>
+<tr><td><code>A2_1_SKE.ACE</code></td><td>1</td><td>13</td><td class="muted">—</td></tr>
+<tr><td><code>A2_2_BO1.ACE</code></td><td>1</td><td>26</td><td class="muted">—</td></tr>
+<tr><td><code>A2_2_BO2.ACE</code></td><td>1</td><td>32</td><td class="muted">—</td></tr>
+<tr><td><code>A2_2_BOA.ACE</code></td><td>1</td><td>35</td><td class="muted">—</td></tr>
+<tr><td><code>A2_2_FL2.ACE</code></td><td>1</td><td>24</td><td class="muted">—</td></tr>
+<tr><td><code>A2_4_WAT.ACE</code></td><td>1</td><td>9</td><td class="muted">—</td></tr>
+<tr><td><code>A2_5_STO.ACE</code></td><td>1</td><td>20</td><td class="muted">—</td></tr>
+<tr><td><code>A2_7_STI.ACE</code></td><td>1</td><td>32</td><td class="muted">—</td></tr>
+<tr><td><code>A3_10_LA.ACE</code></td><td>1</td><td>32</td><td class="muted">—</td></tr>
+<tr><td><code>A4_2_PER.ACE</code></td><td>1</td><td>23</td><td class="muted">—</td></tr>
+<tr><td><code>A4_6_BAT.ACE</code></td><td>1</td><td>21</td><td class="muted">—</td></tr>
+<tr><td><code>A4_6_ELF.ACE</code></td><td>1</td><td>19</td><td class="muted">—</td></tr>
+<tr><td><code>BWURM.ACE</code></td><td>34</td><td>2</td><td class="muted">239</td></tr>
+<tr><td><code>DOGMAN.ACE</code></td><td>34</td><td>1</td><td class="muted">244</td></tr>
+<tr><td><code>FEUERGEI.ACE</code></td><td>34</td><td>1</td><td class="muted">204</td></tr>
+<tr><td><code>FIGHTDIV.ACE</code></td><td>30</td><td>145</td><td class="muted">—</td></tr>
+<tr><td><code>GARDIST.ACE</code></td><td>34</td><td>2</td><td class="muted">101</td></tr>
+<tr><td><code>GHAUPTMA.ACE</code></td><td>34</td><td>2</td><td class="muted">102</td></tr>
+<tr><td><code>GRWURM.ACE</code></td><td>34</td><td>2</td><td class="muted">239</td></tr>
+<tr><td><code>GWURM.ACE</code></td><td>34</td><td>2</td><td class="muted">239</td></tr>
+<tr><td><code>KAMPFORK.ACE</code></td><td>42</td><td>1</td><td class="muted">120</td></tr>
+<tr><td><code>KMAGIER.ACE</code></td><td>38</td><td>2</td><td class="muted">129</td></tr>
+<tr><td><code>MAG_BOOK.ACE</code></td><td>1</td><td>41</td><td class="muted">—</td></tr>
+<tr><td><code>MENSCH.ACE</code></td><td>34</td><td>2</td><td class="muted">112</td></tr>
+<tr><td><code>MINOTAUR.ACE</code></td><td>6</td><td>64</td><td class="muted">—</td></tr>
+<tr><td><code>MORFU.ACE</code></td><td>38</td><td>216</td><td class="muted">—</td></tr>
+<tr><td><code>M_DRUIDE.ACE</code></td><td>74</td><td>3</td><td class="muted">331</td></tr>
+<tr><td><code>M_HEXE.ACE</code></td><td>82</td><td>2</td><td class="muted">324</td></tr>
+<tr><td><code>NECKER.ACE</code></td><td>42</td><td>4</td><td class="muted">238</td></tr>
+<tr><td><code>NIXE.ACE</code></td><td>42</td><td>2</td><td class="muted">237</td></tr>
+<tr><td><code>PRIESTER.ACE</code></td><td>38</td><td>1</td><td class="muted">133</td></tr>
+<tr><td><code>QUEEN.ACE</code></td><td>7</td><td>115</td><td class="muted">—</td></tr>
+<tr><td><code>RWURM.ACE</code></td><td>34</td><td>2</td><td class="muted">239</td></tr>
+<tr><td><code>SAILOR.ACE</code></td><td>34</td><td>173</td><td class="muted">—</td></tr>
+<tr><td><code>SMAGIER.ACE</code></td><td>38</td><td>2</td><td class="muted">121</td></tr>
+<tr><td><code>SPINNE.ACE</code></td><td>38</td><td>137</td><td class="muted">—</td></tr>
+<tr><td><code>UZWERG.ACE</code></td><td>34</td><td>2</td><td class="muted">117</td></tr>
+<tr><td><code>WASSEREL.ACE</code></td><td>34</td><td>1</td><td class="muted">209</td></tr>
+<tr><td><code>WDRAGON.ACE</code></td><td>6</td><td>58</td><td class="muted">—</td></tr>
+<tr><td><code>W_HEXE.ACE</code></td><td>82</td><td>2</td><td class="muted">326</td></tr>
+<tr><td><code>ZWERG.ACE</code></td><td>35</td><td>5</td><td class="muted">120</td></tr>
+</table>
+<p class="muted small">77 of the 128 files are entirely LZW, so they have no row here. The counts are frames, not
+sequences: a file with 38 sequences can hold 216 frames.</p>
+
+<p class="small"><a href="../art/">← extracted art</a> · <a href="../versions/">the three builds</a></p>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#format">The container</a></li><li><a href="#modes">The three compressors</a></li><li><a href="#gallery">Extracted: 1476 frames, 51 files</a></li><li><a href="#download">Download</a></li><li><a href="#table">Per file</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
+    </div>
+    <div>
+      <a href="../fuentes/">Sources and credits</a> ·
+      <a href="../mods/">Mods</a> ·
+      <a href="../tecnico/">Troubleshooting</a>
+    </div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
