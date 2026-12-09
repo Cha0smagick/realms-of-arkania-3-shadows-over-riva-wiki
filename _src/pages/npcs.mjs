@@ -64,6 +64,15 @@ published; the portraits are named but not yet decoded.</p>
 The <code>.BOB</code> body is still compressed with an undecoded LZ, so these are names, not pictures.</p>
 <div class="tags">${roster}</div>
 
+<h2 id="paginas">Every NPC, one page</h2>
+<div class="grid">
+${retratos
+  .map(
+    (n) => `<a class="card" href="/npcs/${n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")}/"><span class="icon">◉</span><h3>${n.charAt(0) + n.slice(1).toLowerCase()}</h3><p><code>${n}.BOB</code></p></a>`
+  )
+  .join("\n")}
+</div>
+
 <h2 id="heads">Character heads (135, extracted)</h2>
 <p>These are the real portraits the game ships for characters: 135 heads from <code>CHEADS.NVF</code>,
 32×32, shown at 3× with nearest-neighbour. Each file is numbered exactly as the engine stores it.</p>
