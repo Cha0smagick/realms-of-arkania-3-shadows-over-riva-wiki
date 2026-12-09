@@ -26,6 +26,16 @@ const pages = links.map(({ it, href }) => ({
 <p class="lead">Record <code>${it.i}</code> of <code>ITEMS.DAT</code>, joined to its name in
 <code>ITEMNAME.LXT</code>. The game stores <strong>${esc(it.plural)}</strong> in the plural.</p>
 
+<div style="display:flex;gap:22px;align-items:flex-start;margin:14px 0 18px">
+  <img src="/assets/img/items/icon_${String(it.icon).padStart(3, "0")}.png" alt="${esc(it.name)}"
+       style="width:96px;height:96px;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.3);padding:6px">
+  <div>
+    <p class="kicker" style="margin:0">Icon ${it.icon}</p>
+    <p class="small muted" style="margin:4px 0 0">16×16, from <code>ITEMS.NVF</code> — 365 icons, indexed by this
+    record's first word.</p>
+  </div>
+</div>
+
 <table>
 <tr><th>Field</th><th>Value</th></tr>
 <tr><td>Name</td><td><strong>${esc(it.name)}</strong> · plural <em>${esc(it.plural)}</em></td></tr>
@@ -50,7 +60,9 @@ const pages = links.map(({ it, href }) => ({
 
 const rows = links
   .map(
-    ({ it, href }) => `<tr><td><a href="${href}">${esc(it.name)}</a></td>
+    ({ it, href }) => `<tr><td><img src="/assets/img/items/icon_${String(it.icon).padStart(3, "0")}.png"
+ alt="" loading="lazy" style="width:20px;height:20px;image-rendering:pixelated;vertical-align:middle">
+ <a href="${href}">${esc(it.name)}</a></td>
 <td>${it.price} ${COINS[it.coin] || "?"}</td><td>${it.weight}</td>
 <td class="muted">${it.slot}</td><td class="muted">${it.cat}</td></tr>`
   )

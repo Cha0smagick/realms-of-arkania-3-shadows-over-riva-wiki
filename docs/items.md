@@ -66,13 +66,19 @@ Los valores resultantes se comportan como deben:
 Sólo **un** objeto en los 477 tiene precio 0: los puños. Sólo uno tiene peso 0. Eso es exactamente lo que
 debe pasar si el mapeo es correcto.
 
+## Iconos
+
+`ITEMS.NVF` (94.217 B) contiene **365 iconos de 16×16**, y el campo `s4` los indexa directamente: los
+477 objetos referencian **347 ids distintos**, de 0 a 363. El primero es una espada y corresponde al objeto
+`espada`, que tiene `s4 = 0`. Extraídos a `/assets/img/items/icon_NNN.png` y mostrados en cada página.
+
 ## Lo que queda
 
 - **`cf`, `c10`, `c12`, `c13`**: offsets conocidos, significado no.
-- **Iconos**: `ITEMS.NVF` (94.217 B) debería contener los iconos que indexa `s4`. Sin decodificar.
 - **Las otras lenguas**: `ITEMNAME.LXT` existe en los tres ALF; sólo he cruzado el español.
 
 ## Datos
 
 `docs/re/items2.py` genera `items.json`; copia publicada en `_src/data/objetos.json`.
+Iconos: `docs/re/item_icons.py` (usa `extract_nvf.py`).
 Páginas: `/objetos/lista` y una por objeto (`/objetos/<nombre>`).

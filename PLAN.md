@@ -36,10 +36,10 @@
 - [x] **M6.1** Tabla de objetos: **477 registros × 16 B** (`ITEMS.DAT`) emparejados por índice con los
       **477 nombres** de `ITEMNAME.LXT`. Semántica **confirmada por los accesores reconstruidos**:
       `s4` icono, `u6` flags, `c8` ranura, `c9` clase, `sa` **peso en onzas**, `sc` **precio base**,
-      `ce` **multiplicador de moneda**, `c11` fila de tabla. Publicadas **478 páginas** (`/objetos/lista`
-      + una por objeto) y `docs/items.md`. Quedan sin identificar `cf`, `c10`, `c12`, `c13`, y los iconos
-      de `ITEMS.NVF`.
-      *Evidencia:* `docs/items.md`, `_src/data/objetos.json`, `docs/re/items2.py`.
+      `ce` **multiplicador de moneda**, `c11` fila de tabla. **365 iconos** extraídos de `ITEMS.NVF`
+      (16×16, indexados por `s4`). Publicadas **478 páginas** (`/objetos/lista` + una por objeto) y
+      `docs/items.md`. Quedan sin identificar `cf`, `c10`, `c12`, `c13`.
+      *Evidencia:* `docs/items.md`, `_src/data/objetos.json`, `docs/re/items2.py`, `/assets/img/items/`.
 6. **M12.4** — Clases × sexo (`M_*`/`W_*`) con su página.
 7. **M6.3** — Talentos con sus tres atributos → tabla y páginas.
 8. **M10.6** — Sesión de captura (tú juegas, yo grabo) y frames reales por beat.
