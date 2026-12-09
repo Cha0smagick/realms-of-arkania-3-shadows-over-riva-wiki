@@ -68,10 +68,22 @@ Probado sobre `DHANA.BOB`, `BOSPER.BOB`, `SINA.BOB` y `HEADQUAR.BOB`:
 | Cabecera tipo 2/4 (`w@+3`, `h@+5`, tamaños `i32@+7+i*4`) en cualquier offset 0..48 | 0 |
 | Cabecera tipo 3/5 (`w,h,size` por frame a `i*8+3`) en cualquier offset 0..48 | 0 |
 | `unpack()` del fichero completo | falla |
+| Bloque hasta EOF + decodificar desde cada offset (0..600) | 0 con contenido plausible |
+| Tipo 0 crudo (`w@+3`, `h@+5`, datos en `+7`) en offsets 0..64 | 0 pares de dimensiones válidos |
+| **Crudo con fuerza bruta** (854 geometrías, puntuadas por correlación horizontal) | todas puntúan igual: ruido, no imagen |
+| **RLE del motor** (`0x7F`) desde offsets 0..400 | longitudes variables e incoherentes |
+| **Última fila plana** (el ancho correcto deja la última fila de fondo) | 0 para DHANA/BOSPER/HEADQUAR; SINA da candidatos cuyo primer frame no es plano |
+| **Paleta de 6 bits** embebida en los primeros 4.000 B | 0 candidatas en los tres ficheros |
+| **Estadística sobre los 90 ficheros** (geometría o cabecera comunes) | ninguna dominante: (w,h) y cabecera varían por fichero |
 
-Conclusión honesta: **el LZ ya no es el muro; el muro es saber dónde empieza y acaba cada bloque.** Eso lo
-calcula el cargador que llama a `f_15ecb0` (fija `src` en obj+8 y `dst` en obj+4), y es lo siguiente que hay
-que leer: buscar los `call 0x15ecb0` y desensamblar su llamador.
+Y el dato que cierra el asunto: en estos ficheros `src[0]` es `0x42` = `'B'`, que como tipo vale 66 → el
+decodificador VC caería en `memmove`, no en LZ. **Los `.BOB` no son bloques VC** tal como los describe el
+catálogo, o el puntero `src` que reciben apunta dentro del fichero con un desplazamiento que aún no se conoce.
+
+Lo que falta es una sola cosa: **el sitio donde el cargador calcula ese puntero**. La función que construye el
+objeto VC (`0xBE0F0`) resultó ser una ruta genérica de carga por id de recurso (abre ids 9 y 0x1A, llama a
+`f_15ec70` y pasa a `f_15f130` con un puntero tomado de una estructura); no hay ahí ni comprobación de la firma
+`BOB` ni cálculo de offset.
 
 Criterio de éxito: reconocer a Dhana en el PNG generado.
 
