@@ -96,7 +96,31 @@ Volcado real de `DHANA.BOB` (15.028 B):
 
 Script de la comunidad (no fiable, pero útil para contraste): `nlt/convert/bob_new.rb`.
 
-## 5. Siguiente experimento (M1.3)
+## 5. Resultados de la prueba (M1.3) — hipótesis falsada
+
+Se probaron dos hipótesis sobre `DHANA.BOB` (15.028 B) y **ambas fallan**:
+
+| Prueba | Resultado |
+|---|---|
+| Escaneo de la cabecera VC (tipo 0–5, `frames` 1..120, `w,h` 32..400/32..500) en **todo el fichero** | **0 coincidencias** |
+| Escaneo en desplazamientos 0x08–0x90 con `w*h` compatible | **0 candidatos** |
+| Palabras del header interpretadas como **offsets** a un bloque VC (con y sin +4/+8/+16) | **0 aciertos** |
+
+**Conclusión:** los bloques de imagen **no están en línea con el layout de `f_15ed20`**, o el contenedor
+guarda una tabla de desplazamientos en otro sitio (posiblemente de 32 bits) que aún no se ha localizado.
+
+Esto descarta la ruta fácil (leer `w,h` del header) y deja dos vías serias:
+
+1. **Desensamblar el cargador de `.BOB`** en el binario original en los puntos donde abre estos ficheros,
+   y leer la tabla real de partes.
+2. **Seguir el flujo del motor**: `RIVA_KOEPFE.H` menciona los retratos de cabeza; localizar la función que
+   pide un retrato y ver qué offset pasa a `f_15ecb0`.
+
+Nota útil: el contenedor y el decodificador **son cosas distintas**. `VC` describe un bloque de imagen; el
+`.BOB` es el archivo que las agrupa. El error de la primera pasada fue asumir que el bloque empezaba en el
+principio del fichero.
+
+## 6. Siguiente experimento (M1.3)
 
 1. Descomprimir `DHANA.BOB` con los seis layouts posibles probando `offset_inicio` en
    `0x11..0x40`, y para cada uno comprobar que `frames` y `w*h` dan un tamaño que encaja con el fichero.
