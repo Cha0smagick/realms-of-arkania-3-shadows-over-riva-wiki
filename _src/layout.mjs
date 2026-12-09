@@ -3,6 +3,7 @@ export const NAV = [
   { id: "lore",       label: "The Game",   href: "/lore/" },
   { id: "guia",       label: "Guide",      href: "/guia/" },
   { id: "actos",      label: "Acts",       href: "/actos/" },
+  { id: "walkthrough", label: "Walkthrough", href: "/walkthrough/" },
   { id: "personajes", label: "Characters", href: "/personajes/" },
   { id: "bestiario",  label: "Bestiary",   href: "/bestiario/" },
   { id: "antagonists", label: "Villains",  href: "/antagonists/" },
