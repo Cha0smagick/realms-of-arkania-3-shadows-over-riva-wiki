@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extracted game art — Shadows over Riva</title>
+<meta name="description" content="All art extracted from Realms of Arkania 3 files: 65 combat sprites, 48 character heads, 16 scene backdrops and 8 hint-CD artworks, with the extraction method.">
+<meta property="og:title" content="Extracted game art — Shadows over Riva">
+<meta property="og:description" content="All art extracted from Realms of Arkania 3 files: 65 combat sprites, 48 character heads, 16 scene backdrops and 8 hint-CD artworks, with the extraction method.">
+<meta property="og:type" content="website">
+<meta name="site-root" content="../">
+<meta name="site-origin" content="https://cha0smagick.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="big">Shadows over Riva</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
+    </div>
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../personajes/">Characters</a><a href="../bestiario/">Bestiary</a><a href="../antagonists/">Villains</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/">Secrets</a><a href="../fixes/">Fixes</a><a href="../mods/">Mods</a><a href="../tecnico/">Tech</a><a href="../galeria/">Gallery</a><a href="../art/" aria-current="page">Art</a><a href="../fuentes/">Sources</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>Extracted game art</h1>
+    <p class="lead">Everything decodable from the game files: combat sprites, character heads, scene backdrops and the hint CD artwork.</p>
+  </div>
+  <div class="panel">
+<p class="lead">No generated images. Everything here was decoded from the retail files: the ALF archive,
+the NVF image containers and the hint CD's bitmaps.</p>
+
+<h2 id="pipeline">The pipeline</h2>
+<table>
+<tr><th>Step</th><th>What happens</th></tr>
+<tr><td><code>RIVA.ALF</code></td><td>Container: 1,304 entries, 28-byte file table (name, size, offset+0x30)</td></tr>
+<tr><td>NVF</td><td>Image container. Types 0/1 raw, 2/3 PP20, 4/5 RLE; one palette per file</td></tr>
+<tr><td>PP20</td><td>Backwards bit-stream compression; decompressor ported from OpenShadows</td></tr>
+<tr><td>Palette</td><td>6-bit VGA entries: <code>(byte &amp; 0x3F) * 4</code></td></tr>
+<tr><td>AIF</td><td>Background format: header, palette at the end, PP20 body</td></tr>
+<tr><td>BMP</td><td>The hint CD ships plain Windows bitmaps — no decoding needed</td></tr>
+</table>
+
+<h2 id="sprites">Combat sprites (65)</h2>
+<p>The full creature atlas, numbered. See <a href="../bestiario/">Bestiary</a> for the verified labels and
+the two corrupted frames.</p>
+<div class="bestiario">
+<figure class="mon"><img src="../assets/img/game/monpics_000.png" alt="Creature sprite 0" loading="lazy"><figcaption><span class="muted small">#0</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_001.png" alt="Creature sprite 1" loading="lazy"><figcaption><span class="muted small">#1</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_002.png" alt="Creature sprite 2" loading="lazy"><figcaption><span class="muted small">#2</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_003.png" alt="Creature sprite 3" loading="lazy"><figcaption><span class="muted small">#3</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_004.png" alt="Creature sprite 4" loading="lazy"><figcaption><span class="muted small">#4</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_005.png" alt="Creature sprite 5" loading="lazy"><figcaption><span class="muted small">#5</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_006.png" alt="Creature sprite 6" loading="lazy"><figcaption><span class="muted small">#6</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_007.png" alt="Creature sprite 7" loading="lazy"><figcaption><span class="muted small">#7</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_008.png" alt="Creature sprite 8" loading="lazy"><figcaption><span class="muted small">#8</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_009.png" alt="Creature sprite 9" loading="lazy"><figcaption><span class="muted small">#9</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_010.png" alt="Creature sprite 10" loading="lazy"><figcaption><span class="muted small">#10</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_011.png" alt="Creature sprite 11" loading="lazy"><figcaption><span class="muted small">#11</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_012.png" alt="Creature sprite 12" loading="lazy"><figcaption><span class="muted small">#12</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_013.png" alt="Creature sprite 13" loading="lazy"><figcaption><span class="muted small">#13</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_014.png" alt="Creature sprite 14" loading="lazy"><figcaption><span class="muted small">#14</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_015.png" alt="Creature sprite 15" loading="lazy"><figcaption><span class="muted small">#15</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_016.png" alt="Creature sprite 16" loading="lazy"><figcaption><span class="muted small">#16</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_017.png" alt="Creature sprite 17" loading="lazy"><figcaption><span class="muted small">#17</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_018.png" alt="Creature sprite 18" loading="lazy"><figcaption><span class="muted small">#18</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_019.png" alt="Creature sprite 19" loading="lazy"><figcaption><span class="muted small">#19</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_020.png" alt="Creature sprite 20" loading="lazy"><figcaption><span class="muted small">#20</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_021.png" alt="Creature sprite 21" loading="lazy"><figcaption><span class="muted small">#21</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_022.png" alt="Creature sprite 22" loading="lazy"><figcaption><span class="muted small">#22</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_023.png" alt="Creature sprite 23" loading="lazy"><figcaption><span class="muted small">#23</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_024.png" alt="Creature sprite 24" loading="lazy"><figcaption><span class="muted small">#24</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_025.png" alt="Creature sprite 25" loading="lazy"><figcaption><span class="muted small">#25</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_026.png" alt="Creature sprite 26" loading="lazy"><figcaption><span class="muted small">#26</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_027.png" alt="Creature sprite 27" loading="lazy"><figcaption><span class="muted small">#27</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_028.png" alt="Creature sprite 28" loading="lazy"><figcaption><span class="muted small">#28</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_029.png" alt="Creature sprite 29" loading="lazy"><figcaption><span class="muted small">#29</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_030.png" alt="Creature sprite 30" loading="lazy"><figcaption><span class="muted small">#30</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_031.png" alt="Creature sprite 31" loading="lazy"><figcaption><span class="muted small">#31</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_032.png" alt="Creature sprite 32" loading="lazy"><figcaption><span class="muted small">#32</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_033.png" alt="Creature sprite 33" loading="lazy"><figcaption><span class="muted small">#33</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_034.png" alt="Creature sprite 34" loading="lazy"><figcaption><span class="muted small">#34</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_035.png" alt="Creature sprite 35" loading="lazy"><figcaption><span class="muted small">#35</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_036.png" alt="Creature sprite 36" loading="lazy"><figcaption><span class="muted small">#36</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_037.png" alt="Creature sprite 37" loading="lazy"><figcaption><span class="muted small">#37</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_038.png" alt="Creature sprite 38" loading="lazy"><figcaption><span class="muted small">#38</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_039.png" alt="Creature sprite 39" loading="lazy"><figcaption><span class="muted small">#39</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_040.png" alt="Creature sprite 40" loading="lazy"><figcaption><span class="muted small">#40</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_041.png" alt="Creature sprite 41" loading="lazy"><figcaption><span class="muted small">#41</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_042.png" alt="Creature sprite 42" loading="lazy"><figcaption><span class="muted small">#42</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_043.png" alt="Creature sprite 43" loading="lazy"><figcaption><span class="muted small">#43</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_044.png" alt="Creature sprite 44" loading="lazy"><figcaption><span class="muted small">#44</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_045.png" alt="Creature sprite 45" loading="lazy"><figcaption><span class="muted small">#45</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_046.png" alt="Creature sprite 46" loading="lazy"><figcaption><span class="muted small">#46</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_047.png" alt="Creature sprite 47" loading="lazy"><figcaption><span class="muted small">#47</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_048.png" alt="Creature sprite 48" loading="lazy"><figcaption><span class="muted small">#48</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_049.png" alt="Creature sprite 49" loading="lazy"><figcaption><span class="muted small">#49</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_050.png" alt="Creature sprite 50" loading="lazy"><figcaption><span class="muted small">#50</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_051.png" alt="Creature sprite 51" loading="lazy"><figcaption><span class="muted small">#51</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_052.png" alt="Creature sprite 52" loading="lazy"><figcaption><span class="muted small">#52</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_053.png" alt="Creature sprite 53" loading="lazy"><figcaption><span class="muted small">#53</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_054.png" alt="Creature sprite 54" loading="lazy"><figcaption><span class="muted small">#54</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_055.png" alt="Creature sprite 55" loading="lazy"><figcaption><span class="muted small">#55</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_056.png" alt="Creature sprite 56" loading="lazy"><figcaption><span class="muted small">#56</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_057.png" alt="Creature sprite 57" loading="lazy"><figcaption><span class="muted small">#57</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_058.png" alt="Creature sprite 58" loading="lazy"><figcaption><span class="muted small">#58</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_059.png" alt="Creature sprite 59" loading="lazy"><figcaption><span class="muted small">#59</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_060.png" alt="Creature sprite 60" loading="lazy"><figcaption><span class="muted small">#60</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_061.png" alt="Creature sprite 61" loading="lazy"><figcaption><span class="muted small">#61</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_062.png" alt="Creature sprite 62" loading="lazy"><figcaption><span class="muted small">#62</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_063.png" alt="Creature sprite 63" loading="lazy"><figcaption><span class="muted small">#63</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/game/monpics_064.png" alt="Creature sprite 64" loading="lazy"><figcaption><span class="muted small">#64</span></figcaption></figure>
+</div>
+
+<h2 id="heads">Character heads (48 of 135)</h2>
+<p>32×32 portraits from <code>CHEADS.NVF</code>, scaled 3×. A sample: the file contains 135 of them.</p>
+<div class="bestiario">
+<figure class="mon"><img src="../assets/img/art/head_00.png" alt="Character head 0" loading="lazy"><figcaption><span class="muted small">head 0</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_01.png" alt="Character head 1" loading="lazy"><figcaption><span class="muted small">head 1</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_02.png" alt="Character head 2" loading="lazy"><figcaption><span class="muted small">head 2</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_03.png" alt="Character head 3" loading="lazy"><figcaption><span class="muted small">head 3</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_04.png" alt="Character head 4" loading="lazy"><figcaption><span class="muted small">head 4</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_05.png" alt="Character head 5" loading="lazy"><figcaption><span class="muted small">head 5</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_06.png" alt="Character head 6" loading="lazy"><figcaption><span class="muted small">head 6</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_07.png" alt="Character head 7" loading="lazy"><figcaption><span class="muted small">head 7</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_08.png" alt="Character head 8" loading="lazy"><figcaption><span class="muted small">head 8</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_09.png" alt="Character head 9" loading="lazy"><figcaption><span class="muted small">head 9</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_10.png" alt="Character head 10" loading="lazy"><figcaption><span class="muted small">head 10</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_11.png" alt="Character head 11" loading="lazy"><figcaption><span class="muted small">head 11</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_12.png" alt="Character head 12" loading="lazy"><figcaption><span class="muted small">head 12</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_13.png" alt="Character head 13" loading="lazy"><figcaption><span class="muted small">head 13</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_14.png" alt="Character head 14" loading="lazy"><figcaption><span class="muted small">head 14</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_15.png" alt="Character head 15" loading="lazy"><figcaption><span class="muted small">head 15</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_16.png" alt="Character head 16" loading="lazy"><figcaption><span class="muted small">head 16</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_17.png" alt="Character head 17" loading="lazy"><figcaption><span class="muted small">head 17</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_18.png" alt="Character head 18" loading="lazy"><figcaption><span class="muted small">head 18</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_19.png" alt="Character head 19" loading="lazy"><figcaption><span class="muted small">head 19</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_20.png" alt="Character head 20" loading="lazy"><figcaption><span class="muted small">head 20</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_21.png" alt="Character head 21" loading="lazy"><figcaption><span class="muted small">head 21</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_22.png" alt="Character head 22" loading="lazy"><figcaption><span class="muted small">head 22</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_23.png" alt="Character head 23" loading="lazy"><figcaption><span class="muted small">head 23</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_24.png" alt="Character head 24" loading="lazy"><figcaption><span class="muted small">head 24</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_25.png" alt="Character head 25" loading="lazy"><figcaption><span class="muted small">head 25</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_26.png" alt="Character head 26" loading="lazy"><figcaption><span class="muted small">head 26</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_27.png" alt="Character head 27" loading="lazy"><figcaption><span class="muted small">head 27</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_28.png" alt="Character head 28" loading="lazy"><figcaption><span class="muted small">head 28</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_29.png" alt="Character head 29" loading="lazy"><figcaption><span class="muted small">head 29</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_30.png" alt="Character head 30" loading="lazy"><figcaption><span class="muted small">head 30</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_31.png" alt="Character head 31" loading="lazy"><figcaption><span class="muted small">head 31</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_32.png" alt="Character head 32" loading="lazy"><figcaption><span class="muted small">head 32</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_33.png" alt="Character head 33" loading="lazy"><figcaption><span class="muted small">head 33</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_34.png" alt="Character head 34" loading="lazy"><figcaption><span class="muted small">head 34</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_35.png" alt="Character head 35" loading="lazy"><figcaption><span class="muted small">head 35</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_36.png" alt="Character head 36" loading="lazy"><figcaption><span class="muted small">head 36</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_37.png" alt="Character head 37" loading="lazy"><figcaption><span class="muted small">head 37</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_38.png" alt="Character head 38" loading="lazy"><figcaption><span class="muted small">head 38</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_39.png" alt="Character head 39" loading="lazy"><figcaption><span class="muted small">head 39</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_40.png" alt="Character head 40" loading="lazy"><figcaption><span class="muted small">head 40</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_41.png" alt="Character head 41" loading="lazy"><figcaption><span class="muted small">head 41</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_42.png" alt="Character head 42" loading="lazy"><figcaption><span class="muted small">head 42</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_43.png" alt="Character head 43" loading="lazy"><figcaption><span class="muted small">head 43</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_44.png" alt="Character head 44" loading="lazy"><figcaption><span class="muted small">head 44</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_45.png" alt="Character head 45" loading="lazy"><figcaption><span class="muted small">head 45</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_46.png" alt="Character head 46" loading="lazy"><figcaption><span class="muted small">head 46</span></figcaption></figure>
+<figure class="mon"><img src="../assets/img/art/head_47.png" alt="Character head 47" loading="lazy"><figcaption><span class="muted small">head 47</span></figcaption></figure>
+</div>
+
+<h2 id="scenes">Scene backdrops (16 of 119)</h2>
+<p>The game's own environment plates from the <code>.AIF</code> files, at 2× with nearest-neighbour. The
+names are the internal file names — no invented locations.</p>
+<div class="gallery">
+<figure><img src="../assets/img/art/scene_ri_bck.jpg" alt="Backdrop ri_bck" loading="lazy"><figcaption>ri_bck</figcaption></figure>
+<figure><img src="../assets/img/art/scene_zw_back1.jpg" alt="Backdrop zw_back1" loading="lazy"><figcaption>zw_back1</figcaption></figure>
+<figure><img src="../assets/img/art/scene_zw2_bck.jpg" alt="Backdrop zw2_bck" loading="lazy"><figcaption>zw2_bck</figcaption></figure>
+<figure><img src="../assets/img/art/scene_ma_bck1.jpg" alt="Backdrop ma_bck1" loading="lazy"><figcaption>ma_bck1</figcaption></figure>
+<figure><img src="../assets/img/art/scene_ma2_bck1.jpg" alt="Backdrop ma2_bck1" loading="lazy"><figcaption>ma2_bck1</figcaption></figure>
+<figure><img src="../assets/img/art/scene_ka1_back.jpg" alt="Backdrop ka1_back" loading="lazy"><figcaption>ka1_back</figcaption></figure>
+<figure><img src="../assets/img/art/scene_sc1_bck.jpg" alt="Backdrop sc1_bck" loading="lazy"><figcaption>sc1_bck</figcaption></figure>
+<figure><img src="../assets/img/art/scene_na1_back.jpg" alt="Backdrop na1_back" loading="lazy"><figcaption>na1_back</figcaption></figure>
+<figure><img src="../assets/img/art/scene_fe_back.jpg" alt="Backdrop fe_back" loading="lazy"><figcaption>fe_back</figcaption></figure>
+<figure><img src="../assets/img/art/scene_ab1_back.jpg" alt="Backdrop ab1_back" loading="lazy"><figcaption>ab1_back</figcaption></figure>
+<figure><img src="../assets/img/art/scene_playcity.jpg" alt="Backdrop playcity" loading="lazy"><figcaption>playcity</figcaption></figure>
+<figure><img src="../assets/img/art/scene_playdung.jpg" alt="Backdrop playdung" loading="lazy"><figcaption>playdung</figcaption></figure>
+<figure><img src="../assets/img/art/scene_talkmask.jpg" alt="Backdrop talkmask" loading="lazy"><figcaption>talkmask</figcaption></figure>
+<figure><img src="../assets/img/art/scene_options.jpg" alt="Backdrop options" loading="lazy"><figcaption>options</figcaption></figure>
+<figure><img src="../assets/img/art/scene_id_mask.jpg" alt="Backdrop id_mask" loading="lazy"><figcaption>id_mask</figcaption></figure>
+<figure><img src="../assets/img/art/scene_poolmask.jpg" alt="Backdrop poolmask" loading="lazy"><figcaption>poolmask</figcaption></figure>
+</div>
+
+<h2 id="bmp">Hint CD artwork (8)</h2>
+<p>These are real bitmaps shipped on the hint CD — the only art in the package that needs no decoder at
+all.</p>
+<div class="gallery">
+<figure><img src="../assets/img/art/bmp_attic.jpg" alt="attic artwork" loading="lazy"><figcaption>ATTIC.BMP</figcaption></figure>
+<figure><img src="../assets/img/art/bmp_fanpro.jpg" alt="fanpro artwork" loading="lazy"><figcaption>FANPRO.BMP</figcaption></figure>
+<figure><img src="../assets/img/art/bmp_halle.jpg" alt="halle artwork" loading="lazy"><figcaption>HALLE.BMP</figcaption></figure>
+<figure><img src="../assets/img/art/bmp_magic.jpg" alt="magic artwork" loading="lazy"><figcaption>MAGIC.BMP</figcaption></figure>
+<figure><img src="../assets/img/art/bmp_riva01.jpg" alt="riva01 artwork" loading="lazy"><figcaption>RIVA01.BMP</figcaption></figure>
+<figure><img src="../assets/img/art/bmp_riva02.jpg" alt="riva02 artwork" loading="lazy"><figcaption>RIVA02.BMP</figcaption></figure>
+<figure><img src="../assets/img/art/bmp_tisch.jpg" alt="tisch artwork" loading="lazy"><figcaption>TISCH.BMP</figcaption></figure>
+<figure><img src="../assets/img/art/bmp_vorgartn.jpg" alt="vorgartn artwork" loading="lazy"><figcaption>VORGARTN.BMP</figcaption></figure>
+</div>
+
+<h2 id="pending">What is still locked</h2>
+<ul>
+  <li><strong>Large dialogue portraits:</strong> not in the NVF or AIF sets. They live in the
+  <code>.BOB</code> / <code>.ACE</code> / <code>.ASF</code> containers, still undecoded.</li>
+  <li><strong>Animation frames:</strong> <code>.ACE</code> holds animated combat sequences; the sprites here
+  are static poses.</li>
+  <li><strong>The 71 remaining heads</strong> and the 103 remaining AIF plates: decoded and on disk, just
+  not published yet.</li>
+</ul>
+<p class="muted small">Extraction scripts and format notes: see <a href="../fuentes/">Sources</a> and
+<code>tools/</code> in the repository.</p>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#pipeline">The pipeline</a></li><li><a href="#sprites">Combat sprites (65)</a></li><li><a href="#heads">Character heads (48 of 135)</a></li><li><a href="#scenes">Scene backdrops (16 of 119)</a></li><li><a href="#bmp">Hint CD artwork (8)</a></li><li><a href="#pending">What is still locked</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
+    </div>
+    <div>
+      <a href="../fuentes/">Sources and credits</a> ·
+      <a href="../mods/">Mods</a> ·
+      <a href="../tecnico/">Troubleshooting</a>
+    </div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

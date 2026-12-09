@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bestiario — Shadows over Riva</title>
-<meta name="description" content="Bestiario de La Sombra sobre Riva: 65 retratos originales extraídos de RIVA.ALF con los nombres de la tabla interna del juego.">
-<meta property="og:title" content="Bestiario — Shadows over Riva">
-<meta property="og:description" content="Bestiario de La Sombra sobre Riva: 65 retratos originales extraídos de RIVA.ALF con los nombres de la tabla interna del juego.">
+<title>Bestiary — Shadows over Riva</title>
+<meta name="description" content="Bestiary of Shadows over Riva: 65 combat sprites decoded from RIVA.ALF, verified labels, the full 164-name table, and the corrupted sprites.">
+<meta property="og:title" content="Bestiary — Shadows over Riva">
+<meta property="og:description" content="Bestiary of Shadows over Riva: 65 combat sprites decoded from RIVA.ALF, verified labels, the full 164-name table, and the corrupted sprites.">
 <meta property="og:type" content="website">
 <meta name="site-root" content="../">
 <meta name="site-origin" content="https://cha0smagick.github.io">
@@ -32,213 +32,414 @@
       </div>
     </div>
   </div>
-  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../personajes/">Characters</a><a href="../bestiario/" aria-current="page">Bestiary</a><a href="../antagonists/">Villains</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/">Secrets</a><a href="../fixes/">Fixes</a><a href="../mods/">Mods</a><a href="../tecnico/">Tech</a><a href="../galeria/">Gallery</a><a href="../fuentes/">Sources</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../personajes/">Characters</a><a href="../bestiario/" aria-current="page">Bestiary</a><a href="../antagonists/">Villains</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/">Secrets</a><a href="../fixes/">Fixes</a><a href="../mods/">Mods</a><a href="../tecnico/">Tech</a><a href="../galeria/">Gallery</a><a href="../art/">Art</a><a href="../fuentes/">Sources</a></nav>
 </header>
 <div class="wrap">
   <main id="main">
     <div class="page-head">
     
-    <h1>Bestiario</h1>
-    <p class="lead">Las criaturas del juego con su retrato original, extraído del archivo RIVA.ALF.</p>
+    <h1>Bestiary</h1>
+    <p class="lead">Every creature sprite extracted from the game, with an honest account of what can and cannot be named.</p>
   </div>
   <div class="panel">
-<p class="lead">No hay arte inventado aquí: cada retrato sale del <code>MONPICS.NVF</code> del propio
-juego, descomprimido (PP20) y ampliado ×4 sin interpolar. Los nombres son los de la tabla
-<code>MONNAMES.LXT</code>, en la traducción oficial española.</p>
+<p class="lead">All 65 creature sprites in this page come from the game's own <code>MONPICS.NVF</code>,
+decompressed (PP20) and scaled 4× with nearest-neighbour. No fan art, nothing generated.</p>
 
-<div class="note"><strong>Cómo se hizo.</strong> El archivo <code>RIVA.ALF</code> es un contenedor
-propio de Attic: 1.304 entradas con tabla de nombres, tamaño y desplazamiento. Los gráficos van en
-NVF (contenedor de imágenes indexadas) comprimidos con PP20. El retrato de cada criatura ocupa
-32×40 píxeles; aquí se muestran a 128×160 con muestreo por vecino, que es la única ampliación
-honesta para arte de paleta.</div>
+<div class="warn"><strong>Correction of an earlier claim.</strong> This page used to pair every sprite with a
+creature name by table position. That was wrong, and the mistake is worth documenting: <code>MONPICS</code>
+is a <strong>sprite atlas</strong> (with pose and colour variants of the same creature), while
+<code>MONNAMES.LXT</code> is a separate list of 164 name entries. The two do not share an index. Labels
+below are either <strong>verified by eye</strong> on the sprite or replaced by the sprite number.</div>
 
-<h2 id="cifras">Lo que hay dentro</h2>
-<table>
-<tr><th>Dato</th><th>Valor</th></tr>
-<tr><td>Entradas en <code>RIVA.ALF</code></td><td>1.304</td></tr>
-<tr><td>Nombres de criatura en <code>MONNAMES.LXT</code></td><td>164 (incluye variantes)</td></tr>
-<tr><td>Retratos en <code>MONPICS.NVF</code></td><td>65</td></tr>
-<tr><td>Fondos de escenario (<code>.AIF</code>)</td><td>119</td></tr>
-<tr><td>Cabezas de personaje (<code>CHEADS.NVF</code>)</td><td>135</td></tr>
-</table>
-<p class="muted small">El juego define más criaturas de las que tienen retrato: la tabla de nombres
-tiene 164 entradas y solo 65 ilustraciones. Las demás comparten figura o no la tienen.</p>
-
-<h2 id="catalogo">Catálogo (35 criaturas únicas)</h2>
+<h2 id="verified">Verified sprites</h2>
+<p>Identified by looking at them, not by assuming a table. If a silhouette was ambiguous, it is not here.</p>
 <div class="bestiario">
 <figure class="mon">
-    <img src="../assets/img/game/mon_000_ogro.png" alt="ogro" loading="lazy">
-    <figcaption><strong>ogro</strong></figcaption>
+    <img src="../assets/img/game/monpics_000.png" alt="Ogre" loading="lazy">
+    <figcaption><strong>Ogre</strong><br><span class="muted small">#0 · Bare-chested brute, the classic ogre silhouette.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_001_orco.png" alt="orco" loading="lazy">
-    <figcaption><strong>orco</strong><br><span class="muted small">3 variantes</span></figcaption>
+    <img src="../assets/img/game/monpics_004.png" alt="Sabre-toothed tiger" loading="lazy">
+    <figcaption><strong>Sabre-toothed tiger</strong><br><span class="muted small">#4 · Big cat with pronounced fangs.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_002_gibon.png" alt="gibón" loading="lazy">
-    <figcaption><strong>gibón</strong><br><span class="muted small">3 variantes</span></figcaption>
+    <img src="../assets/img/game/monpics_005.png" alt="Skeleton" loading="lazy">
+    <figcaption><strong>Skeleton</strong><br><span class="muted small">#5 · Clean bone figure, no flesh.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_003_diablillo.png" alt="diablillo" loading="lazy">
-    <figcaption><strong>diablillo</strong><br><span class="muted small">2 variantes</span></figcaption>
+    <img src="../assets/img/game/monpics_007.png" alt="Mummy" loading="lazy">
+    <figcaption><strong>Mummy</strong><br><span class="muted small">#7 · Bandaged humanoid.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_004_tigre-con-dientes-de-sable.png" alt="tigre con dientes de sable" loading="lazy">
-    <figcaption><strong>tigre con dientes de sable</strong></figcaption>
+    <img src="../assets/img/game/monpics_008.png" alt="Harpy" loading="lazy">
+    <figcaption><strong>Harpy</strong><br><span class="muted small">#8 · Winged woman, bird legs.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_005_esqueleto.png" alt="esqueleto" loading="lazy">
-    <figcaption><strong>esqueleto</strong><br><span class="muted small">2 variantes</span></figcaption>
+    <img src="../assets/img/game/monpics_009.png" alt="Forest spider" loading="lazy">
+    <figcaption><strong>Forest spider</strong><br><span class="muted small">#9 · Small eight-legged sprite.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_006_satiro.png" alt="sátiro" loading="lazy">
-    <figcaption><strong>sátiro</strong></figcaption>
+    <img src="../assets/img/game/monpics_016.png" alt="Lion" loading="lazy">
+    <figcaption><strong>Lion</strong><br><span class="muted small">#16 · Maned quadruped.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_007_momia.png" alt="momia" loading="lazy">
-    <figcaption><strong>momia</strong><br><span class="muted small">2 variantes</span></figcaption>
+    <img src="../assets/img/game/monpics_022.png" alt="Lizard / small dragon" loading="lazy">
+    <figcaption><strong>Lizard / small dragon</strong><br><span class="muted small">#22 · Green reptilian quadruped.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_008_arpia.png" alt="arpía" loading="lazy">
-    <figcaption><strong>arpía</strong></figcaption>
+    <img src="../assets/img/game/monpics_023.png" alt="Elemental figure" loading="lazy">
+    <figcaption><strong>Elemental figure</strong><br><span class="muted small">#23 · Humanoid of flame-like colours.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_009_arana-del-bosque.png" alt="araña del bosque" loading="lazy">
-    <figcaption><strong>araña del bosque</strong></figcaption>
+    <img src="../assets/img/game/monpics_030.png" alt="Troll" loading="lazy">
+    <figcaption><strong>Troll</strong><br><span class="muted small">#30 · Huge hunched humanoid.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_010_lenador-grande.png" alt="leñador (grande)" loading="lazy">
-    <figcaption><strong>leñador (grande)</strong></figcaption>
+    <img src="../assets/img/game/monpics_033.png" alt="Wolf" loading="lazy">
+    <figcaption><strong>Wolf</strong><br><span class="muted small">#33 · Grey quadruped, tail down.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_011_pirata.png" alt="pirata" loading="lazy">
-    <figcaption><strong>pirata</strong><br><span class="muted small">4 variantes</span></figcaption>
+    <img src="../assets/img/game/monpics_034.png" alt="Wolf (second pose)" loading="lazy">
+    <figcaption><strong>Wolf (second pose)</strong><br><span class="muted small">#34 · Same animal, different stride.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_012_timonero.png" alt="timonero" loading="lazy">
-    <figcaption><strong>timonero</strong></figcaption>
+    <img src="../assets/img/game/monpics_052.png" alt="Fire / water spirit" loading="lazy">
+    <figcaption><strong>Fire / water spirit</strong><br><span class="muted small">#52 · Glowing blue humanoid silhouette.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_013_capitan.png" alt="capitán" loading="lazy">
-    <figcaption><strong>capitán</strong></figcaption>
+    <img src="../assets/img/game/monpics_055.png" alt="Worm (purple)" loading="lazy">
+    <figcaption><strong>Worm (purple)</strong><br><span class="muted small">#55 · Segmented larva, the plot's creature.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_014_vagabundo.png" alt="vagabundo" loading="lazy">
-    <figcaption><strong>vagabundo</strong><br><span class="muted small">4 variantes</span></figcaption>
+    <img src="../assets/img/game/monpics_056.png" alt="Worm (green)" loading="lazy">
+    <figcaption><strong>Worm (green)</strong><br><span class="muted small">#56 · Segmented larva, second variant.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_015_zombi.png" alt="zombi" loading="lazy">
-    <figcaption><strong>zombi</strong></figcaption>
+    <img src="../assets/img/game/monpics_057.png" alt="Worm (pale)" loading="lazy">
+    <figcaption><strong>Worm (pale)</strong><br><span class="muted small">#57 · Segmented larva, pale variant.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_017_druida.png" alt="druida" loading="lazy">
-    <figcaption><strong>druida</strong><br><span class="muted small">2 variantes</span></figcaption>
+    <img src="../assets/img/game/monpics_058.png" alt="Worm (red)" loading="lazy">
+    <figcaption><strong>Worm (red)</strong><br><span class="muted small">#58 · Segmented larva, red variant.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_019_thorwalo.png" alt="thorwalo" loading="lazy">
-    <figcaption><strong>thorwalo</strong><br><span class="muted small">4 variantes</span></figcaption>
+    <img src="../assets/img/game/monpics_059.png" alt="Praying mantis" loading="lazy">
+    <figcaption><strong>Praying mantis</strong><br><span class="muted small">#59 · Insect with raptorial forelegs.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_033_verdugo.png" alt="verdugo" loading="lazy">
-    <figcaption><strong>verdugo</strong></figcaption>
+    <img src="../assets/img/game/monpics_060.png" alt="Praying mantis (variant)" loading="lazy">
+    <figcaption><strong>Praying mantis (variant)</strong><br><span class="muted small">#60 · Same insect, second pose.</span></figcaption>
   </figure>
 <figure class="mon">
-    <img src="../assets/img/game/mon_034_lobo-salvaje.png" alt="lobo salvaje" loading="lazy">
-    <figcaption><strong>lobo salvaje</strong><br><span class="muted small">2 variantes</span></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_036_arana-de-las-cavernas.png" alt="araña de las cavernas" loading="lazy">
-    <figcaption><strong>araña de las cavernas</strong><br><span class="muted small">3 variantes</span></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_039_guerrero.png" alt="guerrero" loading="lazy">
-    <figcaption><strong>guerrero</strong><br><span class="muted small">2 variantes</span></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_040_soldado-de-la-guardia.png" alt="soldado de la guardia" loading="lazy">
-    <figcaption><strong>soldado de la guardia</strong><br><span class="muted small">3 variantes</span></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_045_mago.png" alt="mago" loading="lazy">
-    <figcaption><strong>mago</strong><br><span class="muted small">3 variantes</span></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_047_hechicero.png" alt="hechicero" loading="lazy">
-    <figcaption><strong>hechicero</strong><br><span class="muted small">2 variantes</span></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_049_enano.png" alt="enano" loading="lazy">
-    <figcaption><strong>enano</strong></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_050_dragon-de-agua.png" alt="dragón de agua" loading="lazy">
-    <figcaption><strong>dragón de agua</strong></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_051_reina.png" alt="reina" loading="lazy">
-    <figcaption><strong>reina</strong></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_052_ritualista.png" alt="ritualista" loading="lazy">
-    <figcaption><strong>ritualista</strong><br><span class="muted small">4 variantes</span></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_056_sacerdote.png" alt="sacerdote" loading="lazy">
-    <figcaption><strong>sacerdote</strong><br><span class="muted small">2 variantes</span></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_058_pontifice.png" alt="pontífice" loading="lazy">
-    <figcaption><strong>pontífice</strong></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_059_esoterista.png" alt="esoterista" loading="lazy">
-    <figcaption><strong>esoterista</strong></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_060_jefe-de-los-piratas.png" alt="jefe de los piratas" loading="lazy">
-    <figcaption><strong>jefe de los piratas</strong></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_063_veterano-de-los-enanos.png" alt="veterano de los enanos" loading="lazy">
-    <figcaption><strong>veterano de los enanos</strong></figcaption>
-  </figure>
-<figure class="mon">
-    <img src="../assets/img/game/mon_064_ladron.png" alt="ladrón" loading="lazy">
-    <figcaption><strong>ladrón</strong></figcaption>
+    <img src="../assets/img/game/monpics_061.png" alt="Praying mantis (variant)" loading="lazy">
+    <figcaption><strong>Praying mantis (variant)</strong><br><span class="muted small">#61 · Same insect, third pose.</span></figcaption>
   </figure>
 </div>
 
-<h2 id="claves">Las que importan en la trama</h2>
-<dl class="fichas">
-  <dt>Orco y orco veterano</dt><dd>La infantería del asedio. Lo anómalo no es su número, sino su
-  coordinación: patrullas, relevos y un caudillo con magia. El juego lo dice desde la primera mina.</dd>
-  <dt>Ogro de guerra</dt><dd>Carne de asedio. Lento, mucho daño, poca defensa mágica: el hechizo de
-  sueño o parálisis rinde más que la espada.</dd>
-  <dt>Esqueleto y esqueleto guerrero</dt><dd>El motivo por el que el grupo debe llevar un arma
-  contundente. El filo les hace cosquillas.</dd>
-  <dt>Momia</dt><dd>Aparece donde el juego habla del <em>Campo de Boron</em> y de cuerpos que
-  desaparecen. No es decoración: es pista.</dd>
-  <dt>Necrófago y zombi</dt><dd>Más lentos que un esqueleto, más duros. En pasillos obligan a
-  pelear de uno en uno, que es donde el grupo gana.</dd>
-  <dt>Arpía</dt><dd>Vuela: castiga a los magos y arqueros si quedan aislados. Formación cerrada.</dd>
-  <dt>Araña de las cavernas y del bosque</dt><dd>Veneno por turnos y emboscadas. Antídoto en dos
-  inventarios, no en uno.</dd>
-  <dt>Tigre con dientes de sable</dt><dd>El depredador del norte. Daño alto y poca paciencia: la
-  primera ronda decide.</dd>
-  <dt>Lobo salvaje</dt><dd>Ataca en manada. Contra grupos numerosos, el terreno estrecho es la
-  única ventaja real.</dd>
-  <dt>Gusano</dt><dd>El corazón de la trama: entra por la nariz, comparte mente con la reina y no
-  muere mientras ella viva. La colmena final es su casa.</dd>
-</dl>
+<h2 id="atlas">Full atlas (65 sprites)</h2>
+<p>Everything the game ships, numbered. Several numbers are poses of the same creature: the mantis
+appears three times, the worms four, the wolves twice.</p>
+<div class="bestiario">
+<figure class="mon">
+    <img src="../assets/img/game/monpics_000.png" alt="Creature sprite 0" loading="lazy">
+    <figcaption><span class="muted small">#0</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_001.png" alt="Creature sprite 1" loading="lazy">
+    <figcaption><span class="muted small">#1</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_002.png" alt="Creature sprite 2" loading="lazy">
+    <figcaption><span class="muted small">#2</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_003.png" alt="Creature sprite 3" loading="lazy">
+    <figcaption><span class="muted small">#3</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_004.png" alt="Creature sprite 4" loading="lazy">
+    <figcaption><span class="muted small">#4</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_005.png" alt="Creature sprite 5" loading="lazy">
+    <figcaption><span class="muted small">#5</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_006.png" alt="Creature sprite 6" loading="lazy">
+    <figcaption><span class="muted small">#6</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_007.png" alt="Creature sprite 7" loading="lazy">
+    <figcaption><span class="muted small">#7</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_008.png" alt="Creature sprite 8" loading="lazy">
+    <figcaption><span class="muted small">#8</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_009.png" alt="Creature sprite 9" loading="lazy">
+    <figcaption><span class="muted small">#9</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_010.png" alt="Creature sprite 10" loading="lazy">
+    <figcaption><span class="muted small">#10</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_011.png" alt="Creature sprite 11" loading="lazy">
+    <figcaption><span class="muted small">#11</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_012.png" alt="Creature sprite 12" loading="lazy">
+    <figcaption><span class="muted small">#12</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_013.png" alt="Creature sprite 13" loading="lazy">
+    <figcaption><span class="muted small">#13</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_014.png" alt="Creature sprite 14" loading="lazy">
+    <figcaption><span class="muted small">#14</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_015.png" alt="Creature sprite 15" loading="lazy">
+    <figcaption><span class="muted small">#15</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_016.png" alt="Creature sprite 16" loading="lazy">
+    <figcaption><span class="muted small">#16</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_017.png" alt="Creature sprite 17" loading="lazy">
+    <figcaption><span class="muted small">#17</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_018.png" alt="Creature sprite 18" loading="lazy">
+    <figcaption><span class="muted small">#18</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_019.png" alt="Creature sprite 19" loading="lazy">
+    <figcaption><span class="muted small">#19</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_020.png" alt="Creature sprite 20" loading="lazy">
+    <figcaption><span class="muted small">#20</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_021.png" alt="Creature sprite 21" loading="lazy">
+    <figcaption><span class="muted small">#21</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_022.png" alt="Creature sprite 22" loading="lazy">
+    <figcaption><span class="muted small">#22</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_023.png" alt="Creature sprite 23" loading="lazy">
+    <figcaption><span class="muted small">#23</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_024.png" alt="Creature sprite 24" loading="lazy">
+    <figcaption><span class="muted small">#24</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_025.png" alt="Creature sprite 25" loading="lazy">
+    <figcaption><span class="muted small">#25</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_026.png" alt="Creature sprite 26" loading="lazy">
+    <figcaption><span class="muted small">#26</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_027.png" alt="Creature sprite 27" loading="lazy">
+    <figcaption><span class="muted small">#27</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_028.png" alt="Creature sprite 28" loading="lazy">
+    <figcaption><span class="muted small">#28</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_029.png" alt="Creature sprite 29" loading="lazy">
+    <figcaption><span class="muted small">#29</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_030.png" alt="Creature sprite 30" loading="lazy">
+    <figcaption><span class="muted small">#30</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_031.png" alt="Creature sprite 31" loading="lazy">
+    <figcaption><span class="muted small">#31</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_032.png" alt="Creature sprite 32" loading="lazy">
+    <figcaption><span class="muted small">#32</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_033.png" alt="Creature sprite 33" loading="lazy">
+    <figcaption><span class="muted small">#33</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_034.png" alt="Creature sprite 34" loading="lazy">
+    <figcaption><span class="muted small">#34</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_035.png" alt="Creature sprite 35" loading="lazy">
+    <figcaption><span class="muted small">#35</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_036.png" alt="Creature sprite 36" loading="lazy">
+    <figcaption><span class="muted small">#36</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_037.png" alt="Creature sprite 37" loading="lazy">
+    <figcaption><span class="muted small">#37</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_038.png" alt="Creature sprite 38" loading="lazy">
+    <figcaption><span class="muted small">#38</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_039.png" alt="Creature sprite 39" loading="lazy">
+    <figcaption><span class="muted small">#39</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_040.png" alt="Creature sprite 40" loading="lazy">
+    <figcaption><span class="muted small">#40</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_041.png" alt="Creature sprite 41" loading="lazy">
+    <figcaption><span class="muted small">#41</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_042.png" alt="Creature sprite 42" loading="lazy">
+    <figcaption><span class="muted small">#42</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_043.png" alt="Creature sprite 43" loading="lazy">
+    <figcaption><span class="muted small">#43</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_044.png" alt="Creature sprite 44" loading="lazy">
+    <figcaption><span class="muted small">#44</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_045.png" alt="Creature sprite 45" loading="lazy">
+    <figcaption><span class="muted small">#45</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_046.png" alt="Creature sprite 46" loading="lazy">
+    <figcaption><span class="muted small">#46</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_047.png" alt="Creature sprite 47" loading="lazy">
+    <figcaption><span class="muted small">#47</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_048.png" alt="Creature sprite 48" loading="lazy">
+    <figcaption><span class="muted small">#48</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_049.png" alt="Creature sprite 49" loading="lazy">
+    <figcaption><span class="muted small">#49</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_050.png" alt="Creature sprite 50" loading="lazy">
+    <figcaption><span class="muted small">#50</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_051.png" alt="Creature sprite 51" loading="lazy">
+    <figcaption><span class="muted small">#51</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_052.png" alt="Creature sprite 52" loading="lazy">
+    <figcaption><span class="muted small">#52</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_053.png" alt="Creature sprite 53" loading="lazy">
+    <figcaption><span class="muted small">#53</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_054.png" alt="Creature sprite 54" loading="lazy">
+    <figcaption><span class="muted small">#54</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_055.png" alt="Creature sprite 55" loading="lazy">
+    <figcaption><span class="muted small">#55</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_056.png" alt="Creature sprite 56" loading="lazy">
+    <figcaption><span class="muted small">#56</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_057.png" alt="Creature sprite 57" loading="lazy">
+    <figcaption><span class="muted small">#57</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_058.png" alt="Creature sprite 58" loading="lazy">
+    <figcaption><span class="muted small">#58</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_059.png" alt="Creature sprite 59" loading="lazy">
+    <figcaption><span class="muted small">#59</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_060.png" alt="Creature sprite 60" loading="lazy">
+    <figcaption><span class="muted small">#60</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_061.png" alt="Creature sprite 61" loading="lazy">
+    <figcaption><span class="muted small">#61</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_062.png" alt="Creature sprite 62" loading="lazy">
+    <figcaption><span class="muted small">#62</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_063.png" alt="Creature sprite 63" loading="lazy">
+    <figcaption><span class="muted small">#63</span></figcaption>
+  </figure>
+<figure class="mon">
+    <img src="../assets/img/game/monpics_064.png" alt="Creature sprite 64" loading="lazy">
+    <figcaption><span class="muted small">#64</span></figcaption>
+  </figure>
+</div>
 
-<h2 id="nota">Nota de rigor</h2>
-<p>Los retratos son de 1996 y algunos son ambiguos a 32×40 (dos criaturas pueden compartir figura).
-La correspondencia nombre→retrato se ha hecho por orden de tabla, que es el orden que usa el motor;
-se ha verificado en las primeras entradas (ogro, orco, gibón) y en las siluetas inequívocas
-(esqueleto, arpía, lobo). Las dudosas quedan marcadas por nombre, no por descripción inventada.</p>
+<h2 id="corrupt">The two broken sprites</h2>
+<p>Numbers <strong>63</strong> and <strong>64</strong> decode to magenta noise. Two candidate causes, both
+checkable:</p>
+<ul>
+  <li><strong>Decode:</strong> the PP20 block is fine (the stream length matches the image size), so it is
+  not a truncated read. It could be an unrecognised sub-format inside the same NVF type.</li>
+  <li><strong>Original data:</strong> the game may ship placeholder or damaged frames that are simply never
+  shown in normal play.</li>
+</ul>
+<p>They are shown here as they decode, without retouching, because a wiki that hides its artefacts is
+lying by omission.</p>
+
+<h2 id="names">The name table (164 entries)</h2>
+<p>These are the creature names the game declares, in the official Spanish localisation. They are listed
+without images on purpose: the link between a name and a sprite is a table we have not recovered yet.</p>
+<div class="cols2">
+<ol><li>ogro</li><li>orco</li><li>gibón</li><li>diablillo</li><li>tigre con dientes de sable</li><li>esqueleto</li><li>sátiro</li><li>momia</li><li>arpía</li><li>araña del bosque</li><li>leñador (grande)</li><li>pirata</li><li>timonero</li><li>capitán</li><li>vagabundo</li><li>zombi</li><li>diablillo</li><li>druida</li><li>druida</li><li>thorwalo</li><li>thorwalo</li><li>thorwalo</li><li>thorwalo</li><li>gibón</li><li>gibón</li><li>orco</li><li>orco</li><li>pirata</li><li>pirata</li><li>vagabundo</li><li>vagabundo</li><li>vagabundo</li><li>esqueleto</li><li>verdugo</li><li>lobo salvaje</li><li>lobo salvaje</li><li>araña de las cavernas</li><li>araña de las cavernas</li><li>araña de las cavernas</li><li>guerrero</li><li>soldado de la guardia</li><li>soldado de la guardia</li><li>soldado de la guardia</li><li>guerrero</li><li>momia</li><li>mago</li><li>mago</li><li>hechicero</li><li>hechicero</li><li>enano</li><li>dragón de agua</li><li>reina</li><li>ritualista</li><li>ritualista</li><li>ritualista</li><li>ritualista</li><li>sacerdote</li><li>sacerdote</li><li>pontífice</li><li>esoterista</li><li>jefe de los piratas</li><li>pirata</li><li>mago</li><li>veterano de los enanos</li><li>ladrón</li><li>ladrón</li><li>ladrón</li><li>ladrón</li><li>ladrón</li><li>gorah</li><li>lobo estepario</li><li>orco</li><li>pirata</li><li>soldado de la guardia</li><li>león</li><li>demonio araña</li><li>diablillo</li><li>troll</li><li>piraña</li><li>fauno</li><li>simio del pantano</li><li>espíritu de fuego</li><li>guerrero de Praios</li><li>comerciante</li><li>hidalgo</li><li>sacerdote</li><li>cabecilla de los ladrones</li><li>capitán de la guardia</li><li>mendigo</li><li>mendigo</li><li>veterano de los orcos</li><li>ogro de guerra</li><li>guerrero de los esqueletos</li><li>perro de lucha</li><li>enano (muerto viviente)</li><li>gárgola</li><li>gárgola</li><li>fetiche</li><li>mago de lucha</li><li>guerrero</li><li>vagabundo</li><li>jinete</li><li>jinete</li><li>esbirro</li><li>león estepario</li><li>aventuriano</li><li>aventuriano</li><li>perro de lucha</li><li>guerrero</li><li>lobo</li><li>lobo</li><li>elfo</li><li>veterano de los elfos</li><li>devorador</li><li>zombi</li><li>esqueleto</li><li>cazador</li><li>cazador</li><li>cazador</li><li>veterano de los orcos</li><li>orco</li><li>bruja</li><li>demonio</li><li>hombre perro</li><li>medusa venenosa</li><li>marinero</li><li>espíritu de agua</li><li>genio acuático</li><li>ondina</li><li>gusano</li><li>gusano</li><li>gusano</li><li>gusano</li><li>adoradora del dios</li><li>soldado de la guardia</li><li>soldado de la guardia</li><li>soldado de la guardia</li><li>soldado de la guardia</li><li>soldado de la guardia</li><li>soldado de la guardia</li><li>capitán de la guardia</li><li>capitán de la guardia</li><li>capitán de la guardia</li><li>pirata</li><li>thorwalo</li><li>mago</li><li>druida</li><li>diablillo</li><li>diablillo</li><li>esqueleto</li><li>fetiche</li><li>piraña</li><li>momia</li><li>guerrero</li><li>tarántula</li><li>veterano de los orcos</li><li>ladrón</li><li>marinero</li><li>aventuriano</li><li>genio acuático</li><li>ondina</li><li>genio acuático</li><li>soldado del mar</li><li>leñador</li></ol>
+</div>
+
+<h2 id="method">How this was extracted</h2>
+<ol>
+  <li><code>RIVA.ALF</code> is an Attic container: file table at <code>0x0A</code>, entries of 28 bytes
+      (name, size, offset+0x30).</li>
+  <li><code>MONPICS.NVF</code> is an image container, type 2: per-image compressed sizes, one palette,
+      blocks compressed with <strong>PP20</strong>.</li>
+  <li>The PP20 decompressor is a port of the one used by OpenShadows (OpenMPT-derived).</li>
+  <li>Palette entries are 6-bit VGA values: <code>(byte &amp; 0x3F) * 4</code>.</li>
+</ol>
+<p class="muted small">Tools: <code>tools/ndp.py</code>, <code>tools/scan_sites.py</code> and the extraction
+scripts documented in <a href="../fuentes/">Sources</a>.</p>
+
+<h2 id="next">Next step for this page</h2>
+<p>The correct join is almost certainly one byte per creature in the fight/monster tables. When it is
+found, the atlas collapses into a proper bestiary with one entry per creature, poses included. Until then,
+this page says what it knows.</p>
 </div>
   </main>
-  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#cifras">Lo que hay dentro</a></li><li><a href="#catalogo">Catálogo (35 criaturas únicas)</a></li><li><a href="#claves">Las que importan en la trama</a></li><li><a href="#nota">Nota de rigor</a></li></ul></div>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#verified">Verified sprites</a></li><li><a href="#atlas">Full atlas (65 sprites)</a></li><li><a href="#corrupt">The two broken sprites</a></li><li><a href="#names">The name table (164 entries)</a></li><li><a href="#method">How this was extracted</a></li><li><a href="#next">Next step for this page</a></li></ul></div>
         <div class="box search" style="margin-top:16px">
           <h3 style="margin-top:0">Search</h3>
           <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">

@@ -1,94 +1,114 @@
 import { readFileSync } from "node:fs";
 
-const mons = JSON.parse(
-  readFileSync(new URL("../data/monstruos.json", import.meta.url), "utf8")
+const nombres = JSON.parse(
+  readFileSync(new URL("../data/nombres.json", import.meta.url), "utf8")
 );
 
-// Agrupar variantes por nombre (el juego repite criatura con distinto nivel/equipo)
-const grupos = [];
-const porNombre = new Map();
-for (const m of mons) {
-  if (!porNombre.has(m.n)) {
-    const g = { n: m.n, i: m.i, n_var: 1 };
-    porNombre.set(m.n, g);
-    grupos.push(g);
-  } else {
-    porNombre.get(m.n).n_var++;
-  }
-}
+// Etiquetas verificadas a ojo sobre la hoja de contactos de MONPICS (32x40 cada sprite).
+const VISTOS = [
+  [0, "Ogre", "Bare-chested brute, the classic ogre silhouette."],
+  [4, "Sabre-toothed tiger", "Big cat with pronounced fangs."],
+  [5, "Skeleton", "Clean bone figure, no flesh."],
+  [7, "Mummy", "Bandaged humanoid."],
+  [8, "Harpy", "Winged woman, bird legs."],
+  [9, "Forest spider", "Small eight-legged sprite."],
+  [16, "Lion", "Maned quadruped."],
+  [22, "Lizard / small dragon", "Green reptilian quadruped."],
+  [23, "Elemental figure", "Humanoid of flame-like colours."],
+  [30, "Troll", "Huge hunched humanoid."],
+  [33, "Wolf", "Grey quadruped, tail down."],
+  [34, "Wolf (second pose)", "Same animal, different stride."],
+  [52, "Fire / water spirit", "Glowing blue humanoid silhouette."],
+  [55, "Worm (purple)", "Segmented larva, the plot's creature."],
+  [56, "Worm (green)", "Segmented larva, second variant."],
+  [57, "Worm (pale)", "Segmented larva, pale variant."],
+  [58, "Worm (red)", "Segmented larva, red variant."],
+  [59, "Praying mantis", "Insect with raptorial forelegs."],
+  [60, "Praying mantis (variant)", "Same insect, second pose."],
+  [61, "Praying mantis (variant)", "Same insect, third pose."],
+];
 
-const ficha = (g) =>
+const atlas = Array.from({ length: 65 }, (_, i) => i);
+const corrupt = [63, 64];
+
+const sprite = (i) =>
   `<figure class="mon">
-    <img src="/assets/img/game/${g.i}" alt="${g.n}" loading="lazy">
-    <figcaption><strong>${g.n}</strong>${g.n_var > 1 ? `<br><span class="muted small">${g.n_var} variantes</span>` : ""}</figcaption>
+    <img src="/assets/img/game/monpics_${String(i).padStart(3, "0")}.png" alt="Creature sprite ${i}" loading="lazy">
+    <figcaption><span class="muted small">#${i}</span></figcaption>
   </figure>`;
 
-const tarjetas = grupos.map(ficha).join("\n");
+const visto = ([i, n, d]) =>
+  `<figure class="mon">
+    <img src="/assets/img/game/monpics_${String(i).padStart(3, "0")}.png" alt="${n}" loading="lazy">
+    <figcaption><strong>${n}</strong><br><span class="muted small">#${i} · ${d}</span></figcaption>
+  </figure>`;
 
 export default [
   {
     path: "/bestiario",
     section: "bestiario",
-    title: "Bestiario",
-    tagline: "Las criaturas del juego con su retrato original, extraído del archivo RIVA.ALF.",
-    description: "Bestiario de La Sombra sobre Riva: 65 retratos originales extraídos de RIVA.ALF con los nombres de la tabla interna del juego.",
-    keywords: ["bestiario", "monstruos", "criaturas", "orcos", "no muertos", "arlequin", "datos", "RIVA.ALF"],
+    title: "Bestiary",
+    tagline: "Every creature sprite extracted from the game, with an honest account of what can and cannot be named.",
+    description: "Bestiary of Shadows over Riva: 65 combat sprites decoded from RIVA.ALF, verified labels, the full 164-name table, and the corrupted sprites.",
+    keywords: ["bestiary", "monsters", "creatures", "sprites", "MONPICS", "names", "atlas"],
     body: `
-<p class="lead">No hay arte inventado aquí: cada retrato sale del <code>MONPICS.NVF</code> del propio
-juego, descomprimido (PP20) y ampliado ×4 sin interpolar. Los nombres son los de la tabla
-<code>MONNAMES.LXT</code>, en la traducción oficial española.</p>
+<p class="lead">All 65 creature sprites in this page come from the game's own <code>MONPICS.NVF</code>,
+decompressed (PP20) and scaled 4× with nearest-neighbour. No fan art, nothing generated.</p>
 
-<div class="note"><strong>Cómo se hizo.</strong> El archivo <code>RIVA.ALF</code> es un contenedor
-propio de Attic: 1.304 entradas con tabla de nombres, tamaño y desplazamiento. Los gráficos van en
-NVF (contenedor de imágenes indexadas) comprimidos con PP20. El retrato de cada criatura ocupa
-32×40 píxeles; aquí se muestran a 128×160 con muestreo por vecino, que es la única ampliación
-honesta para arte de paleta.</div>
+<div class="warn"><strong>Correction of an earlier claim.</strong> This page used to pair every sprite with a
+creature name by table position. That was wrong, and the mistake is worth documenting: <code>MONPICS</code>
+is a <strong>sprite atlas</strong> (with pose and colour variants of the same creature), while
+<code>MONNAMES.LXT</code> is a separate list of 164 name entries. The two do not share an index. Labels
+below are either <strong>verified by eye</strong> on the sprite or replaced by the sprite number.</div>
 
-<h2 id="cifras">Lo que hay dentro</h2>
-<table>
-<tr><th>Dato</th><th>Valor</th></tr>
-<tr><td>Entradas en <code>RIVA.ALF</code></td><td>1.304</td></tr>
-<tr><td>Nombres de criatura en <code>MONNAMES.LXT</code></td><td>164 (incluye variantes)</td></tr>
-<tr><td>Retratos en <code>MONPICS.NVF</code></td><td>65</td></tr>
-<tr><td>Fondos de escenario (<code>.AIF</code>)</td><td>119</td></tr>
-<tr><td>Cabezas de personaje (<code>CHEADS.NVF</code>)</td><td>135</td></tr>
-</table>
-<p class="muted small">El juego define más criaturas de las que tienen retrato: la tabla de nombres
-tiene 164 entradas y solo 65 ilustraciones. Las demás comparten figura o no la tienen.</p>
-
-<h2 id="catalogo">Catálogo (${grupos.length} criaturas únicas)</h2>
+<h2 id="verified">Verified sprites</h2>
+<p>Identified by looking at them, not by assuming a table. If a silhouette was ambiguous, it is not here.</p>
 <div class="bestiario">
-${tarjetas}
+${VISTOS.map(visto).join("\n")}
 </div>
 
-<h2 id="claves">Las que importan en la trama</h2>
-<dl class="fichas">
-  <dt>Orco y orco veterano</dt><dd>La infantería del asedio. Lo anómalo no es su número, sino su
-  coordinación: patrullas, relevos y un caudillo con magia. El juego lo dice desde la primera mina.</dd>
-  <dt>Ogro de guerra</dt><dd>Carne de asedio. Lento, mucho daño, poca defensa mágica: el hechizo de
-  sueño o parálisis rinde más que la espada.</dd>
-  <dt>Esqueleto y esqueleto guerrero</dt><dd>El motivo por el que el grupo debe llevar un arma
-  contundente. El filo les hace cosquillas.</dd>
-  <dt>Momia</dt><dd>Aparece donde el juego habla del <em>Campo de Boron</em> y de cuerpos que
-  desaparecen. No es decoración: es pista.</dd>
-  <dt>Necrófago y zombi</dt><dd>Más lentos que un esqueleto, más duros. En pasillos obligan a
-  pelear de uno en uno, que es donde el grupo gana.</dd>
-  <dt>Arpía</dt><dd>Vuela: castiga a los magos y arqueros si quedan aislados. Formación cerrada.</dd>
-  <dt>Araña de las cavernas y del bosque</dt><dd>Veneno por turnos y emboscadas. Antídoto en dos
-  inventarios, no en uno.</dd>
-  <dt>Tigre con dientes de sable</dt><dd>El depredador del norte. Daño alto y poca paciencia: la
-  primera ronda decide.</dd>
-  <dt>Lobo salvaje</dt><dd>Ataca en manada. Contra grupos numerosos, el terreno estrecho es la
-  única ventaja real.</dd>
-  <dt>Gusano</dt><dd>El corazón de la trama: entra por la nariz, comparte mente con la reina y no
-  muere mientras ella viva. La colmena final es su casa.</dd>
-</dl>
+<h2 id="atlas">Full atlas (65 sprites)</h2>
+<p>Everything the game ships, numbered. Several numbers are poses of the same creature: the mantis
+appears three times, the worms four, the wolves twice.</p>
+<div class="bestiario">
+${atlas.map(sprite).join("\n")}
+</div>
 
-<h2 id="nota">Nota de rigor</h2>
-<p>Los retratos son de 1996 y algunos son ambiguos a 32×40 (dos criaturas pueden compartir figura).
-La correspondencia nombre→retrato se ha hecho por orden de tabla, que es el orden que usa el motor;
-se ha verificado en las primeras entradas (ogro, orco, gibón) y en las siluetas inequívocas
-(esqueleto, arpía, lobo). Las dudosas quedan marcadas por nombre, no por descripción inventada.</p>
+<h2 id="corrupt">The two broken sprites</h2>
+<p>Numbers <strong>63</strong> and <strong>64</strong> decode to magenta noise. Two candidate causes, both
+checkable:</p>
+<ul>
+  <li><strong>Decode:</strong> the PP20 block is fine (the stream length matches the image size), so it is
+  not a truncated read. It could be an unrecognised sub-format inside the same NVF type.</li>
+  <li><strong>Original data:</strong> the game may ship placeholder or damaged frames that are simply never
+  shown in normal play.</li>
+</ul>
+<p>They are shown here as they decode, without retouching, because a wiki that hides its artefacts is
+lying by omission.</p>
+
+<h2 id="names">The name table (164 entries)</h2>
+<p>These are the creature names the game declares, in the official Spanish localisation. They are listed
+without images on purpose: the link between a name and a sprite is a table we have not recovered yet.</p>
+<div class="cols2">
+<ol>${nombres.map((n) => `<li>${n}</li>`).join("")}</ol>
+</div>
+
+<h2 id="method">How this was extracted</h2>
+<ol>
+  <li><code>RIVA.ALF</code> is an Attic container: file table at <code>0x0A</code>, entries of 28 bytes
+      (name, size, offset+0x30).</li>
+  <li><code>MONPICS.NVF</code> is an image container, type 2: per-image compressed sizes, one palette,
+      blocks compressed with <strong>PP20</strong>.</li>
+  <li>The PP20 decompressor is a port of the one used by OpenShadows (OpenMPT-derived).</li>
+  <li>Palette entries are 6-bit VGA values: <code>(byte &amp; 0x3F) * 4</code>.</li>
+</ol>
+<p class="muted small">Tools: <code>tools/ndp.py</code>, <code>tools/scan_sites.py</code> and the extraction
+scripts documented in <a href="/fuentes/">Sources</a>.</p>
+
+<h2 id="next">Next step for this page</h2>
+<p>The correct join is almost certainly one byte per creature in the fight/monster tables. When it is
+found, the atlas collapses into a proper bestiary with one entry per creature, poses included. Until then,
+this page says what it knows.</p>
 `,
   },
 ];

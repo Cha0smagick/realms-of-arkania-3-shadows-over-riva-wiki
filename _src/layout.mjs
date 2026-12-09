@@ -15,6 +15,7 @@ export const NAV = [
   { id: "mods",       label: "Mods",       href: "/mods/" },
   { id: "tecnico",    label: "Tech",       href: "/tecnico/" },
   { id: "galeria",    label: "Gallery",    href: "/galeria/" },
+  { id: "art",        label: "Art",        href: "/art/" },
   { id: "fuentes",    label: "Sources",    href: "/fuentes/" },
 ];
 
