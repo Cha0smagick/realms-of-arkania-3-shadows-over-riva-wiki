@@ -155,6 +155,36 @@ partida como fuente de verdad para los pasos que hoy son `verify`.
 - [ ] **M10.9** Sustituir en `/actos` y `/art` las imágenes genéricas por frames reales del beat.
       *Evidencia:* 0 imágenes genéricas en esas dos páginas.
 
+## M11 — Mapas internos (automapa) · el dato tiene que existir
+
+El juego dibuja una automapa (tecla F6), así que **la geometría está en los datos**. Localizada la cadena
+en el código reconstruido:
+
+| Unidad | Qué hace |
+|---|---|
+| `amap_t12_P1.CPP` (75 KB) | núcleo de dibujo/navegación de la automapa |
+| `amap_t345_P1.CPP` (88 KB) | segunda mitad del módulo |
+| `amapanno_neu_P1.CPP` | anotaciones del jugador: fichero **"ANNO"**, cabecera de `0x12` B y hasta **500 notas de 12 B** |
+| `amapplst_t2_P1.CPP` | estructuras del módulo: `Rec { s8 c; s8 a; s8 b; long pos; }` = **7 bytes** (encaja con las entradas de `*_PPOS.LST`) |
+
+- [ ] **M11.1** Leer la cabecera de catálogo de `amap_t12` y anotar **qué fichero carga la geometría**
+      (IDs de recurso, no nombres).
+      *Evidencia:* nota con los IDs y la función que los pide.
+- [ ] **M11.2** Con esos IDs, localizar el recurso en `RIVA.ALF` y volcarlo.
+      *Evidencia:* fichero extraído + tamaño declarado.
+- [ ] **M11.3** Describir el formato con las estructuras del módulo (`Dim`, `Ent`, `Lst`, `Rec`, `Hdr`).
+      *Evidencia:* `docs/amap-format.md` con offsets comprobados sobre el volcado.
+- [ ] **M11.4** Dibujar **una** automapa (cloacas KA1) en SVG.
+      *Evidencia:* SVG con salas y conexiones.
+- [ ] **M11.5** Contrastar con la captura real de la automapa en partida (F6).
+      *Evidencia:* `capture/beats/04-mapa.png` frente al SVG.
+- [ ] **M11.6** Repetir para minas, torre, castillo y colmena.
+      *Evidencia:* 5 SVG verificados.
+
+> Nota de estado: la captura de la automapa ya se intentó y **falló por foco** (las teclas F5/F6/F8/F10 no
+> llegaron: las cinco capturas salieron idénticas, con el diálogo de dificultad aún abierto). `tools/beats.ps1`
+> ya fuerza foco **antes de cada tecla**; falta repetir la sesión.
+
 ---
 
 ## Orden recomendado
