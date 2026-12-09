@@ -45,11 +45,12 @@ import animPages from "./pages/anim_pages.mjs";
 import placePages from "./pages/place_pages.mjs";
 import codigoPage from "./pages/codigo.mjs";
 import speedrunPage from "./pages/speedrun.mjs";
+import inventarioPage from "./pages/inventario.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const pages = [
   ...home, ...lore, ...guia, ...personajes, ...ciudad, ...mazmorras,
-  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes, ...actos, ...exploits, ...porting, ...antagonists, ...loredeep, ...art, ...walkthrough, ...maps, ...play, ...npcs, ...npcPages, ...beastPages, ...spellPages, ...sound, ...versions, ...fixpages, ...acePage, ...itemPages, ...talentPage, ...clasePages, ...descargas, ...legal, ...maskas, ...animPages, ...placePages, ...codigoPage, ...speedrunPage,
+  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes, ...actos, ...exploits, ...porting, ...antagonists, ...loredeep, ...art, ...walkthrough, ...maps, ...play, ...npcs, ...npcPages, ...beastPages, ...spellPages, ...sound, ...versions, ...fixpages, ...acePage, ...itemPages, ...talentPage, ...clasePages, ...descargas, ...legal, ...maskas, ...animPages, ...placePages, ...codigoPage, ...speedrunPage, ...inventarioPage,
 ];
 
 const seen = new Set();
