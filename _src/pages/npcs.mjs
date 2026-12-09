@@ -64,6 +64,17 @@ published; the portraits are named but not yet decoded.</p>
 The <code>.BOB</code> body is still compressed with an undecoded LZ, so these are names, not pictures.</p>
 <div class="tags">${roster}</div>
 
+<h2 id="heads">Character heads (135, extracted)</h2>
+<p>These are the real portraits the game ships for characters: 135 heads from <code>CHEADS.NVF</code>,
+32×32, shown at 3× with nearest-neighbour. Each file is numbered exactly as the engine stores it.</p>
+<div class="bestiario">
+${Array.from({ length: 135 }, (_, i) =>
+  `<figure class="mon"><img src="/assets/img/heads/cheads_${String(i).padStart(3, "0")}.png" alt="Character head ${i}" loading="lazy"><figcaption><span class="muted small">${i}</span></figcaption></figure>`
+).join("\n")}
+</div>
+<p class="muted small">The large dialogue portraits are the <code>.BOB</code> files listed above; those remain
+locked (see <code>docs/bob-format.md</code>).</p>
+
 <h2 id="hablantes">Who speaks, scene by scene</h2>
 <p>The first name-like line of each scene is taken as its speaker. It is a heuristic, and it is right in
 the samples checked (Dhana Ghune, Eboreus Arsteener, Elaja Karbeck), but a scene can host several voices.</p>
