@@ -15,10 +15,13 @@ const links = items.map((it) => {
 
 const COINS = { 1: "copper", 10: "silver", 100: "gold" };
 
+const nameCount = {};
+for (const it of items) nameCount[it.name] = (nameCount[it.name] || 0) + 1;
+
 const pages = links.map(({ it, href }) => ({
   path: href,
   section: "objetos",
-  title: it.name,
+  title: nameCount[it.name] > 1 ? `${it.name} (#${it.i})` : it.name,
   tagline: `Item #${it.i} — ${it.price} ${COINS[it.coin] || "units"}, ${it.weight} oz.`,
   description: `${it.name} in Shadows over Riva: price, weight, slot and type, from record ${it.i} of ITEMS.DAT.`,
   keywords: ["objeto", "item", it.name, "precio", "peso"],
@@ -64,6 +67,7 @@ const rows = links
     ({ it, href }) => `<tr><td><img src="/assets/img/items/icon_${String(it.icon).padStart(3, "0")}.png"
  alt="" loading="lazy" style="width:20px;height:20px;image-rendering:pixelated;vertical-align:middle">
  <a href="${href}">${esc(it.name)}</a></td>
+<td class="small muted">${esc(it.de)}</td>
 <td>${it.price} ${COINS[it.coin] || "?"}</td><td>${it.weight}</td>
 <td class="muted">${it.slot}</td><td class="muted">${it.cat}</td></tr>`
   )
@@ -79,12 +83,21 @@ pages.push({
   keywords: ["items", "objetos", "tabla", "precio", "peso", "completa"],
   body: `
 <p class="lead">${items.length} records, ${new Set(items.map((x) => x.name)).size} distinct names (the rest
-are magic variants of the same base object). Prices are the base price the record stores, and the coin column
-is its multiplier: 1 copper, 10 silver, 100 gold.</p>
-<table>
-<tr><th>Item</th><th>Price</th><th>Weight (oz)</th><th>Slot</th><th>Class</th></tr>
+are magic variants of the same base object). Type in the box to filter; it searches the name, the German name,
+the price and the weight.</p>
+
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0 18px">
+  <input data-filter="items-table" type="search" placeholder="Search items — e.g. bread, agua, espada, 184"
+         style="flex:1 1 320px;padding:10px 12px;background:#120a0b;color:var(--ink);border:1px solid var(--gold-dim);border-radius:4px;font:inherit">
+  <span id="filter-count" class="muted small">${items.length} / ${items.length}</span>
+</div>
+
+<div style="overflow-x:auto">
+<table id="items-table">
+<tr><th>Item</th><th>German</th><th>Price</th><th>Weight (oz)</th><th>Slot</th><th>Class</th></tr>
 ${rows}
 </table>
+</div>
 <p class="small"><a href="/objetos/">← gear overview</a></p>
 `,
 });

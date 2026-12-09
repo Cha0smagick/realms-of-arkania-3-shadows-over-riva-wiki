@@ -72,7 +72,10 @@ afterwards.</p>
 index to the <strong>477 names</strong> in <code>ITEMNAME.LXT</code>. Each record carries its icon id, flags,
 equipment slot, item class, weight in ounces, base price and the coin multiplier. Every one has its own page.</p>
 <p><a class="card" style="display:inline-block" href="/objetos/lista/"><img class="cardicon" src="/assets/img/anim/ritter_s21.gif" alt="" loading="lazy">
-<h3>The full table</h3><p>Name, price, weight, slot and class for all 477</p></a></p>
+<h3>All 477 items, with search</h3><p>Filter by name, German name, price or weight</p></a></p>
+<p>Two that people look for and rarely find: <a href="/objetos/morral-de-pan-magico/">morral de pan (mágico)</a>
+— the bread bag that never empties — and <a href="/objetos/cantimplora-de-agua-magica/">cantimplora de agua
+(mágica)</a>, the water skin behind it. Records <code>#184</code> and <code>#185</code>.</p>
 <p class="muted small">The field meanings come from the reconstructed source's own accessors, not from
 guesswork: <code>sa</code> weight in ounces, <code>sc</code> base price, <code>ce</code> coin multiplier.
 See <a href="https://github.com/Cha0smagick/realms-of-arkania-3-shadows-over-riva-wiki/blob/main/docs/items.md">docs/items.md</a>.</p>

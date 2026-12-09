@@ -20,7 +20,7 @@ export const NAV = [
   { id: "ciudad",     label: "Riva",       href: "/ciudad/" },
   { id: "mazmorras",  label: "Dungeons",   href: "/mazmorras/" },
   { id: "maps",       label: "Maps",       href: "/maps/" },
-  { id: "objetos",    label: "Gear",       href: "/objetos/" },
+  { id: "objetos",    label: "Items",      href: "/objetos/" },
   { id: "combate",    label: "Combat",     href: "/combate/" },
   { id: "secretos",   label: "Secrets",    href: "/secretos/" },
   { id: "fixes",      label: "Fixes",      href: "/fixes/" },
@@ -42,9 +42,11 @@ export function layout({ title, description, section, body, toc, root = "/" }) {
     `<a href="${n.href}"${n.id === section ? ' aria-current="page"' : ""}>${n.label}</a>`
   ).join("");
 
+  const X = (s) =>
+    String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const pageTitle = title === "La Sombra sobre Riva"
     ? "Shadows over Riva — The Definitive Wiki"
-    : `${title} — Shadows over Riva`;
+    : `${X(title)} — Shadows over Riva`;
 
   const asideToc = toc
     ? `<aside><div class="toc"><div class="box"><h3>On this page</h3><ul>${toc
@@ -119,6 +121,14 @@ export function layout({ title, description, section, body, toc, root = "/" }) {
       <a href="/descargas/">Downloads</a> ·
       <a href="/legal/">Legal</a> ·
       <a href="/tecnico/">Troubleshooting</a>
+    </div>
+    <div class="muted small" style="margin-top:8px">
+      Reference: <a href="/codigo/">Code map</a> ·
+      <a href="/inventario/">Archive inventory</a> ·
+      <a href="/talentos/">Talents</a> ·
+      <a href="/speedrun/">Speedrun route</a> ·
+      <a href="/lore/">Lore index</a> ·
+      <a href="/lore/das-schwarze-auge/">The Dark Eye</a>
     </div>
     <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
   </div>

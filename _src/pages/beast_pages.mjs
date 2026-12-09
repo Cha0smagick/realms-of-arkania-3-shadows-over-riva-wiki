@@ -37,7 +37,7 @@ export default Array.from({ length: 65 }, (_, i) => {
   return {
     path: `/bestiario/criatura-${String(i).padStart(2, "0")}`,
     section: "bestiario",
-    title: `${nombre}`,
+    title: `${nombre} (#${i})`,
     tagline: `Combat sprite #${i} from the game's creature atlas.`,
     description: `Creature sprite #${i} in Shadows over Riva: portrait, visual identification and the table-order candidate name.`,
     keywords: ["criatura", "sprite", nombre, probable],

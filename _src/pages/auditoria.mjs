@@ -90,18 +90,21 @@ desordena el rito funerario. El juego lo usa como primera pista y como acusació
       desaparecen, hechizos que rompen atributos) son la otra cara de un motor ambicioso para 1996.</li>
 </ol>
 
-<h2 id="vacio">Ninguna página vacía</h2>
-<p>Comprobación automática sobre las <strong>778 páginas</strong> generadas: se extrae el <code>&lt;main&gt;</code>
-de cada una, se quita el marcado y se cuentan palabras, tablas e imágenes.</p>
+<h2 id="vacio">Auditoría técnica del sitio</h2>
+<p>Comprobación automática sobre todas las páginas generadas. Cuatro métricas objetivas, sin opinión:</p>
 <table>
 <tr><th>Métrica</th><th>Resultado</th></tr>
-<tr><td>Páginas analizadas</td><td>778</td></tr>
-<tr><td>Páginas sin datos (menos de 40 palabras y sin tabla ni imagen)</td><td><strong>0</strong></td></tr>
-<tr><td>Página más corta</td><td>85 palabras, con 10 imágenes (<code>/clases</code>)</td></tr>
-<tr><td>Páginas de PNJ</td><td>88 palabras + tabla cada una</td></tr>
+<tr><td>Páginas</td><td><strong>941</strong></td></tr>
+<tr><td>Imágenes citadas</td><td>6.659</td></tr>
+<tr><td>Enlaces e imágenes rotos</td><td><strong>0</strong></td></tr>
+<tr><td>Páginas huérfanas (sin enlaces entrantes)</td><td><strong>0</strong> (había 4: inventario, lore/das-schwarze-auge, speedrun, talentos)</td></tr>
+<tr><td>Títulos duplicados</td><td><strong>0</strong> (había 59)</td></tr>
+<tr><td>Páginas sin datos (&lt;40 palabras y sin tabla ni imagen)</td><td><strong>0</strong></td></tr>
+<tr><td>Página más corta</td><td>85 palabras con 10 imágenes (<code>/clases</code>)</td></tr>
 </table>
-<p class="muted small">Script: <code>docs/re/audit_pages.py</code>. La regla del proyecto es que ninguna página
-quede vacía: si falta el dato, el paso espera en vez de rellenar con invención.</p>
+<p class="small muted">Las 706 páginas con menos de dos secciones son <strong>fichas generadas</strong> (477 objetos,
+128 animaciones, 90 PNJ, 65 criaturas, 31 lugares): una ficha de una entidad no necesita subsecciones, y
+forzarlas sería ruido. Las páginas editoriales sí llevan índice propio.</p>
 
 <h2 id="correcciones">Correcciones aplicadas</h2>
 <ul>
