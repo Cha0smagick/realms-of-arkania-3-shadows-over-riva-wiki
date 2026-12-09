@@ -4,7 +4,7 @@ Repositorio: `Cha0smagick/realms-of-arkania-3-shadows-over-riva-wiki`
 Publicación: GitHub Pages (rama `main`, raíz).
 Leyenda: `[x]` hecho y comprobado en local · `[ ]` pendiente.
 
-Última actualización: primera entrega publicada (17 páginas).
+Última actualización: primera entrega publicada y **online** (17 páginas).
 
 ---
 
@@ -59,9 +59,9 @@ Leyenda: `[x]` hecho y comprobado en local · `[ ]` pendiente.
 ## 4. Publicación
 
 - [x] Push a `main`
-- [ ] **Activar GitHub Pages** (Settings → Pages → Deploy from a branch → `main` → `/`) — requiere
+- [x] **GitHub Pages activado**: Deploy from a branch, `main`, `/` (hecho desde el navegador).
       un clic en la web o un token con permiso `repo`
-- [ ] Verificar URL pública `https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/`
+- [x] URL pública verificada: https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/ (200 en portada, secciones, CSS, buscador, 404 y zip de 24 MB)
 - [x] Zips de los mods en `downloads/`
 - [x] README del repo
 
