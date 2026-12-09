@@ -1,0 +1,118 @@
+# Cross-version analysis — German 1.12 / English 1.01 / Spanish 1997
+
+How the three PC builds of *Shadows over Riva* differ, measured, not guessed. Everything here is
+reproducible from `_research/m138b.py`, `_research/fixver.py` and `_research/leinfo.py`.
+
+## 1. Identification
+
+| Build | File | Size | MD5 |
+|---|---|---|---|
+| German 1.12 | `DSA3/RIVA.EXE` | 2,477,899 | `fb8f5fc3ba5454c7344c17aaf362de35` |
+| English 1.01 | `RIVA.EXE.en` | 2,464,255 | `26965fbeaa654fbafb56ca90212f3f73` |
+| Spanish 1997 | `RIVA.EXE` | 2,511,703 | `9dc55716d5acafbf5bcb220aa856db51` |
+
+What each binary says about itself, read out of its data segment:
+
+| Build | Version string | Source paths |
+|---|---|---|
+| German | `V1.12` | `p:\riva\source\cpp\ace.cpp` (284) |
+| English | `V1.01` | `p:\riva\source\cpp\ace.cpp` (281) |
+| Spanish | *(none)* | `\source\cpp\ACE.CPP` (287) |
+
+The German and English builds carry the **same absolute source paths**, so they were compiled on the same
+machine. The Spanish build has a different tree (no drive letter, upper-case names), no version string, and
+a file date of 1997-08-19 against 1997-05-05 for German 1.12. It is an independent later build, not a
+translation of 1.12.
+
+## 2. Structure
+
+All three are bound DOS/4GW Professional 2.00 executables and share their prologue byte for byte:
+
+| Region | File range | Bytes | Status |
+|---|---|---|---|
+| DOS/4GW extender | `0x00000–0x38D64` | 232,804 | identical in all three |
+| Inner linker stub | `0x38D64–0x3B9F4` | 11,408 | identical in all three |
+| LE header | `0x3B9F4` | — | same offset in all three |
+
+LE header (verified offsets, `leinfo.py`):
+
+| Field | German | English | Spanish |
+|---|---|---|---|
+| Pages | 427 | 425 | 434 |
+| Page size | 4,096 | 4,096 | 4,096 |
+| Image bytes | 1,746,407 | 1,737,371 | 1,776,115 |
+| Objects | 2 (code + data) | 2 | 2 |
+| Code base / size | `0x10000` / 1,627,696 | `0x10000` / 1,618,224 | `0x10000` / 1,656,112 |
+| Data base / size | `0x1A0000` / 228,672 | `0x1A0000` / 226,816 | `0x1B0000` / 234,736 |
+| Code entry (EIP) | `0x14DE10` | `0x14B930` | `0x154DD0` |
+| Stack (ESP) | `0x37D40` | `0x37600` | `0x394F0` |
+
+The page-data block ends at end of file in all three: `data = filesize − image`. It begins with
+`CC EB FD 90 90 …` (the Watcom startup padding) in all three. Code offset for a linear address is
+`data + (addr − 0x10000)`; this was checked against 30 module starts from the reconstructed source, 27 of
+which land on a plausible function prologue (the other three on a `ret`-terminated stub and a body).
+
+Spanish code is 28,416 bytes larger than German and its data segment sits one 64 KB page higher — the
+translation grew the data segment past a boundary, which moved every absolute reference in the code.
+
+## 3. Code similarity
+
+Method: 32-byte windows every 512 bytes in the German code segment; keep the ones that occur exactly once
+in the target file; those anchor pairs define piecewise-constant file-offset deltas; compare every byte
+inside each anchor interval.
+
+| Pair | Bytes compared | Byte-identical |
+|---|---|---|
+| German → English | 1,746,383 | **1,571,599 (90.0%)** |
+| German → Spanish | 1,746,407 | **1,327,380 (76.0%)** |
+| Data segment DE→EN | 115,355 | 54.2% |
+| Data segment DE→ES | 116,199 | 39.1% |
+
+Lower bounds, not upper bounds: a reference to an absolute address changes 4 bytes in a way that scores as
+"different" even when the source line is identical.
+
+## 4. Divergence hotspots
+
+Anchor intervals ≥ 1 KB with the lowest identity. Module names from the reconstructed source.
+
+German → English: `lang_fin` 8.3% (9,216 B), `itemdist_t1` 10.9%, `alloc_t1` 12.6%,
+`lang_swe_rand910a` 17.1%, `hyperhlp_t1` 37.4%.
+
+German → Spanish: `textstub` 6.6%, `lang_swe_rand910a` 7.0%, `diary2` 7.4%, `fight_t2` 8.2%,
+`gz_05dec0` 8.8%, `gz_02d9c0_t1` 9.0%.
+
+The English divergence concentrates in text/help/item-name modules. The Spanish one reaches into the fight
+and UI modules, consistent with its separate source tree.
+
+## 5. Fix portability
+
+The 52 German fixes are prepared as binary patches (`RIVA_FIX_WICHTIG.ndp`, `RIVA_FIX_ALLES.ndp`). Each patch
+was decomposed into the byte ranges it rewrites (`sites.py`), and each range was located in the other two
+builds by the anchor map.
+
+| Patch | Change sites | Identical in English | Identical in Spanish |
+|---|---|---|---|
+| `RIVA_FIX_WICHTIG` (31 fixes, stage A) | 280 | 213 (76.1%) | 206 (73.6%) |
+| `RIVA_FIX_ALLES` (52 fixes, A+B) | 266 | 209 (78.6%) | 204 (76.7%) |
+
+"Identical" means the bytes the fix rewrites are unchanged in that build: the fix patches code that
+exists there. The remaining ~25% is code that the other build compiled differently — those fixes must be
+re-derived, not copied.
+
+Per-module (stage A, sites with a module in range): `carrier` 6 sites / 4 identical, `gz_0421c0_t1` 5/3,
+`castle_t1` 4/0, `gz_0222d0_mod1` 2/0, `gz_038ba0_t1` 2/0, `printer2` 2/0, plus 17 modules with 1 site each
+and no identical bytes (`amap_t12`, `ch_item2`, `cdaudio_t1`, `gfx_t1`, `ship1_t1`, `tower1_t1`, `use_t1`…).
+
+## 6. The 52 fixes with their functions
+
+`R_FIX.H` documents each switch with module and function address. `fix_versions.json` holds the parsed table.
+The 128-byte window figures on the site page are a locator (relocation bytes depress them), not a verdict.
+
+## 7. What is not measured yet
+
+- Per-fix presence/absence in EN and ES. Requires a function-level diff: identify DE function boundaries
+  (`CC` padding / prologue), match them by normalized opcodes, and compare structurally.
+- `RIVA.ALF` content across versions (text is compressed; needs the LZ for the text bank).
+- The Spanish build's extra 28,416 bytes of code: which units they belong to.
+
+These are the next items of M13.9 in `PLAN.md`.

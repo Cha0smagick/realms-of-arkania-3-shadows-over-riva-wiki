@@ -114,11 +114,15 @@ Programa formal de RE sobre los tres binarios y todos los contenedores. Inventar
 - [ ] **M13.5** `.MST`/`.MSK`/`.APA`: máscaras de colisión y niebla.
 - [ ] **M13.6** `.MOF`/`.MOV`: objetos colocados en los mapas.
 - [ ] **M13.7** `.BOB`: desensamblar el cargador (bloqueo conocido).
-- [ ] **M13.8** **Análisis cruzado DE/EN/ES**: mapa de funciones por firma, funciones exclusivas y
-      divergencias sospechosas → `docs/cross-version.md`.
-- [ ] **M13.9** **Bugs por versión**: para cada fix alemán, localizar o declarar ausente el sitio en EN/ES;
-      clasificar "portable / cueva / no existe" → tabla 52 × 2.
-- [ ] **M13.10** Publicar `/fixes/de`, `/fixes/en`, `/fixes/es`.
+- [x] **M13.8** **Análisis cruzado DE/EN/ES**: estructura LE de los tres, runtime compartido byte a byte,
+      **90,0 % del código DE idéntico en EN y 76,0 % en ES** (alineado por anclas), puntos de divergencia
+      por módulo, y prueba de que ES se compiló en otro árbol (`p:\riva\source\cpp` vs `\source\cpp`).
+      *Evidencia:* `docs/cross-version.md`, `_research/m138b.py`, página `/versions/`.
+- [ ] **M13.9** **Bugs por versión**: los 280 tramos de parche alemanes medidos en EN (76,1 % presentes
+      byte a byte) y ES (73,6 %). **Falta el veredicto por fix**: exige diff a nivel de función (fronteras
+      `CC`/prólogo, opcodes normalizados) → tabla 52 × 2 "portable / cueva / no existe".
+      *Evidencia parcial:* `_research/fix_versions.json`, `/versions/`.
+- [ ] **M13.10** Publicar `/fixes/de`, `/fixes/en`, `/fixes/es` a partir de la tabla de M13.9.
 
 > Orden: M13.3 → M13.8 → M13.9 → M13.4–M13.6.
 

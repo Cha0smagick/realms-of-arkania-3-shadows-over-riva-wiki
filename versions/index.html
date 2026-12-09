@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The three builds — Shadows over Riva</title>
+<meta name="description" content="Byte-level comparison of the German, English and Spanish builds of Shadows over Riva: LE headers, shared DOS/4GW runtime, code similarity, divergence hotspots and whether each known bug fix exists in the other two versions.">
+<meta property="og:title" content="The three builds — Shadows over Riva">
+<meta property="og:description" content="Byte-level comparison of the German, English and Spanish builds of Shadows over Riva: LE headers, shared DOS/4GW runtime, code similarity, divergence hotspots and whether each known bug fix exists in the other two versions.">
+<meta property="og:type" content="website">
+<meta name="site-root" content="../">
+<meta name="site-origin" content="https://cha0smagick.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="big">Shadows over Riva</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
+    </div>
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../walkthrough/">Walkthrough</a><a href="../personajes/">Characters</a><a href="../bestiario/">Bestiary</a><a href="../antagonists/">Villains</a><a href="../npcs/">NPCs</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../maps/">Maps</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/">Secrets</a><a href="../fixes/" aria-current="page">Fixes</a><a href="../versions/">Versions</a><a href="../mods/">Mods</a><a href="../tecnico/">Tech</a><a href="../galeria/">Gallery</a><a href="../art/">Art</a><a href="../play/">Play</a><a href="../sound/">Sound</a><a href="../fuentes/">Sources</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>The three builds</h1>
+    <p class="lead">German 1.12, English 1.01 and Spanish 1997 compared byte by byte: shared runtime, 90% and 76% identical code, and which bug fixes are portable.</p>
+  </div>
+  <div class="panel">
+<p class="lead">Three IBM PC builds of the game exist, and they are not the same program with different
+texts. This page compares them at the byte level: what is shared, what diverges, and which of the
+52 known bugs can be fixed in each version.</p>
+
+<h2 id="builds">The builds</h2>
+<table>
+<tr><th>Build</th><th>Size</th><th>MD5</th><th>LE pages</th><th>Code entry</th></tr>
+<tr>
+<td><strong>German</strong></td>
+<td><code>2,477,899</code></td>
+<td class="muted small"><code>fb8f5fc3ba5454c7…</code></td>
+<td>427</td>
+<td><code>0x14de10</code></td>
+</tr>
+<tr>
+<td><strong>English</strong></td>
+<td><code>2,464,255</code></td>
+<td class="muted small"><code>26965fbeaa654fba…</code></td>
+<td>425</td>
+<td><code>0x14b930</code></td>
+</tr>
+<tr>
+<td><strong>Spanish</strong></td>
+<td><code>2,511,703</code></td>
+<td class="muted small"><code>9dc55716d5acafbf…</code></td>
+<td>434</td>
+<td><code>0x154dd0</code></td>
+</tr>
+</table>
+<table>
+<tr><th>Build</th><th>Version string</th><th>Source tree in the data segment</th></tr>
+<tr><td>German</td><td><code>V1.12</code></td><td><code>p:\riva\source\cpp\</code> (284 paths)</td></tr>
+<tr><td>English</td><td><code>V1.01</code></td><td><code>p:\riva\source\cpp\</code> (281 paths)</td></tr>
+<tr><td>Spanish</td><td class="muted">no version string</td><td><code>\source\cpp\ACE.CPP</code> — different tree, 287 paths</td></tr>
+</table>
+
+<p>Two facts follow from those strings and are not interpretation:</p>
+<ul>
+  <li>The German and English builds were compiled on the <strong>same machine</strong>: their data segments
+  carry the same absolute source paths.</li>
+  <li>The Spanish build was compiled from a <strong>different tree</strong>, with upper-case file names and no
+  drive letter, and it carries no version string. Its file date is 1997-08-19, three and a half months after
+  the German 1.12 (1997-05-05). It is not a translation of 1.12; it is an independent later build.</li>
+</ul>
+
+<h2 id="shared">What is literally shared</h2>
+<table>
+<tr><th>Region</th><th>Bytes</th><th>DE / EN / ES</th></tr>
+<tr><td>DOS/4GW Professional 2.00 extender</td><td><code>0x00000–0x38D64</code> (232,804)</td><td><strong>identical in all three</strong></td></tr>
+<tr><td>Inner linker stub</td><td><code>0x38D64–0x3B9F4</code> (11,408)</td><td><strong>identical in all three</strong></td></tr>
+<tr><td>LE header offset</td><td><code>0x3B9F4</code></td><td>same in all three</td></tr>
+<tr><td>Page size / object count</td><td>4,096 / 2</td><td>same in all three (code + data)</td></tr>
+</table>
+
+<h2 id="code">How much code is the same</h2>
+<p>The code segment of each build was aligned to the German one by content anchors — 32-byte windows taken
+every 512 bytes that occur exactly once in the other file — and then compared byte by byte inside each
+anchor interval, where the file-to-file offset is constant.</p>
+<table>
+<tr><th>Pair</th><th>Code bytes compared</th><th>Byte-identical</th></tr>
+<tr><td>German 1.12 → English 1.01</td><td>1,746,383</td><td><strong>90.0%</strong></td></tr>
+<tr><td>German 1.12 → Spanish 1997</td><td>1,746,407</td><td><strong>76.0%</strong></td></tr>
+<tr><td>Data segment, German → English</td><td class="muted">115,355 B</td><td>54.2%</td></tr>
+<tr><td>Data segment, German → Spanish</td><td class="muted">116,199 B</td><td>39.1%</td></tr>
+</table>
+<p class="small muted">These are lower bounds on source identity, not upper bounds on divergence: every
+absolute address inside a machine instruction differs when the code moves, and the aligner treats the bytes
+after such a reference as different. A build that is the same source at a different load address does not
+score 100%.</p>
+
+<h2 id="hotspots">Where they actually diverge</h2>
+<p>Anchor intervals of at least 1 KB whose bytes differ the most. The names are the modules of the
+reconstructed German source at those addresses.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div>
+<p class="kicker">German vs English</p>
+<table><tr><th>Module</th><th>Address</th><th>Size</th><th>Same</th></tr>
+<tr><td><code>lang_fin</code></td><td><code>0xadc00</code></td>
+<td>9216 B</td><td>8.3%</td></tr>
+<tr><td><code>itemdist_t1</code></td><td><code>0xab600</code></td>
+<td>9728 B</td><td>10.9%</td></tr>
+<tr><td><code>alloc_t1</code></td><td><code>0x14800</code></td>
+<td>3584 B</td><td>12.6%</td></tr>
+<tr><td><code>lang_swe_rand910a</code></td><td><code>0xb0400</code></td>
+<td>2048 B</td><td>17.1%</td></tr>
+<tr><td><code>(no module)</code></td><td><code>0x199600</code></td>
+<td>2048 B</td><td>18.5%</td></tr>
+<tr><td><code>hyperhlp_t1</code></td><td><code>0x9ee00</code></td>
+<td>14336 B</td><td>37.4%</td></tr>
+<tr><td><code>(no module)</code></td><td><code>0x1b5c00</code></td>
+<td>1024 B</td><td>40.8%</td></tr>
+<tr><td><code>(no module)</code></td><td><code>0x1b8a00</code></td>
+<td>5632 B</td><td>41.9%</td></tr>
+<tr><td><code>(no module)</code></td><td><code>0x1a2c00</code></td>
+<td>1536 B</td><td>43.1%</td></tr>
+</table>
+</div>
+<div>
+<p class="kicker">German vs Spanish</p>
+<table><tr><th>Module</th><th>Address</th><th>Size</th><th>Same</th></tr>
+<tr><td><code>textstub</code></td><td><code>0x125600</code></td>
+<td>3584 B</td><td>6.6%</td></tr>
+<tr><td><code>lang_swe_rand910a</code></td><td><code>0xb0400</code></td>
+<td>16896 B</td><td>7%</td></tr>
+<tr><td><code>diary2</code></td><td><code>0x58400</code></td>
+<td>3072 B</td><td>7.4%</td></tr>
+<tr><td><code>fight_t2</code></td><td><code>0x89800</code></td>
+<td>17920 B</td><td>8.2%</td></tr>
+<tr><td><code>gz_05dec0</code></td><td><code>0x5e800</code></td>
+<td>5632 B</td><td>8.8%</td></tr>
+<tr><td><code>gz_02d9c0_t1</code></td><td><code>0x2de00</code></td>
+<td>9216 B</td><td>9%</td></tr>
+<tr><td><code>lang_swe_rand910a</code></td><td><code>0xafa00</code></td>
+<td>2048 B</td><td>9.1%</td></tr>
+<tr><td><code>hyperhlp_t1</code></td><td><code>0x9de00</code></td>
+<td>18432 B</td><td>9.9%</td></tr>
+<tr><td><code>gz_0945c0</code></td><td><code>0x94600</code></td>
+<td>6656 B</td><td>10.2%</td></tr>
+<tr><td><code>itemdist_t1</code></td><td><code>0xab600</code></td>
+<td>9728 B</td><td>10.6%</td></tr>
+<tr><td><code>(no module)</code></td><td><code>0x156800</code></td>
+<td>1536 B</td><td>10.8%</td></tr>
+<tr><td><code>gz_0ced30</code></td><td><code>0xd0200</code></td>
+<td>1024 B</td><td>10.9%</td></tr>
+<tr><td><code>gz_0452a0</code></td><td><code>0x45a00</code></td>
+<td>2560 B</td><td>11.1%</td></tr>
+<tr><td><code>popup</code></td><td><code>0xe4200</code></td>
+<td>17408 B</td><td>11.1%</td></tr>
+</table>
+</div>
+</div>
+<p>The list is the expected shape: <code>lang_fin</code>, <code>lang_swe_rand910a</code>, <code>textstub</code>,
+<code>diary2</code>, <code>hyperhlp_t1</code>, <code>itemdist_t1</code> — the text, diary, help and item-name
+modules. The Spanish build diverges far more widely, down into <code>fight_t2</code> and the
+<code>gz_*</code> UI modules, which matches its different source tree.</p>
+
+<h2 id="fixes">Are the German bug fixes portable?</h2>
+<p>Each of the 52 fixes was compiled into a patched German binary, and the patch was decomposed into the
+exact byte ranges it rewrites. Each range was then looked up in the other two builds at the aligned position.</p>
+<table>
+<tr><th>Patch</th><th>Change sites</th><th>Identical in English</th><th>Identical in Spanish</th></tr>
+<tr><td><code>RIVA_FIX_WICHTIG</code></td><td>280</td>
+<td>213 <span class="muted">(76.1%)</span></td>
+<td>206 <span class="muted">(73.6%)</span></td></tr>
+<tr><td><code>RIVA_FIX_ALLES</code></td><td>266</td>
+<td>209 <span class="muted">(78.6%)</span></td>
+<td>204 <span class="muted">(76.7%)</span></td></tr>
+</table>
+<p><strong>Read it as: the bytes the German fix rewrites are still there, unchanged, in the other build.</strong>
+Where they are identical, the fix is directly portable — it patches code that exists. Where they are not,
+the other build already compiled that code differently, and the fix has to be re-derived rather than copied.
+That second group is the actual work, and it is what <code>/fixes/en</code> and <code>/fixes/es</code> will
+list once each site is resolved by hand.</p>
+
+<h2 id="table">The 52 fixes, with their functions</h2>
+<p>Fix identifiers, module and function addresses come from the reconstructed source's fix switches
+(<code>R_FIX.H</code>). The two right-hand columns are the percentage of the first 128 bytes of the named
+function that is byte-identical in each build after alignment. <strong>They are a locator, not a verdict</strong>:
+a function full of absolute references scores 85%, so only the low scores are informative.</p>
+<div style="overflow-x:auto">
+<table>
+<tr><th>Fix</th><th>Module</th><th>Function (DE)</th><th>EN</th><th>ES</th></tr>
+<tr>
+<td><code>R001</code></td>
+<td class="small">gz_13bb70_t2</td>
+<td class="muted small"><code>13d5d0</code> <code>13d920</code></td>
+<td>92%</td>
+<td>91%</td>
+</tr>
+<tr>
+<td><code>R002</code></td>
+<td class="small">uvesa</td>
+<td class="muted small"><code>13efd0</code> <code>13d740</code> <code>11e760</code></td>
+<td>97%</td>
+<td>97%</td>
+</tr>
+<tr>
+<td><code>R003</code></td>
+<td class="small">cdaudio_t1</td>
+<td class="muted small"><code>02ed35</code></td>
+<td>100%</td>
+<td>2%</td>
+</tr>
+<tr>
+<td><code>R004</code></td>
+<td class="small">alloc_t1</td>
+<td class="muted small"><code>014540</code></td>
+<td>82%</td>
+<td>81%</td>
+</tr>
+<tr>
+<td><code>R005</code></td>
+<td class="small">alfdisk</td>
+<td class="muted small"><code>0137e0</code> <code>013a80</code></td>
+<td>88%</td>
+<td>89%</td>
+</tr>
+<tr>
+<td><code>R006</code></td>
+<td class="small">ace_t1</td>
+<td class="muted small"><code>010a90</code> <code>0110f0</code></td>
+<td>91%</td>
+<td>91%</td>
+</tr>
+<tr>
+<td><code>R007</code></td>
+<td class="small">ace_t2a1</td>
+<td class="muted small"><code>011730</code></td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>R008</code></td>
+<td class="small">import_saveload</td>
+<td class="muted small"><code>160790</code></td>
+<td>97%</td>
+<td>97%</td>
+</tr>
+<tr>
+<td><code>R009</code></td>
+<td class="small">stock_neu</td>
+<td class="muted small"><code>11c580</code></td>
+<td>97%</td>
+<td>97%</td>
+</tr>
+<tr>
+<td><code>R010</code></td>
+<td class="small">smith</td>
+<td class="muted small"><code>10b0c0</code></td>
+<td>95%</td>
+<td>91%</td>
+</tr>
+<tr>
+<td><code>R011</code></td>
+<td class="small">poolconv</td>
+<td class="muted small"><code>0e0400</code></td>
+<td>94%</td>
+<td>89%</td>
+</tr>
+<tr>
+<td><code>R012</code></td>
+<td class="small">gz_040280</td>
+<td class="muted small"><code>041220</code></td>
+<td>80%</td>
+<td>80%</td>
+</tr>
+<tr>
+<td><code>R013</code></td>
+<td class="small">charact1</td>
+<td class="muted small"><code>044890</code> <code>03ac50</code></td>
+<td>93%</td>
+<td>93%</td>
+</tr>
+<tr>
+<td><code>R014</code></td>
+<td class="small">gz_028190</td>
+<td class="muted small"><code>028190</code> <code>0281d0</code> <code>027750</code></td>
+<td>91%</td>
+<td>89%</td>
+</tr>
+<tr>
+<td><code>R015</code></td>
+<td class="small">import</td>
+<td class="muted small"><code>0a2e30</code></td>
+<td>94%</td>
+<td>91%</td>
+</tr>
+<tr>
+<td><code>R016</code></td>
+<td class="small">amap_t12</td>
+<td class="muted small"><code>0156f0</code></td>
+<td>100%</td>
+<td>5%</td>
+</tr>
+<tr>
+<td><code>R017</code></td>
+<td class="small">amap_t345</td>
+<td class="muted small"><code>019fd0</code></td>
+<td>97%</td>
+<td>94%</td>
+</tr>
+<tr>
+<td><code>R021</code></td>
+<td class="small">gz_032ab0</td>
+<td class="muted small"><code>032ab0</code> <code>0352c0</code></td>
+<td>88%</td>
+<td>88%</td>
+</tr>
+<tr>
+<td><code>R025</code></td>
+<td class="small">alchemy</td>
+<td class="muted small"><code>012dd0</code> <code>0133b0</code></td>
+<td>92%</td>
+<td>91%</td>
+</tr>
+<tr>
+<td><code>R026</code></td>
+<td class="small">gz_038ba0_t1</td>
+<td class="muted small"><code>039cf0</code> <code>043600</code></td>
+<td>92%</td>
+<td>87%</td>
+</tr>
+<tr>
+<td><code>R027</code></td>
+<td class="small">gz_1099f0_t1</td>
+<td class="muted small"><code>109a50</code></td>
+<td>85%</td>
+<td>84%</td>
+</tr>
+<tr>
+<td><code>R028</code></td>
+<td class="small">shop</td>
+<td class="muted small"><code>1094e0</code> <code>109800</code> <code>040cb0</code></td>
+<td>87%</td>
+<td>79%</td>
+</tr>
+<tr>
+<td><code>R029</code></td>
+<td class="small">ch_level_t1</td>
+<td class="muted small"><code>037030</code> <code>037140</code></td>
+<td>92%</td>
+<td>91%</td>
+</tr>
+<tr>
+<td><code>R030</code></td>
+<td class="small">fi_ini</td>
+<td class="muted small"><code>077760</code></td>
+<td>83%</td>
+<td>17%</td>
+</tr>
+<tr>
+<td><code>R033</code></td>
+<td class="small">gz_13bb70_t1</td>
+<td class="muted small"><code>13bc30</code> <code>13cc50</code></td>
+<td>91%</td>
+<td>5%</td>
+</tr>
+<tr>
+<td><code>R037</code></td>
+<td class="small">shop</td>
+<td class="muted small"><code>1094e0</code></td>
+<td>87%</td>
+<td>79%</td>
+</tr>
+<tr>
+<td><code>R038</code></td>
+<td class="small">chest</td>
+<td class="muted small"><code>047420</code> <code>0a7950</code></td>
+<td>94%</td>
+<td>94%</td>
+</tr>
+<tr>
+<td><code>R039</code></td>
+<td class="small">fi_g_tar_t1</td>
+<td class="muted small"><code>074680</code> <code>074b40</code></td>
+<td>96%</td>
+<td>88%</td>
+</tr>
+<tr>
+<td><code>R040</code></td>
+<td class="small">fi_ac_co</td>
+<td class="muted small"><code>06bdd0</code> <code>06c380</code> <code>06c930</code></td>
+<td>97%</td>
+<td>93%</td>
+</tr>
+<tr>
+<td><code>R041</code></td>
+<td class="small">spell</td>
+<td class="muted small"><code>10ce80</code> <code>111930</code> <code>10f910</code></td>
+<td>87%</td>
+<td>82%</td>
+</tr>
+<tr>
+<td><code>R042</code></td>
+<td class="small">spell3_t1</td>
+<td class="muted small"><code>110200</code></td>
+<td>88%</td>
+<td>83%</td>
+</tr>
+<tr>
+<td><code>R043</code></td>
+<td class="small">gz_110d90</td>
+<td class="muted small"><code>111e00</code></td>
+<td>91%</td>
+<td>88%</td>
+</tr>
+<tr>
+<td><code>R044</code></td>
+<td class="small">gz_110d90</td>
+<td class="muted small"><code>111a80</code></td>
+<td>91%</td>
+<td>83%</td>
+</tr>
+<tr>
+<td><code>R045</code></td>
+<td class="small">gz_112590</td>
+<td class="muted small"><code>1127e0</code></td>
+<td>90%</td>
+<td>86%</td>
+</tr>
+<tr>
+<td><code>R047</code></td>
+<td class="small">spell3_t1</td>
+<td class="muted small"><code>10fc90</code></td>
+<td>91%</td>
+<td>86%</td>
+</tr>
+<tr>
+<td><code>R049</code></td>
+<td class="small">gz_10d6b0_t1</td>
+<td class="muted small"><code>10dce0</code></td>
+<td>87%</td>
+<td>84%</td>
+</tr>
+<tr>
+<td><code>R051</code></td>
+<td class="small">tower1_t2</td>
+<td class="muted small"><code>12ba70</code></td>
+<td>85%</td>
+<td>82%</td>
+</tr>
+<tr>
+<td><code>R052</code></td>
+<td class="small">mine1_t1</td>
+<td class="muted small"><code>0c0e30</code></td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>R053</code></td>
+<td class="small">char_opt</td>
+<td class="muted small"><code>03f890</code></td>
+<td>85%</td>
+<td>4%</td>
+</tr>
+<tr>
+<td><code>R054</code></td>
+<td class="small">gz_0c9940_t2</td>
+<td class="muted small"><code>0cab30</code></td>
+<td>84%</td>
+<td>84%</td>
+</tr>
+<tr>
+<td><code>R055</code></td>
+<td class="small">street</td>
+<td class="muted small"><code>11e500</code> <code>11e350</code> <code>11e380</code></td>
+<td>94%</td>
+<td>91%</td>
+</tr>
+<tr>
+<td><code>R056</code></td>
+<td class="small">castle_t3</td>
+<td class="muted small"><code>02c9a0</code> <code>02d230</code></td>
+<td>89%</td>
+<td>87%</td>
+</tr>
+<tr>
+<td><code>R058</code></td>
+<td class="small">ship_t1</td>
+<td class="muted small"><code>0fbd80</code></td>
+<td>85%</td>
+<td>84%</td>
+</tr>
+<tr>
+<td><code>R059</code></td>
+<td class="small">final2</td>
+<td class="muted small"><code>08e320</code> <code>08fcc0</code></td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><code>R068</code></td>
+<td class="small">tower3_t2</td>
+<td class="muted small"><code>130fd0</code></td>
+<td>86%</td>
+<td>85%</td>
+</tr>
+<tr>
+<td><code>R071</code></td>
+<td class="small">gz_08cb00</td>
+<td class="muted small"><code>08cd20</code> <code>08dae0</code></td>
+<td>97%</td>
+<td>3%</td>
+</tr>
+<tr>
+<td><code>R072</code></td>
+<td class="small">gz_126c40</td>
+<td class="muted small"><code>126f80</code></td>
+<td>94%</td>
+<td>94%</td>
+</tr>
+<tr>
+<td><code>R074</code></td>
+<td class="small">dialog_t1</td>
+<td class="muted small"><code>055650</code></td>
+<td>88%</td>
+<td>84%</td>
+</tr>
+<tr>
+<td><code>R076</code></td>
+<td class="small">gz_0f25c0_t1</td>
+<td class="muted small"><code>0f2de0</code> <code>0f5110</code></td>
+<td>100%</td>
+<td>2%</td>
+</tr>
+<tr>
+<td><code>R077</code></td>
+<td class="small">gz_0dc9a0_ta</td>
+<td class="muted small"><code>0dc9a0</code></td>
+<td>98%</td>
+<td>98%</td>
+</tr>
+<tr>
+<td><code>R084</code></td>
+<td class="small">diary</td>
+<td class="muted small"><code>057a00</code></td>
+<td>97%</td>
+<td>2%</td>
+</tr>
+<tr>
+<td><code>R092</code></td>
+<td class="small">lang_cze</td>
+<td class="muted small"><code>0abc00</code> <code>0abc30</code></td>
+<td>5%</td>
+<td>3%</td>
+</tr>
+</table>
+</div>
+
+<h2 id="limits">What this does not say</h2>
+<ul>
+  <li>It does not say which of the 52 fixes are <em>absent</em> from the English or Spanish build. That needs a
+  function-level diff, not an aligned byte window. Tracked in the plan as the next step of M13.9.</li>
+  <li>It does not compare the data tables inside <code>RIVA.ALF</code> across versions. The ALF is a separate
+  container and its text is compressed.</li>
+  <li>The alignment fails inside regions rewritten wholesale — the language modules. There the numbers are
+  "different", which is the honest answer, not a bug.</li>
+</ul>
+
+<p class="small"><a href="../fixes/">← fixes</a> · <a href="../tecnico/">technical notes</a> ·
+<a href="https://github.com/Cha0smagick/realms-of-arkania-3-shadows-over-riva-wiki/blob/main/docs/cross-version.md">method and raw tables</a></p>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#builds">The builds</a></li><li><a href="#shared">What is literally shared</a></li><li><a href="#code">How much code is the same</a></li><li><a href="#hotspots">Where they actually diverge</a></li><li><a href="#fixes">Are the German bug fixes portable?</a></li><li><a href="#table">The 52 fixes, with their functions</a></li><li><a href="#limits">What this does not say</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
+    </div>
+    <div>
+      <a href="../fuentes/">Sources and credits</a> ·
+      <a href="../mods/">Mods</a> ·
+      <a href="../tecnico/">Troubleshooting</a>
+    </div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -15,6 +15,7 @@ export const NAV = [
   { id: "combate",    label: "Combat",     href: "/combate/" },
   { id: "secretos",   label: "Secrets",    href: "/secretos/" },
   { id: "fixes",      label: "Fixes",      href: "/fixes/" },
+  { id: "versions",   label: "Versions",   href: "/versions/" },
   { id: "mods",       label: "Mods",       href: "/mods/" },
   { id: "tecnico",    label: "Tech",       href: "/tecnico/" },
   { id: "galeria",    label: "Gallery",    href: "/galeria/" },
