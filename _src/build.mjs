@@ -15,11 +15,14 @@ import secretos from "./pages/secretos.mjs";
 import mods from "./pages/mods.mjs";
 import tecnico from "./pages/tecnico.mjs";
 import fuentes from "./pages/fuentes.mjs";
+import bestiario from "./pages/bestiario.mjs";
+import auditoria from "./pages/auditoria.mjs";
+import fixes from "./pages/fixes.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const pages = [
   ...home, ...lore, ...guia, ...personajes, ...ciudad, ...mazmorras,
-  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes,
+  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes,
 ];
 
 const seen = new Set();

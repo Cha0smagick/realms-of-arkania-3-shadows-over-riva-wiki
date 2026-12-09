@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-root" content="../">
+<meta name="site-origin" content="https://cha0smagick.github.io">
+<title>Fixes — La Sombra sobre Riva</title>
+<meta name="description" content="Realms of Arkania 3 fixes: mirror-fight and final-boss crashes solved with JEMMEX and memory settings, plus the 52 documented engine bugs.">
+<meta property="og:title" content="Fixes — La Sombra sobre Riva">
+<meta property="og:description" content="Realms of Arkania 3 fixes: mirror-fight and final-boss crashes solved with JEMMEX and memory settings, plus the 52 documented engine bugs.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="big">La Sombra sobre Riva</span>
+      <span class="sub">Wiki definitiva · Realms of Arkania III</span>
+    </div>
+    <div class="header-note">Guía, trasfondo, secretos, mods<br>y la versión española rescatada
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div></div>
+  </div>
+  <nav class="nav" aria-label="Secciones"><a href="../">Portada</a><a href="../lore/">El juego</a><a href="../guia/">Guía</a><a href="../personajes/">Personajes</a><a href="../bestiario/">Bestiario</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Mazmorras</a><a href="../objetos/">Equipo</a><a href="../combate/">Combate</a><a href="../secretos/">Secretos</a><a href="../fixes/" aria-current="page">Fixes</a><a href="../mods/">Mods</a><a href="../tecnico/">Técnico</a><a href="../galeria/">Galería</a><a href="../fuentes/">Fuentes</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>Fixes</h1>
+    <p class="lead">The two crashes everyone hits, the 52 documented engine bugs, and what this project actually changes.</p>
+  </div>
+  <div class="panel">
+<p class="lead">There are two different things people call "bugs" in this game: the <strong>crashes</strong>
+that stop a playthrough, and the <strong>engine defects</strong> catalogued in 2026 when the original
+executable was reconstructed byte for byte. This page separates them, fixes the first, and documents
+the second one by one.</p>
+
+<h2 id="crash">The crash before the final boss</h2>
+<div class="warn"><strong>Symptom.</strong> You enter the mirror fight in the queen's hive (and, in some
+runs, the queen's chamber itself) and the game dies instantly after the message box, or freezes.
+Sometimes a phantom seventh figure appears — an invincible dwarf or ogre that cannot be killed.</div>
+
+<p>It is not a corrupted save and it is not your party. It is a memory-layout bug: the fight assumes a
+DPMI/extended-memory arrangement that the bundled DOSBox does not provide by default. The community fix
+is well documented:</p>
+<ol>
+  <li>Give the emulated machine <strong>64 MB</strong> instead of 16.</li>
+  <li>Turn <strong>XMS, EMS and UMB off</strong> in the DOSBox config.</li>
+  <li>Load <strong>JEMMEX</strong> before the game: <code>DSA3\JEMMEX.EXE load noems</code>.</li>
+  <li>Then start <code>RIVA</code>.</li>
+</ol>
+<p><code>JEMMEX.EXE</code> already ships with the GOG/Steam release, inside the <code>DSA3</code> folder.
+No download needed.</p>
+
+<p><strong>This is implemented in the <a href="../mods/borderless/">Borderless + Controller mod</a> since
+v1.1</strong>, and verified: the emulated machine reports <code>JemmEx loaded</code> and 64 MB of XMS
+with no EMS and no UMB.</p>
+
+<figure>
+  <pre style="overflow:auto;background:#0b0607;border:1px solid rgba(201,162,74,.3);padding:12px"><code>JemmEx loaded
+Memory Type           Total        Used         Free
+Conventional            640K           8K         632K
+High (HMA)               64K          64K           0K
+Extended (XMS)       64,448K         164K      64,284K</code></pre>
+  <figcaption>Output of <code>mem</code> inside the fixed profile: no EMS, no UMB, 64 MB XMS.</figcaption>
+</figure>
+
+<h3 id="fallback">If it still crashes</h3>
+<ul>
+  <li><strong>Save before entering the hive.</strong> The fight is the last hard checkpoint of the game.</li>
+  <li>Some players report that loading <strong>CSDPMI</strong> instead of JEMMEX also works; JEMMEX is
+      the option the community settled on as more stable.</li>
+  <li><strong>Do not</strong> try to skip the mirror fight with <em>Visibili</em> or <em>Transversalis</em>:
+      in the English 1.01 and German 1.12 builds the fight is mandatory to reach the queen. Skipping is
+      only possible in the bug-ridden German 1.00.</li>
+  <li>Version matters: the German 1.00 is plagued by game-stopping bugs; 1.12 is mandatory. The English
+      releases are 1.01.</li>
+</ul>
+
+<h2 id="patched">What the 52 fixes are — and are not</h2>
+<p>In 2026 the <a href="https://github.com/MeowMuhMuhCow/riva">riva project</a> reconstructed the full
+C/C++ source of the German <code>RIVA.EXE</code> v1.12 and rebuilt it byte-identically. From that source
+they produced two patched executables: <strong>Stage A</strong> (31 safe fixes) and <strong>Stage B</strong>
+(all 52).</p>
+<div class="warn"><strong>They only exist for the German 1.12 executable.</strong> The English (1.01) and
+Spanish builds are different binaries: the patches do not apply and there is no equivalent yet. This
+wiki documents the defects for everyone; the binary fix is German-only.</div>
+
+<h2 id="stage-a">Stage A — 31 safe fixes</h2>
+<p>Crashes, hangs, data loss. Patches these in the "important" build.</p>
+<table>
+<tr><th>Code</th><th>Area</th><th>Defect</th></tr>
+<tr id="R001"><td><a href="#R001"><code>R001</code></a></td><td><span class="badge">Startup</span></td><td>Crash on launch from an uninitialised DPMI register structure.</td></tr>
+<tr id="R002"><td><a href="#R002"><code>R002</code></a></td><td><span class="badge">Video</span></td><td>Black screen or broken graphics on VESA cards with two memory windows.</td></tr>
+<tr id="R003"><td><a href="#R003"><code>R003</code></a></td><td><span class="badge">CD audio</span></td><td>Random behaviour of the CD audio query when no drive is open.</td></tr>
+<tr id="R004"><td><a href="#R004"><code>R004</code></a></td><td><span class="badge">Memory</span></td><td>Last 4 payload bytes uninitialised plus table underflow in the heap manager.</td></tr>
+<tr id="R005"><td><a href="#R005"><code>R005</code></a></td><td><span class="badge">Files</span></td><td>Read buffer too small and stale index when loading from .ALF archives.</td></tr>
+<tr id="R006"><td><a href="#R006"><code>R006</code></a></td><td><span class="badge">Animation</span></td><td>Hang from a dangling pointer and array overflow in the ACE animation engine.</td></tr>
+<tr id="R008"><td><a href="#R008"><code>R008</code></a></td><td><span class="badge">Video</span></td><td>Distorted non-square 3D textures and wrong mipmap downscaling.</td></tr>
+<tr id="R009"><td><a href="#R009"><code>R009</code></a></td><td><span class="badge">Inventory</span></td><td>Crash when removing the last item from an inventory list.</td></tr>
+<tr id="R010"><td><a href="#R010"><code>R010</code></a></td><td><span class="badge">Smith</span></td><td>All weapons given to the first smith vanish when you visit the second one (Artherion's Sword!).</td></tr>
+<tr id="R011"><td><a href="#R011"><code>R011</code></a></td><td><span class="badge">Smith</span></td><td>Finished weapons are not handed over while an earlier order is still in progress.</td></tr>
+<tr id="R012"><td><a href="#R012"><code>R012</code></a></td><td><span class="badge">Party</span></td><td>Crash when cancelling a party split.</td></tr>
+<tr id="R015"><td><a href="#R015"><code>R015</code></a></td><td><span class="badge">Import</span></td><td>The Stirnreif (MR +2) imported from Star Trail lands in the chest slot instead of the head.</td></tr>
+<tr id="R016"><td><a href="#R016"><code>R016</code></a></td><td><span class="badge">Automap</span></td><td>Memory access error when opening the automap with no party on the current map.</td></tr>
+<tr id="R021"><td><a href="#R021"><code>R021</code></a></td><td><span class="badge">Missiles</span></td><td>Poison charges lost when stacking projectiles; wrong plural in item exchange.</td></tr>
+<tr id="R026"><td><a href="#R026"><code>R026</code></a></td><td><span class="badge">Spell</span></td><td>Incurable Dumpfschädel after Windsbraut: Strength and Agility never come back.</td></tr>
+<tr id="R033"><td><a href="#R033"><code>R033</code></a></td><td><span class="badge">Alchemy</span></td><td>Expurgicum damages the caster instead of the target; item 0x17 leaves a glass bottle.</td></tr>
+<tr id="R040"><td><a href="#R040"><code>R040</code></a></td><td><span class="badge">Combat</span></td><td>Crash with missiles at minimum range and overflow with more than 20 combat units.</td></tr>
+<tr id="R042"><td><a href="#R042"><code>R042</code></a></td><td><span class="badge">Exploit</span></td><td>Hexenspeichel heals even without enough astral energy.</td></tr>
+<tr id="R043"><td><a href="#R043"><code>R043</code></a></td><td><span class="badge">Exploit</span></td><td>Armatrutz offers 1 armour point more than the AE can pay for.</td></tr>
+<tr id="R044"><td><a href="#R044"><code>R044</code></a></td><td><span class="badge">Spell</span></td><td>Duplicate error message and wasted turn when Axxeleratus is already active.</td></tr>
+<tr id="R045"><td><a href="#R045"><code>R045</code></a></td><td><span class="badge">Spell</span></td><td>Uninitialised stack value on an item spell without a matching item in the inventory.</td></tr>
+<tr id="R049"><td><a href="#R049"><code>R049</code></a></td><td><span class="badge">Spell</span></td><td>Destructibo destroys the item even when there is not enough AE to cast it.</td></tr>
+<tr id="R052"><td><a href="#R052"><code>R052</code></a></td><td><span class="badge">Mine</span></td><td>The mine cart ride skips a fight and a gate if every hero passes the agility test.</td></tr>
+<tr id="R054"><td><a href="#R054"><code>R054</code></a></td><td><span class="badge">Traps</span></td><td>The Sinnesschärfe warning fires on a failed test instead of a passed one.</td></tr>
+<tr id="R055"><td><a href="#R055"><code>R055</code></a></td><td><span class="badge">City</span></td><td>The 20th street encounter in Riva never triggers or never resets.</td></tr>
+<tr id="R056"><td><a href="#R056"><code>R056</code></a></td><td><span class="badge">Castle</span></td><td>The rope/lever switch in the tower cannot be toggled back and reads index -1.</td></tr>
+<tr id="R058"><td><a href="#R058"><code>R058</code></a></td><td><span class="badge">Ship</span></td><td>Random damage on the ship decreases with every hero hit.</td></tr>
+<tr id="R068"><td><a href="#R068"><code>R068</code></a></td><td><span class="badge">Tower</span></td><td>Infinite loop in the corridor traps when only the leader is still conscious.</td></tr>
+<tr id="R072"><td><a href="#R072"><code>R072</code></a></td><td><span class="badge">Calendar</span></td><td>Calendar overflow miscalculates on month and year rollover.</td></tr>
+<tr id="R084"><td><a href="#R084"><code>R084</code></a></td><td><span class="badge">Diary</span></td><td>Diary entries with keyword numbers 128 and above cannot be found.</td></tr>
+<tr id="R092"><td><a href="#R092"><code>R092</code></a></td><td><span class="badge">Text</span></td><td>Pointless null pointer call (strcat(p2, 0)) in text formatting.</td></tr>
+</table>
+
+<h2 id="stage-b">Stage B — 21 detail fixes</h2>
+<p>Rules accuracy, text, trade and edge cases. Five of them are exploits the patch can leave enabled.</p>
+<table>
+<tr><th>Code</th><th>Area</th><th>Defect</th></tr>
+<tr id="R007"><td><a href="#R007"><code>R007</code></a></td><td><span class="badge">Animation</span></td><td>Missing capacity check in the ACE variable register.</td></tr>
+<tr id="R013"><td><a href="#R013"><code>R013</code></a></td><td><span class="badge">UI</span></td><td>Double location check in life-energy regeneration and in the talent menu.</td></tr>
+<tr id="R014"><td><a href="#R014"><code>R014</code></a></td><td><span class="badge">UI</span></td><td>Missing lower bound check on portrait slots; one-shot flags not reset in the castle.</td></tr>
+<tr id="R017"><td><a href="#R017"><code>R017</code></a></td><td><span class="badge">Automap</span></td><td>A new automap note overwrites an existing one when all neighbour fields are full.</td></tr>
+<tr id="R025"><td><a href="#R025"><code>R025</code></a></td><td><span class="badge">Alchemy</span></td><td>Brewing time checked in days instead of hours; underflow on cancel; empty party with recipe 0x153.</td></tr>
+<tr id="R027"><td><a href="#R027"><code>R027</code></a></td><td><span class="badge">Trade</span></td><td>The merchant promises more than 30% off in the text and truncates large amounts.</td></tr>
+<tr id="R028"><td><a href="#R028"><code>R028</code></a></td><td><span class="badge">Trade</span></td><td>Haggling difficulty +1 even at 0% discount; no protection against negative prices.</td></tr>
+<tr id="R029"><td><a href="#R029"><code>R029</code></a></td><td><span class="badge">Progress</span></td><td>Manually raising talents or spells at value 18 wastes the attempt.</td></tr>
+<tr id="R030"><td><a href="#R030"><code>R030</code></a></td><td><span class="badge">Combat</span></td><td>Mirror images in the mage tower have an uncapped attack value (2 x hero level).</td></tr>
+<tr id="R037"><td><a href="#R037"><code>R037</code></a></td><td><span class="badge">Exploit</span></td><td>With a full inventory in a shop only half the purchase price is refunded.</td></tr>
+<tr id="R038"><td><a href="#R038"><code>R038</code></a></td><td><span class="badge">Inventory</span></td><td>Non-stackable items lose their individual properties when merged in chests.</td></tr>
+<tr id="R039"><td><a href="#R039"><code>R039</code></a></td><td><span class="badge">Combat</span></td><td>Two-tile enemies pathfind outside the 24x24 board at the battlefield edge.</td></tr>
+<tr id="R041"><td><a href="#R041"><code>R041</code></a></td><td><span class="badge">Exploit</span></td><td>Variable-cost spells, Karnifilo and undead spells check AE incompletely.</td></tr>
+<tr id="R047"><td><a href="#R047"><code>R047</code></a></td><td><span class="badge">Spell</span></td><td>Duplicate error message when casting Transversalis in forbidden places.</td></tr>
+<tr id="R051"><td><a href="#R051"><code>R051</code></a></td><td><span class="badge">Tower</span></td><td>The subgroup left at the counter lever is not reunited after the fight.</td></tr>
+<tr id="R053"><td><a href="#R053"><code>R053</code></a></td><td><span class="badge">Temple</span></td><td>Stale NPC counter when dismissing several party members in the temple.</td></tr>
+<tr id="R059"><td><a href="#R059"><code>R059</code></a></td><td><span class="badge">Endgame</span></td><td>The one-time event on field 0x385 in the final dungeon never sets its trigger flag.</td></tr>
+<tr id="R071"><td><a href="#R071"><code>R071</code></a></td><td><span class="badge">Endgame</span></td><td>Follow-up event 0x1f41 when a supply (0x322 / 0x182) runs out never fires.</td></tr>
+<tr id="R074"><td><a href="#R074"><code>R074</code></a></td><td><span class="badge">Dialogue</span></td><td>Copy error in dialogue conditions case 42 and case 43.</td></tr>
+<tr id="R076"><td><a href="#R076"><code>R076</code></a></td><td><span class="badge">Sewers</span></td><td>The flood timer after opening chest 0x489 never starts.</td></tr>
+<tr id="R077"><td><a href="#R077"><code>R077</code></a></td><td><span class="badge">Party</span></td><td>Overlapping memcpy and skipped double gaps when closing party ranks.</td></tr>
+</table>
+
+<h2 id="worst">The five that hurt a playthrough most</h2>
+<ol>
+  <li><strong>R010 — the smith that keeps your weapons.</strong> Hand gear to one smith, visit the second,
+      and the first lot is gone. With Artherion's Sword in the mix, that is a run.</li>
+  <li><strong>R026 — the eternal Dumpfschädel.</strong> A mis-timed <em>Windsbraut</em> permanently wrecks
+      Strength and Agility. The original has no cure.</li>
+  <li><strong>R068 — the tower loop.</strong> Leader down, party alive, corridor traps: the game can spin
+      forever.</li>
+  <li><strong>R052 — the cart that skips the mine.</strong> Everyone passes the agility test and the
+      engine skips a fight and a gate: content silently lost.</li>
+  <li><strong>R076 — the flood that never comes.</strong> The sewer timer never starts, so a scene built
+      around pressure becomes a stroll.</li>
+</ol>
+
+<h2 id="exploits">The exploits</h2>
+<ul>
+  <li><strong>R042:</strong> heal with Hexenspeichel without enough AE.</li>
+  <li><strong>R043:</strong> Armatrutz giving more armour than you pay for.</li>
+  <li><strong>R025:</strong> alchemy recipes with an empty party.</li>
+  <li><strong>R037:</strong> full refund when buying with a full inventory.</li>
+  <li><strong>R041:</strong> variable-cost spells not checking AE properly.</li>
+</ul>
+<p>For many players these are features. The patched build lets you keep them.</p>
+
+<h2 id="install">How to get the fixes</h2>
+<table>
+<tr><th>Version</th><th>What you can do</th></tr>
+<tr><td>German 1.12</td><td>Apply the community patch (Stage A or B) from the riva project releases.
+    Follow their README; it verifies the MD5 of your executable and never touches saves.</td></tr>
+<tr><td>English 1.01</td><td>Use the <a href="../mods/borderless/">Borderless + Controller mod</a> for the
+    crash fix (JEMMEX + memory). The 52 binary fixes do not exist for this build.</td></tr>
+<tr><td>Spanish 1997</td><td>Same as English: crash fix via the mod, no binary patch. The Spanish engine
+    is a third, separate binary.</td></tr>
+</table>
+
+<p class="muted small">Sources: riva project (BUGFIXES.md), crystals-dsa-foren.de threads on the mirror
+fight and JEMMEX, speedrun.com notes, Steam discussions. Translations and synthesis are our own.</p>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>En esta página</h3><ul><li><a href="#crash">The crash before the final boss</a></li><li><a href="#patched">What the 52 fixes are — and are not</a></li><li><a href="#stage-a">Stage A — 31 safe fixes</a></li><li><a href="#stage-b">Stage B — 21 detail fixes</a></li><li><a href="#worst">The five that hurt a playthrough most</a></li><li><a href="#exploits">The exploits</a></li><li><a href="#install">How to get the fixes</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Buscar</h3>
+          <input id="q" type="search" placeholder="hechizo, lugar, PNJ…" aria-label="Buscar en la wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">La Sombra sobre Riva — wiki no oficial</strong><br>
+      Hecha por fans. Sin ánimo de lucro. Requiere copia legítima del juego.
+    </div>
+    <div>
+      <a href="../fuentes/">Fuentes y créditos</a> ·
+      <a href="../mods/">Mods</a> ·
+      <a href="../tecnico/">Problemas técnicos</a>
+    </div>
+    <div class="muted small">© 2026 · contenido propio bajo CC BY-SA 4.0<br>Atribuciones a Attic, Sir-Tech, TopWare y fans.</div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

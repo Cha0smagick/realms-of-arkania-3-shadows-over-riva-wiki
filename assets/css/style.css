@@ -184,3 +184,24 @@ summary{cursor:pointer;color:var(--gold-bright);font-family:"Cinzel",serif}
 summary::marker{color:var(--gold)}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:10px;top:10px;background:var(--gold);color:#000;padding:6px 10px;z-index:9}
+
+/* ---------- bestiario ---------- */
+.bestiario{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:1.4em 0}
+.mon{margin:0;text-align:center;background:linear-gradient(180deg,#1a1012,#120a0b);border:1px solid rgba(201,162,74,.25);padding:10px 8px}
+.mon img{width:128px;height:160px;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto 6px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.mon figcaption{font-size:14px;line-height:1.25}
+.mon strong{color:#f0dca8;font-weight:600}
+.fichas dt{font-family:"Cinzel",serif;color:var(--gold-bright);margin-top:1em}
+.fichas dd{margin:.2em 0 0 1.2em;color:var(--ink-dim)}
+table .ok{color:#9fd08a}
+table .warn{color:#e8b06a}
+
+/* ---------- selector de idioma ---------- */
+.lang{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+.lang button{
+  font-family:"VT323",monospace;font-size:15px;letter-spacing:.06em;
+  background:rgba(0,0,0,.35);color:var(--ink-dim);border:1px solid rgba(201,162,74,.35);
+  padding:2px 8px;cursor:pointer;
+}
+.lang button:hover{color:var(--gold-bright);border-color:var(--gold)}
+.lang button[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1a0f10;font-weight:700}

@@ -3,11 +3,13 @@ export const NAV = [
   { id: "lore",       label: "El juego",   href: "/lore/" },
   { id: "guia",       label: "Guía",       href: "/guia/" },
   { id: "personajes", label: "Personajes", href: "/personajes/" },
+  { id: "bestiario",  label: "Bestiario",  href: "/bestiario/" },
   { id: "ciudad",     label: "Riva",       href: "/ciudad/" },
   { id: "mazmorras",  label: "Mazmorras",  href: "/mazmorras/" },
   { id: "objetos",    label: "Equipo",     href: "/objetos/" },
   { id: "combate",    label: "Combate",    href: "/combate/" },
   { id: "secretos",   label: "Secretos",   href: "/secretos/" },
+  { id: "fixes",      label: "Fixes",      href: "/fixes/" },
   { id: "mods",       label: "Mods",       href: "/mods/" },
   { id: "tecnico",    label: "Técnico",    href: "/tecnico/" },
   { id: "galeria",    label: "Galería",    href: "/galeria/" },
@@ -46,6 +48,7 @@ export function layout({ title, description, section, body, toc, root = "/" }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="site-root" content="${root}">
+<meta name="site-origin" content="https://cha0smagick.github.io">
 <title>${pageTitle}</title>
 <meta name="description" content="${description}">
 <meta property="og:title" content="${pageTitle}">
@@ -66,7 +69,11 @@ export function layout({ title, description, section, body, toc, root = "/" }) {
       <span class="big">La Sombra sobre Riva</span>
       <span class="sub">Wiki definitiva · Realms of Arkania III</span>
     </div>
-    <div class="header-note">Guía, trasfondo, secretos, mods<br>y la versión española rescatada</div>
+    <div class="header-note">Guía, trasfondo, secretos, mods<br>y la versión española rescatada
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div></div>
   </div>
   <nav class="nav" aria-label="Secciones">${nav}</nav>
 </header>

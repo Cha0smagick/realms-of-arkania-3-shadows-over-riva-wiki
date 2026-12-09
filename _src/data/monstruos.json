@@ -1,0 +1,262 @@
+[
+{
+"n": "ogro",
+"i": "mon_000_ogro.png"
+},
+{
+"n": "orco",
+"i": "mon_001_orco.png"
+},
+{
+"n": "gibón",
+"i": "mon_002_gibon.png"
+},
+{
+"n": "diablillo",
+"i": "mon_003_diablillo.png"
+},
+{
+"n": "tigre con dientes de sable",
+"i": "mon_004_tigre-con-dientes-de-sable.png"
+},
+{
+"n": "esqueleto",
+"i": "mon_005_esqueleto.png"
+},
+{
+"n": "sátiro",
+"i": "mon_006_satiro.png"
+},
+{
+"n": "momia",
+"i": "mon_007_momia.png"
+},
+{
+"n": "arpía",
+"i": "mon_008_arpia.png"
+},
+{
+"n": "araña del bosque",
+"i": "mon_009_arana-del-bosque.png"
+},
+{
+"n": "leñador (grande)",
+"i": "mon_010_lenador-grande.png"
+},
+{
+"n": "pirata",
+"i": "mon_011_pirata.png"
+},
+{
+"n": "timonero",
+"i": "mon_012_timonero.png"
+},
+{
+"n": "capitán",
+"i": "mon_013_capitan.png"
+},
+{
+"n": "vagabundo",
+"i": "mon_014_vagabundo.png"
+},
+{
+"n": "zombi",
+"i": "mon_015_zombi.png"
+},
+{
+"n": "diablillo",
+"i": "mon_016_diablillo.png"
+},
+{
+"n": "druida",
+"i": "mon_017_druida.png"
+},
+{
+"n": "druida",
+"i": "mon_018_druida.png"
+},
+{
+"n": "thorwalo",
+"i": "mon_019_thorwalo.png"
+},
+{
+"n": "thorwalo",
+"i": "mon_020_thorwalo.png"
+},
+{
+"n": "thorwalo",
+"i": "mon_021_thorwalo.png"
+},
+{
+"n": "thorwalo",
+"i": "mon_022_thorwalo.png"
+},
+{
+"n": "gibón",
+"i": "mon_023_gibon.png"
+},
+{
+"n": "gibón",
+"i": "mon_024_gibon.png"
+},
+{
+"n": "orco",
+"i": "mon_025_orco.png"
+},
+{
+"n": "orco",
+"i": "mon_026_orco.png"
+},
+{
+"n": "pirata",
+"i": "mon_027_pirata.png"
+},
+{
+"n": "pirata",
+"i": "mon_028_pirata.png"
+},
+{
+"n": "vagabundo",
+"i": "mon_029_vagabundo.png"
+},
+{
+"n": "vagabundo",
+"i": "mon_030_vagabundo.png"
+},
+{
+"n": "vagabundo",
+"i": "mon_031_vagabundo.png"
+},
+{
+"n": "esqueleto",
+"i": "mon_032_esqueleto.png"
+},
+{
+"n": "verdugo",
+"i": "mon_033_verdugo.png"
+},
+{
+"n": "lobo salvaje",
+"i": "mon_034_lobo-salvaje.png"
+},
+{
+"n": "lobo salvaje",
+"i": "mon_035_lobo-salvaje.png"
+},
+{
+"n": "araña de las cavernas",
+"i": "mon_036_arana-de-las-cavernas.png"
+},
+{
+"n": "araña de las cavernas",
+"i": "mon_037_arana-de-las-cavernas.png"
+},
+{
+"n": "araña de las cavernas",
+"i": "mon_038_arana-de-las-cavernas.png"
+},
+{
+"n": "guerrero",
+"i": "mon_039_guerrero.png"
+},
+{
+"n": "soldado de la guardia",
+"i": "mon_040_soldado-de-la-guardia.png"
+},
+{
+"n": "soldado de la guardia",
+"i": "mon_041_soldado-de-la-guardia.png"
+},
+{
+"n": "soldado de la guardia",
+"i": "mon_042_soldado-de-la-guardia.png"
+},
+{
+"n": "guerrero",
+"i": "mon_043_guerrero.png"
+},
+{
+"n": "momia",
+"i": "mon_044_momia.png"
+},
+{
+"n": "mago",
+"i": "mon_045_mago.png"
+},
+{
+"n": "mago",
+"i": "mon_046_mago.png"
+},
+{
+"n": "hechicero",
+"i": "mon_047_hechicero.png"
+},
+{
+"n": "hechicero",
+"i": "mon_048_hechicero.png"
+},
+{
+"n": "enano",
+"i": "mon_049_enano.png"
+},
+{
+"n": "dragón de agua",
+"i": "mon_050_dragon-de-agua.png"
+},
+{
+"n": "reina",
+"i": "mon_051_reina.png"
+},
+{
+"n": "ritualista",
+"i": "mon_052_ritualista.png"
+},
+{
+"n": "ritualista",
+"i": "mon_053_ritualista.png"
+},
+{
+"n": "ritualista",
+"i": "mon_054_ritualista.png"
+},
+{
+"n": "ritualista",
+"i": "mon_055_ritualista.png"
+},
+{
+"n": "sacerdote",
+"i": "mon_056_sacerdote.png"
+},
+{
+"n": "sacerdote",
+"i": "mon_057_sacerdote.png"
+},
+{
+"n": "pontífice",
+"i": "mon_058_pontifice.png"
+},
+{
+"n": "esoterista",
+"i": "mon_059_esoterista.png"
+},
+{
+"n": "jefe de los piratas",
+"i": "mon_060_jefe-de-los-piratas.png"
+},
+{
+"n": "pirata",
+"i": "mon_061_pirata.png"
+},
+{
+"n": "mago",
+"i": "mon_062_mago.png"
+},
+{
+"n": "veterano de los enanos",
+"i": "mon_063_veterano-de-los-enanos.png"
+},
+{
+"n": "ladrón",
+"i": "mon_064_ladron.png"
+}
+]

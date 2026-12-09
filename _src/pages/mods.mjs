@@ -51,7 +51,7 @@ seguridad de vuelta.</p>
 <p class="lead">Sustituye el DOSBox 0.74 de la instalación digital por DOSBox Staging en modo
 <em>borderless</em> forzado, y añade un mapeador que convierte el mando Xbox en ratón y teclas.</p>
 
-<p><a class="card" style="display:inline-block" href="/downloads/RoA3-Borderless-1.0.zip"><span class="icon">⬇</span><h3>RoA3-Borderless-1.0.zip</h3><p>9 KB · instalador PowerShell</p></a></p>
+<p><a class="card" style="display:inline-block" href="/downloads/RoA3-Borderless-1.1.zip"><span class="icon">⬇</span><h3>RoA3-Borderless-1.1.zip</h3><p>v1.1 · 10 KB · instalador PowerShell</p></a></p>
 
 <h2 id="que-hace">Qué hace exactamente</h2>
 <table>
@@ -64,6 +64,7 @@ seguridad de vuelta.</p>
 <tr><td><code>imgmount ... -t cdrom</code></td><td>Monta también las pistas de audio del CD (música)</td></tr>
 <tr><td><code>mouse_raw_input = off</code></td><td>Necesario para que DOSBox acepte el ratón sintético del mapeador</td></tr>
 <tr><td><code>mando-xbox.ps1</code></td><td>XInput → ratón y teclas, sin instalar nada</td></tr>
+<tr><td><code>memsize = 64</code> + <code>DSA3\\JEMMEX.EXE load noems</code></td><td><strong>Arreglo del cuelgue de la pelea de espejos y de la reina final</strong> (ver <a href="/fixes/">Fixes</a>)</td></tr>
 </table>
 
 <h2 id="instalar">Instalación</h2>

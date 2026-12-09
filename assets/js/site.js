@@ -60,3 +60,46 @@
     }
   });
 })();
+
+// ---------- selector de idioma (EN via Google Translate, ES original) ----------
+(function () {
+  const btns = Array.from(document.querySelectorAll(".lang button"));
+  if (!btns.length) return;
+
+  const meta = (n) => document.querySelector('meta[name="' + n + '"]')?.content || "";
+  const origin = meta("site-origin");
+  const translated = location.hostname.endsWith(".translate.goog");
+  const current = translated ? "en" : "es";
+
+  function enURL() {
+    const host = location.hostname.replace(/\./g, "-") + ".translate.goog";
+    const url = "https://" + host + location.pathname + location.search;
+    const sep = url.includes("?") ? "&" : "?";
+    return url + sep + "_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp";
+  }
+  function esURL() {
+    return origin + location.pathname + location.search;
+  }
+
+  function sync() {
+    btns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === current ? "true" : "false"));
+  }
+  sync();
+
+  btns.forEach((b) => {
+    b.addEventListener("click", () => {
+      const lang = b.dataset.lang;
+      try { localStorage.setItem("roa3-lang", lang); } catch (e) {}
+      if (lang === current) return;
+      location.href = lang === "en" ? enURL() : esURL();
+    });
+  });
+
+  // Primera visita: ingles por defecto si el navegador no es espanol.
+  let pref = null;
+  try { pref = localStorage.getItem("roa3-lang"); } catch (e) {}
+  const nav = (navigator.language || "en").toLowerCase();
+  if (!translated && !pref && !nav.startsWith("es")) {
+    location.replace(enURL());
+  }
+})();
