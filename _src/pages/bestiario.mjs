@@ -78,7 +78,7 @@ ${atlas.map(sprite).join("\n")}
 <div class="grid">
 ${atlas
   .map(
-    (i) => `<a class="card" href="/bestiario/criatura-${String(i).padStart(2, "0")}/"><span class="icon">☠</span><h3>Sprite #${i}</h3><p>${VISTOS.some(([k]) => k === i) ? VISTOS.find(([k]) => k === i)[1] : "unidentified"}</p></a>`
+    (i) => `<a class="card" href="/bestiario/criatura-${String(i).padStart(2, "0")}/"><img class="cardicon" src="/assets/img/anim/ghul_s21.gif" alt="" loading="lazy"><h3>Sprite #${i}</h3><p>${VISTOS.some(([k]) => k === i) ? VISTOS.find(([k]) => k === i)[1] : "unidentified"}</p></a>`
   )
   .join("\n")}
 </div>

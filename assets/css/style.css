@@ -224,3 +224,12 @@ table .warn{color:#e8b06a}
   filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));
 }
 @media (max-width:760px){ .site-header .brandbanner{ height:64px; } }
+
+/* ---------- iconos de tarjeta: sprites animados del juego ---------- */
+.card .cardicon{
+  height:44px;width:auto;max-width:64px;
+  image-rendering:pixelated;
+  display:block;margin:0 0 10px;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));
+}
+.card:hover .cardicon{ filter:drop-shadow(0 0 10px rgba(232,200,119,.45)); }

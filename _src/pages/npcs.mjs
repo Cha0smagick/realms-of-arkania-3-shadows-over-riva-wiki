@@ -68,7 +68,7 @@ The <code>.BOB</code> body is still compressed with an undecoded LZ, so these ar
 <div class="grid">
 ${retratos
   .map(
-    (n) => `<a class="card" href="/npcs/${n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")}/"><span class="icon">◉</span><h3>${n.charAt(0) + n.slice(1).toLowerCase()}</h3><p><code>${n}.BOB</code></p></a>`
+    (n) => `<a class="card" href="/npcs/${n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")}/"><img class="cardicon" src="/assets/img/anim/mantis_s17.gif" alt="" loading="lazy"><h3>${n.charAt(0) + n.slice(1).toLowerCase()}</h3><p><code>${n}.BOB</code></p></a>`
   )
   .join("\n")}
 </div>

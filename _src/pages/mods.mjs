@@ -12,8 +12,8 @@ on alt-tab, and the Spanish version was never released digitally. These two mods
 separately.</p>
 
 <div class="grid" style="margin:26px 0">
-  <a class="card" href="/mods/borderless/"><span class="icon">⛶</span><h3>Borderless + controller</h3><p>Fullscreen that survives alt-tab, a stable profile, the final-boss crash fix, and an Xbox pad for a mouse-only game.</p></a>
-  <a class="card" href="/mods/espanol/"><span class="icon">✒</span><h3>Spanish translation</h3><p>TopWare's official localisation, rescued from a magazine cover CD.</p></a>
+  <a class="card" href="/mods/borderless/"><img class="cardicon" src="/assets/img/anim/nixe_s21.gif" alt="" loading="lazy"><h3>Borderless + controller</h3><p>Fullscreen that survives alt-tab, a stable profile, the final-boss crash fix, and an Xbox pad for a mouse-only game.</p></a>
+  <a class="card" href="/mods/espanol/"><img class="cardicon" src="/assets/img/anim/adeliger_s21.gif" alt="" loading="lazy"><h3>Spanish translation</h3><p>TopWare's official localisation, rescued from a magazine cover CD.</p></a>
 </div>
 
 <h2 id="why">Why they exist</h2>
@@ -57,7 +57,7 @@ the fixes</a>. The crash fix, by contrast, is version-independent and is include
 adds a mapper that turns an Xbox pad into mouse and keys, and applies the memory fix that stops the
 final-boss crash.</p>
 
-<p><a class="card" style="display:inline-block" href="/downloads/RoA3-Borderless-1.1.zip"><span class="icon">⬇</span><h3>RoA3-Borderless-1.1.zip</h3><p>v1.1 · 10 KB · PowerShell installer</p></a></p>
+<p><a class="card" style="display:inline-block" href="/downloads/RoA3-Borderless-1.1.zip"><img class="cardicon" src="/assets/img/anim/buettel_s21.gif" alt="" loading="lazy"><h3>RoA3-Borderless-1.1.zip</h3><p>v1.1 · 10 KB · PowerShell installer</p></a></p>
 
 <h2 id="what">What it changes</h2>
 <table>
@@ -128,7 +128,7 @@ final line <code>[MandoXbox]::Iniciar(0, 12, 0.18, 1.8)</code> (max step, dead z
 <p class="lead">Spain only ever saw this game on a magazine cover CD. That edition exists, it is in
 Spanish, and it can be played again. This mod applies it on top of the English digital install.</p>
 
-<p><a class="card" style="display:inline-block" href="/downloads/Sombra-Sobre-Riva-ES-1.0.zip"><span class="icon">⬇</span><h3>Sombra-Sobre-Riva-ES-1.0.zip</h3><p>24 MB · executable + text</p></a></p>
+<p><a class="card" style="display:inline-block" href="/downloads/Sombra-Sobre-Riva-ES-1.0.zip"><img class="cardicon" src="/assets/img/anim/buettel_s21.gif" alt="" loading="lazy"><h3>Sombra-Sobre-Riva-ES-1.0.zip</h3><p>24 MB · executable + text</p></a></p>
 
 <h2 id="story">How it was rescued</h2>
 <p>The Spanish version was translated by <strong>TopWare</strong> in 1997 and distributed on the cover CD

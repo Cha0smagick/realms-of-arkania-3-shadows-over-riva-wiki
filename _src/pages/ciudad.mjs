@@ -3,6 +3,10 @@ import { readFileSync } from "node:fs";
 const raw = JSON.parse(
   readFileSync(new URL("../data/lugares.json", import.meta.url), "utf8")
 );
+const slugs = JSON.parse(
+  readFileSync(new URL("../data/lugares_slugs.json", import.meta.url), "utf8")
+);
+const byName = Object.fromEntries(slugs.map((s) => [s.name, s.slug]));
 
 function kindOf(n) {
   if (/^Templo/i.test(n)) return "Temple";
@@ -24,7 +28,7 @@ const lugares = raw
 const rows = lugares
   .map(
     (l) =>
-      `<tr><td>${esc(l.n)}</td><td><span class="badge">${l.tipo}</span></td><td class="muted">${l.x}, ${l.y}</td></tr>`
+      `<tr><td><a href="/ciudad/${byName[l.n] || ""}">${esc(l.n)}</a></td><td><span class="badge">${l.tipo}</span></td><td class="muted">${l.x}, ${l.y}</td></tr>`
   )
   .join("\n");
 

@@ -1,0 +1,188 @@
+[
+ {
+  "name": "Fortaleza de Riva",
+  "slug": "fortaleza-de-riva",
+  "x": -970,
+  "y": -970
+ },
+ {
+  "name": "Ayuntamiento de Riva",
+  "slug": "ayuntamiento-de-riva",
+  "x": 1925,
+  "y": 1240
+ },
+ {
+  "name": "Pozo de Ruppert-Knorre",
+  "slug": "pozo-de-ruppert-knorre",
+  "x": 1730,
+  "y": 1865
+ },
+ {
+  "name": "Juzgado general y nacional de Riva",
+  "slug": "juzgado-general-y-nacional-de-riva",
+  "x": 1860,
+  "y": -365
+ },
+ {
+  "name": "Templo de Ferón",
+  "slug": "templo-de-feron",
+  "x": 1465,
+  "y": 3410
+ },
+ {
+  "name": "Mercado cubierto de Riva",
+  "slug": "mercado-cubierto-de-riva",
+  "x": 1535,
+  "y": -65
+ },
+ {
+  "name": "Storanio Vardari>",
+  "slug": "storanio-vardari",
+  "x": 3210,
+  "y": -925
+ },
+ {
+  "name": "Taberna <El oído feliz>",
+  "slug": "taberna-el-oido-feliz",
+  "x": 2285,
+  "y": 1230
+ },
+ {
+  "name": "Taberna <Doncella del puerto>",
+  "slug": "taberna-doncella-del-puerto",
+  "x": 1195,
+  "y": -45
+ },
+ {
+  "name": "Taberna <Piel de zorro>",
+  "slug": "taberna-piel-de-zorro",
+  "x": -935,
+  "y": 3375
+ },
+ {
+  "name": "Albergue <Foso de la orilla>",
+  "slug": "albergue-foso-de-la-orilla",
+  "x": 2210,
+  "y": 1805
+ },
+ {
+  "name": "Albergue <Castillo fortaleza>",
+  "slug": "albergue-castillo-fortaleza",
+  "x": 1545,
+  "y": -1200
+ },
+ {
+  "name": "Albergue <El Kvill azul>",
+  "slug": "albergue-el-kvill-azul",
+  "x": 1900,
+  "y": 3425
+ },
+ {
+  "name": "Albergue <Salón de Riva>",
+  "slug": "albergue-salon-de-riva",
+  "x": 1900,
+  "y": 380
+ },
+ {
+  "name": "Adivina <Quenya Polvo de estrella>",
+  "slug": "adivina-quenya-polvo-de-estrella",
+  "x": 2880,
+  "y": -1190
+ },
+ {
+  "name": "Herrador <Jisila Bardenberg>",
+  "slug": "herrador-jisila-bardenberg",
+  "x": 3670,
+  "y": 935
+ },
+ {
+  "name": "Herrero de yelmos <Burian Rodebrecht>",
+  "slug": "herrero-de-yelmos-burian-rodebrecht",
+  "x": 1920,
+  "y": 590
+ },
+ {
+  "name": "Casa de empeños <Gorm Doldrecht>",
+  "slug": "casa-de-empenos-gorm-doldrecht",
+  "x": 1500,
+  "y": 850
+ },
+ {
+  "name": "Templo de Eferdo",
+  "slug": "templo-de-eferdo",
+  "x": 1190,
+  "y": 260
+ },
+ {
+  "name": "Templo de Phex",
+  "slug": "templo-de-phex",
+  "x": 1720,
+  "y": 370
+ },
+ {
+  "name": "Templo de Tsa",
+  "slug": "templo-de-tsa",
+  "x": 3850,
+  "y": 710
+ },
+ {
+  "name": "Templo de Travia",
+  "slug": "templo-de-travia",
+  "x": -1050,
+  "y": 2440
+ },
+ {
+  "name": "Templo de Rhaja",
+  "slug": "templo-de-rhaja",
+  "x": 3035,
+  "y": 825
+ },
+ {
+  "name": "Fabricante de arcos <Caya Ascidia>",
+  "slug": "fabricante-de-arcos-caya-ascidia",
+  "x": 1800,
+  "y": -760
+ },
+ {
+  "name": "Cordelera <Jette Hafgebel>",
+  "slug": "cordelera-jette-hafgebel",
+  "x": 725,
+  "y": 1385
+ },
+ {
+  "name": "Sastre <Yeto Orbegast>",
+  "slug": "sastre-yeto-orbegast",
+  "x": 2055,
+  "y": 3430
+ },
+ {
+  "name": "Casa de empeños <Isida Ingstrok>",
+  "slug": "casa-de-empenos-isida-ingstrok",
+  "x": 1495,
+  "y": 225
+ },
+ {
+  "name": "Experta en hierbas <Belona Huisdorn>",
+  "slug": "experta-en-hierbas-belona-huisdorn",
+  "x": 2075,
+  "y": 1810
+ },
+ {
+  "name": "Burdel <Éxtasis de los sentidos>",
+  "slug": "burdel-extasis-de-los-sentidos",
+  "x": -725,
+  "y": 3255
+ },
+ {
+  "name": "Balneario público",
+  "slug": "balneario-publico",
+  "x": 2170,
+  "y": -405
+ },
+ {
+  "name": "Escuela primaria de Riva",
+  "slug": "escuela-primaria-de-riva",
+  "x": 1585,
+  "y": -325
+ }
+]

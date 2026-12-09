@@ -160,7 +160,7 @@ ${spellTable("D")}
 ${hechizos
   .map(
     (h) =>
-      `<a class="card" href="/personajes/hechizos/${h.n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/"><span class="icon">✦</span><h3>${h.n}</h3><p>${TRAD[h.t]}</p></a>`
+      `<a class="card" href="/personajes/hechizos/${h.n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/"><img class="cardicon" src="/assets/img/anim/feuergei_s17.gif" alt="" loading="lazy"><h3>${h.n}</h3><p>${TRAD[h.t]}</p></a>`
   )
   .join("\n")}
 </div>

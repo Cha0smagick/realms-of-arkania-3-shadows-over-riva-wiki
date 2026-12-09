@@ -110,7 +110,7 @@ ${cards}
 </div>
 
 <h2 id="download">Download</h2>
-<p><a class="card" style="display:inline-block" href="/downloads/RoA3-ACE-frames-16610.zip"><span class="icon">⬇</span>
+<p><a class="card" style="display:inline-block" href="/downloads/RoA3-ACE-frames-16610.zip"><img class="cardicon" src="/assets/img/anim/buettel_s21.gif" alt="" loading="lazy">
 <h3>RoA3-ACE-frames-16610.zip</h3><p>${totalFrames.toLocaleString("en-US")} PNG, one folder per ACE file, named <code>s&lt;seq&gt;_f&lt;frame&gt;.png</code> · 16.1 MB</p></a></p>
 
 <h2 id="table">Per file</h2>
@@ -122,7 +122,7 @@ ${rows}
 <h2 id="moving">They move</h2>
 <p>The same ${totalFrames.toLocaleString("en-US")} frames, played: every multi-frame sequence rendered as a GIF,
 one page per ACE file.</p>
-<p><a class="card" style="display:inline-block" href="/animaciones/"><span class="icon">▶</span>
+<p><a class="card" style="display:inline-block" href="/animaciones/"><img class="cardicon" src="/assets/img/anim/spinne_s21.gif" alt="" loading="lazy">
 <h3>Animations, moving</h3><p>${animCount.toLocaleString("en-US")} animated sequences</p></a></p>
 
 <p class="small"><a href="/art/">extracted art</a> · <a href="/versions/">the three builds</a></p>

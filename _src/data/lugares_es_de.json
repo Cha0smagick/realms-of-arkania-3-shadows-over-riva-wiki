@@ -1,0 +1,182 @@
+[
+ {
+  "x": 2880,
+  "y": -1190,
+  "es": "Adivina <Quenya Polvo de estrella>",
+  "de": "Wahrsagerin <Quenya Sternenstaub>"
+ },
+ {
+  "x": 1545,
+  "y": -1200,
+  "es": "Albergue <Castillo fortaleza>",
+  "de": "Herberge <Trutzburg>"
+ },
+ {
+  "x": 1900,
+  "y": 3425,
+  "es": "Albergue <El Kvill azul>",
+  "de": "Herberge <Blauer Kvill>"
+ },
+ {
+  "x": 2210,
+  "y": 1805,
+  "es": "Albergue <Foso de la orilla>",
+  "de": "Herberge <Am Ufergraben>"
+ },
+ {
+  "x": 1900,
+  "y": 380,
+  "es": "Albergue <Salón de Riva>",
+  "de": "Herberge <Rivastube>"
+ },
+ {
+  "x": 1925,
+  "y": 1240,
+  "es": "Ayuntamiento de Riva",
+  "de": "Rathaus zu Riva"
+ },
+ {
+  "x": 2170,
+  "y": -405,
+  "es": "Balneario público",
+  "de": "Öffentliches Badehaus"
+ },
+ {
+  "x": -725,
+  "y": 3255,
+  "es": "Burdel <Éxtasis de los sentidos>",
+  "de": "Bordell <Sinnesrausch>"
+ },
+ {
+  "x": 1500,
+  "y": 850,
+  "es": "Casa de empeños <Gorm Doldrecht>",
+  "de": "Gemischtwaren <Gorm Doldrecht>"
+ },
+ {
+  "x": 1495,
+  "y": 225,
+  "es": "Casa de empeños <Isida Ingstrok>",
+  "de": "Gemischtwaren <Isida Ingstrok>"
+ },
+ {
+  "x": 725,
+  "y": 1385,
+  "es": "Cordelera <Jette Hafgebel>",
+  "de": "Seilerin <Jette Hafgebel>"
+ },
+ {
+  "x": 1585,
+  "y": -325,
+  "es": "Escuela primaria de Riva",
+  "de": "Volkschule von Riva"
+ },
+ {
+  "x": 2075,
+  "y": 1810,
+  "es": "Experta en hierbas <Belona Huisdorn>",
+  "de": "Kräuterkundige <Belona Huisdorn>"
+ },
+ {
+  "x": 1800,
+  "y": -760,
+  "es": "Fabricante de arcos <Caya Ascidia>",
+  "de": "Bogenbauerin <Caya Sennscheid>"
+ },
+ {
+  "x": -970,
+  "y": -970,
+  "es": "Fortaleza de Riva",
+  "de": "Feste zu Riva"
+ },
+ {
+  "x": 3670,
+  "y": 935,
+  "es": "Herrador <Jisila Bardenberg>",
+  "de": "Hufschmiedin <Jisila Bardenberg>"
+ },
+ {
+  "x": 1920,
+  "y": 590,
+  "es": "Herrero de yelmos <Burian Rodebrecht>",
+  "de": "Helmschmied <Burian Rodebrecht>"
+ },
+ {
+  "x": 1860,
+  "y": -365,
+  "es": "Juzgado general y nacional de Riva",
+  "de": "Stadt- und Landesgericht zu Riva"
+ },
+ {
+  "x": 1535,
+  "y": -65,
+  "es": "Mercado cubierto de Riva",
+  "de": "Markthalle zu Riva"
+ },
+ {
+  "x": 2055,
+  "y": 3430,
+  "es": "Sastre <Yeto Orbegast>",
+  "de": "Schneider <Yeto Orbegast>"
+ },
+ {
+  "x": 3210,
+  "y": -925,
+  "es": "Storanio Vardari>",
+  "de": "Instrumentenbauer <Storanio Vardari>"
+ },
+ {
+  "x": 1195,
+  "y": -45,
+  "es": "Taberna <Doncella del puerto>",
+  "de": "Taverne <Hafenmaid>"
+ },
+ {
+  "x": 2285,
+  "y": 1230,
+  "es": "Taberna <El oído feliz>",
+  "de": "Taverne <Zum Fröhlichen Spitzohr>"
+ },
+ {
+  "x": -935,
+  "y": 3375,
+  "es": "Taberna <Piel de zorro>",
+  "de": "Taverne <Fuchsfell>"
+ },
+ {
+  "x": 1190,
+  "y": 260,
+  "es": "Templo de Eferdo",
+  "de": "Efferd Tempel"
+ },
+ {
+  "x": 1465,
+  "y": 3410,
+  "es": "Templo de Ferón",
+  "de": "Firun Tempel"
+ },
+ {
+  "x": 1720,
+  "y": 370,
+  "es": "Templo de Phex",
+  "de": "Phex Tempel"
+ },
+ {
+  "x": 3035,
+  "y": 825,
+  "es": "Templo de Rhaja",
+  "de": "Rahja Tempel"
+ },
+ {
+  "x": -1050,
+  "y": 2440,
+  "es": "Templo de Travia",
+  "de": "Travia Tempel"
+ },
+ {
+  "x": 3850,
+  "y": 710,
+  "es": "Templo de Tsa",
+  "de": "Tsa Tempel"
+ }
+]
