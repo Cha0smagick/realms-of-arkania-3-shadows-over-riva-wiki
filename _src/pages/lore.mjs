@@ -37,6 +37,14 @@ bodies are disappearing.</p>
   <a class="card" href="/guia/"><span class="icon">▶</span><h3>The plot</h3><p>Act by act, without spoiling more than needed.</p></a>
 </div>
 
+<h2 id="deep">Deeper lore</h2>
+<div class="grid" style="margin:22px 0">
+  <a class="card" href="/lore/riva-canon/"><span class="icon">⌘</span><h3>Riva in canon</h3><p>Hjalmefjord, 432 BF, the Kvill, temples and districts — and where Attic diverges.</p></a>
+  <a class="card" href="/lore/borbarad/"><span class="icon">✷</span><h3>Borbarad</h3><p>The unseen buyer: game evidence, canon, and why the name is not "Borborad".</p></a>
+  <a class="card" href="/lore/worms/"><span class="icon">≈</span><h3>The worms</h3><p>Four rules that explain the whole plot: nose, telepathy, queen, hive.</p></a>
+  <a class="card" href="/antagonists/"><span class="icon">☠</span><h3>Antagonists</h3><p>The chain from buyer to muscle, with evidence tags.</p></a>
+</div>
+
 <h2 id="plot">The plot, plainly</h2>
 <p><span class="badge">SPOILERS</span> If you just want to play, jump to the <a href="/guia/">guide</a>.</p>
 <p>The orcs are no longer uncoordinated tribes: they attack with planning, and their chieftain turns
