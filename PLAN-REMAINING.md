@@ -187,6 +187,46 @@ en el código reconstruido:
 > llegaron: las cinco capturas salieron idénticas, con el diálogo de dificultad aún abierto). `tools/beats.ps1`
 > ya fuerza foco **antes de cada tecla**; falta repetir la sesión.
 
+## M12 — Una página por entidad (wiki diversa, no amontonada)
+
+Regla: **todo lo que tiene nombre tiene página propia**, generada desde datos, no escrita a mano.
+
+Motor: función `entityPage({slug, title, image, meta, sections})` en `_src/build.mjs`, más un índice por
+familia con tarjetas. Cada página: retrato/imagen, ficha (stats o rol), texto extraído y enlaces a su familia.
+
+- [ ] **M12.1** Generador `entityPage` + `index` por familia en `build.mjs`.
+      *Evidencia:* 3 páginas de prueba generadas y enlazadas.
+- [ ] **M12.2** **PNJ**: 90 páginas (una por `.BOB`), con cabeza `CHEADS` asignada, sus líneas de diálogo
+      (buscando su nombre en `/dialogos`), rol y escenas donde aparece.
+      *Evidencia:* 90 páginas 200; 0 enlaces rotos; cada una con ≥ 1 línea de diálogo o nota de "sin líneas".
+- [ ] **M12.3** **Bestiario**: una página por criatura con retrato (65) o ficha sin retrato (164 nombres),
+      stats de `MONSTER.DAT` cuando M3 esté hecho.
+      *Evidencia:* ≥ 65 páginas con sprite; familia enlazada desde `/bestiario`.
+- [ ] **M12.4** **Clases × sexo**: páginas `M_*` / `W_*` (las `.ACE` ya delatan el par), con
+      descripción de la profesión y su animación extraída (M2).
+      *Evidencia:* par M/W por clase, con imagen o animación.
+- [ ] **M12.5** **Objetos**: una página por ítem con imagen, stats y precio — **depende de M6.1**.
+      *Evidencia:* ≥ 100 páginas, cada una con stats reales.
+- [ ] **M12.6** **Hechizos**: una página por hechizo (84) con AE, duración, prueba y efecto — depende de
+      **M6.2**.
+      *Evidencia:* 84 páginas con las 4 columnas.
+- [ ] **M12.7** Índices: `/npcs/`, `/bestiario/`, `/clases/`, `/objetos/`, `/personajes/hechizos/` pasan a ser
+      rejillas de tarjetas que enlazan a cada página.
+      *Evidencia:* cada índice con ≥ 20 tarjetas y 0 enlaces rotos.
+
+### Mapa de dependencias de M12
+
+| Familia | Fuente de datos | Bloqueo actual |
+|---|---|---|
+| PNJ | 90 `.BOB` + `XDF` (hecho) | retratos grandes sin decodificar; se usa `CHEADS` |
+| Bestiario | `MONPICS` + `MONNAMES` (hecho) | falta la unión nombre↔sprite (M3) |
+| Clases | nombres `M_*`/`W_*` de `.ACE` | animaciones sin decodificar (M2) |
+| Objetos | tabla del ALF | falta B4 (precios/stats) |
+| Hechizos | tabla ya extraída | falta coste AE/duración (M6.2) |
+
+> Orden recomendado: **M12.2** (PNJ, ya hay datos) → **M12.1** → **M12.3** tras M3 → **M12.6/M12.5**
+> tras M6. Los índices (M12.7) al final de cada familia.
+
 ---
 
 ## Orden recomendado
