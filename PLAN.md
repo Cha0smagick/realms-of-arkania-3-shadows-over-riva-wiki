@@ -4,6 +4,8 @@ Repositorio: `Cha0smagick/realms-of-arkania-3-shadows-over-riva-wiki`
 Publicación: GitHub Pages (rama `main`, raíz).
 Leyenda: `[x]` hecho y comprobado en local · `[ ]` pendiente.
 
+Última actualización: primera entrega publicada (17 páginas).
+
 ---
 
 ## 0. Decisiones de arquitectura
@@ -14,62 +16,66 @@ Leyenda: `[x]` hecho y comprobado en local · `[ ]` pendiente.
 - [x] **Diseño "UI del juego"**: cortinas granate, marcos de oro, blackletter en títulos,
       fuente de píxel para etiquetas, paneles de pergamino.
 - [x] **Idioma**: español, con términos DSA originales entre paréntesis.
-- [x] **Assets**: capturas reales del juego, adornos en CSS/SVG, sin arte de terceros.
+- [x] **Assets**: capturas reales del juego, adornos en CSS, sin arte de terceros.
 - [x] Repo comprobado: estaba vacío (rama `main`, sin commits).
 
 ## 1. Cimientos
 
 - [x] `PLAN.md` (este archivo)
-- [ ] `_src/build.mjs` + `_src/layout.mjs` (layout, navegación, sitemap)
-- [ ] `assets/css/style.css` (sistema visual completo, responsive)
-- [ ] `assets/js/site.js` (menú móvil, sección activa, buscador local)
-- [ ] `assets/img/` capturas del juego
-- [ ] `404.html`, `robots.txt`, `sitemap.xml`
-- [ ] Primer commit y push a `main`
+- [x] `_src/build.mjs` + `_src/layout.mjs` (layout, navegación, sitemap, índice de búsqueda)
+- [x] `assets/css/style.css` (sistema visual completo, responsive)
+- [x] `assets/js/site.js` (buscador local sobre `search-index.json`)
+- [x] `assets/img/` 4 capturas propias (menú, diálogo, español, intro)
+- [x] `404.html`, `robots.txt`, `sitemap.xml`
+- [x] Primer commit y push a `main` (46 archivos)
 
-## 2. Contenido — núcleo
+## 2. Contenido — núcleo (primera entrega)
 
-- [ ] `index.html` — portada: qué es, por qué esta wiki, accesos rápidos
-- [ ] `lore/` — Aventuria, Riva, la trilogía NLT, cronología, Borbarad
-- [ ] `lore/das-schwarze-auge.html` — el sistema DSA 3ª edición
-- [ ] `guia/` — guía de progresión por actos (prólogo + actos + final)
-- [ ] `personajes/` — creación de grupo: razas, profesiones, atributos, talentos
-- [ ] `personajes/hechizos.html` — grimorio (coste, duración, efecto)
-- [ ] `ciudad/` — Riva: distritos, servicios, tiendas, templos, posadas
-- [ ] `ciudad/npcs.html` — directorio de PNJ
-- [ ] `mazmorras/` — minas enanas, cloacas, torre del mago, isla, castillo, mazmorra final
-- [ ] `objetos/` — equipo, armas, armaduras, objetos clave, alquimia, venenos
-- [ ] `combate/` — turnos, iniciativa, formaciones, magia en combate
-- [ ] `secretos/` — 52 bugs documentados, curiosidades, exploit y contenido cortado
-- [ ] `mods/` — borderless+mando y traducción ES, con descarga
-- [ ] `tecnico/` — controles, DOSBox, arreglo del español, problemas
-- [ ] `galeria/` — capturas
-- [ ] `fuentes/` — bibliografía y créditos
+- [x] `index.html` — portada
+- [x] `lore/` — trilogía, Riva, trama, cronología
+- [x] `lore/das-schwarze-auge/` — sistema DSA
+- [x] `guia/` — guía de progresión por actos + errores clásicos
+- [x] `personajes/` — razas, profesiones, reparto, talentos
+- [x] `personajes/hechizos/` — **grimorio de 84 hechizos minado de `RIVA.ALF`**
+- [x] `ciudad/` — **32 establecimientos con coordenadas internas del juego**
+- [x] `mazmorras/` — seis escenarios con peligros y claves
+- [x] `objetos/` — equipo, objetos clave, alquimia, venenos, economía
+- [x] `combate/` — turnos, formaciones, terreno, bugs de combate
+- [x] `secretos/` — **52 bugs con código R, exploits y rarezas del motor**
+- [x] `mods/`, `mods/borderless/`, `mods/espanol/` — con descarga en `downloads/`
+- [x] `tecnico/` — controles del manual alemán + solución de problemas
+- [x] `galeria/` — 4 capturas
+- [x] `fuentes/` — bibliografía y créditos
+- [x] Enlaces internos verificados: **0 rotos**
+- [x] Títulos, descripciones y `search-index.json` (17 entradas)
 
 ## 3. Datos y verificación
 
-- [x] Minas de datos localizadas: `BUGFIXES.md` (52 bugs), manual alemán (controles), manual EN
-      (PDF escaneado), mapas NLT, trama de Wikipedia, FAQ histórica, PCGamingWiki.
-- [ ] Extraer nombres de lugares/objetos desde `RIVA.ALF` para contrastar el texto
-- [ ] Capturas propias: menú, diálogo, intro, versión española (ya hay 6 en `diagnostico\`)
+- [x] `BUGFIXES.md` (52 bugs) traducido y agrupado
+- [x] Grimorio y tabla de lugares extraídos del `RIVA.ALF` español
+- [x] Controles extraídos del manual alemán (PDF escaneado del inglés no aporta texto)
+- [x] Capturas propias en 1920×1080 borderless
 
 ## 4. Publicación
 
-- [ ] Push a `main`
-- [ ] Activar GitHub Pages (Settings → Pages → Deploy from branch → `main` → `/`)
-- [ ] Verificar URL pública
-- [ ] Añadir zips de los mods a `downloads/`
-- [ ] README del repo
+- [x] Push a `main`
+- [ ] **Activar GitHub Pages** (Settings → Pages → Deploy from a branch → `main` → `/`) — requiere
+      un clic en la web o un token con permiso `repo`
+- [ ] Verificar URL pública `https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/`
+- [x] Zips de los mods en `downloads/`
+- [x] README del repo
 
-## 5. Backlog ordenado
+## 5. Backlog ordenado (siguiente)
 
-- [ ] Walkthrough paso a paso por zona con mapas SVG propios
-- [ ] Tabla completa de hechizos (coste AE y pruebas)
-- [ ] Directorio de PNJ con horarios
-- [ ] Lista de objetos con precios
-- [ ] Finales alternativos
+- [ ] Guía detallada por zona: paso a paso con coordenadas, cofres y palancas
+- [ ] Mapas SVG propios de Riva y de cada mazmorra (proyectar las 32 coordenadas)
+- [ ] Coste en AE, duración y efecto de cada hechizo (minar la tabla de efectos del ALF)
+- [ ] Directorio de PNJ con ubicación y horarios
+- [ ] Lista completa de objetos con precios (tabla del motor)
+- [ ] Capturas de combate, creación, inventario y automapa
+- [ ] Finales alternativos y condiciones exactas
 - [ ] Versión inglesa
-- [ ] Buscador con índice precomputado
+- [ ] Página de enlaces a la comunidad (parches alemanes, OpenShadows)
 
 ---
 
@@ -83,4 +89,4 @@ Leyenda: `[x]` hecho y comprobado en local · `[ ]` pendiente.
 6. Mapas NLT (`DOKUMENTE/NLT_karten.pdf`)
 7. FAQ histórica de Stefan Schatzl (GameFAQs)
 8. PCGamingWiki
-9. Instalación propia GOG/Steam + CD español
+9. `RIVA.ALF` de la edición española (grimorio y coordenadas)
