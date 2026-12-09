@@ -1,0 +1,154 @@
+[
+ {
+  "src": "/assets/img/anim/zwerg_s22.gif",
+  "w": 24,
+  "h": 40,
+  "frames": 19,
+  "file": "ZWERG.ACE",
+  "seq": 22
+ },
+ {
+  "src": "/assets/img/anim/daemon_s21.gif",
+  "w": 33,
+  "h": 41,
+  "frames": 16,
+  "file": "DAEMON.ACE",
+  "seq": 21
+ },
+ {
+  "src": "/assets/img/anim/sailor_s21.gif",
+  "w": 41,
+  "h": 57,
+  "frames": 16,
+  "file": "SAILOR.ACE",
+  "seq": 21
+ },
+ {
+  "src": "/assets/img/anim/spinne_s21.gif",
+  "w": 26,
+  "h": 40,
+  "frames": 16,
+  "file": "SPINNE.ACE",
+  "seq": 21
+ },
+ {
+  "src": "/assets/img/anim/morfu_s21.gif",
+  "w": 43,
+  "h": 27,
+  "frames": 11,
+  "file": "MORFU.ACE",
+  "seq": 21
+ },
+ {
+  "src": "/assets/img/anim/w_hexe_s60.gif",
+  "w": 35,
+  "h": 47,
+  "frames": 11,
+  "file": "W_HEXE.ACE",
+  "seq": 60
+ },
+ {
+  "src": "/assets/img/anim/m_magier_s48.gif",
+  "w": 34,
+  "h": 45,
+  "frames": 10,
+  "file": "M_MAGIER.ACE",
+  "seq": 48
+ },
+ {
+  "src": "/assets/img/anim/uzwerg_s21.gif",
+  "w": 27,
+  "h": 40,
+  "frames": 10,
+  "file": "UZWERG.ACE",
+  "seq": 21
+ },
+ {
+  "src": "/assets/img/anim/m_elf_s73.gif",
+  "w": 21,
+  "h": 40,
+  "frames": 8,
+  "file": "M_ELF.ACE",
+  "seq": 73
+ },
+ {
+  "src": "/assets/img/anim/m_gaukle_s12.gif",
+  "w": 21,
+  "h": 40,
+  "frames": 8,
+  "file": "M_GAUKLE.ACE",
+  "seq": 12
+ },
+ {
+  "src": "/assets/img/anim/m_jaeger_s94.gif",
+  "w": 21,
+  "h": 40,
+  "frames": 8,
+  "file": "M_JAEGER.ACE",
+  "seq": 94
+ },
+ {
+  "src": "/assets/img/anim/m_kriege_s94.gif",
+  "w": 22,
+  "h": 40,
+  "frames": 8,
+  "file": "M_KRIEGE.ACE",
+  "seq": 94
+ },
+ {
+  "src": "/assets/img/anim/m_thorwa_s94.gif",
+  "w": 22,
+  "h": 40,
+  "frames": 8,
+  "file": "M_THORWA.ACE",
+  "seq": 94
+ },
+ {
+  "src": "/assets/img/anim/m_zwerg_s00.gif",
+  "w": 45,
+  "h": 49,
+  "frames": 8,
+  "file": "M_ZWERG.ACE",
+  "seq": 0
+ },
+ {
+  "src": "/assets/img/anim/w_elf_s82.gif",
+  "w": 22,
+  "h": 40,
+  "frames": 8,
+  "file": "W_ELF.ACE",
+  "seq": 82
+ },
+ {
+  "src": "/assets/img/anim/w_jaeger_s94.gif",
+  "w": 22,
+  "h": 40,
+  "frames": 8,
+  "file": "W_JAEGER.ACE",
+  "seq": 94
+ },
+ {
+  "src": "/assets/img/anim/w_kriege_s94.gif",
+  "w": 21,
+  "h": 40,
+  "frames": 8,
+  "file": "W_KRIEGE.ACE",
+  "seq": 94
+ },
+ {
+  "src": "/assets/img/anim/w_zwerg_s04.gif",
+  "w": 35,
+  "h": 54,
+  "frames": 8,
+  "file": "W_ZWERG.ACE",
+  "seq": 4
+ },
+ {
+  "src": "/assets/img/anim/zombie_s21.gif",
+  "w": 31,
+  "h": 39,
+  "frames": 7,
+  "file": "ZOMBIE.ACE",
+  "seq": 21
+ }
+]

@@ -1,3 +1,12 @@
+import { readFileSync } from "node:fs";
+
+const DECO = JSON.parse(readFileSync(new URL("./data/deco.json", import.meta.url), "utf8"));
+const decoFor = (key) => {
+  let h = 0;
+  for (const ch of String(key)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return DECO[h % DECO.length];
+};
+
 export const NAV = [
   { id: "home",       label: "Home",       href: "/" },
   { id: "lore",       label: "The Game",   href: "/lore/" },
@@ -29,8 +38,7 @@ export const NAV = [
 
 const BASE = "";
 
-export function layout({ title, description, section, body, toc, root = "/" }) {
-  const nav = NAV.map(n =>
+export function layout({ title, description, section, body, toc, root = "/" }) {  const nav = NAV.map(n =>
     `<a href="${n.href}"${n.id === section ? ' aria-current="page"' : ""}>${n.label}</a>`
   ).join("");
 
@@ -80,6 +88,8 @@ export function layout({ title, description, section, body, toc, root = "/" }) {
       <span class="big">Shadows over Riva</span>
       <span class="sub">The definitive wiki · Realms of Arkania III</span>
     </div>
+    <img class="deco" src="${decoFor(title + section).src}" alt="" aria-hidden="true"
+         width="${decoFor(title + section).w}" height="${decoFor(title + section).h}">
     <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" title="English">🇬🇧 EN</button>

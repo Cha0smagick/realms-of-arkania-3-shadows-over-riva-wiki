@@ -205,3 +205,14 @@ table .warn{color:#e8b06a}
 }
 .lang button:hover{color:var(--gold-bright);border-color:var(--gold)}
 .lang button[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1a0f10;font-weight:700}
+/* ---------- decoracion animada (sprites del propio juego) ---------- */
+.site-header .deco{
+  flex:0 0 auto;
+  height:64px;width:auto;
+  image-rendering:pixelated;
+  opacity:.9;
+  filter:drop-shadow(0 0 12px rgba(232,200,119,.18));
+}
+@media (max-width:1100px){ .site-header .deco{ height:48px; } }
+@media (max-width:760px){ .site-header .deco{ display:none; } }
+@media (prefers-reduced-motion:reduce){ .site-header .deco{ display:none; } }
