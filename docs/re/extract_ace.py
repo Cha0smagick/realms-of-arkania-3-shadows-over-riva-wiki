@@ -1,8 +1,9 @@
-import os, sys, zipfile
+﻿import os, sys, zipfile
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ace as A
 import acedec as D
+import rlz
 
 ROOT = r"D:\18. MODS HECHOS\realms of arkania 3 shadows over riva"
 FR = os.path.join(ROOT, "_research", "ace_frames")
@@ -26,7 +27,9 @@ def frame_rgba(d, fr):
         raw = data[: w * h]
         raw += b"\x00" * (w * h - len(raw))
     else:
-        return None
+        raw = rlz.unpack(data, w * h)
+        if raw is None:
+            return None
     im = Image.frombytes("P", (w, h), raw)
     im.putpalette([c for rgb in D.pal(d) for c in rgb])
     rgba = im.convert("RGBA")
@@ -89,3 +92,4 @@ print("frames extraidos:", total)
 import json
 json.dump(manifest, open(os.path.join(ROOT, "_research", "ace_manifest.json"), "w"), indent=1)
 print("ficheros con salida:", len(manifest))
+

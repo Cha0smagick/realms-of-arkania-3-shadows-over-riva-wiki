@@ -45,11 +45,51 @@ Verificado con tres ficheros:
 Conversión a WAV: `samples = data[20:]`, `rate = u32 @16`, PCM u8 mono. Los valores giran en torno a
 `0x80`, que es el silencio: no es un fichero de imagen, es sonido.
 
-## Qué queda por descifrar y en qué orden
+## `.ACE` — formato descifrado (contenedor + los tres compresores)
 
-1. **`ACE`** (128) — animaciones de combate por clase y sexo (`M_*`, `W_*`). Es la vía para las páginas
-   de clase y para sprites en movimiento.
-2. **`MST`/`MSK`/`APA`** (74) — máscaras de mapa: revelarían la rejilla de colisión y la niebla.
-3. **`MOF`/`MOV`** (97 pares) — objetos colocados en los mapas.
-4. **`BOB`** (90) — retratos grandes; bloqueado por el LZ (`f_147ef0` no reconstruido).
-5. **`RAW`/`NPC`/`HMI`** — datos sueltos.
+```
+0x00  "ACE\0"    u16 version=1    u8 secuencias    i8 velocidad
+0x08  secuencias × 16 B (solo si secuencias > 1)
+      i32 offset_tabla_de_frames | i16 ancho | i8 alto | 5 B pad | u8 frames | i8 modo
+      (con una sola secuencia: cabecera de 6 B y los frames empiezan en 0x0E)
+tabla de frames × 14 B
+      i32 tamaño | i16 x,y,ancho,alto | u8 flags | u8 compresión
+últimos 768 B: paleta de 256 colores, valores VGA de 6 bits
+```
+
+Un frame es un rectángulo con offset sobre el lienzo de la secuencia; el índice 0 de paleta es transparencia.
+
+| Modo | Algoritmo | Frames |
+|---|---|---|
+| 1 | RLE por filas con escape `0x7F`: `7F count valor` | 1.472 |
+| 2 | PackBits (`0x80` = repetición de `1−valor`) | 4 |
+| 50 | LZ propio, flujo de bits hacia atrás | **15.134** |
+
+### El LZ (modo 50) — `f_147ef0` → `0x169A33`
+
+```
+u32 LE   tamaño del bloque
+u8[4]    anchos de bits de los cuatro códigos de offset (9, 10, 12, 13)
+...      flujo de bits
+u32 BE   (tamaño_descomprimido << 8) | bits_de_salto
+```
+
+Se lee **hacia atrás**: palabras de 32 bits big-endian desde el final, bit a bit desde el bit bajo, con el bit
+31 como centinela de recarga. La salida se llena del final del buffer al principio, así que una
+retro-referencia lee hacia delante en memoria.
+
+```
+item:      bit ? match : literales
+literales: n=0; while ((g=2 bits)==3) n+=g;  n+=g;  n+1 bytes literales de 8 bits
+match:     i=2 bits; si i==3 → w=(bit?widths[3]:7); off=w bits; len por grupos de 3 bits hasta !=7
+           sino off=widths[i] bits
+           copia len+2 bytes desde (pos+off) a (pos-1)
+```
+
+Verificado en **15.134 de 15.134** frames LZW: todos decodifican exactamente `ancho × alto` y el puntero
+termina en cero. Implementación: `docs/re/rlz.py`.
+
+## `.BOB` — pendiente solo de contenedor
+
+Los retratos usan el mismo LZ, así que el compresor ya no es el muro: falta únicamente su cabecera
+(véase `docs/bob-format.md`).

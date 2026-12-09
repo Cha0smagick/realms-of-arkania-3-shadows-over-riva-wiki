@@ -7,6 +7,13 @@
   "sheet": "a1_1_bo1"
  },
  {
+  "name": "A1_1_BO2.ACE",
+  "seqs": 1,
+  "ok": 30,
+  "skip": 0,
+  "sheet": "a1_1_bo2"
+ },
+ {
   "name": "A1_1_PER.ACE",
   "seqs": 1,
   "ok": 10,
@@ -98,11 +105,25 @@
   "sheet": "a2_2_boa"
  },
  {
+  "name": "A2_2_FL1.ACE",
+  "seqs": 1,
+  "ok": 14,
+  "skip": 0,
+  "sheet": "a2_2_fl1"
+ },
+ {
   "name": "A2_2_FL2.ACE",
   "seqs": 1,
   "ok": 24,
   "skip": 0,
   "sheet": "a2_2_fl2"
+ },
+ {
+  "name": "A2_2_WAT.ACE",
+  "seqs": 1,
+  "ok": 16,
+  "skip": 0,
+  "sheet": "a2_2_wat"
  },
  {
   "name": "A2_4_WAT.ACE",
@@ -154,24 +175,73 @@
   "sheet": "a4_6_elf"
  },
  {
+  "name": "ADELIGER.ACE",
+  "seqs": 34,
+  "ok": 97,
+  "skip": 0,
+  "sheet": "adeliger"
+ },
+ {
+  "name": "BELT.ACE",
+  "seqs": 1,
+  "ok": 11,
+  "skip": 0,
+  "sheet": "belt"
+ },
+ {
+  "name": "BETTLER.ACE",
+  "seqs": 34,
+  "ok": 106,
+  "skip": 0,
+  "sheet": "bettler"
+ },
+ {
+  "name": "BUETTEL.ACE",
+  "seqs": 34,
+  "ok": 110,
+  "skip": 0,
+  "sheet": "buettel"
+ },
+ {
   "name": "BWURM.ACE",
   "seqs": 34,
-  "ok": 2,
-  "skip": 239,
+  "ok": 241,
+  "skip": 0,
   "sheet": "bwurm"
+ },
+ {
+  "name": "DAEMON.ACE",
+  "seqs": 34,
+  "ok": 121,
+  "skip": 0,
+  "sheet": "daemon"
  },
  {
   "name": "DOGMAN.ACE",
   "seqs": 34,
-  "ok": 1,
-  "skip": 244,
+  "ok": 245,
+  "skip": 0,
   "sheet": "dogman"
+ },
+ {
+  "name": "ELF.ACE",
+  "seqs": 46,
+  "ok": 143,
+  "skip": 0,
+  "sheet": "elf"
+ },
+ {
+  "name": "ENTZAUB.ACE",
+  "seqs": 1,
+  "ok": 48,
+  "skip": 0,
+  "sheet": "entzaub"
  },
  {
   "name": "FEUERGEI.ACE",
   "seqs": 34,
-  "ok": 1,
-  "skip": 204,
+  "ok": 205,
+  "skip": 0,
   "sheet": "feuergei"
  },
  {
@@ -182,46 +252,179 @@
   "sheet": "fightdiv"
  },
  {
+  "name": "F_ARMPAD.ACE",
+  "seqs": 1,
+  "ok": 9,
+  "skip": 0,
+  "sheet": "f_armpad"
+ },
+ {
+  "name": "F_BANGLE.ACE",
+  "seqs": 1,
+  "ok": 8,
+  "skip": 0,
+  "sheet": "f_bangle"
+ },
+ {
+  "name": "F_BOOTS.ACE",
+  "seqs": 1,
+  "ok": 8,
+  "skip": 0,
+  "sheet": "f_boots"
+ },
+ {
+  "name": "F_CHAIN.ACE",
+  "seqs": 1,
+  "ok": 11,
+  "skip": 0,
+  "sheet": "f_chain"
+ },
+ {
+  "name": "F_FRONTL.ACE",
+  "seqs": 1,
+  "ok": 8,
+  "skip": 0,
+  "sheet": "f_frontl"
+ },
+ {
+  "name": "F_HELMET.ACE",
+  "seqs": 1,
+  "ok": 7,
+  "skip": 0,
+  "sheet": "f_helmet"
+ },
+ {
+  "name": "F_LEGPAD.ACE",
+  "seqs": 1,
+  "ok": 17,
+  "skip": 0,
+  "sheet": "f_legpad"
+ },
+ {
+  "name": "F_RING.ACE",
+  "seqs": 1,
+  "ok": 6,
+  "skip": 0,
+  "sheet": "f_ring"
+ },
+ {
   "name": "GARDIST.ACE",
   "seqs": 34,
-  "ok": 2,
-  "skip": 101,
+  "ok": 103,
+  "skip": 0,
   "sheet": "gardist"
  },
  {
   "name": "GHAUPTMA.ACE",
   "seqs": 34,
-  "ok": 2,
-  "skip": 102,
+  "ok": 104,
+  "skip": 0,
   "sheet": "ghauptma"
+ },
+ {
+  "name": "GHUL.ACE",
+  "seqs": 34,
+  "ok": 332,
+  "skip": 0,
+  "sheet": "ghul"
+ },
+ {
+  "name": "GOBLIN.ACE",
+  "seqs": 34,
+  "ok": 104,
+  "skip": 0,
+  "sheet": "goblin"
+ },
+ {
+  "name": "GOLEM.ACE",
+  "seqs": 34,
+  "ok": 105,
+  "skip": 0,
+  "sheet": "golem"
+ },
+ {
+  "name": "GRIMWOLF.ACE",
+  "seqs": 34,
+  "ok": 137,
+  "skip": 0,
+  "sheet": "grimwolf"
  },
  {
   "name": "GRWURM.ACE",
   "seqs": 34,
-  "ok": 2,
-  "skip": 239,
+  "ok": 241,
+  "skip": 0,
   "sheet": "grwurm"
  },
  {
   "name": "GWURM.ACE",
   "seqs": 34,
-  "ok": 2,
-  "skip": 239,
+  "ok": 241,
+  "skip": 0,
   "sheet": "gwurm"
+ },
+ {
+  "name": "HARPYIE.ACE",
+  "seqs": 34,
+  "ok": 140,
+  "skip": 0,
+  "sheet": "harpyie"
+ },
+ {
+  "name": "JAEGER.ACE",
+  "seqs": 42,
+  "ok": 122,
+  "skip": 0,
+  "sheet": "jaeger"
  },
  {
   "name": "KAMPFORK.ACE",
   "seqs": 42,
-  "ok": 1,
-  "skip": 120,
+  "ok": 121,
+  "skip": 0,
   "sheet": "kampfork"
+ },
+ {
+  "name": "KAUFMANN.ACE",
+  "seqs": 34,
+  "ok": 113,
+  "skip": 0,
+  "sheet": "kaufmann"
+ },
+ {
+  "name": "KHUND1.ACE",
+  "seqs": 34,
+  "ok": 110,
+  "skip": 0,
+  "sheet": "khund1"
+ },
+ {
+  "name": "KHUND2.ACE",
+  "seqs": 34,
+  "ok": 117,
+  "skip": 0,
+  "sheet": "khund2"
  },
  {
   "name": "KMAGIER.ACE",
   "seqs": 38,
-  "ok": 2,
-  "skip": 129,
+  "ok": 131,
+  "skip": 0,
   "sheet": "kmagier"
+ },
+ {
+  "name": "KRIEGER.ACE",
+  "seqs": 34,
+  "ok": 102,
+  "skip": 0,
+  "sheet": "krieger"
+ },
+ {
+  "name": "KRIEGSOG.ACE",
+  "seqs": 34,
+  "ok": 106,
+  "skip": 0,
+  "sheet": "kriegsog"
  },
  {
   "name": "MAG_BOOK.ACE",
@@ -231,10 +434,17 @@
   "sheet": "mag_book"
  },
  {
+  "name": "MANTIS.ACE",
+  "seqs": 34,
+  "ok": 196,
+  "skip": 0,
+  "sheet": "mantis"
+ },
+ {
   "name": "MENSCH.ACE",
   "seqs": 34,
-  "ok": 2,
-  "skip": 112,
+  "ok": 114,
+  "skip": 0,
   "sheet": "mensch"
  },
  {
@@ -252,38 +462,178 @@
   "sheet": "morfu"
  },
  {
+  "name": "MUMIE.ACE",
+  "seqs": 34,
+  "ok": 104,
+  "skip": 0,
+  "sheet": "mumie"
+ },
+ {
+  "name": "M_ARMPAD.ACE",
+  "seqs": 1,
+  "ok": 9,
+  "skip": 0,
+  "sheet": "m_armpad"
+ },
+ {
+  "name": "M_BANGLE.ACE",
+  "seqs": 1,
+  "ok": 8,
+  "skip": 0,
+  "sheet": "m_bangle"
+ },
+ {
+  "name": "M_BOOTS.ACE",
+  "seqs": 1,
+  "ok": 9,
+  "skip": 0,
+  "sheet": "m_boots"
+ },
+ {
+  "name": "M_CHAIN.ACE",
+  "seqs": 1,
+  "ok": 9,
+  "skip": 0,
+  "sheet": "m_chain"
+ },
+ {
   "name": "M_DRUIDE.ACE",
   "seqs": 74,
-  "ok": 3,
-  "skip": 331,
+  "ok": 334,
+  "skip": 0,
   "sheet": "m_druide"
+ },
+ {
+  "name": "M_ELF.ACE",
+  "seqs": 110,
+  "ok": 389,
+  "skip": 0,
+  "sheet": "m_elf"
+ },
+ {
+  "name": "M_FRONTL.ACE",
+  "seqs": 1,
+  "ok": 7,
+  "skip": 0,
+  "sheet": "m_frontl"
+ },
+ {
+  "name": "M_GAUKLE.ACE",
+  "seqs": 102,
+  "ok": 337,
+  "skip": 0,
+  "sheet": "m_gaukle"
+ },
+ {
+  "name": "M_HELMET.ACE",
+  "seqs": 1,
+  "ok": 7,
+  "skip": 0,
+  "sheet": "m_helmet"
  },
  {
   "name": "M_HEXE.ACE",
   "seqs": 82,
-  "ok": 2,
-  "skip": 324,
+  "ok": 326,
+  "skip": 0,
   "sheet": "m_hexe"
+ },
+ {
+  "name": "M_JAEGER.ACE",
+  "seqs": 102,
+  "ok": 337,
+  "skip": 0,
+  "sheet": "m_jaeger"
+ },
+ {
+  "name": "M_KRIEGE.ACE",
+  "seqs": 102,
+  "ok": 337,
+  "skip": 0,
+  "sheet": "m_kriege"
+ },
+ {
+  "name": "M_LEGPAD.ACE",
+  "seqs": 1,
+  "ok": 17,
+  "skip": 0,
+  "sheet": "m_legpad"
+ },
+ {
+  "name": "M_MAGIER.ACE",
+  "seqs": 70,
+  "ok": 283,
+  "skip": 0,
+  "sheet": "m_magier"
+ },
+ {
+  "name": "M_RING.ACE",
+  "seqs": 1,
+  "ok": 6,
+  "skip": 0,
+  "sheet": "m_ring"
+ },
+ {
+  "name": "M_STREUN.ACE",
+  "seqs": 102,
+  "ok": 337,
+  "skip": 0,
+  "sheet": "m_streun"
+ },
+ {
+  "name": "M_THORWA.ACE",
+  "seqs": 102,
+  "ok": 337,
+  "skip": 0,
+  "sheet": "m_thorwa"
+ },
+ {
+  "name": "M_ZWERG.ACE",
+  "seqs": 102,
+  "ok": 359,
+  "skip": 0,
+  "sheet": "m_zwerg"
  },
  {
   "name": "NECKER.ACE",
   "seqs": 42,
-  "ok": 4,
-  "skip": 238,
+  "ok": 242,
+  "skip": 0,
   "sheet": "necker"
  },
  {
   "name": "NIXE.ACE",
   "seqs": 42,
-  "ok": 2,
-  "skip": 237,
+  "ok": 239,
+  "skip": 0,
   "sheet": "nixe"
+ },
+ {
+  "name": "OGER.ACE",
+  "seqs": 34,
+  "ok": 122,
+  "skip": 0,
+  "sheet": "oger"
+ },
+ {
+  "name": "ORK.ACE",
+  "seqs": 42,
+  "ok": 120,
+  "skip": 0,
+  "sheet": "ork"
+ },
+ {
+  "name": "PIRAT.ACE",
+  "seqs": 38,
+  "ok": 117,
+  "skip": 0,
+  "sheet": "pirat"
  },
  {
   "name": "PRIESTER.ACE",
   "seqs": 38,
-  "ok": 1,
-  "skip": 133,
+  "ok": 134,
+  "skip": 0,
   "sheet": "priester"
  },
  {
@@ -294,10 +644,31 @@
   "sheet": "queen"
  },
  {
+  "name": "RAEUBER.ACE",
+  "seqs": 42,
+  "ok": 125,
+  "skip": 0,
+  "sheet": "raeuber"
+ },
+ {
+  "name": "RHAUPTM.ACE",
+  "seqs": 34,
+  "ok": 108,
+  "skip": 0,
+  "sheet": "rhauptm"
+ },
+ {
+  "name": "RITTER.ACE",
+  "seqs": 34,
+  "ok": 110,
+  "skip": 0,
+  "sheet": "ritter"
+ },
+ {
   "name": "RWURM.ACE",
   "seqs": 34,
-  "ok": 2,
-  "skip": 239,
+  "ok": 241,
+  "skip": 0,
   "sheet": "rwurm"
  },
  {
@@ -308,10 +679,38 @@
   "sheet": "sailor"
  },
  {
+  "name": "SCHLINGE.ACE",
+  "seqs": 34,
+  "ok": 212,
+  "skip": 0,
+  "sheet": "schlinge"
+ },
+ {
+  "name": "SCHROETE.ACE",
+  "seqs": 34,
+  "ok": 129,
+  "skip": 0,
+  "sheet": "schroete"
+ },
+ {
+  "name": "SKELETT.ACE",
+  "seqs": 34,
+  "ok": 104,
+  "skip": 0,
+  "sheet": "skelett"
+ },
+ {
+  "name": "SKRIEGER.ACE",
+  "seqs": 34,
+  "ok": 103,
+  "skip": 0,
+  "sheet": "skrieger"
+ },
+ {
   "name": "SMAGIER.ACE",
   "seqs": 38,
-  "ok": 2,
-  "skip": 121,
+  "ok": 123,
+  "skip": 0,
   "sheet": "smagier"
  },
  {
@@ -322,18 +721,74 @@
   "sheet": "spinne"
  },
  {
+  "name": "STEPPENH.ACE",
+  "seqs": 34,
+  "ok": 118,
+  "skip": 0,
+  "sheet": "steppenh"
+ },
+ {
+  "name": "STREUNER.ACE",
+  "seqs": 42,
+  "ok": 121,
+  "skip": 0,
+  "sheet": "streuner"
+ },
+ {
+  "name": "SUMPFRAN.ACE",
+  "seqs": 34,
+  "ok": 107,
+  "skip": 0,
+  "sheet": "sumpfran"
+ },
+ {
+  "name": "THORWALE.ACE",
+  "seqs": 38,
+  "ok": 122,
+  "skip": 0,
+  "sheet": "thorwale"
+ },
+ {
+  "name": "TIGER.ACE",
+  "seqs": 34,
+  "ok": 115,
+  "skip": 0,
+  "sheet": "tiger"
+ },
+ {
+  "name": "TROLL.ACE",
+  "seqs": 34,
+  "ok": 134,
+  "skip": 0,
+  "sheet": "troll"
+ },
+ {
   "name": "UZWERG.ACE",
   "seqs": 34,
-  "ok": 2,
-  "skip": 117,
+  "ok": 119,
+  "skip": 0,
   "sheet": "uzwerg"
+ },
+ {
+  "name": "WALDLOEW.ACE",
+  "seqs": 34,
+  "ok": 114,
+  "skip": 0,
+  "sheet": "waldloew"
  },
  {
   "name": "WASSEREL.ACE",
   "seqs": 34,
-  "ok": 1,
-  "skip": 209,
+  "ok": 210,
+  "skip": 0,
   "sheet": "wasserel"
+ },
+ {
+  "name": "WASSERSP.ACE",
+  "seqs": 34,
+  "ok": 191,
+  "skip": 0,
+  "sheet": "wassersp"
  },
  {
   "name": "WDRAGON.ACE",
@@ -343,17 +798,101 @@
   "sheet": "wdragon"
  },
  {
+  "name": "WSCHRAT.ACE",
+  "seqs": 34,
+  "ok": 103,
+  "skip": 0,
+  "sheet": "wschrat"
+ },
+ {
+  "name": "W_DRUIDE.ACE",
+  "seqs": 74,
+  "ok": 305,
+  "skip": 0,
+  "sheet": "w_druide"
+ },
+ {
+  "name": "W_ELF.ACE",
+  "seqs": 110,
+  "ok": 389,
+  "skip": 0,
+  "sheet": "w_elf"
+ },
+ {
+  "name": "W_GAUKLE.ACE",
+  "seqs": 102,
+  "ok": 337,
+  "skip": 0,
+  "sheet": "w_gaukle"
+ },
+ {
   "name": "W_HEXE.ACE",
   "seqs": 82,
-  "ok": 2,
-  "skip": 326,
+  "ok": 328,
+  "skip": 0,
   "sheet": "w_hexe"
+ },
+ {
+  "name": "W_JAEGER.ACE",
+  "seqs": 102,
+  "ok": 337,
+  "skip": 0,
+  "sheet": "w_jaeger"
+ },
+ {
+  "name": "W_KRIEGE.ACE",
+  "seqs": 102,
+  "ok": 337,
+  "skip": 0,
+  "sheet": "w_kriege"
+ },
+ {
+  "name": "W_MAGIER.ACE",
+  "seqs": 70,
+  "ok": 281,
+  "skip": 0,
+  "sheet": "w_magier"
+ },
+ {
+  "name": "W_STREUN.ACE",
+  "seqs": 102,
+  "ok": 337,
+  "skip": 0,
+  "sheet": "w_streun"
+ },
+ {
+  "name": "W_THORWA.ACE",
+  "seqs": 102,
+  "ok": 337,
+  "skip": 0,
+  "sheet": "w_thorwa"
+ },
+ {
+  "name": "W_ZWERG.ACE",
+  "seqs": 102,
+  "ok": 359,
+  "skip": 0,
+  "sheet": "w_zwerg"
+ },
+ {
+  "name": "ZANT.ACE",
+  "seqs": 34,
+  "ok": 166,
+  "skip": 0,
+  "sheet": "zant"
+ },
+ {
+  "name": "ZOMBIE.ACE",
+  "seqs": 34,
+  "ok": 104,
+  "skip": 0,
+  "sheet": "zombie"
  },
  {
   "name": "ZWERG.ACE",
   "seqs": 35,
-  "ok": 5,
-  "skip": 120,
+  "ok": 125,
+  "skip": 0,
   "sheet": "zwerg"
  }
 ]

@@ -120,13 +120,12 @@ Nota útil: el contenedor y el decodificador **son cosas distintas**. `VC` descr
 `.BOB` es el archivo que las agrupa. El error de la primera pasada fue asumir que el bloque empezaba en el
 principio del fichero.
 
-## 6. Siguiente experimento (M1.3)
+## 6. Estado: el compresor ya está resuelto
 
-1. Descomprimir `DHANA.BOB` con los seis layouts posibles probando `offset_inicio` en
-   `0x11..0x40`, y para cada uno comprobar que `frames` y `w*h` dan un tamaño que encaja con el fichero.
-2. Dibujar el frame con una paleta de 256 colores arbitraria: si aparece una **cara**, el layout es
-   correcto y solo falta el color.
-3. Localizar la paleta: buscar en el ALF un fichero de 768 B con todos los bytes < 64, o probar las
-   paletas de `CHEADS.NVF`.
+`f_147ef0` era un thunk a `0x169A33`. El LZ está reconstruido del binario y verificado en los 15.134 frames
+`.ACE` que lo usan (todos decodifican exactos): ver `docs/formats.md` § ACE y `docs/re/rlz.py`.
 
-Criterio de éxito de M1.4: reconocer a Dhana en el PNG generado.
+Para `.BOB` queda solo el contenedor: localizar el inicio del bloque comprimido y el pie
+`(tamaño << 8) | salto` de cada frame. Con `rlz.unpack(datos[:pie+4], tamaño)` el resto ya funciona.
+
+Criterio de éxito: reconocer a Dhana en el PNG generado.

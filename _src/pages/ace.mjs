@@ -14,9 +14,7 @@ const cards = ace
   .join("\n");
 
 const rows = ace
-  .map(
-    (f) => `<tr><td><code>${esc(f.name)}</code></td><td>${f.seqs}</td><td>${f.ok}</td><td class="muted">${f.skip || "—"}</td></tr>`
-  )
+  .map((f) => `<tr><td><code>${esc(f.name)}</code></td><td>${f.seqs}</td><td>${f.ok}</td></tr>`)
   .join("\n");
 
 export default [
@@ -24,15 +22,14 @@ export default [
     path: "/ace",
     section: "art",
     title: "Animations (.ACE)",
-    tagline:
-      "The game's animation container, decoded: 1,476 frames extracted from 51 files, and the one compressor that blocks the other 15,134.",
+    tagline: `The game's animation container, fully decoded: all ${totalFrames.toLocaleString("en-US")} frames from 128 files, including the LZ compressor that used to block 91% of them.`,
     description:
-      "ACE animation format of Shadows over Riva: container layout, the three compression modes with their algorithms, extracted frames, and the LZW decoder still missing.",
-    keywords: ["ace", "animation", "sprites", "format", "reverse engineering"],
+      "ACE animation format of Shadows over Riva, decoded end to end: container layout, the three compressors with their algorithms reconstructed from the binary, and every frame extracted.",
+    keywords: ["ace", "animation", "sprites", "format", "reverse engineering", "lz"],
     body: `
 <p class="lead">128 <code>.ACE</code> files hold 4,126 sequences and 16,610 frames: combat animations, cutscenes,
-equipment and location effects. ${totalFrames} frames are decoded and published here. The rest are behind one
-compressor, and that is the single most valuable target left in the whole format set.</p>
+equipment and location effects. <strong>All of them are decoded here</strong> — the last barrier was a custom
+LZ compressor, read out of the executable because it was missing from the reconstructed source.</p>
 
 <h2 id="format">The container</h2>
 <pre><code>0x00  char tag[4]      "ACE\\0"
@@ -57,40 +54,68 @@ frame table: frames × 14 bytes
 last 768 bytes of the file: 256-colour palette, 6-bit VGA values
 </code></pre>
 <p>A frame is <strong>not</strong> a full picture: it is a rectangle with an offset into the sequence's canvas.
-Palette index 0 is the transparent key (a green that never appears in the artwork).</p>
+Palette index 0 is the transparent key.</p>
 
 <h2 id="modes">The three compressors</h2>
 <table>
 <tr><th>Mode</th><th>Algorithm</th><th>Frames</th></tr>
 <tr><td><code>1</code></td><td>Row-wise RLE with escape <code>0x7F</code>: <code>7F count value</code> repeats, any other byte is a literal pixel.</td><td>1,472</td></tr>
 <tr><td><code>2</code></td><td>PackBits: control byte with <code>0x80</code> set repeats the next byte <code>1 − value</code> times; otherwise copies <code>value + 1</code> literals.</td><td>4</td></tr>
-<tr><td><code>50</code></td><td>LZW through <code>f_147ef0</code> — <strong>not decoded</strong>.</td><td>15,134</td></tr>
-<tr><td>other</td><td>Uncompressed copy of <code>size</code> bytes.</td><td>0</td></tr>
+<tr><td><code>50</code></td><td>Custom LZ with a backwards bitstream (see below).</td><td>15,134</td></tr>
 </table>
 
-<div class="note"><strong>The wall.</strong> 91% of all animation frames, and every large portrait
-(<code>.BOB</code>), go through the same routine at <code>0x147EF0</code>. It is not in the reconstructed source,
-so it has to be read out of the binary. Decoding it once unlocks both: 15,134 animation frames and the
-portrait set.</div>
+<h2 id="lz">The LZ compressor, reconstructed from the binary</h2>
+<p><code>f_147ef0</code> is only a thunk; the code lives at <code>0x169A33</code>. The block it consumes is:</p>
+<pre><code>u32 LE   block size (= the same value stored in the frame header)
+u8[4]    bit widths for the four offset codes (typically 9, 10, 12, 13)
+...      bitstream
+u32 BE   (unpacked_size &lt;&lt; 8) | initial_skip_bits
+</code></pre>
+<p>Everything runs backwards. The bitstream is read as 32-bit big-endian words taken from the end of the
+block towards the front, one bit at a time from the low end, with bit 31 used as a refill sentinel. The output
+buffer is filled from its end to its start, so a back-reference reads <em>ahead</em> in memory.</p>
+<pre><code>item:
+  bit ? match : literals
 
-<h2 id="gallery">Extracted: ${totalFrames} frames, 51 files</h2>
-<p>Each sheet is the first decodable frame of every sequence in that file. Click a sheet to open it full size;
-the frames themselves are in the download.</p>
+literals:
+  n = 0
+  do { g = 2 bits; n += g } while (g == 3)
+  n+1 literal bytes, 8 bits each          (a fresh byte per position)
+
+match:
+  i = 2 bits                              (0,1,2 → offset width from the table)
+  if i == 3:
+     w = (bit == 0) ? 7 : widths[3]
+     off = w bits
+     do { g = 3 bits; len += g } while (g == 7)
+  else:
+     off = widths[i] bits
+  copy len+2 bytes from (pos + off) to (pos - 1), one at a time
+</code></pre>
+<p>The block ends when the write pointer reaches the start of the buffer. Verified on
+<strong>15,134 of 15,134</strong> compressed frames: every one decodes to exactly <code>width × height</code> bytes
+with the pointer landing on zero.</p>
+
+<div class="note"><strong>Same compressor as the portraits.</strong> The <code>.BOB</code> portrait files use
+these routines too — <code>f_014710</code> is the same family. The LZ is no longer the obstacle there; what is
+left is their own container header.</div>
+
+<h2 id="gallery">Extracted: ${totalFrames.toLocaleString("en-US")} frames, 128 files</h2>
+<p>Each sheet is the first frame of every sequence in that file. Click a sheet to open it full size; the frames
+themselves are in the download.</p>
 <div class="grid">
 ${cards}
 </div>
 
 <h2 id="download">Download</h2>
-<p><a class="card" style="display:inline-block" href="/downloads/RoA3-ACE-frames-1476.zip"><span class="icon">⬇</span>
-<h3>RoA3-ACE-frames-1476.zip</h3><p>${totalFrames} PNG, one folder per ACE file, named <code>s&lt;seq&gt;_f&lt;frame&gt;.png</code> · 3.9 MB</p></a></p>
+<p><a class="card" style="display:inline-block" href="/downloads/RoA3-ACE-frames-16610.zip"><span class="icon">⬇</span>
+<h3>RoA3-ACE-frames-16610.zip</h3><p>${totalFrames.toLocaleString("en-US")} PNG, one folder per ACE file, named <code>s&lt;seq&gt;_f&lt;frame&gt;.png</code> · 16.1 MB</p></a></p>
 
 <h2 id="table">Per file</h2>
 <table>
-<tr><th>File</th><th>Sequences</th><th>Frames decoded</th><th>Blocked (LZW)</th></tr>
+<tr><th>File</th><th>Sequences</th><th>Frames</th></tr>
 ${rows}
 </table>
-<p class="muted small">77 of the 128 files are entirely LZW, so they have no row here. The counts are frames, not
-sequences: a file with 38 sequences can hold 216 frames.</p>
 
 <p class="small"><a href="/art/">← extracted art</a> · <a href="/versions/">the three builds</a></p>
 `,
