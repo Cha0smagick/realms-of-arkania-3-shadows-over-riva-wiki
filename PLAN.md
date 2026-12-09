@@ -1,165 +1,119 @@
-# PLAN — Wiki definitiva de *Realms of Arkania III: La Sombra sobre Riva*
+# PLAN — Wiki de *Shadows over Riva*
 
+**Este es el único plan.** `PLAN-REMAINING.md` queda como puntero a este archivo.
 **Repo:** `Cha0smagick/realms-of-arkania-3-shadows-over-riva-wiki` · **Sitio:** https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/
-**Método:** cada paso es pequeño, verificable y se marca solo cuando está comprobado en producción o en ejecución.
-**Leyenda:** `[x]` hecho y verificado · `[~]` parcial · `[ ]` pendiente · *(bloqueado)* espera a otro paso.
 
-**Plan detallado por pasos:** [`PLAN-REMAINING.md`](PLAN-REMAINING.md) — 9 bloques (M1–M9), orden de ejecución y definición de terminado.
+## Reglas (por qué el plan anterior no se seguía)
 
-Regla dura: **no se marca un paso por haberlo escrito, sino por haberlo comprobado** (HTTP 200, salida de
-comando, captura o partida).
+1. **Un paso a la vez.** Se elige el primero de la cola, se ejecuta, se verifica y se marca. No se salta.
+2. **Solo se marca con evidencia**: HTTP 200, fichero extraído, captura, salida de comando.
+3. **Si un paso se bloquea, se documenta el muro y se pasa al siguiente de la cola** — no se abren frentes nuevos.
+4. **Nada de páginas vacías**: si falta el dato (precio, sprite, retrato), el paso espera al bloque que lo produce.
 
----
+## Estado verificado
 
-## 0. Estado actual (snapshot)
-
-| Área | Estado real |
+| Área | Estado |
 |---|---|
-| Juego instalado y jugable | `[x]` Borderless + JEMMEX verificado (`JemmEx loaded`, 64 MB XMS) |
-| Versión española | `[x]` Instalada y verificada en juego ("Templo de Travia en Riva") |
-| Mod 1 (borderless + mando) | `[x]` v1.1 · zip publicado |
-| Mod 2 (traducción ES) | `[x]` v1.0 · zip publicado |
-| Wiki | `[x]` 33 páginas, inglés nativo, ES vía Google Translate |
-| Enlaces internos | `[x]` 0 rotos |
-| Datos minados | `[~]` 84 hechizos, 32 lugares, 65 monstruos (de 164 nombres) |
-| Arte real extraído | `[~]` 119 fondos AIF + 2.592 imágenes NVF; usados 65 iconos |
-| Port EN/ES de los 52 fixes | `[ ]` Medido y documentado, **sin parche** |
-| Retratos grandes (diálogo) | `[ ]` Contenedores `.BOB`/`.ACE`/`.ASF` sin decodificar |
-| Mapas | `[ ]` Sin dibujar |
+| Juego jugable | Borderless + JEMMEX (`JemmEx loaded`, 64 MB XMS) |
+| Versión española | Instalada, verificada en juego |
+| Mods | 1.1 (borderless+mando) y 1.0 (ES) publicados |
+| Wiki | **129 páginas**, inglés nativo, ES vía Google Translate |
+| Enlaces | **0 rotos** (comprobado en cada build) |
+| Diálogo | **2.257 líneas**, 103 escenas, publicadas |
+| PNJ | **90 páginas** propias + 135 retratos `CHEADS` visibles |
+| Mapas | **27 mapas del motor** en PNG nativo + overlay de 31 coordenadas + 3 regionales |
+| Arte | 65 sprites, 135 cabezas, 16 fondos, 8 BMP |
+| Fixes | 52 documentados; crash de espejos/reina arreglado y verificado |
+| Exploits | Catálogo con 5 exploits y 4 skips |
+| Port EN/ES | Medido (35,8% / 28,1%); herramientas publicadas; **sin parche** |
 
----
+## Cola de trabajo (orden estricto, siguientes 10)
 
-## FASE A — Rigor y verificación (1–2 sesiones)
+1. **M12.3a** — Unión nombre↔sprite: leer `RIVACDAT.H`, hallar el byte en `MONSTER.DAT`, verificar con 5 criaturas.
+2. **M12.3b** — Regenerar `monstruos.json` y crear **una página por criatura**.
+3. **M12.1** — Índice `/bestiario` como rejilla de tarjetas.
+4. **M6.2** — AE, duración y efecto por hechizo → **una página por hechizo** (84).
+5. **M6.1** — Tabla de objetos (precio, peso, ranura) → **una página por ítem**.
+6. **M12.4** — Clases × sexo (`M_*`/`W_*`) con su página.
+7. **M6.3** — Talentos con sus tres atributos → tabla y páginas.
+8. **M10.6** — Sesión de captura (tú juegas, yo grabo) y frames reales por beat.
+9. **M11.5** — Contraste de la automapa con el mapa decodificado.
+10. **M8.1–M8.3** — CI de enlaces, SHA-256 de zips, licencia.
 
-Objetivo: que ninguna afirmación de la wiki dependa de memoria. Desbloquea Fase C.
+## Bloques
 
-- [ ] **A1.** Auditar las 52 descripciones de `/fixes` contra `BUGFIXES.md` línea a línea.
-      *Criterio:* tabla de contraste pegada en el PR; 0 discrepancias o corregidas.
-- [ ] **A2.** Verificar el mapeo fix→unidad de compilación usando los marcadores `FIX_BUGS` (63 archivos).
-      *Criterio:* fichero `docs/fix-map.md` con Rxxx → fichero → función.
-- [ ] **A3.** Contrastar trama de `/lore` con el texto del juego (`RIVA.ALF`): nombres, orden de actos,
-      identidad del comprador.
-      *Criterio:* cada afirmación de trama con cita del ALF o etiqueta `read`.
-- [ ] **A4.** Revisar `/lore/riva-canon` contra Wiki Aventurica (fechas, templos, distritos).
-      *Criterio:* tabla fecha→fuente.
-- [ ] **A5.** Página `/metodologia` que explique cómo se minó cada JSON y cómo reproducirlo.
-      *Criterio:* scripts enlazados y ejecutables desde el repo.
+### M1 — Retratos grandes (`.BOB`) · **MURO**
+- [x] M1.1 layout `VC` documentado (`docs/bob-format.md`).
+- [x] M1.2 contrato del LZ documentado.
+- [x] M1.3 probado y **falsado**: 0 hits escaneando toda la cabecera VC; 0 hits interpretando offsets; 0 con PP20.
+- [ ] M1.4 **desensamblar el cargador de `.BOB`** (no hay fuente de `f_147ef0`).
+- [x] Alternativa: 135 cabezas `CHEADS` extraídas y publicadas.
 
----
+### M2 — Animaciones (`.ACE`)
+- [ ] Portar `AceExtractor`; una animación completa; publicar 3–5.
 
-## FASE B — Minería de datos del juego (la columna vertebral)
+### M3 — Unión nombre↔sprite · **SIGUIENTE**
+- [ ] M3.1 leer `RIVACDAT.H` / `RIVA_HELD.H` (`sprite_no` en +0x0ad).
+- [ ] M3.2 hallar el byte en `MONSTER.DAT` (66 registros × 145 B).
+- [ ] M3.3 regenerar `monstruos.json` con nombre + sprite + stats.
 
-Todo lo que sigue sale del propio juego; nada inventado.
+### M4 — Mapas de mazmorra
+- [x] M4.1–M4.2 la automapa son imágenes: 27 `_MAP.AIF` decodificados y publicados.
+- [ ] M4.3 nombre de los 10 códigos sin confirmar (`NA1/2`, `MH`).
+- [ ] M4.4 rejilla de exploración (`fid+6`) desde el guardado, si se descifra.
 
-- [ ] **B1.** Decodificar `MONSTER.DAT` (9.570 B; 65 registros de ~147 B + cabecera de 15).
-      *Criterio:* volcado de LE/AT/PA/RS de las 3 primeras criaturas que cuadre con la ficha en juego.
-- [ ] **B2.** Mapear las 164 entradas de `MONNAMES.LXT` (hoy 65 con retrato).
-      *Criterio:* `monstruos.json` con 164 entradas y campo `tiene_retrato`.
-- [ ] **B3.** Ficha de criatura en `/bestiario`: familia, variantes, stats, notas de combate.
-      *Criterio:* 20 fichas completas verificadas contra partida.
-- [ ] **B4.** Extraer la tabla de objetos (nombres, precios, peso, ranuras) del ALF.
-      *Criterio:* `objetos.json` ≥ 100 entradas; contraste de 10 precios en tienda.
-- [ ] **B5.** Extraer coste AE, duración y efecto de hechizos (tabla de efectos).
-      *Criterio:* `/personajes/hechizos` con columnas AE/duración/efecto en los 84.
-- [ ] **B6.** Extraer tabla de talentos con sus tres atributos.
-      *Criterio:* página `/personajes/talentos` generada del JSON.
-- [ ] **B7.** Volcar `LXT` y `XDF` (textos) para buscar contenido huérfano.
-      *Criterio:* informe de cadenas sin referencia; sin publicar nada sin confirmar.
-- [ ] **B8.** Directorio de PNJ: nombres, rol y coordenadas desde las tablas del motor.
-      *Criterio:* `/ciudad/npcs` con ≥ 25 entradas y coordenada cuando exista.
+### M5 — Walkthrough
+- [x] 54 pasos atómicos publicados.
+- [ ] M5.1 barrido de guías externas con fuentes anotadas.
+- [ ] M5.2 soluciones exactas (palancas, compuertas, espejos) fusionadas.
+- [ ] M5.3 marcar `verified` los 10 pasos frágiles tras jugarlos.
 
----
+### M6 — Datos del motor
+- [ ] M6.1 objetos (precio/peso/ranura) → **una página por ítem**.
+- [ ] M6.2 hechizos (AE/duración/efecto) → **una página por hechizo**.
+- [ ] M6.3 talentos (3 atributos).
+- [x] M6.4 diálogo y escenas extraídos (2.257 líneas).
 
-## FASE C — Contenido de wiki (crece con la Fase B)
+### M7 — Port EN/ES
+- [x] Medición (35,8% EN / 28,1% ES) y herramientas (`tools/ndp.py`, `tools/scan_sites.py`).
+- [ ] M7.1 mapa unidad→dirección.
+- [ ] M7.2 firmas de 10 fixes.
+- [ ] M7.3 R010 en inglés · M7.4 en español · M7.5 fix pack.
 
-- [ ] **C1.** `/ciudad/npcs` — directorio con rol, ubicación y servicios.
-- [ ] **C2.** `/ciudad/mapa` — mapa SVG generado con las 32 coordenadas reales.
-      *Criterio:* SVG con puntos etiquetados; nombres legibles a 100 % y 200 % de zoom.
-- [ ] **C3.** Mapas de mazmorra (minas, cloacas, torre, castillo, colmena).
-      *Criterio:* un SVG por mazmorra con leyenda de trampas/cofres/palancas **verificada jugando**.
-- [ ] **C4.** Guía paso a paso por acto con coordenadas y objetos concretos.
-      *Criterio:* cada acto con checklist de 10–20 pasos probados.
-- [ ] **C5.** `/objetos` completa: armas, armaduras, objetos clave, precios, alquimia.
-- [ ] **C6.** `/finales` — condiciones exactas del desenlace y variantes.
-- [ ] **C7.** Página por PNJ relevante (10–15), con su rol en la trama y etiquetas de evidencia.
-- [ ] **C8.** Enlazado bidireccional: cada acto ↔ sus lugares ↔ sus PNJ ↔ sus bugs.
+### M8 — Plataforma
+- [ ] CI de enlaces · [ ] SHA-256 · [ ] licencia/README · [ ] plantillas de issue · [ ] buscador por anclas.
 
----
+### M9 — Contenido
+- [x] M9.1 90 páginas de PNJ.
+- [ ] M9.2 reacciones de PNJ (grafo de nodos XDF).
+- [ ] M9.3 finales y condiciones.
 
-## FASE D — Arte real (sin generar nada)
+### M10 — Captura / TAS
+- [x] M10.1 pipeline ffmpeg · M10.2 recorte · M10.3 driver · M10.5 receta (55 clics + foco).
+- [x] Captura con ventana tapada (`PrintWindow`) y frame real del templo en `/play`.
+- [ ] M10.4 determinismo (DOSBox-X + savestates).
+- [ ] M10.6 sesión completa (tú juegas) · M10.7 frames por beat · M10.8 `/play` · M10.9 sustituir genéricas.
 
-- [x] **D1.** Localizado el decodificador de `.BOB`: unidad **`fz_15ec70` (0x15EC70–0x15F1B4)**, con
-      formatos 0–1 sin comprimir, 2–5 LZ vía `f_147ef0`, RLE con escape 127 y espejo horizontal.
-      Los retratos de PNJ son 90 ficheros nombrados (`DHANA.BOB`, `STORANIO.BOB`, `ERAION.BOB`…).
-      *Criterio pendiente:* portar `f_147ef0` y extraer un retrato legible.
-- [ ] **D2.** Decodificar retratos grandes de diálogo (los que se ven al hablar con un PNJ).
-      *Criterio:* ≥ 20 retratos extraídos y visibles en `/antagonists` y `/ciudad/npcs`.
-- [ ] **D3.** Decodificar `.ACE` (animaciones) para sprites de combate.
-      *Criterio:* una animación de criatura exportada como secuencia de PNG.
-- [ ] **D4.** Fondos AIF: identificar los 119 por escena y usarlos en `/mazmorras`.
-      *Criterio:* tabla nombre→escena con 20 identificados a ojo en partida.
-- [ ] **D5.** Galería: capturas propias de combate, creación, inventario, automapa y cada mazmorra.
-      *Criterio:* ≥ 12 capturas, todas de esta instalación.
+### M11 — Mapas internos · **HECHO**
+- [x] 27 mapas nativos, overlay sobre Riva, nombres confirmados por el jugador.
 
----
+### M12 — Una página por entidad
+- [x] M12.1 generador base + M12.2 **90 páginas de PNJ**.
+- [ ] M12.3 una página por criatura (tras M3).
+- [ ] M12.4 clases × sexo · M12.5 ítems · M12.6 hechizos · M12.7 índices de tarjetas.
 
-## FASE E — Mods
+## Muros abiertos y su porqué
 
-- [ ] **E1.** `/downloads` con SHA-256 de cada zip y página de integridad.
-- [ ] **E2.** Instalador del mod 1: modo `-Desinstalar` y detección de versión del juego.
-- [ ] **E3.** Mod 1.2: perfil alternativo "safe" vs "fast" (ciclos, scaler) seleccionable.
-- [ ] **E4.** Port EN/ES — hito 1: mapa unidad→dirección desde los scripts de build alemanes.
-- [ ] **E5.** Port EN/ES — hito 2: firmas para los 10 fixes más rentables; informe de unicidad.
-- [ ] **E6.** Port EN/ES — hito 3: parche local (R010) aplicado a una copia del EXE inglés y probado.
-- [ ] **E7.** Port EN/ES — hito 4: parche español equivalente, con partida de prueba.
-- [ ] **E8.** Publicación: ficha de juego en Nexus (solicitada) o espejo en ModDB/itch.io.
+| Muro | Por qué | Vía |
+|---|---|---|
+| Retratos `.BOB` | el LZ (`f_147ef0`) no está en la fuente reconstruida | desensamblar el cargador |
+| Reacciones de PNJ | viven en el grafo de 16 B por nodo, no en las cadenas | decodificar nodos XDF |
+| TAS determinista | DOSBox Staging no tiene savestates ni control de RNG | DOSBox-X |
+| Port EN/ES | 35,8% / 28,1% de código compartido | firma por fix |
 
----
+## Definición de terminado
 
-## FASE F — Plataforma y sostenibilidad
-
-- [ ] **F1.** Comprobador de enlaces en CI (GitHub Action) que falle el PR si hay un 404.
-- [ ] **F2.** Bilingüe real opcional: contenido `en`/`es` por página, con el gadget como respaldo.
-- [ ] **F3.** `LICENSE` (CC BY-SA 4.0 para textos, MIT para scripts) y `CONTRIBUTING.md`.
-- [ ] **F4.** Plantillas de issue: "error de dato", "enlace roto", "aporte de mapa".
-- [ ] **F5.** `README` con estructura, build y estado.
-- [ ] **F6.** Accesibilidad: foco visible, contraste, `prefers-reduced-motion`, navegación por teclado.
-- [ ] **F7.** `search-index.json` con secciones internas (anclas), no solo páginas.
-- [ ] **F8.** Página `/creditos` separada de `/fuentes` y atribución de cada imagen.
-
----
-
-## Orden recomendado (dependencias)
-
-1. **A1–A2** (rigor) → habilita C4 y E4.
-2. **B1–B3** (stats de criaturas) → mejora `/bestiario` sin bloqueos.
-3. **C2** (mapa SVG) → alimenta C3 y C4.
-4. **B4–B6** (objetos, hechizos, talentos) → C5 y `/personajes`.
-5. **D1–D2** (retratos) → C7 y `/antagonists`.
-6. **E4–E7** (port EN/ES) → lo más largo; empezar por R010.
-7. **F1, F3–F5** en paralelo, son baratos.
-
-## Próximos 3 pasos concretos
-
-1. **C2** — mapa SVG de Riva con las 32 coordenadas (no depende de nada).
-2. **B1** — descifrar `MONSTER.DAT` y publicar stats de las 3 primeras criaturas.
-3. **A1** — auditar las 52 descripciones contra `BUGFIXES.md`.
-
-## Criterios de aceptación globales
-
-- Ninguna afirmación sin fuente o etiqueta (`game` / `canon` / `read`).
-- Ninguna imagen que no venga del juego o de captura propia.
-- Ningún paso marcado sin comprobación en producción.
-- Cada página nueva: enlace desde una existente y entrada en `search-index.json`.
-- Cada release de mod: zip, SHA-256 y notas de versión.
-
----
-
-## Fuentes permanentes
-
-1. Reconstrucción del código y `BUGFIXES.md` — https://github.com/MeowMuhMuhCow/riva
-2. Motor reimplementado (decodificadores ALF/NVF/AIF) — https://github.com/romatthe/OpenShadows
-3. Wiki Aventurica (canon DSA) · 4. Manual alemán del juego · 5. Manual inglés (escaneado)
-6. Mapas NLT · 7. FAQ de Stefan Schatzl (1997) · 8. PCGamingWiki
-9. crystals-dsa-foren.de (crash de espejos, JEMMEX) · 10. speedrun.com
-11. `RIVA.ALF` de la edición española (hechizos, lugares, nombres, retratos)
+- Publicado en `main` y **200**.
+- Cero enlaces o imágenes rotas introducidas.
+- Fuente o evidencia anotada en el propio paso.
+- Si toca datos del juego: script reproducible en `tools/` o `_src/`.
