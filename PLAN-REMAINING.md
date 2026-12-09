@@ -123,11 +123,40 @@ Estado de partida: 36 páginas online, mods 1.1/1.0, 52 fixes documentados, atla
 - [ ] **M9.4** Finales y condiciones exactas.
       *Evidencia:* `/finales` con condiciones y captura del desenlace.
 
+## M10 — Captura guiada (TAS-lite) para imágenes reales
+
+Objetivo: sustituir toda imagen "de archivo" por **frames reales de una partida grabada**, y usar esa
+partida como fuente de verdad para los pasos que hoy son `verify`.
+
+- [x] **M10.1** Pipeline base probado: `ffmpeg -f gdigrab` graba la partida y `-ss` extrae frames.
+      *Evidencia:* `capture/prueba.mp4` (12 s, 11,5 MB) y `capture/frame_09s.png` mostrando el juego en español.
+- [ ] **M10.2** Capturar **por ventana** y recortar el área 4:3:
+      `-f gdigrab -i title="RIVA"` + `-vf crop=1440:1080:240:0`.
+      *Evidencia:* MP4 de 10 s cuyo frame no contenga escritorio ni navegador.
+- [ ] **M10.3** Driver de entradas por macro: `tools/play.json` = lista `[delay_ms, acción]`
+      (tecla, clic en coordenada, espera). Reutiliza SendInput de `mando-xbox.ps1`.
+      *Evidencia:* una macro reproduce el prólogo de forma idéntica dos veces seguidas (comparar 3 frames).
+- [ ] **M10.4** Evaluar determinismo real con **DOSBox-X** (savestates + replay). Documentar si el RNG
+      impide un TAS estricto.
+      *Evidencia:* nota en `docs/tas.md` con veredicto: TAS determinista sí/no y por qué.
+- [ ] **M10.5** Definir beats por acto (mínimo 8 cada uno): llegada, mercado, templo, cementerio, mina,
+      vagoneta, caudillo, gusano, hoberkianos, torre, pecio, acusación, castillo, cloacas, espejos, reina.
+      *Evidencia:* `docs/beats.md` con coordenadas y condición de captura.
+- [ ] **M10.6** Grabar 6 clips (prólogo + actos I–V) a 1080p, `-crf 26 -preset veryfast`.
+      *Evidencia:* 6 MP4 con duración declarada y revisados con `ffprobe`.
+- [ ] **M10.7** Extraer 3 frames por beat + una carátula por acto.
+      *Evidencia:* `assets/img/play/` con ≥ 50 PNG etiquetados `acto-N-paso-XX.png`.
+- [ ] **M10.8** Publicar `/play` con las capturas enlazadas al paso correspondiente del walkthrough.
+      *Evidencia:* cada paso de `/walkthrough` con su miniatura.
+- [ ] **M10.9** Sustituir en `/actos` y `/art` las imágenes genéricas por frames reales del beat.
+      *Evidencia:* 0 imágenes genéricas en esas dos páginas.
+
 ---
 
 ## Orden recomendado
 
-1. **M1.1–M1.4** (retratos) — desbloquea M1.6, M1.7 y M9.1.
+1. **M10.2–M10.4** (captura) — desbloquea M4.3, M5.3 y todos los frames reales.
+2. **M1.1–M1.4** (retratos) — desbloquea M1.6, M1.7 y M9.1.
 2. **M3.1–M3.3** (unión nombre↔sprite) — arregla lo que hoy está en atlas.
 3. **M5.1–M5.2** (barrido de guías) — convierte el walkthrough en milimétrico.
 4. **M4.1–M4.2** (un mapa de mazmorra) — valida el formato PPOS.
@@ -137,7 +166,8 @@ Estado de partida: 36 páginas online, mods 1.1/1.0, 52 fixes documentados, atla
 
 ## Próximos 3 pasos
 
-1. **M1.1** — leer `fz_15ec70` y escribir `docs/bob-format.md`.
+1. **M10.2** — capturar por ventana con recorte 4:3 y validar el frame.
+2. **M1.1** — leer `fz_15ec70` y escribir `docs/bob-format.md`.
 2. **M3.1** — leer `RIVACDAT.H` y buscar el byte de sprite.
 3. **M5.1** — barrido de guías con fuentes anotadas.
 
