@@ -69,6 +69,46 @@ orientation is preserved, and nothing is invented.</p>
   <figcaption>The third plate of the pack.</figcaption>
 </figure>
 
+<h2 id="ingame">Real in-game maps (27)</h2>
+<p>These are the game's own pixel maps, decoded from the <code>*_MAP.AIF</code> resources. The engine
+draws the automap from them: a full pixel map (<code>fid+0</code>), a reduced overview
+(<code>fid+1</code>) and a terrain grid where one cell equals 3×3 map pixels (<code>fid+2</code>), as
+described in the reconstructed <code>amap.cpp</code>. Nothing here is redrawn by hand.</p>
+<div class="gallery">
+${[
+  ["ri", "Riva (city)", "RI — the harbour city, walls, streets and water"],
+  ["zw1", "Dwarven mines I", "ZW1 — mine galleries"],
+  ["zw2", "Dwarven mines II", "ZW2 — deeper galleries"],
+  ["zw3", "Dwarven mines III", "ZW3 — lower level"],
+  ["ka1", "Sewers I", "KA1 — city sewers"],
+  ["ka2", "Sewers II", "KA2"],
+  ["ka3", "Sewers III", "KA3"],
+  ["ma1", "Mage tower I", "MA1 — the island tower"],
+  ["ma2", "Mage tower II", "MA2"],
+  ["ma3", "Mage tower III", "MA3"],
+  ["ma4", "Mage tower IV", "MA4"],
+  ["ma5", "Mage tower V", "MA5"],
+  ["sc1", "Castle I", "SC1"],
+  ["sc2", "Castle II", "SC2"],
+  ["sc3", "Castle III", "SC3"],
+  ["na1", "NA1", "internal name; location unconfirmed"],
+  ["na2", "NA2", "internal name; location unconfirmed"],
+  ["fe", "FE", "internal name; location unconfirmed"],
+  ["ab1", "AB1", "internal name; location unconfirmed"],
+  ["ab2", "AB2", "internal name; location unconfirmed"],
+  ["ab3", "AB3", "internal name; location unconfirmed"],
+  ["fi1", "FI1", "internal name; location unconfirmed"],
+  ["fi2", "FI2", "internal name; location unconfirmed"],
+  ["bo1", "BO1", "internal name; location unconfirmed"],
+  ["bo2", "BO2", "internal name; location unconfirmed"],
+  ["mh", "MH", "internal name; location unconfirmed"],
+  ["fix", "FIX", "internal name; location unconfirmed"],
+].map(([code, title, note]) => `<figure><a href="/assets/img/maps/ingame_${code}.jpg"><img src="/assets/img/maps/ingame_${code}.jpg" alt="${title} — in-game map" loading="lazy"></a><figcaption><strong>${title}</strong><br><span class="muted small">${note}</span></figcaption></figure>`).join("\n")}
+</div>
+<p class="muted small">Names: the confident ones come from the file code (RI = Riva, ZW = Zwergenbinge,
+KA = Kanalisation, MA = Magierturm, SC = Schloss). The rest keep their internal code rather than an
+invented location.</p>
+
 <h2 id="missing">What is still missing</h2>
 <ul>
   <li><strong>Dungeon maps.</strong> The engine stores room positions in <code>PPOS.LST</code> files
