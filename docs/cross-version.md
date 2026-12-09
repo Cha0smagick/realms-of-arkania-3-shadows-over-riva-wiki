@@ -1,7 +1,7 @@
 # Cross-version analysis — German 1.12 / English 1.01 / Spanish 1997
 
 How the three PC builds of *Shadows over Riva* differ, measured, not guessed. Everything here is
-reproducible from `_research/m138b.py`, `_research/fixver.py` and `_research/leinfo.py`.
+reproducible from `docs/re/` — scripts, inputs and raw output, see `docs/re/README.md`.
 
 ## 1. Identification
 

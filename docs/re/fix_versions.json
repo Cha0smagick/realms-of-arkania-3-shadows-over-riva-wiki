@@ -1,0 +1,654 @@
+[
+ {
+  "id": "R001",
+  "text": "gz_13bb70_t2 / f_13d5d0, f_13d920 - memset-Parameterreihenfolge (0, 12) statt (12, 0) vor DPMI-Interrupt 0x31",
+  "funcs": [
+   "13d5d0",
+   "13d920"
+  ],
+  "mod": "gz_13bb70_t2",
+  "verdict": {
+   "EN": "92%",
+   "ES": "91%"
+  }
+ },
+ {
+  "id": "R002",
+  "text": "uvesa / f_13efd0, gz_13bb70_t2 / f_13d740, svga1_neu / f_11e760 - VESA-Bankwechsel nutzt immer WinASegment (s8) passend zu BL = 0; doppeltes memset entfernt; Nullpruefung vor Scanline-Division",
+  "funcs": [
+   "13efd0",
+   "13d740",
+   "11e760"
+  ],
+  "mod": "uvesa",
+  "verdict": {
+   "EN": "97%",
+   "ES": "97%"
+  }
+ },
+ {
+  "id": "R003",
+  "text": "cdaudio_t1 / CD::f_02ed35 - Rueckgabewert r = 0 initialisieren bei geschlossenem CD-Laufwerk",
+  "funcs": [
+   "02ed35"
+  ],
+  "mod": "cdaudio_t1",
+  "verdict": {
+   "EN": "100%",
+   "ES": "2%"
+  }
+ },
+ {
+  "id": "R004",
+  "text": "alloc_t1 / f_014540 - Nullsetzen ab Nutzdatenbeginn (blk + 4) statt vor dem \"GUYS\"-Header; Slot-Ueberlauf (i < 0) vor d_1bc614[i] abfangen",
+  "funcs": [
+   "014540"
+  ],
+  "mod": "alloc_t1",
+  "verdict": {
+   "EN": "82%",
+   "ES": "81%"
+  }
+ },
+ {
+  "id": "R005",
+  "text": "alfdisk / AL::f_0137e0, AL::f_013a80 - Puffergroesse mx ueber alle ngrp-Module bestimmen; c3e = -1 bei nicht neu geladenem p7e",
+  "funcs": [
+   "0137e0",
+   "013a80"
+  ],
+  "mod": "alfdisk",
+  "verdict": {
+   "EN": "88%",
+   "ES": "89%"
+  }
+ },
+ {
+  "id": "R006",
+  "text": "ace_t1 / Ace::f_010a90, Ace::f_0110f0 - rec nach Freigabe nullen (kein Dangling-Pointer) und tab[100]-Grenzen pruefen",
+  "funcs": [
+   "010a90",
+   "0110f0"
+  ],
+  "mod": "ace_t1",
+  "verdict": {
+   "EN": "91%",
+   "ES": "91%"
+  }
+ },
+ {
+  "id": "R007",
+  "text": "ace_t2a1 / f_011730 - Kapazitaetspruefung p2->n < p2->cap vor Eintrag ins ACE-Variablenregister",
+  "funcs": [
+   "011730"
+  ],
+  "mod": "ace_t2a1",
+  "verdict": {
+   "EN": "100%",
+   "ES": "100%"
+  }
+ },
+ {
+  "id": "R008",
+  "text": "import_saveload / f_160790 - 3D-Texturhoehe d->h = h statt w setzen und Mipmap-Verkleinerung ab Stufe 3 korrigieren",
+  "funcs": [
+   "160790"
+  ],
+  "mod": "import_saveload",
+  "verdict": {
+   "EN": "97%",
+   "ES": "97%"
+  }
+ },
+ {
+  "id": "R009",
+  "text": "stock_neu / Stock::f_11c580 - Nullzeiger-Schutz beim Entfernen des letzten Listenelements (head == 0 -> tail = 0)",
+  "funcs": [
+   "11c580"
+  ],
+  "mod": "stock_neu",
+  "verdict": {
+   "EN": "97%",
+   "ES": "97%"
+  }
+ },
+ {
+  "id": "R010",
+  "text": "smith / f_10b0c0 - Waffen des ersten Schmieds nicht durch EOF-Kennung (-1) ueberschreiben beim Besuch des zweiten Schmieds",
+  "funcs": [
+   "10b0c0"
+  ],
+  "mod": "smith",
+  "verdict": {
+   "EN": "95%",
+   "ES": "91%"
+  }
+ },
+ {
+  "id": "R011",
+  "text": "poolconv / f_0e0400 - Noch nicht fertigen Schmied-Auftrag per continue ueberspringen statt nachfolgende fertige Waffen per break abzuschneiden; tab freigeben",
+  "funcs": [
+   "0e0400"
+  ],
+  "mod": "poolconv",
+  "verdict": {
+   "EN": "94%",
+   "ES": "89%"
+  }
+ },
+ {
+  "id": "R012",
+  "text": "gz_040280 / f_041220 - Nullzeiger-Pruefung auf p1 bei Abbruch der Gruppenteilung",
+  "funcs": [
+   "041220"
+  ],
+  "mod": "gz_040280",
+  "verdict": {
+   "EN": "80%",
+   "ES": "80%"
+  }
+ },
+ {
+  "id": "R013",
+  "text": "charact1 / f_044890, ch_skill / f_03ac50 - Copy-Paste-Ortspruefung d_1c2a80 == 0x30001 statt doppeltem 0x30000 bei LE-Regeneration und Talentprobe",
+  "funcs": [
+   "044890",
+   "03ac50"
+  ],
+  "mod": "charact1",
+  "verdict": {
+   "EN": "93%",
+   "ES": "93%"
+  }
+ },
+ {
+  "id": "R014",
+  "text": "gz_028190 / f_028190, f_0281d0, carrier / Car::f_027750 - Untergrenze s > 0 bzw. i > 0 fuer d_1a48f4 pruefen; Burg-Einmal-Flags d_1bc81c/d_1bc81d beim Reset nullen",
+  "funcs": [
+   "028190",
+   "0281d0",
+   "027750"
+  ],
+  "mod": "gz_028190",
+  "verdict": {
+   "EN": "91%",
+   "ES": "89%"
+  }
+ },
+ {
+  "id": "R015",
+  "text": "import / f_0a2e30 - Sternenschweif-Stirnreif (0xd9, MR +2) beim Import auf Kopf-Slot 0 statt Brust-Slot 8 legen",
+  "funcs": [
+   "0a2e30"
+  ],
+  "mod": "import",
+  "verdict": {
+   "EN": "94%",
+   "ES": "91%"
+  }
+ },
+ {
+  "id": "R016",
+  "text": "amap_t12 / AMap::f_0156f0 - Array-Unterlauf sl[-1] abfangen, wenn keine Gruppe auf der Automap-Karte steht",
+  "funcs": [
+   "0156f0"
+  ],
+  "mod": "amap_t12",
+  "verdict": {
+   "EN": "100%",
+   "ES": "5%"
+  }
+ },
+ {
+  "id": "R017",
+  "text": "amap_t345 / ContextAMap5::f_019fd0 - Bestehende Automap-Notiz nicht ueberschreiben, wenn alle 3x3-Nachbarfelder belegt sind",
+  "funcs": [
+   "019fd0"
+  ],
+  "mod": "amap_t345",
+  "verdict": {
+   "EN": "97%",
+   "ES": "94%"
+  }
+ },
+ {
+  "id": "R021",
+  "text": "gz_032ab0 / f_032ab0, gz_0350b0_t1 / f_0352c0 - Giftladungen n2 = n3 beim Stapeln auf unvergiftete Projektile uebernehmen; Pluralpruefung beim Gegenstandstausch auf item_to statt item_from",
+  "funcs": [
+   "032ab0",
+   "0352c0"
+  ],
+  "mod": "gz_032ab0",
+  "verdict": {
+   "EN": "88%",
+   "ES": "88%"
+  }
+ },
+ {
+  "id": "R025",
+  "text": "alchemy / f_012dd0, gz_0132a0 / f_0133b0 - Unterlauf work.tab[-1] bei Rezeptauswahl-Abbruch verhindern; Braudauer in Stunden statt Tagen gegen Reststunden pruefen; bei Scherzrezept 0x153 letzten Helden nicht entfernen",
+  "funcs": [
+   "012dd0",
+   "0133b0"
+  ],
+  "mod": "alchemy",
+  "verdict": {
+   "EN": "92%",
+   "ES": "91%"
+  }
+ },
+ {
+  "id": "R026",
+  "text": "gz_038ba0_t1 / f_039cf0 - Klammerung !(f_043600(p1, i) % 12) bei Krankheits-Nachheilung (Dumpfschaedel heilt alle 12 Stunden aus)",
+  "funcs": [
+   "039cf0",
+   "043600"
+  ],
+  "mod": "gz_038ba0_t1",
+  "verdict": {
+   "EN": "92%",
+   "ES": "87%"
+  }
+ },
+ {
+  "id": "R027",
+  "text": "gz_1099f0_t1 / f_109a50 - Feilschen-Rabatt vor Textausgabe auf 30 % deckeln und 32-Bit-Rabattbetrag ohne short-Abschnitt zurueckgeben",
+  "funcs": [
+   "109a50"
+  ],
+  "mod": "gz_1099f0_t1",
+  "verdict": {
+   "EN": "85%",
+   "ES": "84%"
+  }
+ },
+ {
+  "id": "R028",
+  "text": "shop / f_1094e0, f_109800, gz_040280 / f_040cb0 - Negative Preise nach Feilschen abfangen und +1-Probenaufschlag bei 0 % Gebot weglassen",
+  "funcs": [
+   "1094e0",
+   "109800",
+   "040cb0"
+  ],
+  "mod": "shop",
+  "verdict": {
+   "EN": "87%",
+   "ES": "79%"
+  }
+ },
+ {
+  "id": "R029",
+  "text": "ch_level_t1 / Lv::f_037030, Lv::f_037140 - Keine Steigerungsversuche bei Zauber-/Talentwert >= 18 verbrauchen",
+  "funcs": [
+   "037030",
+   "037140"
+  ],
+  "mod": "ch_level_t1",
+  "verdict": {
+   "EN": "92%",
+   "ES": "91%"
+  }
+ },
+ {
+  "id": "R030",
+  "text": "fi_ini / f_077760 - Attackewert der Spiegelbilder im Magierturm (2 * Heldenstufe) bei 18 deckeln",
+  "funcs": [
+   "077760"
+  ],
+  "mod": "fi_ini",
+  "verdict": {
+   "EN": "83%",
+   "ES": "17%"
+  }
+ },
+ {
+  "id": "R033",
+  "text": "gz_13bb70_t1 / f_13bc30, f_13cc50 - Keine Glasflasche aus Gegenstand 0x17 erzeugen; Expurgicum-Schaden auf Ziel statt Anwender anwenden",
+  "funcs": [
+   "13bc30",
+   "13cc50"
+  ],
+  "mod": "gz_13bb70_t1",
+  "verdict": {
+   "EN": "91%",
+   "ES": "5%"
+  }
+ },
+ {
+  "id": "R037",
+  "text": "shop / f_1094e0 - Bei vollem Inventar nach Einkauf vollen Kaufpreis statt halbem Wiederverkaufswert erstatten",
+  "funcs": [
+   "1094e0"
+  ],
+  "mod": "shop",
+  "verdict": {
+   "EN": "87%",
+   "ES": "79%"
+  }
+ },
+ {
+  "id": "R038",
+  "text": "chest / f_047420 - In Truhen nur stapelbare Gegenstaende (f_0a7950() != 0) zusammenfassen",
+  "funcs": [
+   "047420",
+   "0a7950"
+  ],
+  "mod": "chest",
+  "verdict": {
+   "EN": "94%",
+   "ES": "94%"
+  }
+ },
+ {
+  "id": "R039",
+  "text": "fi_g_tar_t1 / f_074680, fi_g_tar_t2 / X::f_074b40 - Brettgrenzen 0..23 fuer das Zweitfeld zweifeldgrosser Kampfeinheiten vor G2V-Zugriff pruefen",
+  "funcs": [
+   "074680",
+   "074b40"
+  ],
+  "mod": "fi_g_tar_t1",
+  "verdict": {
+   "EN": "96%",
+   "ES": "88%"
+  }
+ },
+ {
+  "id": "R040",
+  "text": "fi_ac_co / f_06bdd0, f_06c380, f_06c930 - Geschoss-Schrittzahl mindestens 1; Obergrenze d_1bd924 < 20 bei Beschwoerung im Kampf pruefen",
+  "funcs": [
+   "06bdd0",
+   "06c380",
+   "06c930"
+  ],
+  "mod": "fi_ac_co",
+  "verdict": {
+   "EN": "97%",
+   "ES": "93%"
+  }
+ },
+ {
+  "id": "R041",
+  "text": "spell / f_10ce80, gz_110d90 / f_111930, gz_10d6b0_t1 / f_10f910 - Zauber mit variablen Kosten erfordern mind. 1 AE; AE-Pruefung bei Karnifilo und Skelettarius/Untoten-Zauber vor Wirkung",
+  "funcs": [
+   "10ce80",
+   "111930",
+   "10f910"
+  ],
+  "mod": "spell",
+  "verdict": {
+   "EN": "87%",
+   "ES": "82%"
+  }
+ },
+ {
+  "id": "R042",
+  "text": "spell3_t1 / f_110200 - Hexenspeichel prueft verfuegbare AE gegen Heilungskosten (amount * 2) statt gegen Vorabwert -4",
+  "funcs": [
+   "110200"
+  ],
+  "mod": "spell3_t1",
+  "verdict": {
+   "EN": "88%",
+   "ES": "83%"
+  }
+ },
+ {
+  "id": "R043",
+  "text": "gz_110d90 / f_111e00 - Armatrutz-Auswahlmenue bietet nur RS-Stufen an, deren AE-Kosten ((s + 1)^2) der Zaubernde bezahlen kann",
+  "funcs": [
+   "111e00"
+  ],
+  "mod": "gz_110d90",
+  "verdict": {
+   "EN": "91%",
+   "ES": "88%"
+  }
+ },
+ {
+  "id": "R044",
+  "text": "gz_110d90 / f_111a80 - Axxeleratus bricht bei bereits aktivem Zauber sauber mit Kostenkennung -4 statt 0 ab",
+  "funcs": [
+   "111a80"
+  ],
+  "mod": "gz_110d90",
+  "verdict": {
+   "EN": "91%",
+   "ES": "83%"
+  }
+ },
+ {
+  "id": "R045",
+  "text": "gz_112590 / f_1127e0 - Auswahlvariable initialisieren und Zauber sauber mit -4 abbrechen, wenn kein passender Gegenstand (0x41/0x19) vorhanden ist",
+  "funcs": [
+   "1127e0"
+  ],
+  "mod": "gz_112590",
+  "verdict": {
+   "EN": "90%",
+   "ES": "86%"
+  }
+ },
+ {
+  "id": "R047",
+  "text": "spell3_t1 / f_10fc90 - Transversalis setzt bei verbotenem Ort Kostenkennung -4 statt 0 (verhindert doppelte Fehlermeldung)",
+  "funcs": [
+   "10fc90"
+  ],
+  "mod": "spell3_t1",
+  "verdict": {
+   "EN": "91%",
+   "ES": "86%"
+  }
+ },
+ {
+  "id": "R049",
+  "text": "gz_10d6b0_t1 / f_10dce0 - Destructibo prueft AE-Kosten vor dem Loeschen des Gegenstands statt danach",
+  "funcs": [
+   "10dce0"
+  ],
+  "mod": "gz_10d6b0_t1",
+  "verdict": {
+   "EN": "87%",
+   "ES": "84%"
+  }
+ },
+ {
+  "id": "R051",
+  "text": "tower1_t2 / f_12ba70 - Teilgruppe am Gegenhebel im Magierturm nach dem Hebelkampf automatisch mit der Hauptgruppe auf Ebene 20 wiedervereinigen",
+  "funcs": [
+   "12ba70"
+  ],
+  "mod": "tower1_t2",
+  "verdict": {
+   "EN": "85%",
+   "ES": "82%"
+  }
+ },
+ {
+  "id": "R052",
+  "text": "mine1_t1 / f_0c0e30, Z832_c192 - Lorenfahrt in der Zwergenbinge auch dann mit Kampf und Schrankenoeffnung fortsetzen, wenn alle Helden die GE+8-Probe bestehen",
+  "funcs": [
+   "0c0e30"
+  ],
+  "mod": "mine1_t1",
+  "verdict": {
+   "EN": "100%",
+   "ES": "100%"
+  }
+ },
+ {
+  "id": "R053",
+  "text": "char_opt / f_03f890 - NPC-Praesenzflag a nach NPC-Entlassung in der Schleife aktualisieren",
+  "funcs": [
+   "03f890"
+  ],
+  "mod": "char_opt",
+  "verdict": {
+   "EN": "85%",
+   "ES": "4%"
+  }
+ },
+ {
+  "id": "R054",
+  "text": "gz_0c9940_t2 / f_0cab30 - Sinnesschaerfe-Probe meldet Warnung bei bestandener Probe (b == 1) statt bei misslungener (!b)",
+  "funcs": [
+   "0cab30"
+  ],
+  "mod": "gz_0c9940_t2",
+  "verdict": {
+   "EN": "84%",
+   "ES": "84%"
+  }
+ },
+ {
+  "id": "R055",
+  "text": "street / f_11e500, gz_11caf0_t12 / Context11CA493::f_11e350, f_11e380 - Schleife ueber Strassenbegegnungen von 1..20 statt 0..19 (20. Begegnung wird nicht mehr uebersprungen)",
+  "funcs": [
+   "11e500",
+   "11e350",
+   "11e380"
+  ],
+  "mod": "street",
+  "verdict": {
+   "EN": "94%",
+   "ES": "91%"
+  }
+ },
+ {
+  "id": "R056",
+  "text": "castle_t3 / f_02c9a0, f_02d230 - Seil-/Hebel-Flag d_1bc82c im else-Zweig auf 0 zuruecksetzen; Index -1 vor d_1a06a8-Zugriff abfangen",
+  "funcs": [
+   "02c9a0",
+   "02d230"
+  ],
+  "mod": "castle_t3",
+  "verdict": {
+   "EN": "89%",
+   "ES": "87%"
+  }
+ },
+ {
+  "id": "R058",
+  "text": "ship_t1 / f_0fbd80 - Zufallsobergrenze p4 in der Heldenschleife nicht mit dem ersten Zufallswert ueberschreiben",
+  "funcs": [
+   "0fbd80"
+  ],
+  "mod": "ship_t1",
+  "verdict": {
+   "EN": "85%",
+   "ES": "84%"
+  }
+ },
+ {
+  "id": "R059",
+  "text": "final2 / f_08e320, f_08fcc0 - Einmal-Trigger-Flag d_1bdb74 bei Feld 0x385 nach Ausloesen auf 1 setzen",
+  "funcs": [
+   "08e320",
+   "08fcc0"
+  ],
+  "mod": "final2",
+  "verdict": {
+   "EN": "100%",
+   "ES": "100%"
+  }
+ },
+ {
+  "id": "R068",
+  "text": "tower3_t2 / f_130fd0 - Endlosschleife bei der Suche nach einem zweiten handlungsfaehigen Helden verhindern, wenn nur noch der Anfuehrer bei Bewusstsein ist",
+  "funcs": [
+   "130fd0"
+  ],
+  "mod": "tower3_t2",
+  "verdict": {
+   "EN": "86%",
+   "ES": "85%"
+  }
+ },
+ {
+  "id": "R071",
+  "text": "gz_08cb00 / f_08cd20, gz_08dae0_rand910a / f_08dae0 - Vorratszaehler d_1bdb20 vor der Nullpruefung dekrementieren, damit das Folge-Flag 0x1f41 gesetzt wird",
+  "funcs": [
+   "08cd20",
+   "08dae0"
+  ],
+  "mod": "gz_08cb00",
+  "verdict": {
+   "EN": "97%",
+   "ES": "3%"
+  }
+ },
+ {
+  "id": "R072",
+  "text": "gz_126c40 / f_126f80 - Kalender-Tagesueberlauf p1->b -= 30 (statt 30 - p1->b) und Monatsueberlauf p1->c -= 12 (statt -= 1)",
+  "funcs": [
+   "126f80"
+  ],
+  "mod": "gz_126c40",
+  "verdict": {
+   "EN": "94%",
+   "ES": "94%"
+  }
+ },
+ {
+  "id": "R074",
+  "text": "dialog_t1 / f_055650 - In case 42/43 Nachbar-Flag d_1bc78c statt Kopierfehler d_1bc788 (aus case 40/41) pruefen",
+  "funcs": [
+   "055650"
+  ],
+  "mod": "dialog_t1",
+  "verdict": {
+   "EN": "88%",
+   "ES": "84%"
+  }
+ },
+ {
+  "id": "R076",
+  "text": "gz_0f25c0_t1 / f_0f2de0, sewerag1_neu / f_0f5110 - Flut-Trigger d_1c01a0 = 1 nach Truhe 0x489 in der Kanalisation unbedingt setzen und bei Gegenstandsentnahme res = 1 zurueckgeben",
+  "funcs": [
+   "0f2de0",
+   "0f5110"
+  ],
+  "mod": "gz_0f25c0_t1",
+  "verdict": {
+   "EN": "100%",
+   "ES": "2%"
+  }
+ },
+ {
+  "id": "R077",
+  "text": "gz_0dc9a0_ta / f_0dc9a0 - Helden-Slots per memmove statt ueberlappendem memcpy nachruecken und aufeinanderfolgende Luecken erfassen",
+  "funcs": [
+   "0dc9a0"
+  ],
+  "mod": "gz_0dc9a0_ta",
+  "verdict": {
+   "EN": "98%",
+   "ES": "98%"
+  }
+ },
+ {
+  "id": "R084",
+  "text": "diary / f_057a00 - Tagebuch-Stichwort-ID als unsigned char (0..255) statt signed char lesen",
+  "funcs": [
+   "057a00"
+  ],
+  "mod": "diary",
+  "verdict": {
+   "EN": "97%",
+   "ES": "2%"
+  }
+ },
+ {
+  "id": "R092",
+  "text": "lang_cze / f_0abc00, f_0abc30 - Nullzeiger-Aufruf strcat(p2, 0) entfernen",
+  "funcs": [
+   "0abc00",
+   "0abc30"
+  ],
+  "mod": "lang_cze",
+  "verdict": {
+   "EN": "5%",
+   "ES": "3%"
+  }
+ }
+]
