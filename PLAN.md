@@ -91,7 +91,8 @@ Leyenda: `[x]` hecho y comprobado en local · `[ ]` pendiente.
 - [x] `auditoria/` — contraste juego/canon: Borbarad (no «Borborad»), toponimia divina
       castellanizada, Riva del juego ≠ Riva canónico, Hjalmefjord, lagunas declaradas.
 - [x] Selector de idioma con banderas (Google Translate, `translate.goog` verificado 200).
-- [ ] Traducción nativa al inglés de las 17 páginas antiguas (siguiente tarea grande).
+- [x] Traducción nativa al inglés de **las 29 páginas** (fuente en inglés; español vía Google Translate,
+      con detección de navegador y banderas).
 - [ ] Retratos grandes de diálogo (contenedores `.BOB`/`.ACE`/`.ASF`) y fichas de `MONSTER.DAT`.
 - [ ] Página de enlaces a la comunidad (parches alemanes, OpenShadows)
 
