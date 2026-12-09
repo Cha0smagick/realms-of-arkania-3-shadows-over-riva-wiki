@@ -153,6 +153,16 @@ ${spellTable("D")}
       (<code>R049</code>).</li>
 </ul>
 
+<h2 id="paginas">Every spell, one page</h2>
+<div class="grid">
+${hechizos
+  .map(
+    (h) =>
+      `<a class="card" href="/personajes/hechizos/${h.n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}/"><span class="icon">✦</span><h3>${h.n}</h3><p>${TRAD[h.t]}</p></a>`
+  )
+  .join("\n")}
+</div>
+
 <p class="muted small">Pending (see <a href="https://github.com/Cha0smagick/realms-of-arkania-3-shadows-over-riva-wiki/blob/main/PLAN.md">PLAN.md</a>):
 exact AE cost, duration and full effect per spell, mined from the effect table.</p>
 `,
