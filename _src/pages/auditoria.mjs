@@ -90,6 +90,19 @@ desordena el rito funerario. El juego lo usa como primera pista y como acusació
       desaparecen, hechizos que rompen atributos) son la otra cara de un motor ambicioso para 1996.</li>
 </ol>
 
+<h2 id="vacio">Ninguna página vacía</h2>
+<p>Comprobación automática sobre las <strong>778 páginas</strong> generadas: se extrae el <code>&lt;main&gt;</code>
+de cada una, se quita el marcado y se cuentan palabras, tablas e imágenes.</p>
+<table>
+<tr><th>Métrica</th><th>Resultado</th></tr>
+<tr><td>Páginas analizadas</td><td>778</td></tr>
+<tr><td>Páginas sin datos (menos de 40 palabras y sin tabla ni imagen)</td><td><strong>0</strong></td></tr>
+<tr><td>Página más corta</td><td>85 palabras, con 10 imágenes (<code>/clases</code>)</td></tr>
+<tr><td>Páginas de PNJ</td><td>88 palabras + tabla cada una</td></tr>
+</table>
+<p class="muted small">Script: <code>docs/re/audit_pages.py</code>. La regla del proyecto es que ninguna página
+quede vacía: si falta el dato, el paso espera en vez de rellenar con invención.</p>
+
 <h2 id="correcciones">Correcciones aplicadas</h2>
 <ul>
   <li>Se usa <strong>Borbarad</strong> en todas las páginas, con la cita del texto del juego.</li>
