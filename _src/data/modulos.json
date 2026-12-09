@@ -1,0 +1,1289 @@
+{
+ "total": 1627696,
+ "covered": 1261581,
+ "runs": [
+  {
+   "start": 65552,
+   "end": 81312,
+   "size": 15760,
+   "mods": [
+    "ace_t1",
+    "ace_t2a1",
+    "ace_t2a2",
+    "ace_t2b",
+    "ace_t2c",
+    "ace_t3",
+    "alchemy",
+    "alfdisk",
+    "gz_010010",
+    "gz_012a00",
+    "gz_0132a0"
+   ]
+  },
+  {
+   "start": 83264,
+   "end": 114544,
+   "size": 31280,
+   "mods": [
+    "alloc_t1",
+    "alloc_t2",
+    "am01b3b0",
+    "am01b420",
+    "amap_t12",
+    "amap_t345",
+    "amapanno_neu",
+    "amapplst_t2",
+    "gz_014df0",
+    "gz_01a470_t1",
+    "gz_01a470_t2",
+    "gz_01a470_t3",
+    "gz_01a9b0"
+   ]
+  },
+  {
+   "start": 114560,
+   "end": 139312,
+   "size": 24752,
+   "mods": [
+    "ani_nachlauf",
+    "ani_t1",
+    "ani_t2",
+    "arylist_neu",
+    "bars",
+    "board",
+    "gz_01e240",
+    "gz_01eb40",
+    "gz_020420_t1",
+    "gz_020420_t2"
+   ]
+  },
+  {
+   "start": 139984,
+   "end": 158544,
+   "size": 18560,
+   "mods": [
+    "boron2_t1",
+    "boron2_t2",
+    "cache",
+    "carr_inv_gz026b50",
+    "gz_0222d0_mod1",
+    "gz_0222d0_mod2",
+    "gz_024890_rand910a",
+    "gz_024890_rand910b",
+    "gz_0257f0"
+   ]
+  },
+  {
+   "start": 159728,
+   "end": 188128,
+   "size": 28400,
+   "mods": [
+    "carrier",
+    "castle_t1",
+    "castle_t2",
+    "castle_t3",
+    "gz_028190",
+    "gz_02d9c0_t1",
+    "gz_02d9c0_t2",
+    "gz_02d9c0_t3"
+   ]
+  },
+  {
+   "start": 188192,
+   "end": 285552,
+   "size": 97360,
+   "mods": [
+    "cdaudio_t1",
+    "cdaudio_t2",
+    "ch_fight",
+    "ch_item",
+    "ch_item2",
+    "ch_level_t1",
+    "ch_level_t2",
+    "ch_skill",
+    "ch_spell",
+    "chapter",
+    "char_opt",
+    "charac2",
+    "charact1",
+    "gz_02df20_t1",
+    "gz_02fedc_t1",
+    "gz_02fedc_t2",
+    "gz_0307d0_t1",
+    "gz_0307d0_t2",
+    "gz_032ab0",
+    "gz_0350b0_t1",
+    "gz_0350b0_t2",
+    "gz_038ba0_t1",
+    "gz_038ba0_t2",
+    "gz_03b8d0",
+    "gz_03d3d0",
+    "gz_03d3d0_t2",
+    "gz_03f060_t1",
+    "gz_03f060_t2",
+    "gz_040280",
+    "gz_0421c0_t1",
+    "gz_0421c0_t2",
+    "gz_0452a0"
+   ]
+  },
+  {
+   "start": 286128,
+   "end": 320624,
+   "size": 34496,
+   "mods": [
+    "checkovl",
+    "chest",
+    "cityriva_t1",
+    "cmask",
+    "cmask2_t1",
+    "cmask2_t2",
+    "cmask4",
+    "gz_045db0",
+    "gz_0478d0",
+    "gz_049c30",
+    "gz_04b5f0",
+    "gz_04d730"
+   ]
+  },
+  {
+   "start": 323168,
+   "end": 326752,
+   "size": 3584,
+   "mods": [
+    "cmask5",
+    "gz_04f160"
+   ]
+  },
+  {
+   "start": 326880,
+   "end": 333904,
+   "size": 7024,
+   "mods": [
+    "dcut",
+    "dealitem",
+    "gz_04fce0",
+    "gz_050710_neu"
+   ]
+  },
+  {
+   "start": 334560,
+   "end": 342176,
+   "size": 7616,
+   "mods": [
+    "debugovl_t1",
+    "gz_051ae0"
+   ]
+  },
+  {
+   "start": 343808,
+   "end": 367120,
+   "size": 23312,
+   "mods": [
+    "deity",
+    "deity_vorlauf_a",
+    "dialog_t2",
+    "diary",
+    "diary2",
+    "diary3_gz059a10",
+    "gz_054de0",
+    "gz_056cc0",
+    "gz_0580a0"
+   ]
+  },
+  {
+   "start": 367968,
+   "end": 397440,
+   "size": 29472,
+   "mods": [
+    "diskmen2_t1",
+    "diskmen2_t2",
+    "diskmenu_t1",
+    "diskmenu_t2",
+    "dodungeo",
+    "door",
+    "dunghelp",
+    "gz_05b6c0",
+    "gz_05dec0",
+    "gz_05fbf0_t1",
+    "gz_05fbf0_t2",
+    "gz_060aa0"
+   ]
+  },
+  {
+   "start": 400144,
+   "end": 461264,
+   "size": 61120,
+   "mods": [
+    "editor2",
+    "environ1",
+    "environ2_t1",
+    "environ2_t2",
+    "equip",
+    "exposami",
+    "face2",
+    "fi_ac_co",
+    "fi_ac_mo",
+    "fi_aceov",
+    "gz_0625e0",
+    "gz_0640f0_t1",
+    "gz_068110_rand910a",
+    "gz_068110_rand910b",
+    "gz_068f40",
+    "gz_069970",
+    "gz_06ac20",
+    "gz_06d050",
+    "gz_06e4f0"
+   ]
+  },
+  {
+   "start": 461904,
+   "end": 493984,
+   "size": 32080,
+   "mods": [
+    "fi_build",
+    "fi_end",
+    "fi_fast",
+    "fi_g_tar_t1",
+    "fi_g_tar_t2",
+    "fi_gfx",
+    "fi_ini",
+    "gz_0710e0",
+    "gz_071bd0",
+    "gz_0727e0",
+    "gz_0757f0",
+    "gz_076a40"
+   ]
+  },
+  {
+   "start": 494000,
+   "end": 582432,
+   "size": 88432,
+   "mods": [
+    "fi_large_t1",
+    "fi_large_t2",
+    "fi_load_neu",
+    "fi_miovl",
+    "fi_mo_op",
+    "fi_move",
+    "fi_olist",
+    "fi_opt",
+    "fi_opt2",
+    "fi_quic2",
+    "fi_quick",
+    "fight_t1",
+    "fight_t2",
+    "fight_t3",
+    "fight_t4",
+    "fightovl",
+    "final1",
+    "gz_07a470",
+    "gz_07a9e0",
+    "gz_07b370",
+    "gz_07daf0",
+    "gz_082350",
+    "gz_0839d0_t1",
+    "gz_0839d0_t2",
+    "gz_085d60_t1",
+    "gz_085d60_t2",
+    "gz_08ba30",
+    "gz_08cb00",
+    "gz_08dae0_rand910a"
+   ]
+  },
+  {
+   "start": 596992,
+   "end": 612384,
+   "size": 15392,
+   "mods": [
+    "game_neu",
+    "gamepoin",
+    "gen",
+    "gen2",
+    "gz_091ea0",
+    "gz_092ee0",
+    "gz_0945c0",
+    "gz_095600"
+   ]
+  },
+  {
+   "start": 616336,
+   "end": 618992,
+   "size": 2656,
+   "mods": [
+    "gz_096790"
+   ]
+  },
+  {
+   "start": 620288,
+   "end": 637568,
+   "size": 17280,
+   "mods": [
+    "gfx_t1",
+    "gfx_t2a",
+    "gfx_t2b",
+    "gfx_t2c",
+    "gfx_t3",
+    "gz_09af30",
+    "gz_09b900_rand910a",
+    "gz_09b900_rand910b",
+    "headquar",
+    "healer_nachlauf"
+   ]
+  },
+  {
+   "start": 641504,
+   "end": 680448,
+   "size": 38944,
+   "mods": [
+    "gz_0a16b0",
+    "gz_0a2400_t1_rand910a",
+    "gz_0a2400_t1_rand910b",
+    "gz_0a2400_t2",
+    "gz_0a5730",
+    "hyperhlp_t1",
+    "hyperhlp_t2",
+    "hyperhlp_t3",
+    "icon",
+    "import",
+    "import2_t1",
+    "import2_t2"
+   ]
+  },
+  {
+   "start": 680576,
+   "end": 686064,
+   "size": 5488,
+   "mods": [
+    "gz_0a6280",
+    "interupt"
+   ]
+  },
+  {
+   "start": 686944,
+   "end": 722640,
+   "size": 35696,
+   "mods": [
+    "gz_0a7d00",
+    "gz_0ab880",
+    "gz_0abf10",
+    "gz_0acac0",
+    "gz_0add30",
+    "gz_0ae730",
+    "gz_0af1e0",
+    "gz_0b0410_rand910a",
+    "item",
+    "itemdist_t1",
+    "itemdist_t2",
+    "itemdist_t3",
+    "itemdist_t4",
+    "lang_cze",
+    "lang_dan",
+    "lang_fin",
+    "lang_nor",
+    "lang_spa",
+    "lang_swe_rand910a",
+    "lang_swe_rand910b",
+    "language_rand910",
+    "loaders"
+   ]
+  },
+  {
+   "start": 723696,
+   "end": 766080,
+   "size": 42384,
+   "mods": [
+    "gz_0b0af0",
+    "gz_0b1130g",
+    "gz_0b2640",
+    "gz_0b3300_t1",
+    "gz_0b5dc0_t1a",
+    "gz_0b5dc0_t1b",
+    "gz_0b5dc0_t1c_rand910a",
+    "gz_0b5dc0_t1c_rand910b",
+    "gz_0b5dc0_t2",
+    "gz_0b9940",
+    "gz_0baee0_marketha_rand910a",
+    "gz_0baee0_marketha_rand910b",
+    "loadseq_neu",
+    "loc_acti",
+    "loc_ent2_neu",
+    "loc_entr_neu",
+    "location",
+    "lxtread"
+   ]
+  },
+  {
+   "start": 768256,
+   "end": 775584,
+   "size": 7328,
+   "mods": [
+    "gz_0bb900_rand910a",
+    "gz_0bb900_rand910b",
+    "gz_0bd2e0_rand910a",
+    "gz_0bd2e0_rand910b",
+    "gz_0bd2e0_rand910c",
+    "mask"
+   ]
+  },
+  {
+   "start": 777792,
+   "end": 843952,
+   "size": 66160,
+   "mods": [
+    "gz_0bde40",
+    "gz_0beff0",
+    "gz_0bff80",
+    "gz_0c5d80",
+    "gz_0c9940_t1",
+    "gz_0c9940_t2",
+    "gz_0c9940_t3",
+    "gz_0cd000_t1",
+    "gz_0cd000_t2",
+    "gz_0cd990",
+    "menu",
+    "menuovl",
+    "mine1_t1",
+    "mine1_t23",
+    "mine1_t4",
+    "mine2_t12",
+    "mine3_neu",
+    "mirror",
+    "misc"
+   ]
+  },
+  {
+   "start": 843984,
+   "end": 845760,
+   "size": 1776,
+   "mods": [
+    "misc_b"
+   ]
+  },
+  {
+   "start": 846208,
+   "end": 866400,
+   "size": 20192,
+   "mods": [
+    "gz_0ced30",
+    "gz_0d0350",
+    "gz_0d2a40",
+    "mo_spell",
+    "monster_nachlauf",
+    "mosaic",
+    "mouse"
+   ]
+  },
+  {
+   "start": 870560,
+   "end": 876528,
+   "size": 5968,
+   "mods": [
+    "gz_0d5b50",
+    "no_ovl"
+   ]
+  },
+  {
+   "start": 878224,
+   "end": 898992,
+   "size": 20768,
+   "mods": [
+    "gz_0d6690",
+    "gz_0d6ab0",
+    "gz_0d9cb0",
+    "gz_0da510_t1",
+    "gz_0da510_t2",
+    "numinput",
+    "options_t1",
+    "options_t2",
+    "options_t3",
+    "packfile",
+    "palfdisk",
+    "panel_gz0db7b0"
+   ]
+  },
+  {
+   "start": 902736,
+   "end": 910848,
+   "size": 8112,
+   "mods": [
+    "gz_0dc9a0_ta",
+    "gz_0dc9a0_tb",
+    "gz_0dc9a0_tc",
+    "party2"
+   ]
+  },
+  {
+   "start": 911984,
+   "end": 954944,
+   "size": 42960,
+   "mods": [
+    "gz_0dee80",
+    "gz_0e04f0_t1",
+    "gz_0e04f0_t2",
+    "gz_0e2520",
+    "gz_0e2ac0",
+    "gz_0e4640_t1",
+    "gz_0e4640_t2",
+    "gz_0e4640_t3",
+    "gz_0e74e0",
+    "pool",
+    "poolconv",
+    "poolgfx_t1",
+    "poolgfx_t2",
+    "poolinit",
+    "popup",
+    "printer2",
+    "printer_t1"
+   ]
+  },
+  {
+   "start": 955232,
+   "end": 1011632,
+   "size": 56400,
+   "mods": [
+    "gz_0e93f0_t1",
+    "gz_0e93f0_t2",
+    "gz_0ec070_t1",
+    "gz_0ec070_t2",
+    "gz_0f00d0",
+    "gz_0f12f0",
+    "gz_0f25c0_t1",
+    "gz_0f25c0_t2",
+    "gz_0f25c0_t3",
+    "gz_0f5250_t1_rand910a",
+    "gz_0f5250_t1_rand910b",
+    "printext_neu",
+    "riva_t1",
+    "riva_t2",
+    "sacc_t1",
+    "sacc_t2",
+    "screensa",
+    "selector",
+    "sewerag1_neu"
+   ]
+  },
+  {
+   "start": 1026480,
+   "end": 1027088,
+   "size": 608,
+   "mods": [
+    "gz_0fa9b0"
+   ]
+  },
+  {
+   "start": 1029728,
+   "end": 1039312,
+   "size": 9584,
+   "mods": [
+    "ship_t1",
+    "ship_t2_gz0fdbd0"
+   ]
+  },
+  {
+   "start": 1046176,
+   "end": 1062640,
+   "size": 16464,
+   "mods": [
+    "gz_102e00",
+    "ship1_t1",
+    "ship1_t23"
+   ]
+  },
+  {
+   "start": 1077760,
+   "end": 1095296,
+   "size": 17536,
+   "mods": [
+    "gz_107200",
+    "gz_108d10_rand910a",
+    "gz_108d10_rand910b",
+    "gz_1099f0_t1",
+    "gz_1099f0_t2",
+    "gz_1099f0_t3",
+    "gz_10ac80_rand910a",
+    "gz_10ac80_rand910b",
+    "ship3_t1",
+    "ship3_t2",
+    "shop",
+    "smacker",
+    "smith"
+   ]
+  },
+  {
+   "start": 1095328,
+   "end": 1149520,
+   "size": 54192,
+   "mods": [
+    "gz_10c300",
+    "gz_10d6b0_t1",
+    "gz_110d90",
+    "gz_112590",
+    "gz_113770",
+    "gz_1155d0",
+    "gz_118a10",
+    "speech",
+    "spell",
+    "spell3_t1",
+    "spell3_t2",
+    "spell5",
+    "spoil",
+    "star1_t1",
+    "star1_t2",
+    "star1_t3",
+    "star_t1",
+    "star_t2"
+   ]
+  },
+  {
+   "start": 1157248,
+   "end": 1165248,
+   "size": 8000,
+   "mods": [
+    "gz_11a880",
+    "gz_11bd60_rand910a",
+    "gz_11bd60_rand910b",
+    "gz_11c070",
+    "gz_11c580",
+    "star3",
+    "startup_neu",
+    "stock_neu"
+   ]
+  },
+  {
+   "start": 1166064,
+   "end": 1172032,
+   "size": 5968,
+   "mods": [
+    "gz_11caf0_t12"
+   ]
+  },
+  {
+   "start": 1173856,
+   "end": 1174006,
+   "size": 150,
+   "mods": [
+    "svga2_neu",
+    "svga3_neu"
+   ]
+  },
+  {
+   "start": 1174016,
+   "end": 1177487,
+   "size": 3471,
+   "mods": [
+    "gz_11ed00",
+    "gz_11f550",
+    "table",
+    "table_vorlauf",
+    "tavern_neu",
+    "tdmalloc_neu"
+   ]
+  },
+  {
+   "start": 1177488,
+   "end": 1177871,
+   "size": 383,
+   "mods": [
+    "tdmcolli_neu"
+   ]
+  },
+  {
+   "start": 1177888,
+   "end": 1181344,
+   "size": 3456,
+   "mods": [
+    "tdminit2"
+   ]
+  },
+  {
+   "start": 1182672,
+   "end": 1189808,
+   "size": 7136,
+   "mods": [
+    "gz_120bd0",
+    "tdmkey_t1",
+    "tdmkey_t2"
+   ]
+  },
+  {
+   "start": 1189888,
+   "end": 1230432,
+   "size": 40544,
+   "mods": [
+    "gz_123080",
+    "gz_123730",
+    "gz_124810_t1",
+    "gz_124810_t2",
+    "gz_125940_t1",
+    "gz_125940_t2",
+    "gz_126410",
+    "gz_126c40",
+    "gz_1295c0_rand910a",
+    "gz_1295c0_rand910b",
+    "gz_12c190",
+    "tdmpal",
+    "tdmwater",
+    "temple",
+    "textstub",
+    "time_neu",
+    "timeovl",
+    "tower0_t1",
+    "tower0_t2",
+    "tower1_t1",
+    "tower1_t2",
+    "tower2"
+   ]
+  },
+  {
+   "start": 1239392,
+   "end": 1330160,
+   "size": 90768,
+   "mods": [
+    "fz_144090_rand910a",
+    "fz_144090_rand910b",
+    "gz_12e960",
+    "gz_131a70_t1",
+    "gz_131a70_t2",
+    "gz_133de0_t1_rand910a",
+    "gz_133de0_t1_rand910b",
+    "gz_133de0_t2",
+    "gz_133de0_t3",
+    "gz_1340e0",
+    "gz_13aa40",
+    "gz_13bb70_t1",
+    "gz_13bb70_t2",
+    "gz_13f9b0",
+    "gz_13fef0_t1",
+    "gz_13fef0_t2",
+    "gz_140930",
+    "gz_143330",
+    "tower3_t1",
+    "tower3_t2",
+    "tower3_t3",
+    "tower4_t1",
+    "tower4_t2",
+    "unilist_neu",
+    "use3",
+    "use_t1",
+    "use_t2",
+    "use_t3",
+    "use_t4",
+    "use_t5",
+    "uvesa",
+    "virtdisk",
+    "vslider_neu",
+    "xdialog_t1",
+    "xdialog_t2",
+    "xdialog_t3",
+    "zmain"
+   ]
+  },
+  {
+   "start": 1331080,
+   "end": 1331135,
+   "size": 55,
+   "mods": [
+    "fz_144f88"
+   ]
+  },
+  {
+   "start": 1332144,
+   "end": 1332551,
+   "size": 407,
+   "mods": [
+    "attic_tolower"
+   ]
+  },
+  {
+   "start": 1333088,
+   "end": 1342596,
+   "size": 9508,
+   "mods": [
+    "fz_145760_t2",
+    "fz_145760_t3"
+   ]
+  },
+  {
+   "start": 1342672,
+   "end": 1343811,
+   "size": 1139,
+   "mods": [
+    "fz_147cd0"
+   ]
+  },
+  {
+   "start": 1343904,
+   "end": 1344681,
+   "size": 777,
+   "mods": [
+    "fz_148170"
+   ]
+  },
+  {
+   "start": 1344880,
+   "end": 1348242,
+   "size": 3362,
+   "mods": [
+    "fz_148570"
+   ]
+  },
+  {
+   "start": 1348448,
+   "end": 1350826,
+   "size": 2378,
+   "mods": [
+    "fz_149360_t1",
+    "fz_149360_t2"
+   ]
+  },
+  {
+   "start": 1367080,
+   "end": 1402799,
+   "size": 35719,
+   "mods": [
+    "fz_14dc28_t1",
+    "fz_14dc28_t2",
+    "fz_14dc28_t4",
+    "fz_14dc28_t5a",
+    "fz_14dc28_t5b",
+    "fz_14dc28_t6",
+    "fz_14dc28_t7a",
+    "fz_14dc28_t7b",
+    "fz_154ba0"
+   ]
+  },
+  {
+   "start": 1402980,
+   "end": 1402992,
+   "size": 12,
+   "mods": [
+    "fz_156864"
+   ]
+  },
+  {
+   "start": 1403037,
+   "end": 1432576,
+   "size": 29539,
+   "mods": [
+    "fz158128",
+    "fz15b630",
+    "fz15b640",
+    "fz15c580",
+    "fz15c590",
+    "fz15c5a0",
+    "fz15c5c0",
+    "fz15c5c8",
+    "fz_15689d_t1",
+    "fz_15689d_t2b",
+    "fz_15689d_t2b2",
+    "fz_15689d_t2b3",
+    "fz_15689d_t3a1",
+    "fz_15689d_t3b",
+    "fz_15689d_t4",
+    "fz_15689d_t5"
+   ]
+  },
+  {
+   "start": 1436784,
+   "end": 1438132,
+   "size": 1348,
+   "mods": [
+    "fz_15ec70"
+   ]
+  },
+  {
+   "start": 1474400,
+   "end": 1481164,
+   "size": 6764,
+   "mods": [
+    "fz_167f60_t1",
+    "fz_167f60_t2"
+   ]
+  },
+  {
+   "start": 1535760,
+   "end": 1536450,
+   "size": 690,
+   "mods": [
+    "fz_176f10"
+   ]
+  },
+  {
+   "start": 1536608,
+   "end": 1540916,
+   "size": 4308,
+   "mods": [
+    "fz_177260"
+   ]
+  },
+  {
+   "start": 1550656,
+   "end": 1553664,
+   "size": 3008,
+   "mods": [
+    "fz_17a940",
+    "fz_17b3c0"
+   ]
+  },
+  {
+   "start": 1554216,
+   "end": 1554234,
+   "size": 18,
+   "mods": [
+    "fz_17b728"
+   ]
+  },
+  {
+   "start": 1565856,
+   "end": 1573680,
+   "size": 7824,
+   "mods": [
+    "fz_17e4a0_t1"
+   ]
+  },
+  {
+   "start": 1631104,
+   "end": 1631800,
+   "size": 696,
+   "mods": [
+    "fz_18e380"
+   ]
+  },
+  {
+   "start": 1655856,
+   "end": 1660873,
+   "size": 5017,
+   "mods": [
+    "fz_194430"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "start": 1573680,
+   "end": 1631104,
+   "size": 57424
+  },
+  {
+   "start": 1481164,
+   "end": 1535760,
+   "size": 54596
+  },
+  {
+   "start": 1438132,
+   "end": 1474400,
+   "size": 36268
+  },
+  {
+   "start": 1660873,
+   "end": 1693232,
+   "size": 32359
+  },
+  {
+   "start": 1631800,
+   "end": 1655856,
+   "size": 24056
+  },
+  {
+   "start": 1350826,
+   "end": 1367080,
+   "size": 16254
+  },
+  {
+   "start": 1062640,
+   "end": 1077760,
+   "size": 15120
+  },
+  {
+   "start": 1011632,
+   "end": 1026480,
+   "size": 14848
+  },
+  {
+   "start": 582432,
+   "end": 596992,
+   "size": 14560
+  },
+  {
+   "start": 1554234,
+   "end": 1565856,
+   "size": 11622
+  },
+  {
+   "start": 1540916,
+   "end": 1550656,
+   "size": 9740
+  },
+  {
+   "start": 1230432,
+   "end": 1239392,
+   "size": 8960
+  },
+  {
+   "start": 1149520,
+   "end": 1157248,
+   "size": 7728
+  },
+  {
+   "start": 1039312,
+   "end": 1046176,
+   "size": 6864
+  },
+  {
+   "start": 1432576,
+   "end": 1436784,
+   "size": 4208
+  },
+  {
+   "start": 866400,
+   "end": 870560,
+   "size": 4160
+  },
+  {
+   "start": 612384,
+   "end": 616336,
+   "size": 3952
+  },
+  {
+   "start": 637568,
+   "end": 641504,
+   "size": 3936
+  },
+  {
+   "start": 898992,
+   "end": 902736,
+   "size": 3744
+  },
+  {
+   "start": 397440,
+   "end": 400144,
+   "size": 2704
+  },
+  {
+   "start": 1027088,
+   "end": 1029728,
+   "size": 2640
+  },
+  {
+   "start": 320624,
+   "end": 323168,
+   "size": 2544
+  },
+  {
+   "start": 775584,
+   "end": 777792,
+   "size": 2208
+  },
+  {
+   "start": 766080,
+   "end": 768256,
+   "size": 2176
+  },
+  {
+   "start": 81312,
+   "end": 83264,
+   "size": 1952
+  },
+  {
+   "start": 1172032,
+   "end": 1173856,
+   "size": 1824
+  },
+  {
+   "start": 876528,
+   "end": 878224,
+   "size": 1696
+  },
+  {
+   "start": 342176,
+   "end": 343808,
+   "size": 1632
+  },
+  {
+   "start": 1181344,
+   "end": 1182672,
+   "size": 1328
+  },
+  {
+   "start": 618992,
+   "end": 620288,
+   "size": 1296
+  },
+  {
+   "start": 158544,
+   "end": 159728,
+   "size": 1184
+  },
+  {
+   "start": 910848,
+   "end": 911984,
+   "size": 1136
+  },
+  {
+   "start": 722640,
+   "end": 723696,
+   "size": 1056
+  },
+  {
+   "start": 1331135,
+   "end": 1332144,
+   "size": 1009
+  },
+  {
+   "start": 1330160,
+   "end": 1331080,
+   "size": 920
+  },
+  {
+   "start": 686064,
+   "end": 686944,
+   "size": 880
+  },
+  {
+   "start": 367120,
+   "end": 367968,
+   "size": 848
+  },
+  {
+   "start": 1165248,
+   "end": 1166064,
+   "size": 816
+  },
+  {
+   "start": 139312,
+   "end": 139984,
+   "size": 672
+  },
+  {
+   "start": 333904,
+   "end": 334560,
+   "size": 656
+  },
+  {
+   "start": 461264,
+   "end": 461904,
+   "size": 640
+  },
+  {
+   "start": 285552,
+   "end": 286128,
+   "size": 576
+  },
+  {
+   "start": 1553664,
+   "end": 1554216,
+   "size": 552
+  },
+  {
+   "start": 1332551,
+   "end": 1333088,
+   "size": 537
+  },
+  {
+   "start": 845760,
+   "end": 846208,
+   "size": 448
+  },
+  {
+   "start": 954944,
+   "end": 955232,
+   "size": 288
+  },
+  {
+   "start": 1348242,
+   "end": 1348448,
+   "size": 206
+  },
+  {
+   "start": 1344681,
+   "end": 1344880,
+   "size": 199
+  },
+  {
+   "start": 1402799,
+   "end": 1402980,
+   "size": 181
+  },
+  {
+   "start": 1536450,
+   "end": 1536608,
+   "size": 158
+  },
+  {
+   "start": 326752,
+   "end": 326880,
+   "size": 128
+  },
+  {
+   "start": 680448,
+   "end": 680576,
+   "size": 128
+  },
+  {
+   "start": 1343811,
+   "end": 1343904,
+   "size": 93
+  },
+  {
+   "start": 1189808,
+   "end": 1189888,
+   "size": 80
+  },
+  {
+   "start": 1342596,
+   "end": 1342672,
+   "size": 76
+  },
+  {
+   "start": 188128,
+   "end": 188192,
+   "size": 64
+  },
+  {
+   "start": 1402992,
+   "end": 1403037,
+   "size": 45
+  },
+  {
+   "start": 843952,
+   "end": 843984,
+   "size": 32
+  },
+  {
+   "start": 1095296,
+   "end": 1095328,
+   "size": 32
+  },
+  {
+   "start": 1177871,
+   "end": 1177888,
+   "size": 17
+  },
+  {
+   "start": 65536,
+   "end": 65552,
+   "size": 16
+  },
+  {
+   "start": 114544,
+   "end": 114560,
+   "size": 16
+  },
+  {
+   "start": 493984,
+   "end": 494000,
+   "size": 16
+  },
+  {
+   "start": 1174006,
+   "end": 1174016,
+   "size": 10
+  },
+  {
+   "start": 1177487,
+   "end": 1177488,
+   "size": 1
+  }
+ ]
+}

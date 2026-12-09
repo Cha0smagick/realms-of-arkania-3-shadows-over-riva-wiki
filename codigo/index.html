@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code map — Shadows over Riva</title>
+<meta name="description" content="Address map of the reconstructed Shadows over Riva source: 508 modules over the 1.6 MB code segment, coverage per run, and the biggest unreconstructed gaps.">
+<meta property="og:title" content="Code map — Shadows over Riva">
+<meta property="og:description" content="Address map of the reconstructed Shadows over Riva source: 508 modules over the 1.6 MB code segment, coverage per run, and the biggest unreconstructed gaps.">
+<meta property="og:type" content="website">
+<meta name="site-root" content="../">
+<meta name="site-origin" content="https://cha0smagick.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="brand">
+    <img class="brandbanner" src="../assets/img/brand/header.jpg"
+         alt="Realms of Arkania — The Dark Eye — Shadows over Riva" width="460" height="215">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
+    </div>
+    <img class="deco" src="../assets/img/anim/sailor_s21.gif" alt="" aria-hidden="true"
+         width="41" height="57">
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../walkthrough/">Walkthrough</a><a href="../personajes/">Characters</a><a href="../bestiario/">Bestiary</a><a href="../antagonists/">Villains</a><a href="../npcs/">NPCs</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../maps/">Maps</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/">Secrets</a><a href="../fixes/">Fixes</a><a href="../versions/">Versions</a><a href="../mods/">Mods</a><a href="../vortex/">Vortex</a><a href="../tecnico/" aria-current="page">Tech</a><a href="../galeria/">Gallery</a><a href="../art/">Art</a><a href="../ace/">Animations</a><a href="../play/">Play</a><a href="../sound/">Sound</a><a href="../fuentes/">Sources</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>Code map</h1>
+    <p class="lead">77.5% of the executable's code segment is reconstructed, in 64 contiguous runs — and the gaps are where the hard parts live.</p>
+  </div>
+  <div class="panel">
+<p class="lead">The reconstructed source names its modules by the address range they occupy, so the whole code
+segment can be mapped. <strong>77.5%</strong> of it is accounted for; the rest are gaps.</p>
+
+<table>
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Code segment (object 1)</td><td><code>0x10000</code>–<code>0x19D630</code> · 1589.5 KB</td></tr>
+<tr><td>Covered by a named module</td><td><strong>1232.0 KB</strong> (77.5%)</td></tr>
+<tr><td>Contiguous runs</td><td>64</td></tr>
+<tr><td>Gaps</td><td>65</td></tr>
+<tr><td>Modules with an address range</td><td>508</td></tr>
+</table>
+
+<h2 id="gaps">The gaps, and what we know lives in them</h2>
+<p>The largest uncovered regions are not empty: they are the parts nobody rebuilt, and two of them are exactly
+where this wiki had to read the binary by hand.</p>
+<table>
+<tr><th>Range</th><th>Size</th><th>What we know</th></tr>
+<tr><td><code>0x180330–0x18E380</code></td><td>56.1 KB</td>
+<td class="small muted">—</td></tr>
+<tr><td><code>0x1699CC–0x176F10</code></td><td>53.3 KB</td>
+<td class="small muted">the LZ unpacker at 0x169A33, which we read out of the binary to decode the 15,134 compressed frames</td></tr>
+<tr><td><code>0x15F1B4–0x167F60</code></td><td>35.4 KB</td>
+<td class="small muted">start of the VC/BOB decoder gap — the .BOB container is still unsolved here</td></tr>
+<tr><td><code>0x1957C9–0x19D630</code></td><td>31.6 KB</td>
+<td class="small muted">—</td></tr>
+<tr><td><code>0x18E638–0x194430</code></td><td>23.5 KB</td>
+<td class="small muted">—</td></tr>
+<tr><td><code>0x149CAA–0x14DC28</code></td><td>15.9 KB</td>
+<td class="small muted">watchdog and timer helpers, unreconstructed</td></tr>
+<tr><td><code>0x1036F0–0x107200</code></td><td>14.8 KB</td>
+<td class="small muted">—</td></tr>
+<tr><td><code>0xF6FB0–0xFA9B0</code></td><td>14.5 KB</td>
+<td class="small muted">—</td></tr>
+<tr><td><code>0x8E320–0x91C00</code></td><td>14.2 KB</td>
+<td class="small muted">—</td></tr>
+<tr><td><code>0x17B73A–0x17E4A0</code></td><td>11.3 KB</td>
+<td class="small muted">—</td></tr>
+<tr><td><code>0x178334–0x17A940</code></td><td>9.5 KB</td>
+<td class="small muted">—</td></tr>
+<tr><td><code>0x12C660–0x12E960</code></td><td>8.8 KB</td>
+<td class="small muted">—</td></tr>
+</table>
+
+<h2 id="runs">The biggest reconstructed runs</h2>
+<table>
+<tr><th>Range</th><th>Size</th><th>Modules (first three)</th></tr>
+<tr><td><code>0x2DF20–0x45B70</code></td><td>95.1 KB</td>
+<td class="small">cdaudio_t1, cdaudio_t2, ch_fight +29</td></tr>
+<tr><td><code>0x12E960–0x144BF0</code></td><td>88.6 KB</td>
+<td class="small">fz_144090_rand910a, fz_144090_rand910b, gz_12e960 +34</td></tr>
+<tr><td><code>0x789B0–0x8E320</code></td><td>86.4 KB</td>
+<td class="small">fi_large_t1, fi_large_t2, fi_load_neu +26</td></tr>
+<tr><td><code>0xBDE40–0xCE0B0</code></td><td>64.6 KB</td>
+<td class="small">gz_0bde40, gz_0beff0, gz_0bff80 +16</td></tr>
+<tr><td><code>0x61B10–0x709D0</code></td><td>59.7 KB</td>
+<td class="small">editor2, environ1, environ2_t1 +16</td></tr>
+<tr><td><code>0xE9360–0xF6FB0</code></td><td>55.1 KB</td>
+<td class="small">gz_0e93f0_t1, gz_0e93f0_t2, gz_0ec070_t1 +16</td></tr>
+<tr><td><code>0x10B6A0–0x118A50</code></td><td>52.9 KB</td>
+<td class="small">gz_10c300, gz_10d6b0_t1, gz_110d90 +15</td></tr>
+<tr><td><code>0xDEA70–0xE9240</code></td><td>42.0 KB</td>
+<td class="small">gz_0dee80, gz_0e04f0_t1, gz_0e04f0_t2 +14</td></tr>
+<tr><td><code>0xB0AF0–0xBB080</code></td><td>41.4 KB</td>
+<td class="small">gz_0b0af0, gz_0b1130g, gz_0b2640 +15</td></tr>
+<tr><td><code>0x122800–0x12C660</code></td><td>39.6 KB</td>
+<td class="small">gz_123080, gz_123730, gz_124810_t1 +19</td></tr>
+<tr><td><code>0x9C9E0–0xA6200</code></td><td>38.0 KB</td>
+<td class="small">gz_0a16b0, gz_0a2400_t1_rand910a, gz_0a2400_t1_rand910b +9</td></tr>
+<tr><td><code>0x14DC28–0x1567AF</code></td><td>34.9 KB</td>
+<td class="small">fz_14dc28_t1, fz_14dc28_t2, fz_14dc28_t4 +6</td></tr>
+<tr><td><code>0xA7B60–0xB06D0</code></td><td>34.9 KB</td>
+<td class="small">gz_0a7d00, gz_0ab880, gz_0abf10 +19</td></tr>
+<tr><td><code>0x45DB0–0x4E470</code></td><td>33.7 KB</td>
+<td class="small">checkovl, chest, cityriva_t1 +9</td></tr>
+<tr><td><code>0x70C50–0x789A0</code></td><td>31.3 KB</td>
+<td class="small">fi_build, fi_end, fi_fast +9</td></tr>
+<tr><td><code>0x14540–0x1BF70</code></td><td>30.5 KB</td>
+<td class="small">alloc_t1, alloc_t2, am01b3b0 +10</td></tr>
+<tr><td><code>0x15689D–0x15DC00</code></td><td>28.8 KB</td>
+<td class="small">fz158128, fz15b630, fz15b640 +13</td></tr>
+<tr><td><code>0x59D60–0x61080</code></td><td>28.8 KB</td>
+<td class="small">diskmen2_t1, diskmen2_t2, diskmenu_t1 +9</td></tr>
+<tr><td><code>0x26FF0–0x2DEE0</code></td><td>27.7 KB</td>
+<td class="small">carrier, castle_t1, castle_t2 +5</td></tr>
+<tr><td><code>0x1BF80–0x22030</code></td><td>24.2 KB</td>
+<td class="small">ani_nachlauf, ani_t1, ani_t2 +7</td></tr>
+</table>
+
+<h2 id="why">Why it matters</h2>
+<p>Coverage is not a score. It tells you where the reconstruction can be read as C, and where you must fall back
+to disassembly: the LZ decompressor, the <code>.BOB</code> loader and the timer helpers all sit in gaps, which is
+why they had to be recovered from the executable rather than read from the source.</p>
+
+<p class="small"><a href="../tecnico/">← technical notes</a> · <a href="../versions/">the three builds</a></p>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#gaps">The gaps, and what we know lives in them</a></li><li><a href="#runs">The biggest reconstructed runs</a></li><li><a href="#why">Why it matters</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
+    </div>
+    <div>
+      <a href="https://store.steampowered.com/app/270760/" rel="noopener"><strong>Buy the game on Steam</strong></a> ·
+      <a href="../fuentes/">Sources and credits</a> ·
+      <a href="../mods/">Mods</a> ·
+      <a href="../descargas/">Downloads</a> ·
+      <a href="../legal/">Legal</a> ·
+      <a href="../tecnico/">Troubleshooting</a>
+    </div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
