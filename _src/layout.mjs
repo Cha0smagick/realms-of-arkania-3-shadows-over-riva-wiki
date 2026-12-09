@@ -7,6 +7,7 @@ export const NAV = [
   { id: "personajes", label: "Characters", href: "/personajes/" },
   { id: "bestiario",  label: "Bestiary",   href: "/bestiario/" },
   { id: "antagonists", label: "Villains",  href: "/antagonists/" },
+  { id: "npcs",      label: "NPCs",      href: "/npcs/" },
   { id: "ciudad",     label: "Riva",       href: "/ciudad/" },
   { id: "mazmorras",  label: "Dungeons",   href: "/mazmorras/" },
   { id: "maps",       label: "Maps",       href: "/maps/" },

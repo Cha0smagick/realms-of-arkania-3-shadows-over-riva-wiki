@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPCs and dialogue — Shadows over Riva</title>
+<meta name="description" content="NPCs of Shadows over Riva: 90 portrait resources, 103 dialogue scenes and 2,257 extracted lines, with the speaker of each scene.">
+<meta property="og:title" content="NPCs and dialogue — Shadows over Riva">
+<meta property="og:description" content="NPCs of Shadows over Riva: 90 portrait resources, 103 dialogue scenes and 2,257 extracted lines, with the speaker of each scene.">
+<meta property="og:type" content="website">
+<meta name="site-root" content="../">
+<meta name="site-origin" content="https://cha0smagick.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="big">Shadows over Riva</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
+    </div>
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../walkthrough/">Walkthrough</a><a href="../personajes/">Characters</a><a href="../bestiario/">Bestiary</a><a href="../antagonists/">Villains</a><a href="../npcs/" aria-current="page">NPCs</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../maps/">Maps</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/">Secrets</a><a href="../fixes/">Fixes</a><a href="../mods/">Mods</a><a href="../tecnico/">Tech</a><a href="../galeria/">Gallery</a><a href="../art/">Art</a><a href="../play/">Play</a><a href="../fuentes/">Sources</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>NPCs and dialogue</h1>
+    <p class="lead">The 90 portrait files, the 103 dialogue scenes and who speaks in each — extracted from the game's own data.</p>
+  </div>
+  <div class="panel">
+<p class="lead">Two separate things live in the game files: <strong>90 portrait resources</strong>
+(<code>*.BOB</code>) and <strong>103 dialogue scenes</strong> (<code>*.XDF</code>). The text is extracted and
+published; the portraits are named but not yet decoded.</p>
+
+<h2 id="numeros">The numbers</h2>
+<table>
+<tr><th>What</th><th>Count</th><th>State</th></tr>
+<tr><td>Portrait resources <code>*.BOB</code></td><td>90</td><td class="warn">Named, not decoded</td></tr>
+<tr><td>Dialogue scenes <code>*.XDF</code></td><td>103</td><td class="ok">Extracted</td></tr>
+<tr><td>Dialogue lines</td><td>2257</td><td class="ok">Extracted</td></tr>
+</table>
+
+<h2 id="roster">Portrait roster (90)</h2>
+<p>File names as they appear in <code>RIVA.ALF</code>: each is a character with a portrait in the game.
+The <code>.BOB</code> body is still compressed with an undecoded LZ, so these are names, not pictures.</p>
+<div class="tags"><span class="badge">ADRAN</span> <span class="badge">AHREN</span> <span class="badge">ALKER</span> <span class="badge">ANDRA</span> <span class="badge">ARDO</span> <span class="badge">ARDOR</span> <span class="badge">ARIANA</span> <span class="badge">BELONA</span> <span class="badge">BERNA</span> <span class="badge">BOOTS</span> <span class="badge">BORONIAN</span> <span class="badge">BOSPER</span> <span class="badge">BRAND</span> <span class="badge">BURIAN</span> <span class="badge">CAMP01</span> <span class="badge">CAMP02</span> <span class="badge">CAYA</span> <span class="badge">CHARINJE</span> <span class="badge">CYBER</span> <span class="badge">DARIAN</span> <span class="badge">DASWADAN</span> <span class="badge">DESMODA</span> <span class="badge">DHANA</span> <span class="badge">DIMELOE</span> <span class="badge">ELAJA</span> <span class="badge">ELEANA</span> <span class="badge">ELIMAR</span> <span class="badge">ELYA</span> <span class="badge">ERAION</span> <span class="badge">FAHRA</span> <span class="badge">FARFEX</span> <span class="badge">FEYARIA</span> <span class="badge">FRAU1</span> <span class="badge">FRAU2</span> <span class="badge">FRAU3</span> <span class="badge">FRAU4</span> <span class="badge">GERNOT</span> <span class="badge">GORM</span> <span class="badge">GRIMOR</span> <span class="badge">HAFFEL</span> <span class="badge">HEADQUAR</span> <span class="badge">IDRA</span> <span class="badge">IMION</span> <span class="badge">ISCHTAN</span> <span class="badge">ISIDA</span> <span class="badge">JETTE</span> <span class="badge">JISILA</span> <span class="badge">JURGE</span> <span class="badge">KALMAN</span> <span class="badge">LANA</span> <span class="badge">LETA</span> <span class="badge">LINAI</span> <span class="badge">LISKA</span> <span class="badge">MAHERBS</span> <span class="badge">MALMODIR</span> <span class="badge">MANN1</span> <span class="badge">MANN2</span> <span class="badge">MANN3</span> <span class="badge">MANN4</span> <span class="badge">MAREN</span> <span class="badge">MASHOP</span> <span class="badge">MAWEAPON</span> <span class="badge">MIRROR</span> <span class="badge">MOVERT</span> <span class="badge">NORAT</span> <span class="badge">ORDO</span> <span class="badge">PATRAS</span> <span class="badge">PRYSHIA</span> <span class="badge">QUENYA</span> <span class="badge">RAHJANE</span> <span class="badge">RANK</span> <span class="badge">ROBAK</span> <span class="badge">SALIX</span> <span class="badge">SAVIHAR</span> <span class="badge">SINA</span> <span class="badge">STORANIO</span> <span class="badge">SUSA</span> <span class="badge">TANIT</span> <span class="badge">TARIK</span> <span class="badge">TARSINIO</span> <span class="badge">THORGRIM</span> <span class="badge">TILSA</span> <span class="badge">VORLOP</span> <span class="badge">WINA</span> <span class="badge">WOLFMAN</span> <span class="badge">WULF</span> <span class="badge">XEBBERT</span> <span class="badge">YASMIR</span> <span class="badge">YETO</span> <span class="badge">ZYLA</span></div>
+
+<h2 id="hablantes">Who speaks, scene by scene</h2>
+<p>The first name-like line of each scene is taken as its speaker. It is a heuristic, and it is right in
+the samples checked (Dhana Ghune, Eboreus Arsteener, Elaja Karbeck), but a scene can host several voices.</p>
+<table>
+<tr><th>Scene</th><th>First speaker</th><th>Lines</th></tr>
+<tr><td><a href="#BORON01"><code>BORON01</code></a></td><td>Eboreus Arsteener</td><td class="muted">11</td></tr>
+<tr><td><a href="#BORON02"><code>BORON02</code></a></td><td>Eboreus Arsteener</td><td class="muted">8</td></tr>
+<tr><td><a href="#BORON03"><code>BORON03</code></a></td><td>Eboreus Arsteener</td><td class="muted">8</td></tr>
+<tr><td><a href="#BORON04"><code>BORON04</code></a></td><td>Eboreus Arsteener</td><td class="muted">4</td></tr>
+<tr><td><a href="#ENVIRO01"><code>ENVIRO01</code></a></td><td>Stipen Hullheimer</td><td class="muted">17</td></tr>
+<tr><td><a href="#MARKET01"><code>MARKET01</code></a></td><td>Roelfu Neumasunden</td><td class="muted">21</td></tr>
+<tr><td><a href="#MARKET02"><code>MARKET02</code></a></td><td>Joruna Wirselin</td><td class="muted">23</td></tr>
+<tr><td><a href="#MARKET03"><code>MARKET03</code></a></td><td>Wolfson Ingosdottin</td><td class="muted">25</td></tr>
+<tr><td><a href="#PLOT01"><code>PLOT01</code></a></td><td>Elaja Karbeck</td><td class="muted">10</td></tr>
+<tr><td><a href="#PLOT02"><code>PLOT02</code></a></td><td>—</td><td class="muted">9</td></tr>
+<tr><td><a href="#PLOT03"><code>PLOT03</code></a></td><td>—</td><td class="muted">65</td></tr>
+<tr><td><a href="#PLOT04"><code>PLOT04</code></a></td><td>Lothur Ui Chearghail</td><td class="muted">17</td></tr>
+<tr><td><a href="#PLOT05"><code>PLOT05</code></a></td><td>Adran Seehoff</td><td class="muted">17</td></tr>
+<tr><td><a href="#PLOT06"><code>PLOT06</code></a></td><td>—</td><td class="muted">29</td></tr>
+<tr><td><a href="#RIVA03"><code>RIVA03</code></a></td><td>Dhana Ghune</td><td class="muted">29</td></tr>
+<tr><td><a href="#RIVA05"><code>RIVA05</code></a></td><td>Bosper Jarnug</td><td class="muted">30</td></tr>
+<tr><td><a href="#RIVA06"><code>RIVA06</code></a></td><td>Sina Leska</td><td class="muted">35</td></tr>
+<tr><td><a href="#RIVA09"><code>RIVA09</code></a></td><td>Storanio Vardari</td><td class="muted">24</td></tr>
+<tr><td><a href="#RIVA10"><code>RIVA10</code></a></td><td>Eraion Schattenlauf</td><td class="muted">30</td></tr>
+<tr><td><a href="#RIVA11"><code>RIVA11</code></a></td><td>Wulf Larenson</td><td class="muted">27</td></tr>
+<tr><td><a href="#RIVA12"><code>RIVA12</code></a></td><td>Farfex Plotz</td><td class="muted">28</td></tr>
+<tr><td><a href="#RIVA13"><code>RIVA13</code></a></td><td>Pryshia Lutan</td><td class="muted">23</td></tr>
+<tr><td><a href="#RIVA14"><code>RIVA14</code></a></td><td>Cyber Vorlopdan</td><td class="muted">26</td></tr>
+<tr><td><a href="#RIVA15"><code>RIVA15</code></a></td><td>Lana Torbens</td><td class="muted">23</td></tr>
+<tr><td><a href="#RIVA16"><code>RIVA16</code></a></td><td>Ardor Zitenau</td><td class="muted">25</td></tr>
+<tr><td><a href="#RIVA17"><code>RIVA17</code></a></td><td>Xebbert Dürbann</td><td class="muted">44</td></tr>
+<tr><td><a href="#RIVA18"><code>RIVA18</code></a></td><td>Quenya Polvo de estrella</td><td class="muted">35</td></tr>
+<tr><td><a href="#RIVA19"><code>RIVA19</code></a></td><td>Jisila Bardenberg</td><td class="muted">21</td></tr>
+<tr><td><a href="#RIVA20"><code>RIVA20</code></a></td><td>Buerian Rodebrecht</td><td class="muted">22</td></tr>
+<tr><td><a href="#RIVA21"><code>RIVA21</code></a></td><td>Gorm Doldrecht</td><td class="muted">25</td></tr>
+<tr><td><a href="#RIVA22"><code>RIVA22</code></a></td><td>Norat Soelken</td><td class="muted">23</td></tr>
+<tr><td><a href="#RIVA23"><code>RIVA23</code></a></td><td>Eran Dorgan</td><td class="muted">25</td></tr>
+<tr><td><a href="#RIVA24"><code>RIVA24</code></a></td><td>Desmoda Fuentefiel</td><td class="muted">24</td></tr>
+<tr><td><a href="#RIVA25"><code>RIVA25</code></a></td><td>Elaja Karbeck</td><td class="muted">26</td></tr>
+<tr><td><a href="#RIVA26"><code>RIVA26</code></a></td><td>Liska Lordred</td><td class="muted">28</td></tr>
+<tr><td><a href="#RIVA27"><code>RIVA27</code></a></td><td>Caya Ascidia</td><td class="muted">24</td></tr>
+<tr><td><a href="#RIVA28"><code>RIVA28</code></a></td><td>Jette Hafgebel</td><td class="muted">20</td></tr>
+<tr><td><a href="#RIVA29"><code>RIVA29</code></a></td><td>Yeto Orbegast</td><td class="muted">23</td></tr>
+<tr><td><a href="#RIVA30"><code>RIVA30</code></a></td><td>Elya Ords</td><td class="muted">20</td></tr>
+<tr><td><a href="#RIVA31"><code>RIVA31</code></a></td><td>Isida Ingstrok</td><td class="muted">18</td></tr>
+<tr><td><a href="#RIVA36"><code>RIVA36</code></a></td><td>Rank Termoil</td><td class="muted">17</td></tr>
+<tr><td><a href="#RIVA37"><code>RIVA37</code></a></td><td>Belone Huisdorn</td><td class="muted">22</td></tr>
+<tr><td><a href="#RIVA38"><code>RIVA38</code></a></td><td>—</td><td class="muted">21</td></tr>
+<tr><td><a href="#RIVA39"><code>RIVA39</code></a></td><td>Maren Aberdan</td><td class="muted">32</td></tr>
+<tr><td><a href="#RIVA40"><code>RIVA40</code></a></td><td>Wolfman Lustbader</td><td class="muted">24</td></tr>
+<tr><td><a href="#RIVA50"><code>RIVA50</code></a></td><td>Throgrim el Fuerte</td><td class="muted">37</td></tr>
+<tr><td><a href="#RIVA51"><code>RIVA51</code></a></td><td>Eleana de Arivor</td><td class="muted">34</td></tr>
+<tr><td><a href="#RIVA52A"><code>RIVA52A</code></a></td><td>—</td><td class="muted">61</td></tr>
+<tr><td><a href="#RIVA52B"><code>RIVA52B</code></a></td><td>—</td><td class="muted">27</td></tr>
+<tr><td><a href="#RIVA53"><code>RIVA53</code></a></td><td>Ariana Windlocke</td><td class="muted">19</td></tr>
+<tr><td><a href="#RIVA54A"><code>RIVA54A</code></a></td><td>Sí, aunque no personalmente.</td><td class="muted">15</td></tr>
+<tr><td><a href="#RIVA54B"><code>RIVA54B</code></a></td><td>Personalmente no.</td><td class="muted">18</td></tr>
+<tr><td><a href="#RIVA55"><code>RIVA55</code></a></td><td>Dimeloe Son de Laúd</td><td class="muted">24</td></tr>
+<tr><td><a href="#RIVA56"><code>RIVA56</code></a></td><td>Imion Aliento de Plata</td><td class="muted">22</td></tr>
+<tr><td><a href="#RIVA57"><code>RIVA57</code></a></td><td>—</td><td class="muted">20</td></tr>
+<tr><td><a href="#RIVA58"><code>RIVA58</code></a></td><td>Robak Darben</td><td class="muted">19</td></tr>
+<tr><td><a href="#RIVA59"><code>RIVA59</code></a></td><td>Daswadan Sewerin</td><td class="muted">19</td></tr>
+<tr><td><a href="#RIVA60"><code>RIVA60</code></a></td><td>Saviharju Imonin</td><td class="muted">23</td></tr>
+<tr><td><a href="#RIVA61"><code>RIVA61</code></a></td><td>Adran Seehoff</td><td class="muted">17</td></tr>
+<tr><td><a href="#RIVA62"><code>RIVA62</code></a></td><td>Wina Garje</td><td class="muted">19</td></tr>
+<tr><td><a href="#RIVA70"><code>RIVA70</code></a></td><td>Malmodir Elin</td><td class="muted">21</td></tr>
+<tr><td><a href="#RIVA71"><code>RIVA71</code></a></td><td>Ahren Runolfson</td><td class="muted">28</td></tr>
+<tr><td><a href="#RIVA72"><code>RIVA72</code></a></td><td>Brand Garaldson</td><td class="muted">19</td></tr>
+<tr><td><a href="#RIVA75"><code>RIVA75</code></a></td><td>Boronian Picapiedra</td><td class="muted">26</td></tr>
+<tr><td><a href="#RIVA76A"><code>RIVA76A</code></a></td><td>Susa Fredor</td><td class="muted">18</td></tr>
+<tr><td><a href="#RIVA76B"><code>RIVA76B</code></a></td><td>Susa Fredor</td><td class="muted">20</td></tr>
+<tr><td><a href="#RIVA77"><code>RIVA77</code></a></td><td>Tobías Alambre</td><td class="muted">19</td></tr>
+<tr><td><a href="#RIVA78A"><code>RIVA78A</code></a></td><td>Tanit Ceres</td><td class="muted">25</td></tr>
+<tr><td><a href="#RIVA78B"><code>RIVA78B</code></a></td><td>Tanit Ceres</td><td class="muted">7</td></tr>
+<tr><td><a href="#RIVA79A"><code>RIVA79A</code></a></td><td>Andra Solvasdotter</td><td class="muted">18</td></tr>
+<tr><td><a href="#RIVA79B"><code>RIVA79B</code></a></td><td>Andra Solvasdotter</td><td class="muted">12</td></tr>
+<tr><td><a href="#RIVA80A"><code>RIVA80A</code></a></td><td>Kalman Gerrich</td><td class="muted">17</td></tr>
+<tr><td><a href="#RIVA80B"><code>RIVA80B</code></a></td><td>Kalman Gerrich</td><td class="muted">13</td></tr>
+<tr><td><a href="#RIVA81A"><code>RIVA81A</code></a></td><td>Ischtan Hollerow</td><td class="muted">18</td></tr>
+<tr><td><a href="#RIVA81B"><code>RIVA81B</code></a></td><td>Ischtan Hollerow</td><td class="muted">12</td></tr>
+<tr><td><a href="#RIVA82"><code>RIVA82</code></a></td><td>Idra Kormin</td><td class="muted">22</td></tr>
+<tr><td><a href="#RIVA83"><code>RIVA83</code></a></td><td>Patras Ulfaran</td><td class="muted">21</td></tr>
+<tr><td><a href="#RIVA84"><code>RIVA84</code></a></td><td>Gernot Toberen</td><td class="muted">19</td></tr>
+<tr><td><a href="#RIVA85"><code>RIVA85</code></a></td><td>Ardo Frío de invierno</td><td class="muted">25</td></tr>
+<tr><td><a href="#RIVA86"><code>RIVA86</code></a></td><td>Jurge Torfinson</td><td class="muted">19</td></tr>
+<tr><td><a href="#RIVA87"><code>RIVA87</code></a></td><td>Salix Musker</td><td class="muted">23</td></tr>
+<tr><td><a href="#RIVA88A"><code>RIVA88A</code></a></td><td>Leta Notjes</td><td class="muted">19</td></tr>
+<tr><td><a href="#RIVA88B"><code>RIVA88B</code></a></td><td>Leta Notjes</td><td class="muted">21</td></tr>
+<tr><td><a href="#RIVA89"><code>RIVA89</code></a></td><td>Fahre Arond</td><td class="muted">9</td></tr>
+<tr><td><a href="#RIVA90"><code>RIVA90</code></a></td><td>Berna Lonnert</td><td class="muted">9</td></tr>
+<tr><td><a href="#RIVA91"><code>RIVA91</code></a></td><td>Linai Korber</td><td class="muted">9</td></tr>
+<tr><td><a href="#RIVA92"><code>RIVA92</code></a></td><td>Elimar Harder</td><td class="muted">21</td></tr>
+<tr><td><a href="#RIVA93"><code>RIVA93</code></a></td><td>Vorlop Fernel</td><td class="muted">29</td></tr>
+<tr><td><a href="#RIVA94"><code>RIVA94</code></a></td><td>Darian Zandor</td><td class="muted">21</td></tr>
+<tr><td><a href="#RIVA95"><code>RIVA95</code></a></td><td>Zyla Horger</td><td class="muted">20</td></tr>
+<tr><td><a href="#RIVA96"><code>RIVA96</code></a></td><td>Movert Welzelin</td><td class="muted">19</td></tr>
+<tr><td><a href="#RIVA97"><code>RIVA97</code></a></td><td>Charinje Eimsjen</td><td class="muted">19</td></tr>
+<tr><td><a href="#TAVERN01"><code>TAVERN01</code></a></td><td>Ondwina Gesse</td><td class="muted">21</td></tr>
+<tr><td><a href="#TAVERN02"><code>TAVERN02</code></a></td><td>—</td><td class="muted">17</td></tr>
+<tr><td><a href="#TAVERN03"><code>TAVERN03</code></a></td><td>Quendan Corriente de arena</td><td class="muted">19</td></tr>
+<tr><td><a href="#TAVERN04"><code>TAVERN04</code></a></td><td>Ilke Ehrwald</td><td class="muted">19</td></tr>
+<tr><td><a href="#TAVERN05"><code>TAVERN05</code></a></td><td>Hane Timpski</td><td class="muted">21</td></tr>
+<tr><td><a href="#TAVERN06"><code>TAVERN06</code></a></td><td>Hjalka Oddasdotter</td><td class="muted">17</td></tr>
+<tr><td><a href="#TAVERN07"><code>TAVERN07</code></a></td><td>Suschin Tranjung</td><td class="muted">20</td></tr>
+<tr><td><a href="#TAVERN08"><code>TAVERN08</code></a></td><td>Yanis Hojafiel</td><td class="muted">18</td></tr>
+<tr><td><a href="#TAVERN09"><code>TAVERN09</code></a></td><td>Danow Wolpjes</td><td class="muted">21</td></tr>
+<tr><td><a href="#TAVERN1A"><code>TAVERN1A</code></a></td><td>Shila Dschadirsunya</td><td class="muted">26</td></tr>
+<tr><td><a href="#TAVERN1B"><code>TAVERN1B</code></a></td><td>Shila Dschadirsunya</td><td class="muted">28</td></tr>
+</table>
+
+<h2 id="muestra">Conversations (sample of 14 scenes)</h2>
+<details id="BORON01"><summary><strong>BORON01</strong> — Eboreus Arsteener <span class="muted small">(11 líneas)</span></summary>
+<p class="small">Eboreus Arsteener</p>
+<p class="small">Vos debéis de ser el sirviente de Bor. Sina nos ha hablado de vos. En primer lugar, quisiéramos pediros disculpas por no haber acudido a visitaros antes.</p>
+<p class="small">El hombre os mira con gesto absorto y un poco decepcionado. Al parecer, le habéis roto todos los esquemas.</p>
+<p class="small">¿Venís de ver a la cornuda?</p>
+<p class="small">La cornuda nos ha pedido que indaguemos un poco a nuestro alrededor para ver si podemos averiguar algo acerca de los muertos vivientes que os salieron al encuentro una vez.</p>
+<p class="small">Ah, sí, los muertos vivientes. Bueno, pero ya hace muchísimo tiempo de eso, y desde entonces ya nadie ha visto ninguno ... %sde todos modos podéis mirar un poco por ahí; supongo que eso no puede haceros ningún daño. Ahora bien, tened cuidado de no profanar la paz de este sagrado lugar.</p>
+<p class="small">El sirviente de Bor se aparta de vosotros de forma brusca. Da la impresión de que no le gusta que haya extraños que intenten entrometerse en sus asuntos.</p>
+<p class="small">¿Puedo ayudaros en algo? ¿Estáis buscando alguna tumba en concreto?</p></details>
+<details id="BORON02"><summary><strong>BORON02</strong> — Eboreus Arsteener <span class="muted small">(8 líneas)</span></summary>
+<p class="small">Eboreus Arsteener</p>
+<p class="small">¿Sois vosotros? ¿Habéis descubierto algo?</p>
+<p class="small">Pues no, la verdad es que no. En realidad nos gustaría haceros algunas preguntas ...</p>
+<p class="small">En estos momentos tengo muchas cosas que hacer. Estoy seguro de que podréis arreglároslas vosotros solos, sin necesidad de tener mi ayuda.</p>
+<p class="small">¡... y tras estas palabras os volvéis a encontrar con la puerta cerrada!</p>
+<p class="small">La cornuda nos ha pedido que indaguemos un poco a nuestro alrededor para ver si podemos averiguar algo acerca de los muertos vivientes que os salieron al encuentro una vez.</p>
+<p class="small">Ah, sí, los muertos vivientes. Bueno, pero ya hace muchísimo tiempo de eso, y desde entonces ya nadie ha visto ninguno ... %sde todos modos podéis mirar un poco por ahí; supongo que eso no puede haceros ningún daño. Ahora bien, tened cuidado de no profanar la paz de este sagrado lugar.</p>
+<p class="small">El sirviente de Bor se aparta de vosotros de forma brusca. Da la impresión de que le gusta que haya extraños que intenten entrometerse en sus asuntos.</p></details>
+<details id="BORON03"><summary><strong>BORON03</strong> — Eboreus Arsteener <span class="muted small">(8 líneas)</span></summary>
+<p class="small">Eboreus Arsteener</p>
+<p class="small">¿Qué es lo que estáis haciendo ahí? Ya os he advertido que no debéis coger nada.</p>
+<p class="small">Al principio os cuesta bastante esfuerzo hacerle entender al sirviente de Bor que tenéis que ver el osario por dentro, pero al final se muestra dispuesto a abrir la puerta que está casi podrida.</p>
+<p class="small">¿Quiénes sois y qué es lo que hacéis aquí?</p>
+<p class="small">Vos sois el sirviente de Bor, ¿no es así? La cornuda nos ha pedido que indaguemos un poco a nuestro alrededor para ver si averiguamos algo acerca de los muertos vivientes que os salieron al encuentro una vez.</p>
+<p class="small">El hombre os mira con gesto absorto y algo decepcionado a la vez. Al parecer le habéis roto todos los esquemas.</p>
+<p class="small">Ah, sí, los muertos. Bueno, pero de eso hace ya muchísimo tiempo, y desde entonces ya nadie ha visto ninguno ... %spero mirad un poco a vuestro alrededor, supongo que eso no puede haceros ningún daño. Ahora bien, tened cuidado de profanar la paz de este sagrado lugar.</p>
+<p class="small">Os cuesta bastante esfuerzo hacerle entender al sirviente de Bor que debéis ver el osario por dentro, pero al final se muesta dispuesto a abrir la puerta que está casi podrida.</p></details>
+<details id="BORON04"><summary><strong>BORON04</strong> — Eboreus Arsteener <span class="muted small">(4 líneas)</span></summary>
+<p class="small">Eboreus Arsteener</p>
+<p class="small">¿Qué es lo que estáis haciendo ahí? Ya os he dicho que no debéis coger nada.</p>
+<p class="small">Supongo que no tendréis intención de profanar la tumba, ¿verdad?</p>
+<p class="small">Os cuesta bastante esfuerzo volver a tranquilizar al sirviente de Bor. Se aleja furioso a paso ligero, aunque a partir de ahora se mantendrá a cierta distancia para observar vuestros movimientos desde donde se encuentre.</p></details>
+<details id="ENVIRO01"><summary><strong>ENVIRO01</strong> — Stipen Hullheimer <span class="muted small">(17 líneas)</span></summary>
+<p class="small">Stipen Hullheimer</p>
+<p class="small">¿Pero se puede saber qué mosca te ha picado ...?</p>
+<p class="small">Haced el favor de ocuparos de vuestros asuntos y dejadme a mí los míos.</p>
+<p class="small">El joven pasa apresuradamente junto a vosotros, pero de pronto se detiene de nuevo y se da la vuelta hacia vosotros.@%s muestra una risa sardónica cuando advierte la confusión del joven.</p>
+<p class="small">Debéis perdonarme, pero no me había dado cuenta de que estabais ahí ... Por si no lo sabéis os diré que todo adepto de la Academia debe aprobar un examen final especial antes de dar por terminada su formación. No se trata, sin embargo, de aplicar la magia que se haya aprendido. Este examen consiste en encontrar la solución de un enigma.@De hecho, a mí ya me han encomendado el encargo correspondiente a mi examen final ...</p>
+<p class="small">El joven no parece sentirse my feliz. En estos momentos da la impresión de que necesita de veras que alguien lo escuche y se muestre realmente comprensivo con su situación, por lo que %s se está esforzando por tratarle de la manera más afectuosa posible y así conseguir animar al adepto a que siga hablando.</p>
+<p class="small">... ¿y qué hay de horrible en esta tarea?</p>
+<p class="small">Bueno, todo enigma describe en forma de rima un lugar determinado que se encuentra muy cerca. En cuanto descubra ese lugar, la maestra me revelará la rima siguiente. Para invocarla, debo utilizar este cuerno.</p></details>
+<details id="MARKET01"><summary><strong>MARKET01</strong> — Roelfu Neumasunden <span class="muted small">(21 líneas)</span></summary>
+<p class="small">Roelfu Neumasunden</p>
+<p class="small">Recibid mis saludos, extranjeros. Seguro que aquí encontráis algo para proseguir vuestro viaje. ¿O es que quizá queréis quedaros aquí en Riva? Aun así, seguro que os hace falta algo. No tengáis prisa, echad un vistazo por ahí a ver si encontráis algo que os interese.</p>
+<p class="small">Recibid mis saludos. ¿Qué puedo hacer por vosotros? ¿Ya habéis visto todo?</p>
+<p class="small">¿Podéis decirnos algo acerca de la ciudad de Riva?</p>
+<p class="small">Naturalmente que sí. Hay muchas historias que cuentan cosas acerca de Riva. Algunas de ellas son en realidad rumores muy curiosos que se han extendido por todas partes. De hecho, hay en realidad demasiadas historias para enumerar aquí todas ellas. No obstante, podéis merodear un poco por la ciudad y prestar oído a todo lo que se hable por ahí. Por otro lado, las tabernas también serán un lugar apropiado si lo que deseáis es recoger información acerca de la ciudad. Y si lo que queréis es información oficial, podéis dirigiros al Ayuntamiento, seguro que allí os pueden contar algo.</p>
+<p class="small">¿Qué tipo de rumores existen acerca de Riva?</p>
+<p class="small">Lo siento de veras, pero la verdad es que no tengo tiempo para hablar de ello con vosotros ... aunque no cabe duda de que sería muy interesante.</p>
+<p class="small">¿Qué sabéis acerca de los orcos?</p></details>
+<details id="MARKET02"><summary><strong>MARKET02</strong> — Joruna Wirselin <span class="muted small">(23 líneas)</span></summary>
+<p class="small">Joruna Wirselin</p>
+<p class="small">Recibid mis saludos, viajantes. Por lo que veo, no sois de aquí. ¿En qué puedo serviros? ¿Necesitáis por casualidad alguna hierba medicinal?</p>
+<p class="small">Recibid mis saludos. ¿En qué puedo serviros?</p>
+<p class="small">¿Podéis decirnos algo acerca de Riva?</p>
+<p class="small">La verdad es que no tengo nada que ver con Riva. Cuando no estoy en mi puesto de venta, tengo que ocuparme de las mercancías. Es verdad que me cuentan muchísimas cosas, pero siempre hay alguien que afirma lo contrario de lo que acabo de oír.</p>
+<p class="small">¿De veras que no podéis decirnos nada acerca de Riva?</p>
+<p class="small">No, lo siento. De todos modo, seguro que podéis oír más cosas en otro lugar.</p>
+<p class="small">¿Qué sabéis acerca de los orcos?</p></details>
+<details id="MARKET03"><summary><strong>MARKET03</strong> — Wolfson Ingosdottin <span class="muted small">(25 líneas)</span></summary>
+<p class="small">Wolfson Ingosdottin</p>
+<p class="small">Saludos en nombre de Rondra. Sólo con miraros puedo deciros que habéis llegado al lugar adecuado al venir a mi casa. ¿En qué puedo serviros?</p>
+<p class="small">Saludos en nombre de Rondra. ¿En qué puedo serviros?</p>
+<p class="small">¿Hay algo especial aquí en Riva?</p>
+<p class="small">Bueno, ¿y qué había de haber de especial en Riva? En realidad, Riva es una ciudad como todas las demás. Pero corren tiempos especiales. En estos días es especialmente importante estar preparado para todo. En mi opinión, eso supone siempre algún peligro. Pero, como ya he dicho, habéis llegado al lugar adecuado al venir a mi casa.</p>
+<p class="small">¿Por lo demás no hay nada más que decir acerca de Riva?</p>
+<p class="small">No, al menos nada especial que yo sepa.</p>
+<p class="small">¿Qué podéis decir acerca de los orcos?</p></details>
+<details id="PLOT01"><summary><strong>PLOT01</strong> — Elaja Karbeck <span class="muted small">(10 líneas)</span></summary>
+<p class="small">Elaja Karbeck</p>
+<p class="small">Si tenéis más preguntas^...</p>
+<p class="small">¿No nos podéis contar un poco acerca de la ciudad?</p>
+<p class="small">Aunque Riva es una gran ciudad, las circunstancias han mejorado bastante en los últimos años. Ya hace mucho que no se oye que una persona sin techo haya muerto en la calle a consecuencia del frío o del hambre.</p>
+<p class="small">¿Podéis decir algo más acerca de los orcos?</p>
+<p class="small">En los pueblos de orcos viven sólo unos cuantos guerreros. Según cuentan los rumores, los pieles negras se encuentran reunidos en algún lugar de las cercanías y se están preparando para el ataque a la ciudad.</p>
+<p class="small">¿Qué sabéis acerca de esos elforcos?</p>
+<p class="small">Dicen que son producto de la magia negra, mitad elfos, mitad orcos. Nadie sabe de dónde vienen; su origen está en las tinieblas, y puede que en sentido literal de la palabra. Como ya os dije antes, ¡hay muchos que los consideran como los maquinadores secretos de la guerra de los orcos!</p></details>
+<details id="PLOT02"><summary><strong>PLOT02</strong> — — <span class="muted small">(9 líneas)</span></summary>
+<p class="small">¿Venís de muy lejos, distinguidas Señorías?</p>
+<p class="small">Antes de venir aquí hemos estado alojados durante algún tiempo en Svellttal.</p>
+<p class="small">Antes de venir aquí hemos estado algunas semanas en la patria de los elfos, al este de Kvirasim.</p>
+<p class="small">¡Ahaha! Entonces habéis viajado mucho, distinguidas Señorías. ¿Habéis visto quizá al rey de los elfos bailar a la luz de la luna?</p>
+<p class="small">Más bien, alrededor del fuego, aunque también puede ser que al mismo tiempo brillara la luna ...</p>
+<p class="small">La mirada de Lea es sorprendentemente clara, cuando ella dirige sus ojos centelleantes de enfado a %s, aunque inmediatamente después se dibuja en su rostro la sombra de su sonrisa confusa y su mirada queda enmascarada.</p>
+<p class="small">Tras una breve dilación %s cuenta a la anciana la historia de la piedra salamandra, la cola de la estrella y vuestro viaje de aventuras a través de Svellttal. Es verdad que no podéis tener la certeza de lo que Lea entienda algo al respecto, pero de todos modos la escucháis con atención y con la boca abierta. Hacia el final de la narración la mendiga empezará de pronto a hablar en voz baja para sí misma y a balancearse al son de una música inaudible.</p>
+<p class="small">Sorprendido %s constata que habéis contados más cosas a la anciana que a todos los hombres de la ciudad juntos. Con gesto desconfiado observa fijamente a la mendiga, que probablemente no está tan loca como aparenta estar. De todos modos, el comportamiento de la anciana no da lugar ni a confirmar esta sospecha ni a desecharla.</p></details>
+<details id="PLOT03"><summary><strong>PLOT03</strong> — — <span class="muted small">(65 líneas)</span></summary>
+<p class="small">¿Podemos unirnos a vosotros?</p>
+<p class="small">¡Por supuesto que sí, joven doncella! Vamos, supongo que también habrá sitio para los demás.</p>
+<p class="small">¡Naturalmente! Como veis todavía quedan suficientes plazas libres.</p>
+<p class="small">Mientras el hombre comienza a coquetear con %s, sentaos a la mesa. Poco después de que hayáis tomado asiento, él se dirigirá al resto de vosotros.</p>
+<p class="small">A propósito, mi nombre es Tarik.</p>
+<p class="small">Él os da a todos la mano uno a uno, mientras %s os presenta a uno detrás de otro.</p>
+<p class="small">¿Puedo unirme a vosotros?</p>
+<p class="small">¡Por supuesto que sí, joven muchacha!</p></details>
+<details id="PLOT04"><summary><strong>PLOT04</strong> — Lothur Ui Chearghail <span class="muted small">(17 líneas)</span></summary>
+<p class="small">Lothur Ui Chearghail</p>
+<p class="small">¡No hay nada que hacer! Hemos intentado durante horas forzar el portón, pero el cerrojo está encantado.@Uno de nuestros expertos en magia ha intentado deshacer el encantamiento; desde entonces los sanadores están ocupados en ello.</p>
+<p class="small">El señor de los negociantes se encoge de hombros.</p>
+<p class="small">Podemos seguir intentando forzar el portón, o intentar abrir una brecha en otro lugar cercano para poder pasar. Intentamos ambas cosas, pero no hasta ahora no hemos tenido éxito en ninguna de ellas. Recibiréis nuestras noticias si por casualidad conseguimos abrir una brecha.</p>
+<p class="small">Lo siento, pero en estos momentos estoy hasta los topes de trabajo. Estamos metidos en la preparación de un combate decisivo. Hablaremos cuando hayamos derrotado a los piratas.</p>
+<p class="small">Diciendo estas palabras os deja solo. El cuartel general de los piratas se parece a un hormiguero. El lugar está abarrotado de gente y Lothar es aparentemente el que se ocupa de organizar todo lo que allí se cuece.</p>
+<p class="small">Los magos ya han hecho todo lo que han podido para hacer que corráis el menor riesgo. Tendréis que construiros armas y armaduras provisionales, pero tenéis buenas posibilidades, puesto que la reina no se dará cuenta de la amenaza hasta muy tarde. Lo demás está en vuestras manos. No en vano pertenecéis a los primeros luchadores de Aventuria.</p>
+<p class="small">Aparentemente Lothar está ocupado en dispersar vuestros pensamientos; sin embargo, parece que él también tiene sus dudas.</p></details>
+<details id="PLOT05"><summary><strong>PLOT05</strong> — Adran Seehoff <span class="muted small">(17 líneas)</span></summary>
+<p class="small">Adran Seehoff</p>
+<p class="small">No lleváis mucho tiempo viviendo en Riva, ¿verdad?</p>
+<p class="small">Lo suficiente como para estar ya familiarizados con ella.</p>
+<p class="small">Sí, de hecho, hemos llegado hace tan sólo unos pocos días.</p>
+<p class="small">Perdonadnos, nos hemos equivocado de puerta.</p>
+<p class="small">Entonces, ¿habéis vivido ya alguna experiencia?</p>
+<p class="small">Pero ¿estáis seguros de que os habéis enterado de todo lo que ha pasado en la ciudad en los últimos tiempos?</p>
+<p class="small">Sí, por supuesto; al fin y al cabo no somos cualquiera.</p></details>
+<details id="PLOT06"><summary><strong>PLOT06</strong> — — <span class="muted small">(29 líneas)</span></summary>
+<p class="small">Lothur está un poco malhumorado, ¿verdad? No debéis molestaros por ello. El señor de los negociantes se pasa todo el tiempo de viaje, por eso no le queda demasiado tiempo para mantener una conversación.</p>
+<p class="small">Las pulseras sirven como signos distintivos. Tienen colores diferentes, que varían en función del estado del que los lleva. Tenemos designaciones de rango propias: A las personas que recopilan información para nosotros las llamamos 'proveedores'. Sus pulseras son blancas. De acuerdo con esto, yo debería llevar en realidad un brazalete blanco, pero al igual que vosotros, tengo una posición especial dentro del sistema de la cofradía.</p>
+<p class="small">Los que se dedican a realizar cualquier tipo de trabajo manual reciben el nombre de 'negociantes'. En este grupo se incluyen tanto los soldados como los ladrones, los asesinos y los mendigos. Estas gentes llevan brazaletes verdes.@Los dirigentes reciben el nombre de 'comerciantes'. Por lo general se trata de gentes sencillas que han demostrado que pueden mantener la mente clara incluso en situaciones difíciles. Sabréis que alguien es un comerciante porque lleva un brazalete rojo.</p>
+<p class="small">Todas las demás personas pertenecientes a la cofradía llevan brazaletes de color azul. En la mayoría de los casos se trata de personas que, al igual que vosotros, podrían recibir la designación de colaboradores libres. En este sentido los cornudos de los templos también pertenecen a nuestro grupo.@Los brazaletes sólo se llevan puestos si de lo que se trata es de hacerse reconocer por los demás miembros de la cofradía. Los mendigos que viven todo el día en la ciudad dejan sus brazaletes en el cuartel general. La verdad es que llamaría la atención el hecho de que todos llevaran uno ...</p>
+<p class="small">¿Qué otras cosas interesantes hay en la ciudad?</p>
+<p class="small">Bueno, podéis visitar la vieja torre vigía; los rumores que corren acerca de ella son en realidad informaciones falsas que se han extendido adrede. El objetivo de todo ello es que podamos volver a utilizar la construcción una y otra vez porque de se modo no tenemos demasiados curiosos vagabundeando por allí.</p>
+<p class="small">¿Hay alguna otra cosa interesante en la ciudad?</p>
+<p class="small">En el sur, a las afueras de la ciudad, el experto en magia negra se dedica a hacer de las suyas; es un tipo bastante desagradable. Corre el rumor de que ha realizado experimentos con animales para cultivar quimeras. Si la torre que habita no fuera tan inaccesible, hace mucho tiempo que los habitantes de la ciudad habrían abandonado su oficio de artesanos.</p></details>
+
+<h2 id="completo">Full text</h2>
+<p>The complete extraction — all 2257 lines across 103 scenes — is published in
+<a href="../dialogos/">Dialogue corpus</a>, grouped by scene and collapsible.</p>
+
+<h2 id="metodo">How it was extracted</h2>
+<ol>
+  <li><code>RIVA.ALF</code> entry table → 103 entries ending in <code>.XDF</code> with the magic
+  <code>XDF </code>.</li>
+  <li>The file is a node graph; the strings live in the tail. They are read as NUL-terminated runs and
+  decoded as <strong>cp850</strong> (which recovers the accents: <em>vosotros</em>, <em>habréis</em>).</li>
+  <li>Header binary noise is filtered by requiring at least six letters and a space.</li>
+</ol>
+
+<h2 id="pendiente">Still missing</h2>
+<ul>
+  <li><strong>Portraits</strong>: decoding <code>.BOB</code> needs the LZ in <code>f_147ef0</code>, not present
+  in the reconstructed source. Documented in <code>docs/bob-format.md</code>.</li>
+  <li><strong>Reactions</strong>: which lines depend on the act, the party or earlier choices is encoded in the
+  node graph, not in the strings. Mapping it requires decoding the 16-byte nodes.</li>
+  <li><strong>Speaker attribution per line</strong>: only the scene's first voice is identified here.</li>
+</ul>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#numeros">The numbers</a></li><li><a href="#roster">Portrait roster (90)</a></li><li><a href="#hablantes">Who speaks, scene by scene</a></li><li><a href="#muestra">Conversations (sample of 14 scenes)</a></li><li><a href="#completo">Full text</a></li><li><a href="#metodo">How it was extracted</a></li><li><a href="#pendiente">Still missing</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
+    </div>
+    <div>
+      <a href="../fuentes/">Sources and credits</a> ·
+      <a href="../mods/">Mods</a> ·
+      <a href="../tecnico/">Troubleshooting</a>
+    </div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
