@@ -89,7 +89,40 @@ match:     i=2 bits; si i==3 → w=(bit?widths[3]:7); off=w bits; len por grupos
 Verificado en **15.134 de 15.134** frames LZW: todos decodifican exactamente `ancho × alto` y el puntero
 termina en cero. Implementación: `docs/re/rlz.py`.
 
+## `.MST` — rejilla de terreno
+
+```
+0x00  "MST "
+0x04  u16 version 0    0x06 u16 flags 1
+0x08  u16 ancho       0x0A u16 alto      (en celdas; 1 celda = 3x3 px de mapa)
+0x0C  u32 tamanio de datos
+0x10  alto x ceil(ancho/4) bytes, 2 bits por celda, bits bajos primero
+      byte = c0 | c1<<2 | c2<<4 | c3<<6
+```
+
+La fila mide `ceil(ancho/4)` bytes, **no** `ancho*alto/4`: el relleno por fila es lo que cuadra en los
+**27 de 27** ficheros (la formula ingenua falla en 17). Riva: 424x424, un tercio del mapa de 1272 px.
+Las 27 renderizadas en `/maskas`.
+
+**Sin confirmar:** el significado de los cuatro codigos. La correlacion con el mapa (valor 1 -> 95 % suelo
+edificado; valor 2 -> 54 % agua) es compatible con pasabilidad, pero no lo prueba.
+
+## `.APA` — parches de 6x6
+
+```
+0x00  "APA "   u16 0   u16 1   u16 ancho=6   u16 alto=6   u16 parches
+0x0E  parches x 6 u16      (cada u16 = una fila de 6 celdas, 2 bits por celda)
+```
+
+Verificado en **20 de 20**: `tamanio == 14 + parches * 12`. Cada parche cubre 6x6 celdas del mismo sistema
+que `.MST`. Las posiciones no estan en el fichero, asi que no se publican.
+
+## `.MSK` / `.ANN`
+
+- `.MSK` — 16 B en los 27 casos: `"MSK "` y ceros. Sin carga.
+- `.ANN` — 18 B: `"ANNO"` mas tres enteros de 32 bits (12, 18, 18 en Riva). Parece un contador de anotaciones.
+
 ## `.BOB` — pendiente solo de contenedor
 
-Los retratos usan el mismo LZ, así que el compresor ya no es el muro: falta únicamente su cabecera
-(véase `docs/bob-format.md`).
+Los retratos usan el mismo LZ, asi que el compresor ya no es el muro: falta unicamente su cabecera
+(vease `docs/bob-format.md`).

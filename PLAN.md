@@ -135,9 +135,10 @@ Programa formal de RE sobre los tres binarios y todos los contenedores. Inventar
 - [~] **M13.5** `.MST`/`.MSK`/`.APA`: **`.MST` descifrado** — cabecera de 16 B (`"MST "`, versión, flags,
       ancho, alto, tamaño), y **2 bits por celda** con filas de `ceil(ancho/4)` bytes. Verificado en **27 de
       27** ficheros; la fórmula ingenua `ancho×alto/4` falla en 17. Las 27 máscaras renderizadas en `/maskas`.
-      **Falta:** el significado de los 4 códigos (la correlación con el mapa es compatible con pasabilidad
-      pero no lo prueba); `.MSK` son 16 B sin carga; `.ANN` 18 B con tres enteros; `.APA` (20) sin leer.
-      *Evidencia:* `docs/re/mst.py`, `docs/re/render_masks.py`, `/maskas`.
+      **`.APA` descifrado**: cabecera de 14 B (6×6, nº de parches) y parches de 6×6 celdas a 2 bits, 6 u16
+      por parche; verificado en **20 de 20**. `.MSK` son 16 B sin carga; `.ANN` 18 B con tres enteros.
+      **Falta:** el significado de los 4 códigos y la posición de los parches `.APA`.
+      *Evidencia:* `docs/formats.md`, `docs/re/mst.py`, `docs/re/apa2.py`, `/maskas`.
 - [ ] **M13.6** `.MOF`/`.MOV`: objetos colocados en los mapas.
 - [~] **M13.7** `.BOB`: el compresor **ya no es el muro** — el decodificador VC (`0x15ED20`) llama al mismo
       LZ de M13.4 para `type ≥ 2` (0/1 = memcpy), y con `flag` lee el pie `(tamaño<<8)|salto` **al final del
