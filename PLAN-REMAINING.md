@@ -139,11 +139,13 @@ partida como fuente de verdad para los pasos que hoy son `verify`.
 - [ ] **M10.4** Evaluar determinismo real con **DOSBox-X** (savestates + replay). Documentar si el RNG
       impide un TAS estricto.
       *Evidencia:* nota en `docs/tas.md` con veredicto: TAS determinista sí/no y por qué.
-- [~] **M10.5** Beats por acto. **Medido:** el intro dura **≥ 150 s** en este build y los clics
-      inyectados **no lo avanzan** (probablemente el foco no se cede a un proceso en segundo plano; los
-      splash llegan a TopWare y ahí se quedan). Lo que queda: esperar el intro **una vez** hasta el menú
-      (medir duración real con captura), y a partir del menú hacer todas las capturas con macros.
-      *Evidencia actual:* `capture/beat2.png` y `beat3.png` con TopWare y la cinemática tras 27 clics y 150 s.
+- [~] **M10.5** Beats por acto. **Receta medida:** 14 s de arranque → forzar foco con
+      `AttachThreadInput` → **55 clics** a (960,540) cada 0,9 s → diálogo de dificultad → templo. Los clics
+      inyectados **sí** avanzan el intro cuando el foco se fuerza (antes no: era un problema de foco).
+      **Captura sin foco:** `tools/shots.ps1` usa `PrintWindow` y funciona con la ventana tapada
+      (verificado: `/play` muestra el templo con el editor delante).
+      *Evidencia:* `capture/shots/shot_002.png`, `assets/img/play/templo-01.jpg`, `/play` 200.
+      *Falta:* el resto de beats (mercado, cementerio, mina, torre, pecio, castillo, espejos, reina).
 - [ ] **M10.6** Grabar 6 clips (prólogo + actos I–V) a 1080p, `-crf 26 -preset veryfast`.
       *Evidencia:* 6 MP4 con duración declarada y revisados con `ffprobe`.
 - [ ] **M10.7** Extraer 3 frames por beat + una carátula por acto.
