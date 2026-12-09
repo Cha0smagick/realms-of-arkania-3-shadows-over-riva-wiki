@@ -1,0 +1,7157 @@
+[
+ {
+  "i": 0,
+  "raw": "mano. inerme.s inermes",
+  "name": "mano inerme",
+  "w": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 1,
+  "raw": "espada..s",
+  "name": "espada",
+  "w": [
+   0,
+   2,
+   3,
+   80,
+   85,
+   4874,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 2,
+  "raw": "garrote..s",
+  "name": "garrote",
+  "w": [
+   1,
+   2,
+   257,
+   60,
+   5,
+   5130,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 3,
+  "raw": "sable..s",
+  "name": "sable",
+  "w": [
+   2,
+   2,
+   513,
+   60,
+   60,
+   4618,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 4,
+  "raw": "cuchillo..s",
+  "name": "cuchillo",
+  "w": [
+   3,
+   2,
+   770,
+   10,
+   5,
+   5130,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 5,
+  "raw": "pica..s",
+  "name": "pica",
+  "w": [
+   4,
+   2,
+   1029,
+   80,
+   30,
+   5130,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 6,
+  "raw": "puñal..es",
+  "name": "puñal",
+  "w": [
+   5,
+   2,
+   1283,
+   40,
+   45,
+   4618,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 7,
+  "raw": "escudo..s",
+  "name": "escudo",
+  "w": [
+   6,
+   1,
+   9,
+   140,
+   25,
+   4618,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 8,
+  "raw": "hacha..s",
+  "name": "hacha",
+  "w": [
+   7,
+   2,
+   1540,
+   120,
+   45,
+   4106,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 9,
+  "raw": "arco. corto.s cortos",
+  "name": "arco corto",
+  "w": [
+   8,
+   2,
+   1799,
+   20,
+   45,
+   4106,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 10,
+  "raw": "flecha..s",
+  "name": "flecha",
+  "w": [
+   9,
+   18,
+   13568,
+   4,
+   5,
+   4097,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 11,
+  "raw": "corcesca..s",
+  "name": "corcesca",
+  "w": [
+   10,
+   2,
+   2054,
+   150,
+   110,
+   4106,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 12,
+  "raw": "ballesta..s",
+  "name": "ballesta",
+  "w": [
+   11,
+   2,
+   2311,
+   200,
+   123,
+   3594,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 13,
+  "raw": "virote..s",
+  "name": "virote",
+  "w": [
+   12,
+   18,
+   13568,
+   5,
+   8,
+   3585,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 14,
+  "raw": "daga..s",
+  "name": "daga",
+  "w": [
+   13,
+   2,
+   2562,
+   20,
+   20,
+   5130,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 15,
+  "raw": "escudo. de hierro.s de hierro",
+  "name": "escudo de hierro",
+  "w": [
+   14,
+   1,
+   265,
+   200,
+   45,
+   3594,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 16,
+  "raw": "dardo..s",
+  "name": "dardo",
+  "w": [
+   33,
+   2,
+   2824,
+   60,
+   35,
+   3082,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 17,
+  "raw": "disco. arrojadizo.s arrojadizos",
+  "name": "disco arrojadizo",
+  "w": [
+   16,
+   18,
+   3080,
+   15,
+   25,
+   3082,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 18,
+  "raw": "mandoble..s",
+  "name": "mandoble",
+  "w": [
+   18,
+   2,
+   3334,
+   160,
+   135,
+   2570,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 19,
+  "raw": "arco. largo.s largos",
+  "name": "arco largo",
+  "w": [
+   19,
+   2,
+   3591,
+   30,
+   50,
+   2570,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 20,
+  "raw": "mangual..es",
+  "name": "mangual",
+  "w": [
+   20,
+   2,
+   3841,
+   120,
+   50,
+   2058,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 21,
+  "raw": "daga. de fibra vulcanizada.s de fibra vulcanizada",
+  "name": "daga de fibra vulcanizada",
+  "w": [
+   21,
+   2,
+   4098,
+   30,
+   50,
+   266,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 22,
+  "raw": "antorcha..s",
+  "name": "antorcha",
+  "w": [
+   22,
+   4,
+   1536,
+   20,
+   5,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 23,
+  "raw": "cerveza..s",
+  "name": "cerveza",
+  "w": [
+   23,
+   8,
+   10240,
+   40,
+   3,
+   4609,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 24,
+  "raw": "gancho. arrojadizo.s arrojadizos",
+  "name": "gancho arrojadizo",
+  "w": [
+   24,
+   128,
+   0,
+   30,
+   10,
+   3594,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 25,
+  "raw": "lámpara. (exterior).s (exteriores)",
+  "name": "lámpara (exterior)",
+  "w": [
+   25,
+   4,
+   3072,
+   15,
+   3,
+   3594,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 26,
+  "raw": "barreta..s",
+  "name": "barreta",
+  "w": [
+   26,
+   128,
+   0,
+   90,
+   10,
+   4618,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 27,
+  "raw": "martillo..s",
+  "name": "martillo",
+  "w": [
+   27,
+   128,
+   0,
+   20,
+   6,
+   4362,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 28,
+  "raw": "anzuelo..s",
+  "name": "anzuelo",
+  "w": [
+   28,
+   128,
+   0,
+   1,
+   2,
+   3329,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 29,
+  "raw": "libro..s",
+  "name": "libro",
+  "w": [
+   170,
+   4,
+   3584,
+   30,
+   40,
+   2570,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 30,
+  "raw": "cantimplora. de agua.s de agua",
+  "name": "cantimplora de agua",
+  "w": [
+   30,
+   8,
+   25600,
+   40,
+   2,
+   4618,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 31,
+  "raw": "botella. de cristal.s de cristal",
+  "name": "botella de cristal",
+  "w": [
+   31,
+   128,
+   0,
+   10,
+   2,
+   1281,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 32,
+  "raw": "escalera. de cuerda.s de cuerda",
+  "name": "escalera de cuerda",
+  "w": [
+   32,
+   128,
+   0,
+   70,
+   12,
+   3594,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 33,
+  "raw": "jabalina..s",
+  "name": "jabalina",
+  "w": [
+   33,
+   2,
+   4360,
+   120,
+   35,
+   3082,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 34,
+  "raw": "espejo. de latón.s de latón",
+  "name": "espejo de latón",
+  "w": [
+   34,
+   128,
+   0,
+   20,
+   12,
+   2314,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 35,
+  "raw": "ganzúa..s",
+  "name": "ganzúa",
+  "w": [
+   35,
+   128,
+   0,
+   15,
+   120,
+   2826,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 36,
+  "raw": "instrumento. para escribir.s para escribir",
+  "name": "instrumento para escribir",
+  "w": [
+   36,
+   4,
+   3584,
+   10,
+   15,
+   2570,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 37,
+  "raw": "arpa..s",
+  "name": "arpa",
+  "w": [
+   37,
+   4,
+   2560,
+   40,
+   100,
+   1546,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 38,
+  "raw": "cuerna..s",
+  "name": "cuerna",
+  "w": [
+   38,
+   128,
+   0,
+   20,
+   1,
+   1802,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 39,
+  "raw": "joya. de plata.s de plata",
+  "name": "joya de plata",
+  "w": [
+   39,
+   2176,
+   0,
+   10,
+   5,
+   2570,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 40,
+  "raw": "gancho. para trepar.s para trepar",
+  "name": "gancho para trepar",
+  "w": [
+   40,
+   144,
+   0,
+   5,
+   5,
+   3841,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 41,
+  "raw": "aceite..s",
+  "name": "aceite",
+  "w": [
+   41,
+   4,
+   3072,
+   60,
+   10,
+   3594,
+   0,
+   1
+  ]
+ },
+ {
+  "i": 42,
+  "raw": "botella. de bronce.s de bronce",
+  "name": "botella de bronce",
+  "w": [
+   42,
+   128,
+   0,
+   50,
+   8,
+   2058,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 43,
+  "raw": "yelmo. de hierro.s de hierro",
+  "name": "yelmo de hierro",
+  "w": [
+   43,
+   1,
+   512,
+   180,
+   80,
+   3594,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 44,
+  "raw": "garrocha..s",
+  "name": "garrocha",
+  "w": [
+   44,
+   2,
+   4610,
+   150,
+   50,
+   3082,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 45,
+  "raw": "paquete. de provisiones.s de provisiones",
+  "name": "paquete de provisiones",
+  "w": [
+   45,
+   24,
+   12801,
+   20,
+   3,
+   4874,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 46,
+  "raw": "flauta..s",
+  "name": "flauta",
+  "w": [
+   46,
+   4,
+   2560,
+   5,
+   2,
+   2314,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 47,
+  "raw": "juego. de alquimia.s de alquimia",
+  "name": "juego de alquimia",
+  "w": [
+   47,
+   128,
+   0,
+   100,
+   20,
+   612,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 48,
+  "raw": "camisa..s",
+  "name": "camisa",
+  "w": [
+   48,
+   1,
+   778,
+   30,
+   2,
+   5130,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 49,
+  "raw": "pantal.ón.ones",
+  "name": "pantalón",
+  "w": [
+   49,
+   1,
+   1029,
+   30,
+   3,
+   5130,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 50,
+  "raw": "zapatos..",
+  "name": "zapatos",
+  "w": [
+   50,
+   1,
+   1294,
+   40,
+   1,
+   5130,
+   0,
+   256
+  ]
+ },
+ {
+  "i": 51,
+  "raw": "botas..",
+  "name": "botas",
+  "w": [
+   51,
+   1,
+   1550,
+   75,
+   9,
+   4618,
+   256,
+   256
+  ]
+ },
+ {
+  "i": 52,
+  "raw": "botas para la nieve..",
+  "name": "botas para la nieve",
+  "w": [
+   52,
+   1,
+   1806,
+   40,
+   5,
+   2314,
+   256,
+   256
+  ]
+ },
+ {
+  "i": 53,
+  "raw": "loriga. de cuero.s de cuero",
+  "name": "loriga de cuero",
+  "w": [
+   53,
+   1,
+   2058,
+   180,
+   80,
+   4618,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 54,
+  "raw": "loriga..s",
+  "name": "loriga",
+  "w": [
+   54,
+   1,
+   2314,
+   480,
+   100,
+   3172,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 55,
+  "raw": "veneno. del fruto de la cicuta.s del fruto de la cicuta",
+  "name": "veneno del fruto de la cicuta",
+  "w": [
+   58,
+   36,
+   2049,
+   10,
+   70,
+   3940,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 56,
+  "raw": "veneno. arax.s arax",
+  "name": "veneno arax",
+  "w": [
+   58,
+   36,
+   2049,
+   10,
+   35,
+   3684,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 57,
+  "raw": "veneno. del miedo.s del miedo",
+  "name": "veneno del miedo",
+  "w": [
+   58,
+   36,
+   2049,
+   10,
+   25,
+   2404,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 58,
+  "raw": "veneno. del sueño.s del sueño",
+  "name": "veneno del sueño",
+  "w": [
+   58,
+   36,
+   2049,
+   10,
+   35,
+   1892,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 59,
+  "raw": "cola. dorada.s doradas",
+  "name": "cola dorada",
+  "w": [
+   58,
+   36,
+   2305,
+   10,
+   30,
+   868,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 60,
+  "raw": "trébol. (de cuatro hojas).es (de cuatro hojas)",
+  "name": "trébol (de cuatro hojas)",
+  "w": [
+   60,
+   52,
+   0,
+   1,
+   7,
+   5130,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 61,
+  "raw": "musgo. esfangáceo.s esfangáceos",
+  "name": "musgo esfangáceo",
+  "w": [
+   61,
+   52,
+   0,
+   1,
+   7,
+   4964,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 62,
+  "raw": "amanita..s",
+  "name": "amanita",
+  "w": [
+   62,
+   52,
+   0,
+   1,
+   15,
+   4708,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 63,
+  "raw": "hoja. de tejo.s de tejo",
+  "name": "hoja de tejo",
+  "w": [
+   63,
+   52,
+   0,
+   1,
+   6,
+   4196,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 64,
+  "raw": "turnera..s",
+  "name": "turnera",
+  "w": [
+   64,
+   52,
+   0,
+   1,
+   5,
+   4874,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 65,
+  "raw": "antorcha. (apagada).s (apagadas)",
+  "name": "antorcha (apagada)",
+  "w": [
+   65,
+   4,
+   3072,
+   20,
+   5,
+   4865,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 66,
+  "raw": "maza. de armas.s de armas",
+  "name": "maza de armas",
+  "w": [
+   66,
+   2,
+   4865,
+   110,
+   50,
+   4106,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 67,
+  "raw": "espad.ín.ines",
+  "name": "espadín",
+  "w": [
+   67,
+   2,
+   5122,
+   35,
+   55,
+   3594,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 68,
+  "raw": "florete..s",
+  "name": "florete",
+  "w": [
+   68,
+   2,
+   5378,
+   30,
+   50,
+   3594,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 69,
+  "raw": "estaca. de lucha.s de lucha",
+  "name": "estaca de lucha",
+  "w": [
+   69,
+   2,
+   5637,
+   70,
+   15,
+   2570,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 70,
+  "raw": "bola. de cristal.s de cristal",
+  "name": "bola de cristal",
+  "w": [
+   70,
+   128,
+   0,
+   50,
+   20,
+   1124,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 71,
+  "raw": "látigo..s",
+  "name": "látigo",
+  "w": [
+   71,
+   2,
+   5889,
+   60,
+   30,
+   2058,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 72,
+  "raw": "manta..s",
+  "name": "manta",
+  "w": [
+   72,
+   128,
+   0,
+   60,
+   2,
+   5130,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 73,
+  "raw": "pala..s",
+  "name": "pala",
+  "w": [
+   73,
+   128,
+   0,
+   80,
+   10,
+   4106,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 74,
+  "raw": "joya. de oro.s de oro",
+  "name": "joya de oro",
+  "w": [
+   74,
+   2176,
+   0,
+   15,
+   20,
+   1892,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 75,
+  "raw": "toga..s",
+  "name": "toga",
+  "w": [
+   75,
+   4097,
+   2570,
+   50,
+   5,
+   4362,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 76,
+  "raw": "toga..s",
+  "name": "toga",
+  "w": [
+   76,
+   4097,
+   2826,
+   200,
+   200,
+   3850,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 77,
+  "raw": "almete..s",
+  "name": "almete",
+  "w": [
+   77,
+   1,
+   3072,
+   100,
+   50,
+   4106,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 78,
+  "raw": "yelmo. de cuero.s de cuero",
+  "name": "yelmo de cuero",
+  "w": [
+   78,
+   1,
+   3328,
+   90,
+   40,
+   4106,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 79,
+  "raw": "escarcela..s",
+  "name": "escarcela",
+  "w": [
+   79,
+   1,
+   3594,
+   120,
+   50,
+   4106,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 80,
+  "raw": "coracina..s",
+  "name": "coracina",
+  "w": [
+   80,
+   1,
+   3850,
+   320,
+   200,
+   3082,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 81,
+  "raw": "piel. de sapo.es de sapo",
+  "name": "piel de sapo",
+  "w": [
+   81,
+   1,
+   4106,
+   150,
+   60,
+   3082,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 82,
+  "raw": "aro..s",
+  "name": "aro",
+  "w": [
+   82,
+   16385,
+   4353,
+   100,
+   60,
+   3082,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 83,
+  "raw": "armadura de escamas..",
+  "name": "armadura de escamas",
+  "w": [
+   83,
+   16385,
+   4609,
+   80,
+   50,
+   3594,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 84,
+  "raw": "armadura de cuero..",
+  "name": "armadura de cuero",
+  "w": [
+   84,
+   16385,
+   4865,
+   70,
+   40,
+   4106,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 85,
+  "raw": "caja. de cerillas.s de cerillas",
+  "name": "caja de cerillas",
+  "w": [
+   85,
+   4,
+   3072,
+   25,
+   8,
+   4362,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 86,
+  "raw": "piedra. amolar.s amolares",
+  "name": "piedra amolar",
+  "w": [
+   86,
+   4,
+   4864,
+   25,
+   9,
+   4618,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 87,
+  "raw": "cubierto..s",
+  "name": "cubierto",
+  "w": [
+   87,
+   128,
+   0,
+   10,
+   5,
+   4106,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 88,
+  "raw": "cacharro..s",
+  "name": "cacharro",
+  "w": [
+   88,
+   128,
+   0,
+   50,
+   60,
+   4106,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 89,
+  "raw": "regal.iz.ices",
+  "name": "regaliz",
+  "w": [
+   89,
+   24,
+   513,
+   1,
+   3,
+   3585,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 90,
+  "raw": "caramelo..s",
+  "name": "caramelo",
+  "w": [
+   90,
+   24,
+   513,
+   1,
+   1,
+   1546,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 91,
+  "raw": "botella. de vino.s de vino",
+  "name": "botella de vino",
+  "w": [
+   91,
+   8,
+   1280,
+   40,
+   5,
+   3585,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 92,
+  "raw": "botella. de aguardiente.s de aguardiente",
+  "name": "botella de aguardiente",
+  "w": [
+   92,
+   8,
+   512,
+   40,
+   1,
+   5130,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 93,
+  "raw": "azada..s",
+  "name": "azada",
+  "w": [
+   93,
+   128,
+   0,
+   200,
+   20,
+   4362,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 94,
+  "raw": "amuleto. de Praios.s de Praios",
+  "name": "amuleto de Praios",
+  "w": [
+   94,
+   2176,
+   0,
+   10,
+   15,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 95,
+  "raw": "laúd..es",
+  "name": "laúd",
+  "w": [
+   95,
+   4,
+   2560,
+   200,
+   15,
+   868,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 96,
+  "raw": "abrigo. de invierno.s de invierno",
+  "name": "abrigo de invierno",
+  "w": [
+   96,
+   4097,
+   5130,
+   120,
+   50,
+   3082,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 97,
+  "raw": "red..es",
+  "name": "red",
+  "w": [
+   97,
+   128,
+   0,
+   35,
+   10,
+   2826,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 98,
+  "raw": "machete..s",
+  "name": "machete",
+  "w": [
+   98,
+   2,
+   6152,
+   10,
+   10,
+   3594,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 99,
+  "raw": "ho.z.ces",
+  "name": "hoz",
+  "w": [
+   99,
+   2,
+   6401,
+   30,
+   25,
+   2570,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 100,
+  "raw": "guadaña..s",
+  "name": "guadaña",
+  "w": [
+   100,
+   2,
+   6657,
+   100,
+   35,
+   2570,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 101,
+  "raw": "martillo. de guerra.s de guerra",
+  "name": "martillo de guerra",
+  "w": [
+   101,
+   2,
+   6913,
+   150,
+   100,
+   1802,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 102,
+  "raw": "tridente..s",
+  "name": "tridente",
+  "w": [
+   102,
+   2,
+   7170,
+   90,
+   45,
+   1546,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 103,
+  "raw": "alabarda..s",
+  "name": "alabarda",
+  "w": [
+   103,
+   2,
+   7428,
+   150,
+   75,
+   3082,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 104,
+  "raw": "trillo..s",
+  "name": "trillo",
+  "w": [
+   104,
+   2,
+   7681,
+   100,
+   15,
+   3594,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 105,
+  "raw": "partesana..s",
+  "name": "partesana",
+  "w": [
+   105,
+   2,
+   7937,
+   80,
+   95,
+   266,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 106,
+  "raw": "buyada..",
+  "name": "buyada",
+  "w": [
+   106,
+   2,
+   8193,
+   240,
+   110,
+   1290,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 107,
+  "raw": "lengua. de basilisco.s de basilisco",
+  "name": "lengua de basilisco",
+  "w": [
+   107,
+   2,
+   8450,
+   25,
+   25,
+   1034,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 108,
+  "raw": "cazador. de ogros.es de ogros",
+  "name": "cazador de ogros",
+  "w": [
+   108,
+   2,
+   8706,
+   30,
+   95,
+   2570,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 109,
+  "raw": "fusta..s",
+  "name": "fusta",
+  "w": [
+   109,
+   2,
+   8962,
+   20,
+   110,
+   522,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 110,
+  "raw": "daga. (pesada).s (pesada)",
+  "name": "daga (pesada)",
+  "w": [
+   110,
+   2,
+   9218,
+   30,
+   30,
+   4618,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 111,
+  "raw": "cimera. de Rondra.s de Rondra",
+  "name": "cimera de Rondra",
+  "w": [
+   111,
+   2,
+   9478,
+   150,
+   140,
+   1546,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 112,
+  "raw": "cuchillo. de abordaje.s de abordaje",
+  "name": "cuchillo de abordaje",
+  "w": [
+   112,
+   2,
+   9729,
+   70,
+   45,
+   4618,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 113,
+  "raw": "espada. de bastardo.s de bastardo",
+  "name": "espada de bastardo",
+  "w": [
+   113,
+   2,
+   9990,
+   140,
+   110,
+   3594,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 114,
+  "raw": "navaja..s",
+  "name": "navaja",
+  "w": [
+   114,
+   2,
+   10246,
+   135,
+   200,
+   522,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 115,
+  "raw": "pico. de cuervo.s de cuervo",
+  "name": "pico de cuervo",
+  "w": [
+   115,
+   2,
+   10497,
+   90,
+   110,
+   1034,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 116,
+  "raw": "pilluelo..s",
+  "name": "pilluelo",
+  "w": [
+   116,
+   2,
+   10753,
+   120,
+   80,
+   1034,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 117,
+  "raw": "estoque..s",
+  "name": "estoque",
+  "w": [
+   117,
+   2,
+   11010,
+   35,
+   60,
+   3338,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 118,
+  "raw": "cimatarra..s",
+  "name": "cimatarra",
+  "w": [
+   118,
+   2,
+   11265,
+   70,
+   70,
+   1546,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 119,
+  "raw": "cimatarra. doble.s dobles",
+  "name": "cimatarra doble",
+  "w": [
+   119,
+   2,
+   11521,
+   150,
+   125,
+   522,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 120,
+  "raw": "disco. de cobre.s de cobre",
+  "name": "disco de cobre",
+  "w": [
+   229,
+   128,
+   0,
+   5,
+   10,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 121,
+  "raw": "soga..s",
+  "name": "soga",
+  "w": [
+   121,
+   128,
+   0,
+   55,
+   7,
+   5130,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 122,
+  "raw": "fruto. de la cicuta.s de la cicuta",
+  "name": "fruto de la cicuta",
+  "w": [
+   122,
+   52,
+   0,
+   1,
+   8,
+   3940,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 123,
+  "raw": "hoja. de belladona.s de belladona",
+  "name": "hoja de belladona",
+  "w": [
+   123,
+   52,
+   0,
+   1,
+   12,
+   3684,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 124,
+  "raw": "tallo. de muérdago.s de muérdago",
+  "name": "tallo de muérdago",
+  "w": [
+   124,
+   52,
+   0,
+   1,
+   20,
+   2916,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 125,
+  "raw": "selenicereus..",
+  "name": "selenicereus",
+  "w": [
+   125,
+   52,
+   0,
+   1,
+   20,
+   2660,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 126,
+  "raw": "mandrágora..s",
+  "name": "mandrágora",
+  "w": [
+   126,
+   52,
+   0,
+   1,
+   8,
+   2570,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 127,
+  "raw": "flor. de acónito.es de acónito",
+  "name": "flor de acónito",
+  "w": [
+   127,
+   52,
+   0,
+   1,
+   30,
+   2148,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 128,
+  "raw": "hoja. de opio.s de opio",
+  "name": "hoja de opio",
+  "w": [
+   128,
+   52,
+   0,
+   1,
+   11,
+   2148,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 129,
+  "raw": "saúco..s",
+  "name": "saúco",
+  "w": [
+   129,
+   52,
+   0,
+   1,
+   8,
+   1636,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 130,
+  "raw": "raí.z de cúrcuma.ces de cúrcuma",
+  "name": "raíz de cúrcuma",
+  "w": [
+   130,
+   52,
+   0,
+   1,
+   18,
+   1636,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 131,
+  "raw": "verbena..s",
+  "name": "verbena",
+  "w": [
+   131,
+   52,
+   0,
+   1,
+   35,
+   868,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 132,
+  "raw": "flor. de loto.es de loto",
+  "name": "flor de loto",
+  "w": [
+   132,
+   52,
+   0,
+   1,
+   20,
+   612,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 133,
+  "raw": "varita. mágica.s mágicas",
+  "name": "varita mágica",
+  "w": [
+   69,
+   66,
+   16133,
+   70,
+   100,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 134,
+  "raw": "espont.ón.ones",
+  "name": "espontón",
+  "w": [
+   134,
+   2,
+   12036,
+   90,
+   50,
+   4618,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 135,
+  "raw": "hacha. de guerra.s de guerra",
+  "name": "hacha de guerra",
+  "w": [
+   7,
+   2,
+   12292,
+   120,
+   50,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 136,
+  "raw": "nari.z de orco.ces de orco",
+  "name": "nariz de orco",
+  "w": [
+   136,
+   2,
+   12548,
+   120,
+   60,
+   4106,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 137,
+  "raw": "dientes incisivos..",
+  "name": "dientes incisivos",
+  "w": [
+   135,
+   2,
+   12808,
+   50,
+   50,
+   3594,
+   256,
+   256
+  ]
+ },
+ {
+  "i": 138,
+  "raw": "matafocas..",
+  "name": "matafocas",
+  "w": [
+   137,
+   2,
+   13057,
+   70,
+   60,
+   266,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 139,
+  "raw": "cuchillo. para lobos.s para lobos",
+  "name": "cuchillo para lobos",
+  "w": [
+   138,
+   2,
+   13314,
+   50,
+   90,
+   266,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 140,
+  "raw": "escoba. de bruja.s de bruja",
+  "name": "escoba de bruja",
+  "w": [
+   133,
+   66,
+   16129,
+   60,
+   20,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 141,
+  "raw": "veneno. de la flor de loto.s de la flor de loto",
+  "name": "veneno de la flor de loto",
+  "w": [
+   196,
+   36,
+   2305,
+   10,
+   100,
+   612,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 142,
+  "raw": "colchic.um.a",
+  "name": "colchicum",
+  "w": [
+   58,
+   36,
+   2049,
+   10,
+   90,
+   612,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 143,
+  "raw": "polvos mágicos..",
+  "name": "polvos mágicos",
+  "w": [
+   196,
+   36,
+   2305,
+   10,
+   250,
+   356,
+   0,
+   256
+  ]
+ },
+ {
+  "i": 144,
+  "raw": "veneno. de amanita.s de amanita",
+  "name": "veneno de amanita",
+  "w": [
+   58,
+   36,
+   2049,
+   10,
+   15,
+   3940,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 145,
+  "raw": "tisana..s",
+  "name": "tisana",
+  "w": [
+   56,
+   36,
+   1,
+   10,
+   10,
+   4708,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 146,
+  "raw": "tisana. (fuerte).s (fuertes)",
+  "name": "tisana (fuerte)",
+  "w": [
+   56,
+   36,
+   1,
+   60,
+   24,
+   2660,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 147,
+  "raw": "elixir. VA.es VA",
+  "name": "elixir VA",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   2404,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 148,
+  "raw": "elixir. IT.es IT",
+  "name": "elixir IT",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   2404,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 149,
+  "raw": "elixir. CA.es CA",
+  "name": "elixir CA",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   2404,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 150,
+  "raw": "elixir. HA.es HA",
+  "name": "elixir HA",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   2404,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 151,
+  "raw": "elixir. PO.es PO",
+  "name": "elixir PO",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   2404,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 152,
+  "raw": "elixir. IN.es IN",
+  "name": "elixir IN",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   2404,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 153,
+  "raw": "elixir. FO.es FO",
+  "name": "elixir FO",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   2404,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 154,
+  "raw": "pócima..s",
+  "name": "pócima",
+  "w": [
+   55,
+   36,
+   1,
+   10,
+   10,
+   4708,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 155,
+  "raw": "pócima. (fuerte).s (fuertes)",
+  "name": "pócima (fuerte)",
+  "w": [
+   55,
+   36,
+   1,
+   10,
+   40,
+   2660,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 156,
+  "raw": "raí.z de withania.ces de withania",
+  "name": "raíz de withania",
+  "w": [
+   140,
+   52,
+   0,
+   1,
+   2,
+   1124,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 157,
+  "raw": "tallo. de nenúfar.s de nenúfar",
+  "name": "tallo de nenúfar",
+  "w": [
+   139,
+   52,
+   0,
+   1,
+   15,
+   1034,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 158,
+  "raw": "espada. de bastardo.s de bastardo",
+  "name": "espada de bastardo",
+  "w": [
+   113,
+   2,
+   13830,
+   50,
+   110,
+   10,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 159,
+  "raw": "nari.z de orco.ces de orco",
+  "name": "nariz de orco",
+  "w": [
+   136,
+   2,
+   14084,
+   120,
+   60,
+   10,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 160,
+  "raw": "puñal..es",
+  "name": "puñal",
+  "w": [
+   5,
+   2,
+   14339,
+   40,
+   45,
+   10,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 161,
+  "raw": "ho.z.ces",
+  "name": "hoz",
+  "w": [
+   99,
+   2,
+   6401,
+   30,
+   25,
+   10,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 162,
+  "raw": "amuleto. de fuego.s de fuego",
+  "name": "amuleto de fuego",
+  "w": [
+   148,
+   2176,
+   0,
+   10,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 163,
+  "raw": "amuleto. (azul).s (azules)",
+  "name": "amuleto (azul)",
+  "w": [
+   150,
+   2176,
+   0,
+   10,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 164,
+  "raw": "resguardo. de depósito.s de depósito",
+  "name": "resguardo de depósito",
+  "w": [
+   161,
+   128,
+   0,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 165,
+  "raw": "anillo. (rojo).s (rojos)",
+  "name": "anillo (rojo)",
+  "w": [
+   144,
+   516,
+   256,
+   10,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 166,
+  "raw": "expurgic.um.a",
+  "name": "expurgicum",
+  "w": [
+   55,
+   36,
+   2049,
+   60,
+   10,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 167,
+  "raw": "receta. de expurgicum.s de expurgicum",
+  "name": "receta de expurgicum",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 168,
+  "raw": "vomic.um.a",
+  "name": "vomicum",
+  "w": [
+   55,
+   4,
+   2048,
+   60,
+   10,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 169,
+  "raw": "receta. de vomicum.s de vomicum",
+  "name": "receta de vomicum",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 170,
+  "raw": "resguardo. de depósito.s de depósito",
+  "name": "resguardo de depósito",
+  "w": [
+   161,
+   128,
+   0,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 171,
+  "raw": "diadema. (de plata).s (de plata)",
+  "name": "diadema (de plata)",
+  "w": [
+   151,
+   8196,
+   1024,
+   10,
+   10,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 172,
+  "raw": "sable..s",
+  "name": "sable",
+  "w": [
+   2,
+   2,
+   14593,
+   60,
+   60,
+   10,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 173,
+  "raw": "amuleto. (rojo).s (rojos)",
+  "name": "amuleto (rojo)",
+  "w": [
+   264,
+   2176,
+   0,
+   10,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 174,
+  "raw": "amuleto. (verde).s (verdes)",
+  "name": "amuleto (verde)",
+  "w": [
+   265,
+   2052,
+   1280,
+   10,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 175,
+  "raw": "amuleto. de Travia.s de Travia",
+  "name": "amuleto de Travia",
+  "w": [
+   149,
+   2176,
+   0,
+   10,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 176,
+  "raw": "resguardo. de depósito.s de depósito",
+  "name": "resguardo de depósito",
+  "w": [
+   161,
+   128,
+   0,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 177,
+  "raw": "disco. (rojo) de luna.s (rojos) de luna",
+  "name": "disco (rojo) de luna",
+  "w": [
+   165,
+   2176,
+   0,
+   10,
+   20,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 178,
+  "raw": "mandoble..s",
+  "name": "mandoble",
+  "w": [
+   18,
+   2,
+   14854,
+   160,
+   50,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 179,
+  "raw": "cuchillo. de astenilo.s de astenilo",
+  "name": "cuchillo de astenilo",
+  "w": [
+   200,
+   2,
+   18690,
+   10,
+   50,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 180,
+  "raw": "antídoto..s",
+  "name": "antídoto",
+  "w": [
+   56,
+   36,
+   1,
+   10,
+   16,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 181,
+  "raw": "bola. de mineral.s de mineral",
+  "name": "bola de mineral",
+  "w": [
+   227,
+   128,
+   0,
+   10,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 182,
+  "raw": "cintur.ón de calavera.ones de calavera",
+  "name": "cinturón de calavera",
+  "w": [
+   143,
+   384,
+   0,
+   10,
+   20,
+   10,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 183,
+  "raw": "cintur.ón de fuerza.ones de fuerza",
+  "name": "cinturón de fuerza",
+  "w": [
+   142,
+   384,
+   0,
+   10,
+   20,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 184,
+  "raw": "morral. de pan (mágico).es de pan (mágicos)",
+  "name": "morral de pan (mágico)",
+  "w": [
+   153,
+   8,
+   12801,
+   10,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 185,
+  "raw": "cantimplora. de agua (mágica).s de agua (mágicas)",
+  "name": "cantimplora de agua (mágica)",
+  "w": [
+   154,
+   8,
+   25600,
+   10,
+   10,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 186,
+  "raw": "receta. de tisanas.s de tisanas",
+  "name": "receta de tisanas",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 187,
+  "raw": "llave. (grande).s (grandes)",
+  "name": "llave (grande)",
+  "w": [
+   224,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 188,
+  "raw": "amuleto..s",
+  "name": "amuleto",
+  "w": [
+   149,
+   2176,
+   0,
+   10,
+   20,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 189,
+  "raw": "glorificaciones..",
+  "name": "glorificaciones",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   256,
+   256
+  ]
+ },
+ {
+  "i": 190,
+  "raw": "lista. de miembros.s de miembros",
+  "name": "lista de miembros",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 191,
+  "raw": "libro. de recetas.s de recetas",
+  "name": "libro de recetas",
+  "w": [
+   170,
+   4,
+   3584,
+   30,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 192,
+  "raw": "monedas (rojas)..",
+  "name": "monedas (rojas)",
+  "w": [
+   202,
+   128,
+   0,
+   5,
+   200,
+   10,
+   256,
+   256
+  ]
+ },
+ {
+  "i": 193,
+  "raw": "daga. con colchicum.s con colchicum",
+  "name": "daga con colchicum",
+  "w": [
+   13,
+   2,
+   2562,
+   30,
+   10,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 194,
+  "raw": "llave. de bronce.s de bronce",
+  "name": "llave de bronce",
+  "w": [
+   214,
+   4,
+   4352,
+   10,
+   20,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 195,
+  "raw": "llave. de oro (con muchos adornos).s de oro (con muchos adornos)",
+  "name": "llave de oro (con muchos adornos)",
+  "w": [
+   244,
+   4,
+   4352,
+   10,
+   20,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 196,
+  "raw": "yelmo..s",
+  "name": "yelmo",
+  "w": [
+   78,
+   1,
+   5376,
+   90,
+   2,
+   10,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 197,
+  "raw": "coracina..s",
+  "name": "coracina",
+  "w": [
+   80,
+   1,
+   5642,
+   320,
+   40,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 198,
+  "raw": "coracina..s",
+  "name": "coracina",
+  "w": [
+   80,
+   1,
+   5898,
+   320,
+   100,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 199,
+  "raw": "espada..s",
+  "name": "espada",
+  "w": [
+   0,
+   2,
+   15363,
+   80,
+   20,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 200,
+  "raw": "fusta. con colchicum.s con colchicum",
+  "name": "fusta con colchicum",
+  "w": [
+   109,
+   2,
+   8962,
+   20,
+   40,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 201,
+  "raw": "llave. de plata (con muchos adornos).s de plata (con muchos adornos)",
+  "name": "llave de plata (con muchos adornos)",
+  "w": [
+   245,
+   4,
+   4352,
+   10,
+   10,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 202,
+  "raw": "receta. de antídotos.s de antídotos",
+  "name": "receta de antídotos",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 203,
+  "raw": "receta. de fuego hylailo.s de fuego hylailo",
+  "name": "receta de fuego hylailo",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 204,
+  "raw": "receta. del elixir de la fortaleza.s del elixir de la fortaleza",
+  "name": "receta del elixir de la fortaleza",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 205,
+  "raw": "receta. del elixir del valor.s del elixir del valor",
+  "name": "receta del elixir del valor",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 206,
+  "raw": "receta. de pócimas.s de pócimas",
+  "name": "receta de pócimas",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 207,
+  "raw": "anillo. (azul).s (azules)",
+  "name": "anillo (azul)",
+  "w": [
+   145,
+   640,
+   0,
+   10,
+   50,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 208,
+  "raw": "llave. de doble paletón.s de doble paletón",
+  "name": "llave de doble paletón",
+  "w": [
+   246,
+   4,
+   4352,
+   10,
+   10,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 209,
+  "raw": "llave. de bronce (grande).s de bronce (grandes)",
+  "name": "llave de bronce (grande)",
+  "w": [
+   247,
+   4,
+   4352,
+   10,
+   10,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 210,
+  "raw": "llave. de plata.s de plata",
+  "name": "llave de plata",
+  "w": [
+   248,
+   4,
+   4352,
+   10,
+   10,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 211,
+  "raw": "llave. de oro.s de oro",
+  "name": "llave de oro",
+  "w": [
+   249,
+   4,
+   4352,
+   10,
+   10,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 212,
+  "raw": "llave. de flecha (rojo).s de flecha (rojas)",
+  "name": "llave de flecha (rojo)",
+  "w": [
+   250,
+   4,
+   4352,
+   10,
+   10,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 213,
+  "raw": "yelmo.de plata.s de plata",
+  "name": "yelmode plata",
+  "w": [
+   271,
+   1,
+   512,
+   180,
+   150,
+   10,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 214,
+  "raw": "maza. de armas de plata.s de armas de plata",
+  "name": "maza de armas de plata",
+  "w": [
+   66,
+   2,
+   4865,
+   110,
+   30,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 215,
+  "raw": "joya. de plata.s de plata",
+  "name": "joya de plata",
+  "w": [
+   39,
+   2176,
+   0,
+   10,
+   20,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 216,
+  "raw": "pica..s",
+  "name": "pica",
+  "w": [
+   4,
+   2,
+   15621,
+   80,
+   10,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 217,
+  "raw": "diadema. (azul).s (azules)",
+  "name": "diadema (azul)",
+  "w": [
+   269,
+   8320,
+   0,
+   10,
+   10,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 218,
+  "raw": "arp.ón.ones",
+  "name": "arpón",
+  "w": [
+   98,
+   2,
+   15880,
+   10,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 219,
+  "raw": "llave. de arco (roja).s de arco (rojas)",
+  "name": "llave de arco (roja)",
+  "w": [
+   251,
+   4,
+   4352,
+   10,
+   20,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 220,
+  "raw": "anillo. (verde).s (verdes)",
+  "name": "anillo (verde)",
+  "w": [
+   146,
+   640,
+   0,
+   10,
+   20,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 221,
+  "raw": "joya. (roja).s (rojas)",
+  "name": "joya (roja)",
+  "w": [
+   204,
+   2176,
+   0,
+   10,
+   80,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 222,
+  "raw": "llave. de gafa (dorada).s de gafa (dorada)",
+  "name": "llave de gafa (dorada)",
+  "w": [
+   252,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 223,
+  "raw": "elixir. anti-enfermedad.es anti-enfermedad",
+  "name": "elixir anti-enfermedad",
+  "w": [
+   56,
+   36,
+   1,
+   10,
+   10,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 224,
+  "raw": "daga. de astenilo.s de astenilo",
+  "name": "daga de astenilo",
+  "w": [
+   199,
+   2,
+   18946,
+   20,
+   50,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 225,
+  "raw": "carb.ón de leña.ones de leña",
+  "name": "carbón de leña",
+  "w": [
+   226,
+   128,
+   0,
+   10,
+   2,
+   5121,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 226,
+  "raw": "elixir. VA.es VA",
+  "name": "elixir VA",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 227,
+  "raw": "elixir. IT.es IT",
+  "name": "elixir IT",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 228,
+  "raw": "elixir. CA.es CA",
+  "name": "elixir CA",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 229,
+  "raw": "elixir. HA.es HA",
+  "name": "elixir HA",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 230,
+  "raw": "elixir. PO.es PO",
+  "name": "elixir PO",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 231,
+  "raw": "elixir. IN.es IN",
+  "name": "elixir IN",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 232,
+  "raw": "elixir. FO.es FO",
+  "name": "elixir FO",
+  "w": [
+   57,
+   36,
+   1,
+   10,
+   40,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 233,
+  "raw": "toga..s",
+  "name": "toga",
+  "w": [
+   75,
+   4097,
+   2570,
+   50,
+   5,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 234,
+  "raw": "escudo. (de oro).s (de oro)",
+  "name": "escudo (de oro)",
+  "w": [
+   235,
+   1,
+   265,
+   200,
+   25,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 235,
+  "raw": "espada. de astenilo.s de astenilo",
+  "name": "espada de astenilo",
+  "w": [
+   201,
+   2,
+   19203,
+   80,
+   200,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 236,
+  "raw": "cura. milagrosa.s milagrosas",
+  "name": "cura milagrosa",
+  "w": [
+   56,
+   36,
+   1,
+   10,
+   60,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 237,
+  "raw": "poci.ón hipnótica.ones hipnóticas",
+  "name": "poción hipnótica",
+  "w": [
+   56,
+   36,
+   1,
+   10,
+   6,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 238,
+  "raw": "miastmatic.um.a",
+  "name": "miastmaticum",
+  "w": [
+   55,
+   4,
+   2304,
+   10,
+   10,
+   100,
+   0,
+   1
+  ]
+ },
+ {
+  "i": 239,
+  "raw": "fuego. hylailo. hylailo",
+  "name": "fuego hylailo",
+  "w": [
+   55,
+   4,
+   2304,
+   10,
+   10,
+   100,
+   0,
+   1
+  ]
+ },
+ {
+  "i": 240,
+  "raw": "receta. de tisana fuerte.s de tisana fuerte",
+  "name": "receta de tisana fuerte",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 241,
+  "raw": "receta. de cura milagrosa.s de cura milagrosa",
+  "name": "receta de cura milagrosa",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 242,
+  "raw": "receta. de poción hipnótica.s de poción hipnótica",
+  "name": "receta de poción hipnótica",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 243,
+  "raw": "receta. de pócima fuerte.s de pócima fuerte",
+  "name": "receta de pócima fuerte",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 244,
+  "raw": "receta. de miastmaticum.s de miastmaticum",
+  "name": "receta de miastmaticum",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 245,
+  "raw": "diadema. (verde).s (verde)",
+  "name": "diadema (verde)",
+  "w": [
+   270,
+   8196,
+   1024,
+   10,
+   10,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 246,
+  "raw": "libro. sobre encantamientos.s sobre encantamientos",
+  "name": "libro sobre encantamientos",
+  "w": [
+   171,
+   4,
+   2816,
+   30,
+   10,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 247,
+  "raw": "joya. (verde).s (verdes)",
+  "name": "joya (verde)",
+  "w": [
+   205,
+   2176,
+   0,
+   20,
+   500,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 248,
+  "raw": "estatuilla. negra.s negras",
+  "name": "estatuilla negra",
+  "w": [
+   166,
+   128,
+   0,
+   10,
+   20,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 249,
+  "raw": "lámpara..s",
+  "name": "lámpara",
+  "w": [
+   167,
+   4,
+   3072,
+   15,
+   3,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 250,
+  "raw": "piedra. preciosa.s preciosas",
+  "name": "piedra preciosa",
+  "w": [
+   191,
+   128,
+   0,
+   5,
+   20,
+   1380,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 251,
+  "raw": "anillo. (de plata).s (de plata)",
+  "name": "anillo (de plata)",
+  "w": [
+   268,
+   516,
+   1792,
+   10,
+   50,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 252,
+  "raw": "piedra. de tritón.s de tritón",
+  "name": "piedra de tritón",
+  "w": [
+   173,
+   192,
+   0,
+   10,
+   50,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 253,
+  "raw": "broche..s",
+  "name": "broche",
+  "w": [
+   213,
+   2176,
+   0,
+   5,
+   10,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 254,
+  "raw": "llave. de corazón.s de corazón",
+  "name": "llave de corazón",
+  "w": [
+   253,
+   4,
+   4352,
+   10,
+   10,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 255,
+  "raw": "espada. de Arterión.s de Arterión",
+  "name": "espada de Arterión",
+  "w": [
+   180,
+   2,
+   16387,
+   80,
+   85,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 256,
+  "raw": "arco. de Arterión.s de Arterión",
+  "name": "arco de Arterión",
+  "w": [
+   181,
+   2,
+   16647,
+   30,
+   75,
+   100,
+   1,
+   1
+  ]
+ },
+ {
+  "i": 257,
+  "raw": "ballesta. pesada.s pesadas",
+  "name": "ballesta pesada",
+  "w": [
+   175,
+   2,
+   16903,
+   220,
+   25,
+   2660,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 258,
+  "raw": "jabalina. (de oro).s (de oro)",
+  "name": "jabalina (de oro)",
+  "w": [
+   176,
+   2,
+   17160,
+   120,
+   4,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 259,
+  "raw": "llave. de calavera.s de calavera",
+  "name": "llave de calavera",
+  "w": [
+   254,
+   4,
+   4352,
+   10,
+   10,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 260,
+  "raw": "cristal..es",
+  "name": "cristal",
+  "w": [
+   215,
+   128,
+   0,
+   5,
+   20,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 261,
+  "raw": "vara..s",
+  "name": "vara",
+  "w": [
+   179,
+   68,
+   6144,
+   15,
+   50,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 262,
+  "raw": "vara. (verde) luminosa.s (verdes) luminosas",
+  "name": "vara (verde) luminosa",
+  "w": [
+   194,
+   68,
+   6144,
+   15,
+   50,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 263,
+  "raw": "vara. (naranja) luminosa.s (naranja) luminosas",
+  "name": "vara (naranja) luminosa",
+  "w": [
+   209,
+   68,
+   6144,
+   15,
+   50,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 264,
+  "raw": "bola. de cristal.s de cristal",
+  "name": "bola de cristal",
+  "w": [
+   217,
+   128,
+   0,
+   50,
+   50,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 265,
+  "raw": "cinta. de la frente.s de la frente",
+  "name": "cinta de la frente",
+  "w": [
+   152,
+   8196,
+   3328,
+   10,
+   10,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 266,
+  "raw": "llave. de hueso.s de hueso",
+  "name": "llave de hueso",
+  "w": [
+   216,
+   4,
+   4352,
+   10,
+   10,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 267,
+  "raw": "musgo. esfangáceo.s esfangáceos",
+  "name": "musgo esfangáceo",
+  "w": [
+   225,
+   52,
+   0,
+   1,
+   7,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 268,
+  "raw": "fluido claro..",
+  "name": "fluido claro",
+  "w": [
+   56,
+   36,
+   1,
+   60,
+   25,
+   100,
+   0,
+   1
+  ]
+ },
+ {
+  "i": 269,
+  "raw": "pedazo. de amuleto.s de amuleto",
+  "name": "pedazo de amuleto",
+  "w": [
+   220,
+   128,
+   0,
+   10,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 270,
+  "raw": "pedazo. de amuleto.s de amuleto",
+  "name": "pedazo de amuleto",
+  "w": [
+   221,
+   128,
+   0,
+   10,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 271,
+  "raw": "pedazo. de amuleto.s de amuleto",
+  "name": "pedazo de amuleto",
+  "w": [
+   222,
+   128,
+   0,
+   10,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 272,
+  "raw": "pedazo. de amuleto.s de amuleto",
+  "name": "pedazo de amuleto",
+  "w": [
+   223,
+   128,
+   0,
+   10,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 273,
+  "raw": "llave. de hierro fundido.s de hierro fundido",
+  "name": "llave de hierro fundido",
+  "w": [
+   232,
+   4,
+   4352,
+   10,
+   10,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 274,
+  "raw": "sable. de orco.s de orco",
+  "name": "sable de orco",
+  "w": [
+   206,
+   2,
+   17409,
+   100,
+   120,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 275,
+  "raw": "joya. de orco.s de orco",
+  "name": "joya de orco",
+  "w": [
+   162,
+   2176,
+   0,
+   2,
+   1,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 276,
+  "raw": "hacha. de orco.s de orco",
+  "name": "hacha de orco",
+  "w": [
+   208,
+   2,
+   17668,
+   130,
+   90,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 277,
+  "raw": "gruufhai..s",
+  "name": "gruufhai",
+  "w": [
+   192,
+   2,
+   17921,
+   180,
+   120,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 278,
+  "raw": "coraza. de caracol.s de caracol",
+  "name": "coraza de caracol",
+  "w": [
+   164,
+   1,
+   6154,
+   280,
+   30,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 279,
+  "raw": "piedra. de tritón.s de tritón",
+  "name": "piedra de tritón",
+  "w": [
+   173,
+   192,
+   0,
+   10,
+   50,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 280,
+  "raw": "llave. de cobre del enano.s de cobre del enano",
+  "name": "llave de cobre del enano",
+  "w": [
+   219,
+   128,
+   0,
+   2,
+   15,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 281,
+  "raw": "llave. de cobre.s de cobre",
+  "name": "llave de cobre",
+  "w": [
+   157,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 282,
+  "raw": "amuleto. de media luna.s de media luna",
+  "name": "amuleto de media luna",
+  "w": [
+   193,
+   2176,
+   0,
+   10,
+   20,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 283,
+  "raw": "armadura. de tela para orcos.s de tela para orcos",
+  "name": "armadura de tela para orcos",
+  "w": [
+   178,
+   1,
+   3594,
+   40,
+   10,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 284,
+  "raw": "chuzo..s",
+  "name": "chuzo",
+  "w": [
+   177,
+   2,
+   18184,
+   30,
+   30,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 285,
+  "raw": "armadura. de cuero para orcos.s de cuero para orcos",
+  "name": "armadura de cuero para orcos",
+  "w": [
+   163,
+   1,
+   2058,
+   200,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 286,
+  "raw": "anillo. de astenilo.s de astenilo",
+  "name": "anillo de astenilo",
+  "w": [
+   267,
+   640,
+   0,
+   10,
+   50,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 287,
+  "raw": "piedra. preciosa (verdes).s preciosas (verdes)",
+  "name": "piedra preciosa (verdes)",
+  "w": [
+   174,
+   128,
+   0,
+   20,
+   2000,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 288,
+  "raw": "monedas (verdes)..",
+  "name": "monedas (verdes)",
+  "w": [
+   203,
+   128,
+   0,
+   5,
+   300,
+   100,
+   256,
+   256
+  ]
+ },
+ {
+  "i": 289,
+  "raw": "pescado..s",
+  "name": "pescado",
+  "w": [
+   190,
+   24,
+   25601,
+   10,
+   1,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 290,
+  "raw": "pescado..s",
+  "name": "pescado",
+  "w": [
+   189,
+   24,
+   5121,
+   20,
+   1,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 291,
+  "raw": "piel. de nutria.es de nutria",
+  "name": "piel de nutria",
+  "w": [
+   184,
+   128,
+   0,
+   10,
+   10,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 292,
+  "raw": "anillo. (negro).s (negros)",
+  "name": "anillo (negro)",
+  "w": [
+   182,
+   640,
+   0,
+   5,
+   30,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 293,
+  "raw": "oído. de lince.s de lince",
+  "name": "oído de lince",
+  "w": [
+   185,
+   128,
+   0,
+   3,
+   1,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 294,
+  "raw": "saco. de dormir.s de dormir",
+  "name": "saco de dormir",
+  "w": [
+   188,
+   128,
+   0,
+   120,
+   65,
+   2570,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 295,
+  "raw": "caldero. de cobre.s de cobre",
+  "name": "caldero de cobre",
+  "w": [
+   187,
+   128,
+   0,
+   200,
+   12,
+   3850,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 296,
+  "raw": "supertisana..s",
+  "name": "supertisana",
+  "w": [
+   56,
+   36,
+   1,
+   60,
+   50,
+   1380,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 297,
+  "raw": "documento. de la orden de anatemas.s de la orden de anatemas",
+  "name": "documento de la orden de anatemas",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 298,
+  "raw": "maza. de armas.s de armas",
+  "name": "maza de armas",
+  "w": [
+   66,
+   2,
+   18433,
+   95,
+   25,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 299,
+  "raw": "documento. de las runas .s de las runas",
+  "name": "documento de las runas",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 300,
+  "raw": "llave. de lince.s de lince",
+  "name": "llave de lince",
+  "w": [
+   255,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 301,
+  "raw": "llave. de arco (de plata).s de arco (de plata)",
+  "name": "llave de arco (de plata)",
+  "w": [
+   256,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 302,
+  "raw": "llave. de tenazas.s de tenazas",
+  "name": "llave de tenazas",
+  "w": [
+   257,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 303,
+  "raw": "llave. de cinc.s de cinc",
+  "name": "llave de cinc",
+  "w": [
+   258,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 304,
+  "raw": "llave. de oro.s de oro",
+  "name": "llave de oro",
+  "w": [
+   155,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 305,
+  "raw": "llave. de plata.s de plata",
+  "name": "llave de plata",
+  "w": [
+   156,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 306,
+  "raw": "llave. de hierro.s de hierro",
+  "name": "llave de hierro",
+  "w": [
+   198,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 307,
+  "raw": "llave. de Lowangen.s de Lowangen",
+  "name": "llave de Lowangen",
+  "w": [
+   234,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 308,
+  "raw": "llave. (azul).s (azules)",
+  "name": "llave (azul)",
+  "w": [
+   272,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 309,
+  "raw": "trébol. (cuatro hojas, seco).es (cuatro hojas, secos)",
+  "name": "trébol (cuatro hojas, seco)",
+  "w": [
+   186,
+   52,
+   0,
+   1,
+   7,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 310,
+  "raw": "trébol. (cuatro hojas, seco).es (cuatro hojas, secos)",
+  "name": "trébol (cuatro hojas, seco)",
+  "w": [
+   186,
+   52,
+   0,
+   1,
+   7,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 311,
+  "raw": "pantal.ón de cuero.ones de cuero",
+  "name": "pantalón de cuero",
+  "w": [
+   228,
+   1,
+   1029,
+   50,
+   3,
+   10,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 312,
+  "raw": "botas de cuero..",
+  "name": "botas de cuero",
+  "w": [
+   210,
+   1,
+   1550,
+   75,
+   9,
+   10,
+   257,
+   256
+  ]
+ },
+ {
+  "i": 313,
+  "raw": "jub.ón de cuero.ones de cuero",
+  "name": "jubón de cuero",
+  "w": [
+   211,
+   1,
+   3594,
+   120,
+   50,
+   10,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 314,
+  "raw": "pergamino..s",
+  "name": "pergamino",
+  "w": [
+   197,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 315,
+  "raw": "polvo. de fuego.s de fuego",
+  "name": "polvo de fuego",
+  "w": [
+   196,
+   4,
+   4096,
+   5,
+   10,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 316,
+  "raw": "medall.ón de piedra.ones de piedra",
+  "name": "medallón de piedra",
+  "w": [
+   195,
+   2176,
+   0,
+   10,
+   10,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 317,
+  "raw": "arco. de orco.s de orco",
+  "name": "arco de orco",
+  "w": [
+   183,
+   2,
+   1799,
+   20,
+   5,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 318,
+  "raw": "documento..s",
+  "name": "documento",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 319,
+  "raw": "certificado. de ciudadano honorífico.s de ciudadano honorífico",
+  "name": "certificado de ciudadano honorífico",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   10,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 320,
+  "raw": "piedra. preciosa.s preciosas",
+  "name": "piedra preciosa",
+  "w": [
+   230,
+   128,
+   0,
+   10,
+   10,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 321,
+  "raw": "amuleto. de espejo.s de espejo",
+  "name": "amuleto de espejo",
+  "w": [
+   231,
+   2176,
+   0,
+   10,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 322,
+  "raw": "vino..s",
+  "name": "vino",
+  "w": [
+   233,
+   8,
+   1280,
+   40,
+   40,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 323,
+  "raw": "brazalete. (rojo).s (rojos)",
+  "name": "brazalete (rojo)",
+  "w": [
+   218,
+   1152,
+   0,
+   10,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 324,
+  "raw": "brazalete. (verde).s (verdes)",
+  "name": "brazalete (verde)",
+  "w": [
+   266,
+   1152,
+   0,
+   10,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 325,
+  "raw": "manojo. de llaves.s de llaves",
+  "name": "manojo de llaves",
+  "w": [
+   236,
+   4,
+   4352,
+   20,
+   2,
+   3850,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 326,
+  "raw": "simio. del pantano.s del pantano",
+  "name": "simio del pantano",
+  "w": [
+   237,
+   128,
+   0,
+   500,
+   5,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 327,
+  "raw": "yelmo..s",
+  "name": "yelmo",
+  "w": [
+   241,
+   1,
+   6400,
+   10,
+   50,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 328,
+  "raw": "uña. de dragón.s de dragón",
+  "name": "uña de dragón",
+  "w": [
+   238,
+   128,
+   0,
+   10,
+   10,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 329,
+  "raw": "documento. de los cultos.s de los cultos",
+  "name": "documento de los cultos",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 330,
+  "raw": "paquetito..s",
+  "name": "paquetito",
+  "w": [
+   240,
+   128,
+   0,
+   50,
+   1,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 331,
+  "raw": "documento..s",
+  "name": "documento",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 332,
+  "raw": "documento..s",
+  "name": "documento",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 333,
+  "raw": "documento. de los simios del pantano.s de los simios del pantano",
+  "name": "documento de los simios del pantano",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 334,
+  "raw": "brezo..s",
+  "name": "brezo",
+  "w": [
+   242,
+   4,
+   0,
+   10,
+   10,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 335,
+  "raw": "brezo..s",
+  "name": "brezo",
+  "w": [
+   242,
+   4,
+   0,
+   10,
+   10,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 336,
+  "raw": "documento. de Noctrux .s de Noctrux",
+  "name": "documento de Noctrux",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 337,
+  "raw": "bola. de cristal.s de cristal",
+  "name": "bola de cristal",
+  "w": [
+   243,
+   128,
+   0,
+   50,
+   20,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 338,
+  "raw": "receta. del excretor de dinero.s del excretor de dinero",
+  "name": "receta del excretor de dinero",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 339,
+  "raw": "excretor. de dinero.es de dinero",
+  "name": "excretor de dinero",
+  "w": [
+   161,
+   128,
+   0,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 340,
+  "raw": "espada..s",
+  "name": "espada",
+  "w": [
+   259,
+   2,
+   3,
+   90,
+   10,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 341,
+  "raw": "redoma..s",
+  "name": "redoma",
+  "w": [
+   260,
+   36,
+   1,
+   10,
+   1,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 342,
+  "raw": "grasa. de vehículos.s de vehículos",
+  "name": "grasa de vehículos",
+  "w": [
+   261,
+   128,
+   0,
+   50,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 343,
+  "raw": "manivela..s",
+  "name": "manivela",
+  "w": [
+   262,
+   128,
+   0,
+   20,
+   3,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 344,
+  "raw": "cadena..s",
+  "name": "cadena",
+  "w": [
+   263,
+   128,
+   0,
+   50,
+   1,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 345,
+  "raw": "anillo. de cabeza de dragón.s de cabeza de dragón",
+  "name": "anillo de cabeza de dragón",
+  "w": [
+   273,
+   704,
+   0,
+   10,
+   50,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 346,
+  "raw": "documento..s",
+  "name": "documento",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 347,
+  "raw": "llave. de llama.s de llama",
+  "name": "llave de llama",
+  "w": [
+   274,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 348,
+  "raw": "matadragones..",
+  "name": "matadragones",
+  "w": [
+   275,
+   2,
+   19462,
+   150,
+   50,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 349,
+  "raw": "mandoble..s",
+  "name": "mandoble",
+  "w": [
+   18,
+   66,
+   14854,
+   160,
+   135,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 350,
+  "raw": "yelmo. de Phex.s de Phex",
+  "name": "yelmo de Phex",
+  "w": [
+   276,
+   1,
+   6400,
+   10,
+   50,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 351,
+  "raw": "escudo. de Phex.s de Phex",
+  "name": "escudo de Phex",
+  "w": [
+   277,
+   1,
+   265,
+   200,
+   25,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 352,
+  "raw": "arpa. <Vardari>.s <Vardari>",
+  "name": "arpa <Vardari>",
+  "w": [
+   278,
+   4,
+   2560,
+   35,
+   50,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 353,
+  "raw": "laúd. <Vardari>.es <Vardari>",
+  "name": "laúd <Vardari>",
+  "w": [
+   279,
+   4,
+   2560,
+   175,
+   75,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 354,
+  "raw": "herramientas del cazador de ratas..",
+  "name": "herramientas del cazador de ratas",
+  "w": [
+   280,
+   4,
+   4352,
+   20,
+   4,
+   10,
+   256,
+   256
+  ]
+ },
+ {
+  "i": 355,
+  "raw": "traducci.ón de la druida.ones de la druida",
+  "name": "traducción de la druida",
+  "w": [
+   345,
+   68,
+   768,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 356,
+  "raw": "arco. corto (ligero).s cortos (ligeros)",
+  "name": "arco corto (ligero)",
+  "w": [
+   281,
+   2,
+   19719,
+   18,
+   12,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 357,
+  "raw": "arco. largo (ligero).s largos (ligeros)",
+  "name": "arco largo (ligero)",
+  "w": [
+   282,
+   2,
+   19975,
+   28,
+   25,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 358,
+  "raw": "arco. largo (extraligero).s largos (extraligeros)",
+  "name": "arco largo (extraligero)",
+  "w": [
+   283,
+   2,
+   20231,
+   20,
+   40,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 359,
+  "raw": "soga. (gruesa).s (gruesas)",
+  "name": "soga (gruesa)",
+  "w": [
+   284,
+   128,
+   0,
+   100,
+   9,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 360,
+  "raw": "camisa..s",
+  "name": "camisa",
+  "w": [
+   285,
+   1,
+   778,
+   50,
+   8,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 361,
+  "raw": "pantal.ón.ones",
+  "name": "pantalón",
+  "w": [
+   286,
+   1,
+   1029,
+   40,
+   10,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 362,
+  "raw": "plano. de la ciudad.s de la ciudad",
+  "name": "plano de la ciudad",
+  "w": [
+   287,
+   4,
+   5376,
+   8,
+   20,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 363,
+  "raw": "documento. de los piratas.s de los piratas",
+  "name": "documento de los piratas",
+  "w": [
+   161,
+   68,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 364,
+  "raw": "manos (preparadas)..",
+  "name": "manos (preparadas)",
+  "w": [
+   288,
+   128,
+   0,
+   60,
+   80,
+   100,
+   256,
+   256
+  ]
+ },
+ {
+  "i": 365,
+  "raw": "llave. (negra).s (negras)",
+  "name": "llave (negra)",
+  "w": [
+   289,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 366,
+  "raw": "tenazas..",
+  "name": "tenazas",
+  "w": [
+   290,
+   128,
+   0,
+   10,
+   8,
+   3850,
+   256,
+   256
+  ]
+ },
+ {
+  "i": 367,
+  "raw": "amuleto. de Praios.s de Praios",
+  "name": "amuleto de Praios",
+  "w": [
+   291,
+   2176,
+   0,
+   10,
+   20,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 368,
+  "raw": "receta. de anti-hipnóticos.s de anti-hipnóticos",
+  "name": "receta de anti-hipnóticos",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 369,
+  "raw": "anti-hipnótico..s",
+  "name": "anti-hipnótico",
+  "w": [
+   293,
+   52,
+   5120,
+   1,
+   2,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 370,
+  "raw": "documento. de la feylamia.s de la feylamia",
+  "name": "documento de la feylamia",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 371,
+  "raw": "pepino. del éxtasis.s del éxtasis",
+  "name": "pepino del éxtasis",
+  "w": [
+   292,
+   52,
+   0,
+   1,
+   15,
+   868,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 372,
+  "raw": "libro. de recetas.s de recetas",
+  "name": "libro de recetas",
+  "w": [
+   170,
+   4,
+   3584,
+   30,
+   4,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 373,
+  "raw": "huevo. de Borbarad.s de Borbarad",
+  "name": "huevo de Borbarad",
+  "w": [
+   318,
+   192,
+   0,
+   30,
+   1,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 374,
+  "raw": "amuleto. de los magos.s de los magos",
+  "name": "amuleto de los magos",
+  "w": [
+   324,
+   2244,
+   5376,
+   10,
+   150,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 375,
+  "raw": "coraza. de escarabajo.s de escarabajo",
+  "name": "coraza de escarabajo",
+  "w": [
+   325,
+   1,
+   2058,
+   200,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 376,
+  "raw": "coraz.a de termita.as de termita",
+  "name": "coraza de termita",
+  "w": [
+   326,
+   1,
+   3850,
+   400,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 377,
+  "raw": "espina..s",
+  "name": "espina",
+  "w": [
+   294,
+   2,
+   20482,
+   35,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 378,
+  "raw": "uña. de escarabajo.s de escarabajo",
+  "name": "uña de escarabajo",
+  "w": [
+   295,
+   2,
+   20739,
+   80,
+   1,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 379,
+  "raw": "tallo. de planta.s de planta",
+  "name": "tallo de planta",
+  "w": [
+   296,
+   128,
+   0,
+   5,
+   1,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 380,
+  "raw": "flauta. de flores.s de flores",
+  "name": "flauta de flores",
+  "w": [
+   297,
+   4,
+   5888,
+   5,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 381,
+  "raw": "cerbatana..s",
+  "name": "cerbatana",
+  "w": [
+   298,
+   2,
+   20999,
+   5,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 382,
+  "raw": "dardo. envenenado.s envenenados",
+  "name": "dardo envenenado",
+  "w": [
+   299,
+   18,
+   13568,
+   5,
+   1,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 383,
+  "raw": "rama..s",
+  "name": "rama",
+  "w": [
+   300,
+   2,
+   21249,
+   60,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 384,
+  "raw": "rama. Y.s Y",
+  "name": "rama Y",
+  "w": [
+   301,
+   128,
+   0,
+   10,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 385,
+  "raw": "telaraña..s",
+  "name": "telaraña",
+  "w": [
+   302,
+   128,
+   0,
+   55,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 386,
+  "raw": "seta..s",
+  "name": "seta",
+  "w": [
+   303,
+   52,
+   0,
+   1,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 387,
+  "raw": "gragea..s",
+  "name": "gragea",
+  "w": [
+   327,
+   52,
+   0,
+   1,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 388,
+  "raw": "piedra..s",
+  "name": "piedra",
+  "w": [
+   304,
+   18,
+   13568,
+   15,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 389,
+  "raw": "botas mágicas..",
+  "name": "botas mágicas",
+  "w": [
+   305,
+   1,
+   1550,
+   75,
+   50,
+   100,
+   257,
+   256
+  ]
+ },
+ {
+  "i": 390,
+  "raw": "escudo. mágico.s mágicos",
+  "name": "escudo mágico",
+  "w": [
+   306,
+   1,
+   6665,
+   140,
+   75,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 391,
+  "raw": "urna. de Borbarad.s de Borbarad",
+  "name": "urna de Borbarad",
+  "w": [
+   328,
+   192,
+   0,
+   20,
+   1,
+   10,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 392,
+  "raw": "llave..s",
+  "name": "llave",
+  "w": [
+   329,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 393,
+  "raw": "amuleto..s",
+  "name": "amuleto",
+  "w": [
+   330,
+   2240,
+   0,
+   10,
+   30,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 394,
+  "raw": "diario..s",
+  "name": "diario",
+  "w": [
+   171,
+   4,
+   6400,
+   30,
+   1,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 395,
+  "raw": "llave. (pequeña).s (pequeña)",
+  "name": "llave (pequeña)",
+  "w": [
+   319,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 396,
+  "raw": "pulsera..s",
+  "name": "pulsera",
+  "w": [
+   320,
+   1152,
+   0,
+   10,
+   10,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 397,
+  "raw": "lámpara. de luna.s de luna",
+  "name": "lámpara de luna",
+  "w": [
+   321,
+   128,
+   0,
+   15,
+   10,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 398,
+  "raw": "cristal..es",
+  "name": "cristal",
+  "w": [
+   307,
+   128,
+   0,
+   5,
+   20,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 399,
+  "raw": "lu.z de luna.ces de luna",
+  "name": "luz de luna",
+  "w": [
+   322,
+   68,
+   7168,
+   20,
+   30,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 400,
+  "raw": "estatuilla. de perro.s de perro",
+  "name": "estatuilla de perro",
+  "w": [
+   323,
+   128,
+   0,
+   20,
+   5,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 401,
+  "raw": "diamante. (rojo).s (rojos)",
+  "name": "diamante (rojo)",
+  "w": [
+   308,
+   192,
+   0,
+   5,
+   12,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 402,
+  "raw": "diamante. (verde).s (verdes)",
+  "name": "diamante (verde)",
+  "w": [
+   309,
+   192,
+   0,
+   5,
+   12,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 403,
+  "raw": "diamante. (azul).s (azules)",
+  "name": "diamante (azul)",
+  "w": [
+   310,
+   192,
+   0,
+   5,
+   12,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 404,
+  "raw": "diamante. (amarillo).s (amarillos)",
+  "name": "diamante (amarillo)",
+  "w": [
+   311,
+   192,
+   0,
+   5,
+   12,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 405,
+  "raw": "coraza. de espejo.s de espejo",
+  "name": "coraza de espejo",
+  "w": [
+   331,
+   1,
+   2314,
+   380,
+   110,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 406,
+  "raw": "pócima. (súper).s (súper)",
+  "name": "pócima (súper)",
+  "w": [
+   55,
+   36,
+   1,
+   10,
+   60,
+   100,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 407,
+  "raw": "receta. del elixir CA.s del elixir CA",
+  "name": "receta del elixir CA",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 408,
+  "raw": "brote. de espino.s de espino",
+  "name": "brote de espino",
+  "w": [
+   355,
+   52,
+   0,
+   1,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 409,
+  "raw": "herramienta. de ocho cantos.s de ocho cantos",
+  "name": "herramienta de ocho cantos",
+  "w": [
+   346,
+   128,
+   0,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 410,
+  "raw": "toga. (Toranor).s (Toranor)",
+  "name": "toga (Toranor)",
+  "w": [
+   76,
+   4097,
+   2826,
+   200,
+   200,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 411,
+  "raw": "brazalete. (de oro).s (de oro)",
+  "name": "brazalete (de oro)",
+  "w": [
+   313,
+   1152,
+   0,
+   10,
+   10,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 412,
+  "raw": "llave. de cruz.s de cruz",
+  "name": "llave de cruz",
+  "w": [
+   333,
+   128,
+   0,
+   20,
+   3,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 413,
+  "raw": "manojo. de llaves.s de llaves",
+  "name": "manojo de llaves",
+  "w": [
+   236,
+   4,
+   4352,
+   30,
+   4,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 414,
+  "raw": "manojo. de llaves.s de llaves",
+  "name": "manojo de llaves",
+  "w": [
+   236,
+   4,
+   4352,
+   40,
+   6,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 415,
+  "raw": "manojo. de llaves.s de llaves",
+  "name": "manojo de llaves",
+  "w": [
+   236,
+   4,
+   4352,
+   50,
+   8,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 416,
+  "raw": "manojo. de llaves.s de llaves",
+  "name": "manojo de llaves",
+  "w": [
+   236,
+   4,
+   4352,
+   60,
+   10,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 417,
+  "raw": "manojo. de llaves.s de llaves",
+  "name": "manojo de llaves",
+  "w": [
+   236,
+   4,
+   4352,
+   70,
+   12,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 418,
+  "raw": "pulsera. de la cofradía.s de la cofradía",
+  "name": "pulsera de la cofradía",
+  "w": [
+   354,
+   1216,
+   0,
+   10,
+   5,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 419,
+  "raw": "virote. de Tenobaal.s de Tenobaal",
+  "name": "virote de Tenobaal",
+  "w": [
+   334,
+   18,
+   13568,
+   5,
+   10,
+   10,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 420,
+  "raw": "corcesca..s",
+  "name": "corcesca",
+  "w": [
+   10,
+   2,
+   21766,
+   150,
+   110,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 421,
+  "raw": "martillo. de herrero.s de herrero",
+  "name": "martillo de herrero",
+  "w": [
+   314,
+   2,
+   22017,
+   150,
+   150,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 422,
+  "raw": "llave..s",
+  "name": "llave",
+  "w": [
+   337,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 423,
+  "raw": "coracina..s",
+  "name": "coracina",
+  "w": [
+   54,
+   1,
+   6922,
+   320,
+   70,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 424,
+  "raw": "espada..s",
+  "name": "espada",
+  "w": [
+   332,
+   2,
+   22275,
+   80,
+   20,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 425,
+  "raw": "mandoble..s",
+  "name": "mandoble",
+  "w": [
+   18,
+   2,
+   22534,
+   90,
+   135,
+   10,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 426,
+  "raw": "yelmo. de oro.s de oro",
+  "name": "yelmo de oro",
+  "w": [
+   316,
+   1,
+   512,
+   250,
+   200,
+   10,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 427,
+  "raw": "anillo. (verde).s (verdes)",
+  "name": "anillo (verde)",
+  "w": [
+   317,
+   640,
+   0,
+   10,
+   10,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 428,
+  "raw": "paquete. (pesado) de provisiones.s (pesado) de provisiones",
+  "name": "paquete (pesado) de provisiones",
+  "w": [
+   347,
+   24,
+   20481,
+   30,
+   6,
+   2314,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 429,
+  "raw": "anillo. (rojo).s (rojos)",
+  "name": "anillo (rojo)",
+  "w": [
+   267,
+   640,
+   0,
+   10,
+   50,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 430,
+  "raw": "anillo. (violeta).s (violetas)",
+  "name": "anillo (violeta)",
+  "w": [
+   348,
+   640,
+   0,
+   10,
+   50,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 431,
+  "raw": "anillo. (gris).s (grises)",
+  "name": "anillo (gris)",
+  "w": [
+   349,
+   640,
+   0,
+   10,
+   50,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 432,
+  "raw": "llave..s",
+  "name": "llave",
+  "w": [
+   335,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 433,
+  "raw": "carta. de Abú Terfas.s de Abú Terfas",
+  "name": "carta de Abú Terfas",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 434,
+  "raw": "carta. de los experimentos de T.s de los experimentos de T",
+  "name": "carta de los experimentos de T",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 435,
+  "raw": "receta. del elixir anti-VA.s del elixir anti-VA",
+  "name": "receta del elixir anti-VA",
+  "w": [
+   161,
+   4,
+   512,
+   5,
+   2,
+   10,
+   256,
+   1
+  ]
+ },
+ {
+  "i": 436,
+  "raw": "vara. de Borbarad.s de Borbarad",
+  "name": "vara de Borbarad",
+  "w": [
+   363,
+   192,
+   0,
+   60,
+   250,
+   100,
+   257,
+   0
+  ]
+ },
+ {
+  "i": 437,
+  "raw": "prisma. (mate).s (mates)",
+  "name": "prisma (mate)",
+  "w": [
+   350,
+   192,
+   0,
+   5,
+   10,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 438,
+  "raw": "prisma. (verde).s (verdes)",
+  "name": "prisma (verde)",
+  "w": [
+   351,
+   192,
+   0,
+   5,
+   10,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 439,
+  "raw": "prisma. (naranja).s (naranjas)",
+  "name": "prisma (naranja)",
+  "w": [
+   352,
+   192,
+   0,
+   5,
+   10,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 440,
+  "raw": "camisa. de marinero.s de marinero",
+  "name": "camisa de marinero",
+  "w": [
+   341,
+   1,
+   778,
+   30,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 441,
+  "raw": "pantal.ón de marinero.ones de marinero",
+  "name": "pantalón de marinero",
+  "w": [
+   342,
+   1,
+   1029,
+   30,
+   3,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 442,
+  "raw": "amuleto. de delfín.s de delfín",
+  "name": "amuleto de delfín",
+  "w": [
+   343,
+   2176,
+   0,
+   10,
+   10,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 443,
+  "raw": "chaqueta. embreada.s embreadas",
+  "name": "chaqueta embreada",
+  "w": [
+   312,
+   4097,
+   5130,
+   120,
+   8,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 444,
+  "raw": "zapatos de plomo..",
+  "name": "zapatos de plomo",
+  "w": [
+   344,
+   1,
+   7182,
+   100,
+   10,
+   10,
+   0,
+   256
+  ]
+ },
+ {
+  "i": 445,
+  "raw": "libro. de los demonios.s de los demonios",
+  "name": "libro de los demonios",
+  "w": [
+   336,
+   4,
+   768,
+   50,
+   10000,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 446,
+  "raw": "libro. de Zurbarán.s de Zurbarán",
+  "name": "libro de Zurbarán",
+  "w": [
+   338,
+   4,
+   768,
+   50,
+   5000,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 447,
+  "raw": "testamento. de Borbarad.s de Borbarad",
+  "name": "testamento de Borbarad",
+  "w": [
+   336,
+   4,
+   768,
+   50,
+   1000,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 448,
+  "raw": "Daimonicon..",
+  "name": "Daimonicon",
+  "w": [
+   339,
+   4,
+   768,
+   200,
+   10,
+   10,
+   0,
+   1
+  ]
+ },
+ {
+  "i": 449,
+  "raw": "Los caminos sin nombre..s",
+  "name": "Los caminos sin nombre",
+  "w": [
+   340,
+   4,
+   768,
+   50,
+   150,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 450,
+  "raw": "Trilogia del control..",
+  "name": "Trilogia del control",
+  "w": [
+   340,
+   4,
+   768,
+   50,
+   800,
+   100,
+   0,
+   1
+  ]
+ },
+ {
+  "i": 451,
+  "raw": "arcano..s",
+  "name": "arcano",
+  "w": [
+   336,
+   4,
+   768,
+   50,
+   500,
+   100,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 452,
+  "raw": "Codex dimensionis..",
+  "name": "Codex dimensionis",
+  "w": [
+   340,
+   4,
+   768,
+   50,
+   300,
+   100,
+   0,
+   1
+  ]
+ },
+ {
+  "i": 453,
+  "raw": "título. de artesano.s de artesano",
+  "name": "título de artesano",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 454,
+  "raw": "resguardo. de pago.s de pago",
+  "name": "resguardo de pago",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 455,
+  "raw": "obligaci.ón hipotecaria.ones hipotecarias",
+  "name": "obligación hipotecaria",
+  "w": [
+   353,
+   4,
+   768,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 456,
+  "raw": "dumm.y.ies",
+  "name": "dummy",
+  "w": [
+   362,
+   128,
+   768,
+   5,
+   1,
+   1,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 457,
+  "raw": "cartas de amor..",
+  "name": "cartas de amor",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   256,
+   256
+  ]
+ },
+ {
+  "i": 458,
+  "raw": "título. de contramaestre.s de contramaestre",
+  "name": "título de contramaestre",
+  "w": [
+   161,
+   4,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 459,
+  "raw": "amuleto..s",
+  "name": "amuleto",
+  "w": [
+   356,
+   128,
+   0,
+   10,
+   5,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 460,
+  "raw": "maza..s",
+  "name": "maza",
+  "w": [
+   357,
+   2,
+   257,
+   60,
+   8,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 461,
+  "raw": "llave..s",
+  "name": "llave",
+  "w": [
+   358,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 462,
+  "raw": "llave..s",
+  "name": "llave",
+  "w": [
+   359,
+   4,
+   4352,
+   10,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 463,
+  "raw": "manojo. de llaves.s de llaves",
+  "name": "manojo de llaves",
+  "w": [
+   236,
+   4,
+   4352,
+   80,
+   14,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 464,
+  "raw": "manojo. de llaves.s de llaves",
+  "name": "manojo de llaves",
+  "w": [
+   236,
+   4,
+   4352,
+   90,
+   16,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 465,
+  "raw": "onda..s",
+  "name": "onda",
+  "w": [
+   360,
+   2,
+   21511,
+   10,
+   1,
+   1,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 466,
+  "raw": "carta. (últimas palabras de Radomil).s (últimas palabras de Radomil)",
+  "name": "carta (últimas palabras de Radomil)",
+  "w": [
+   353,
+   4,
+   768,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 467,
+  "raw": "carta. (Advertencia de K).s (Advertencia de K)",
+  "name": "carta (Advertencia de K)",
+  "w": [
+   353,
+   4,
+   769,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 468,
+  "raw": "carta. (muerte de Nombosch).s (muerte de Nombosch)",
+  "name": "carta (muerte de Nombosch)",
+  "w": [
+   353,
+   4,
+   768,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 469,
+  "raw": "carta. (Abelmir acerca de los orcos).s (Abelmir acerca de los orcos)",
+  "name": "carta (Abelmir acerca de los orcos)",
+  "w": [
+   353,
+   4,
+   768,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 470,
+  "raw": "carta. (Los caminos escondidos).s (Los caminos escondidos)",
+  "name": "carta (Los caminos escondidos)",
+  "w": [
+   353,
+   4,
+   768,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 471,
+  "raw": "carta. (Manresh).s (Manresh)",
+  "name": "carta (Manresh)",
+  "w": [
+   353,
+   4,
+   768,
+   5,
+   2,
+   10,
+   256,
+   0
+  ]
+ },
+ {
+  "i": 472,
+  "raw": "tridente..s",
+  "name": "tridente",
+  "w": [
+   102,
+   66,
+   22786,
+   90,
+   45,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 473,
+  "raw": "documento. de enigmas.s de enigmas",
+  "name": "documento de enigmas",
+  "w": [
+   161,
+   68,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 474,
+  "raw": "documento. de advertencias.s de advertencias",
+  "name": "documento de advertencias",
+  "w": [
+   161,
+   68,
+   768,
+   5,
+   2,
+   10,
+   0,
+   0
+  ]
+ },
+ {
+  "i": 475,
+  "raw": "cuerno. de elfo.s de elfo",
+  "name": "cuerno de elfo",
+  "w": [
+   361,
+   68,
+   5120,
+   15,
+   100,
+   100,
+   1,
+   0
+  ]
+ },
+ {
+  "i": 476,
+  "raw": "cuaderno. de notas.s de notas",
+  "name": "cuaderno de notas",
+  "w": [
+   170,
+   4,
+   3584,
+   30,
+   2,
+   10,
+   0,
+   0
+  ]
+ }
+]
