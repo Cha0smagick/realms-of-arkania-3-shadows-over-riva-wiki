@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borderless + mando Xbox — La Sombra sobre Riva</title>
+<meta name="description" content="Mod borderless para Realms of Arkania 3: DOSBox Staging, fullscreen que sobrevive al alt-tab, fixes de audio y CPU, y mapeador de mando Xbox.">
+<meta property="og:title" content="Borderless + mando Xbox — La Sombra sobre Riva">
+<meta property="og:description" content="Mod borderless para Realms of Arkania 3: DOSBox Staging, fullscreen que sobrevive al alt-tab, fixes de audio y CPU, y mapeador de mando Xbox.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="big">La Sombra sobre Riva</span>
+      <span class="sub">Wiki definitiva · Realms of Arkania III</span>
+    </div>
+    <div class="header-note">Guía, trasfondo, secretos, mods<br>y la versión española rescatada</div>
+  </div>
+  <nav class="nav" aria-label="Secciones"><a href="/">Portada</a><a href="/lore/">El juego</a><a href="/guia/">Guía</a><a href="/personajes/">Personajes</a><a href="/ciudad/">Riva</a><a href="/mazmorras/">Mazmorras</a><a href="/objetos/">Equipo</a><a href="/combate/">Combate</a><a href="/secretos/">Secretos</a><a href="/mods/" aria-current="page">Mods</a><a href="/tecnico/">Técnico</a><a href="/galeria/">Galería</a><a href="/fuentes/">Fuentes</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>Borderless + mando Xbox</h1>
+    <p class="lead">Fullscreen de verdad, configuración estable y mando para un RPG de ratón.</p>
+  </div>
+  <div class="panel">
+<p class="lead">Sustituye el DOSBox 0.74 de la instalación digital por DOSBox Staging en modo
+<em>borderless</em> forzado, y añade un mapeador que convierte el mando Xbox en ratón y teclas.</p>
+
+<p><a class="card" style="display:inline-block" href="/downloads/RoA3-Borderless-1.0.zip"><span class="icon">⬇</span><h3>RoA3-Borderless-1.0.zip</h3><p>9 KB · instalador PowerShell</p></a></p>
+
+<h2 id="que-hace">Qué hace exactamente</h2>
+<table>
+<tr><th>Cambio</th><th>Motivo</th></tr>
+<tr><td>DOSBox Staging 0.83.1 portable</td><td>0.74 no sabe hacer borderless y su fullscreen se rompe</td></tr>
+<tr><td><code>fullscreen_mode = forced-borderless</code></td><td>Sin cambio de modo de vídeo: alt-tab no toca la resolución</td></tr>
+<tr><td><code>cpu_cycles = 50000</code></td><td>Sustituye <code>max</code>, que acelera animaciones y desestabiliza</td></tr>
+<tr><td><code>irq = 5</code></td><td>Coincidir con el <code>HMISET.CFG</code> del juego (SB16, 220, IRQ 5, DMA 1)</td></tr>
+<tr><td><code>mpu401/mididevice = none</code></td><td>Quita un dispositivo que puede fallar al abrir</td></tr>
+<tr><td><code>imgmount ... -t cdrom</code></td><td>Monta también las pistas de audio del CD (música)</td></tr>
+<tr><td><code>mouse_raw_input = off</code></td><td>Necesario para que DOSBox acepte el ratón sintético del mapeador</td></tr>
+<tr><td><code>mando-xbox.ps1</code></td><td>XInput → ratón y teclas, sin instalar nada</td></tr>
+</table>
+
+<h2 id="instalar">Instalación</h2>
+<ol>
+  <li>Descomprime el zip <strong>dentro de la carpeta del juego</strong>, de forma que quede
+      <code>&lt;juego&gt;\RoA3-Borderless\</code>.</li>
+  <li>Cierra el juego.</li>
+  <li>Botón derecho en <code>RoA3-Borderless\Instalar.ps1</code> → <em>Ejecutar con PowerShell</em>.</li>
+  <li>Arranca el juego desde Steam o con <code>RoA3-Borderless\Jugar RoA3.bat</code>.</li>
+</ol>
+<p>El instalador descarga DOSBox Staging (36 MB) y apunta <code>start.bat</code> al lanzador, guardando
+<code>start.bat.original</code>. No modifica datos del juego.</p>
+
+<h2 id="mando">Controles del mando</h2>
+<table>
+<tr><th>Mando</th><th>Acción</th></tr>
+<tr><td>Stick izquierdo</td><td>Ratón (acelera al fondo)</td></tr>
+<tr><td>A / LB</td><td>Clic izquierdo</td></tr>
+<tr><td>B / RB</td><td>Clic derecho</td></tr>
+<tr><td>X / Start</td><td>Enter</td></tr>
+<tr><td>Y</td><td>Escape</td></tr>
+<tr><td>Back</td><td>Tab</td></tr>
+<tr><td>Cruceta</td><td>Flechas</td></tr>
+<tr><td>Back + Start</td><td>Cierra el mapeador</td></tr>
+</table>
+<p>Se ajusta en <code>mando-xbox.ps1</code>: tablas <code>botones</code>/<code>acciones</code> y la
+línea final <code>[MandoXbox]::Iniciar(0, 12, 0.18, 1.8)</code> (paso máximo, zona muerta, curva).</p>
+
+<h2 id="verificado">Qué está comprobado</h2>
+<ul>
+  <li>El juego arranca en borderless 1920×1080, 4:3 centrado.</li>
+  <li>Alt-tab ida y vuelta: la ventana sigue a 1921×1080 y el juego continúa.</li>
+  <li>El ratón inyectado por el mapeador llega al juego con el ratón capturado.</li>
+  <li>El lanzador arranca juego y mapeador, y mata el mapeador al salir.</li>
+</ul>
+<p class="muted small">No verificado: pulsaciones físicas del mando en partida (requiere probarlo con
+mando en mano).</p>
+
+<h2 id="problemas">Si algo falla</h2>
+<ul>
+  <li><strong>El ratón está atrapado:</strong> Ctrl+F10 o clic central en DOSBox.</li>
+  <li><strong>El mando no responde desde Steam:</strong> desactiva Steam Input para este juego.</li>
+  <li><strong>Va rápido o lento:</strong> ajusta <code>cpu_cycles</code> en <code>riva-borderless.conf</code>.</li>
+  <li><strong>Deshacer:</strong> restaura <code>start.bat.original</code> y borra <code>RoA3-Borderless\</code>.</li>
+</ul>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>En esta página</h3><ul><li><a href="#que-hace">Qué hace exactamente</a></li><li><a href="#instalar">Instalación</a></li><li><a href="#mando">Controles del mando</a></li><li><a href="#verificado">Qué está comprobado</a></li><li><a href="#problemas">Si algo falla</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Buscar</h3>
+          <input id="q" type="search" placeholder="hechizo, lugar, PNJ…" aria-label="Buscar en la wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">La Sombra sobre Riva — wiki no oficial</strong><br>
+      Hecha por fans. Sin ánimo de lucro. Requiere copia legítima del juego.
+    </div>
+    <div>
+      <a href="/fuentes/">Fuentes y créditos</a> ·
+      <a href="/mods/">Mods</a> ·
+      <a href="/tecnico/">Problemas técnicos</a>
+    </div>
+    <div class="muted small">© 2026 · contenido propio bajo CC BY-SA 4.0<br>Atribuciones a Attic, Sir-Tech, TopWare y fans.</div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

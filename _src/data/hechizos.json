@@ -1,0 +1,758 @@
+[
+{
+"n": "Dominación",
+"t": "D",
+"a": [
+"IT",
+"IN",
+"CA"
+]
+},
+{
+"n": "Bálsamo Salabunde",
+"t": "E",
+"a": [
+"VA",
+"IN",
+"CA"
+]
+},
+{
+"n": "Destructibo",
+"t": "M",
+"a": [
+"IT",
+"IT",
+"HA"
+]
+},
+{
+"n": "Esputo de bruja",
+"t": "H",
+"a": [
+"IN",
+"CA",
+"HA"
+]
+},
+{
+"n": "Gardianum",
+"t": "M",
+"a": [
+"IN",
+"CA",
+"FO"
+]
+},
+{
+"n": "Klarum Purum",
+"t": "M",
+"a": [
+"IT",
+"IT",
+"CA"
+]
+},
+{
+"n": "Ilusiones",
+"t": "M",
+"a": [
+"IT",
+"IN",
+"CA"
+]
+},
+{
+"n": "Descansa, cuerpo",
+"t": "E",
+"a": [
+"IT",
+"CA",
+"FO"
+]
+},
+{
+"n": "Transformación",
+"t": "H",
+"a": [
+"VA",
+"IT",
+"CA"
+]
+},
+{
+"n": "Conjurar a los animales",
+"t": "H",
+"a": [
+"VA",
+"IN",
+"CA"
+]
+},
+{
+"n": "Sangre de furor",
+"t": "M",
+"a": [
+"VA",
+"VA",
+"CA"
+]
+},
+{
+"n": "Axxeleratus",
+"t": "E",
+"a": [
+"IT",
+"PO",
+"FO"
+]
+},
+{
+"n": "Exorciz. espír.",
+"t": "D",
+"a": [
+"VA",
+"VA",
+"CA"
+]
+},
+{
+"n": "Foramen",
+"t": "M",
+"a": [
+"IT",
+"IT",
+"HA"
+]
+},
+{
+"n": "Invoc. espír.",
+"t": "D",
+"a": [
+"VA",
+"VA",
+"CA"
+]
+},
+{
+"n": "Motoricus",
+"t": "M",
+"a": [
+"IT",
+"HA",
+"FO"
+]
+},
+{
+"n": "Heptágono",
+"t": "M",
+"a": [
+"VA",
+"VA",
+"CA"
+]
+},
+{
+"n": "Sin huella",
+"t": "E",
+"a": [
+"IN",
+"PO",
+"PO"
+]
+},
+{
+"n": "Canto corneja",
+"t": "H",
+"a": [
+"VA",
+"CA",
+"CA"
+]
+},
+{
+"n": "Transversalis",
+"t": "M",
+"a": [
+"IT",
+"FO",
+"FO"
+]
+},
+{
+"n": "Skelettarius",
+"t": "M",
+"a": [
+"VA",
+"VA",
+"CA"
+]
+},
+{
+"n": "A trav. del hielo",
+"t": "E",
+"a": [
+"IT",
+"PO",
+"FO"
+]
+},
+{
+"n": "Disolveos",
+"t": "E",
+"a": [
+"IT",
+"IT",
+"CA"
+]
+},
+{
+"n": "Camaleón",
+"t": "E",
+"a": [
+"IN",
+"CA",
+"PO"
+]
+},
+{
+"n": "Vientos fuertes",
+"t": "E",
+"a": [
+"IT",
+"CA",
+"FO"
+]
+},
+{
+"n": "Duplícate",
+"t": "M",
+"a": [
+"IT",
+"CA",
+"PO"
+]
+},
+{
+"n": "Arded",
+"t": "M",
+"a": [
+"VA",
+"IT",
+"FO"
+]
+},
+{
+"n": "Inofensivo",
+"t": "H",
+"a": [
+"IT",
+"CA",
+"PO"
+]
+},
+{
+"n": "Claudibus",
+"t": "M",
+"a": [
+"IT",
+"HA",
+"FO"
+]
+},
+{
+"n": "Nudo mágico",
+"t": "H",
+"a": [
+"IT",
+"IN",
+"CA"
+]
+},
+{
+"n": "Chisp chasp",
+"t": "E",
+"a": [
+"IT",
+"IT",
+"HA"
+]
+},
+{
+"n": "Tinieblas",
+"t": "D",
+"a": [
+"IT",
+"IT",
+"HA"
+]
+},
+{
+"n": "Ablandaos",
+"t": "M",
+"a": [
+"VA",
+"IT",
+"FO"
+]
+},
+{
+"n": "Silentium",
+"t": "E",
+"a": [
+"IT",
+"IT",
+"CA"
+]
+},
+{
+"n": "Elem. esenciales",
+"t": "D",
+"a": [
+"VA",
+"IT",
+"CA"
+]
+},
+{
+"n": "Bram. tormenta",
+"t": "E",
+"a": [
+"IT",
+"CA",
+"FO"
+]
+},
+{
+"n": "Nihilatio",
+"t": "M",
+"a": [
+"IT",
+"FO",
+"FO"
+]
+},
+{
+"n": "Congelaos",
+"t": "M",
+"a": [
+"VA",
+"IT",
+"FO"
+]
+},
+{
+"n": "Solidirid",
+"t": "E",
+"a": [
+"IN",
+"PO",
+"FO"
+]
+},
+{
+"n": "Atad. y grill.",
+"t": "E",
+"a": [
+"IT",
+"CA",
+"FO"
+]
+},
+{
+"n": "Baladí encant.",
+"t": "E",
+"a": [
+"IN",
+"CA",
+"CA"
+]
+},
+{
+"n": "Arcano",
+"t": "M",
+"a": [
+"VA",
+"IT",
+"CA"
+]
+},
+{
+"n": "Mal de ojo",
+"t": "D",
+"a": [
+"VA",
+"CA",
+"CA"
+]
+},
+{
+"n": "Armadu. encantada",
+"t": "E",
+"a": [
+"IN",
+"PO",
+"FO"
+]
+},
+{
+"n": "Gran codicia",
+"t": "H",
+"a": [
+"IT",
+"IN",
+"CA"
+]
+},
+{
+"n": "Aumentar VA",
+"t": "M",
+"a": [
+"IT",
+"CA",
+"VA"
+]
+},
+{
+"n": "Confusión",
+"t": "D",
+"a": [
+"IT",
+"IT",
+"CA"
+]
+},
+{
+"n": "Aumentar IT",
+"t": "E",
+"a": [
+"IT",
+"CA",
+"IT"
+]
+},
+{
+"n": "Señor Bestias",
+"t": "D",
+"a": [
+"VA",
+"VA",
+"CA"
+]
+},
+{
+"n": "Aumentar CA",
+"t": "E",
+"a": [
+"IT",
+"CA",
+"CA"
+]
+},
+{
+"n": "Horriphobus",
+"t": "M",
+"a": [
+"VA",
+"IN",
+"CA"
+]
+},
+{
+"n": "Aumentar HA",
+"t": "E",
+"a": [
+"IT",
+"CA",
+"HA"
+]
+},
+{
+"n": "Robo mágico",
+"t": "D",
+"a": [
+"VA",
+"IT",
+"FO"
+]
+},
+{
+"n": "Aumentar PO",
+"t": "E",
+"a": [
+"IT",
+"CA",
+"PO"
+]
+},
+{
+"n": "Respondami",
+"t": "M",
+"a": [
+"IT",
+"IN",
+"CA"
+]
+},
+{
+"n": "Aumentar IN",
+"t": "E",
+"a": [
+"IT",
+"CA",
+"IN"
+]
+},
+{
+"n": "Dulzura",
+"t": "H",
+"a": [
+"VA",
+"CA",
+"CA"
+]
+},
+{
+"n": "Aumentar FO",
+"t": "E",
+"a": [
+"IT",
+"CA",
+"FO"
+]
+},
+{
+"n": "Somnigravis",
+"t": "E",
+"a": [
+"IT",
+"CA",
+"CA"
+]
+},
+{
+"n": "Conjuro de fuego",
+"t": "H",
+"a": [
+"VA",
+"VA",
+"FO"
+]
+},
+{
+"n": "Danza encantada",
+"t": "D",
+"a": [
+"VA",
+"IT",
+"CA"
+]
+},
+{
+"n": "Mar y río",
+"t": "E",
+"a": [
+"VA",
+"IT",
+"FO"
+]
+},
+{
+"n": "Paralízate",
+"t": "M",
+"a": [
+"IN",
+"CA",
+"FO"
+]
+},
+{
+"n": "Salander",
+"t": "M",
+"a": [
+"IT",
+"IN",
+"CA"
+]
+},
+{
+"n": "Visibili",
+"t": "E",
+"a": [
+"IT",
+"IT",
+"PO"
+]
+},
+{
+"n": "Rayo",
+"t": "E",
+"a": [
+"IT",
+"IN",
+"PO"
+]
+},
+{
+"n": "Mutabili",
+"t": "M",
+"a": [
+"IT",
+"PO",
+"FO"
+]
+},
+{
+"n": "Ecliptifactus",
+"t": "M",
+"a": [
+"VA",
+"IT",
+"FO"
+]
+},
+{
+"n": "Herrumbre",
+"t": "M",
+"a": [
+"IT",
+"CA",
+"PO"
+]
+},
+{
+"n": "Fulminictus",
+"t": "E",
+"a": [
+"IT",
+"PO",
+"FO"
+]
+},
+{
+"n": "Ignifaxius",
+"t": "M",
+"a": [
+"IT",
+"PO",
+"HA"
+]
+},
+{
+"n": "Ojo águila/lince",
+"t": "E",
+"a": [
+"IT",
+"IN",
+"HA"
+]
+},
+{
+"n": "Plumbumbarum",
+"t": "M",
+"a": [
+"CA",
+"PO",
+"FO"
+]
+},
+{
+"n": "Revélate",
+"t": "M",
+"a": [
+"IT",
+"IT",
+"IN"
+]
+},
+{
+"n": "Clamor",
+"t": "H",
+"a": [
+"VA",
+"IN",
+"CA"
+]
+},
+{
+"n": "Cualidades",
+"t": "E",
+"a": [
+"IT",
+"IN",
+"CA"
+]
+},
+{
+"n": "Jugo, fuerza",
+"t": "M",
+"a": [
+"VA",
+"IN",
+"CA"
+]
+},
+{
+"n": "Mostraos, criat.",
+"t": "E",
+"a": [
+"IT",
+"IT",
+"IN"
+]
+},
+{
+"n": "Mirada penetrante",
+"t": "E",
+"a": [
+"IN",
+"PO",
+"HA"
+]
+},
+{
+"n": "Odem Arcanum",
+"t": "E",
+"a": [
+"IT",
+"IN",
+"CA"
+]
+},
+{
+"n": "Agrietaos",
+"t": "M",
+"a": [
+"IT",
+"IT",
+"FO"
+]
+},
+{
+"n": "Sensibar",
+"t": "E",
+"a": [
+"IT",
+"IN",
+"CA"
+]
+},
+{
+"n": "Mirada de bruja",
+"t": "H",
+"a": [
+"IN",
+"IN",
+"CA"
+]
+},
+{
+"n": "Cadáv. descom.",
+"t": "M",
+"a": [
+"VA",
+"IT",
+"CA"
+]
+}
+]
