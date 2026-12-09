@@ -47,6 +47,26 @@ Salidas:
 - **Vídeo:** `gdigrab` captura el escritorio y se recorta a 1920×1080. Si el juego se mueve de monitor,
   el recorte queda mal.
 
+## Calibración con los récords actuales
+
+Dos referencias del campeón actual (AmenAnthem), leídas de YouTube:
+
+| Categoría | Tiempo RTA | ID |
+|---|---|---|
+| **Any%** | **1:20:44** | `D7-khM4o0xo` |
+| **100%** | **2:03:38** | `uTKu2tl71To` |
+
+Sirven como objetivo de calibración del TAS:
+
+- **Duración de un beat**: si un acto completo cabe en ~1/5 de 1:20:44 (~16 min de media), un clip por
+  acto de 3–6 min es suficiente para extraer frames de todos los puntos.
+- **Puntos de corte**: la ruta Any% marca qué escenas son inevitables (los espejos, por ejemplo, no se
+  saltan en 1.01/1.12), así que las capturas pueden ceñirse a esas.
+- **100%** añade el contenido opcional: útil para los beats de cementerio, catacumbas y side quests.
+
+Lo que **no** se puede extraer sin ver el vídeo: los timestamps exactos de cada tramo. Si se quieren,
+hay que anotarlos a mano o pedir un `.txt` con los capítulos.
+
 ## Qué se hace con la sesión
 
 1. `tas.ps1 -Fase cerrar` deja los frames numerados.
