@@ -4,6 +4,8 @@
   const list = document.getElementById("search-results");
   if (!input || !list) return;
 
+  const root = document.querySelector('meta[name="site-root"]')?.content ?? "";
+
   let index = null;
   let loading = false;
 
@@ -11,7 +13,7 @@
     if (index || loading) return;
     loading = true;
     try {
-      const res = await fetch("/search-index.json");
+      const res = await fetch(root + "search-index.json");
       index = await res.json();
     } catch (e) {
       index = [];
@@ -45,7 +47,7 @@
     for (const h of hits) {
       const li = document.createElement("li");
       const a = document.createElement("a");
-      a.href = h.u;
+      a.href = root + h.u.replace(/^\//, "");
       a.textContent = h.t;
       li.appendChild(a);
       if (h.s) {

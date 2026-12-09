@@ -29,6 +29,20 @@ for (const p of pages) {
 }
 
 const index = [];
+const SITE = "https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki";
+const PREFIX = "/realms-of-arkania-3-shadows-over-riva-wiki/";
+
+// "lore/das-schwarze-auge" -> "../../" ; "/" -> ""
+function relOf(p) {
+  const segs = p.split("/").filter(Boolean);
+  return segs.length ? "../".repeat(segs.length) : "";
+}
+
+// Convierte href="/x" y src="/x" en relativos; respeta // y https://
+function relink(html, rel) {
+  const prefix = rel === "" ? "./" : rel;
+  return html.replace(/(href|src)="\/(?!\/)/g, `$1="${prefix}`);
+}
 
 for (const page of pages) {
   const body = `<div class="page-head">
@@ -39,13 +53,17 @@ for (const page of pages) {
   <div class="panel">${page.body}</div>`;
 
   const toc = page.toc === false ? null : tocFrom(page.body);
-  const html = layout({
+  let html = layout({
     title: page.title,
     description: page.description || page.tagline || "Wiki de La Sombra sobre Riva",
     section: page.section,
     body,
     toc: toc && toc.length > 1 ? toc : null,
+    root: relOf(page.path),
   });
+
+  // rutas absolutas -> relativas (funciona igual en /, en /repo/ y en localhost)
+  html = relink(html, relOf(page.path));
 
   const target = join(ROOT, page.path, "index.html");
   await mkdir(dirname(target), { recursive: true });
@@ -63,16 +81,19 @@ for (const page of pages) {
 // 404
 await writeFile(
   join(ROOT, "404.html"),
-  layout({
-    title: "Página no encontrada",
-    description: "La página que buscas no existe en esta wiki.",
-    section: "",
-    body: `<div class="page-head"><h1>Página no encontrada</h1></div>
+  relink(
+    layout({
+      title: "Página no encontrada",
+      description: "La página que buscas no existe en esta wiki.",
+      section: "",
+      body: `<div class="page-head"><h1>Página no encontrada</h1></div>
       <div class="panel"><p class="lead">Ese pasillo no lleva a ninguna parte. Puede que la página
       aún no exista o que el enlace esté mal.</p>
       <p><a href="/">Volver a la portada</a> · <a href="/guia/">Ir a la guía</a></p></div>`,
-    toc: null,
-  }),
+      toc: null,
+    }),
+    PREFIX
+  ),
   "utf8"
 );
 
@@ -82,7 +103,7 @@ await writeFile(
   join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${index.map(i => `  <url><loc>${i.u}</loc></url>`).join("\n")}
+${index.map(i => `  <url><loc>${SITE}${i.u}</loc></url>`).join("\n")}
 </urlset>
 `,
   "utf8"

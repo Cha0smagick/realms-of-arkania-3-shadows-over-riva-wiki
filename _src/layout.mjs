@@ -16,9 +16,9 @@ export const NAV = [
 
 const BASE = "";
 
-export function layout({ title, description, section, body, toc }) {
+export function layout({ title, description, section, body, toc, root = "/" }) {
   const nav = NAV.map(n =>
-    `<a href="${BASE}${n.href}"${n.id === section ? ' aria-current="page"' : ""}>${n.label}</a>`
+    `<a href="${n.href}"${n.id === section ? ' aria-current="page"' : ""}>${n.label}</a>`
   ).join("");
 
   const pageTitle = title === "La Sombra sobre Riva"
@@ -45,6 +45,7 @@ export function layout({ title, description, section, body, toc }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-root" content="${root}">
 <title>${pageTitle}</title>
 <meta name="description" content="${description}">
 <meta property="og:title" content="${pageTitle}">
@@ -53,7 +54,7 @@ export function layout({ title, description, section, body, toc }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${BASE}/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
 </head>
 <body>
@@ -89,7 +90,7 @@ export function layout({ title, description, section, body, toc }) {
     <div class="muted small">© 2026 · contenido propio bajo CC BY-SA 4.0<br>Atribuciones a Attic, Sir-Tech, TopWare y fans.</div>
   </div>
 </footer>
-<script src="${BASE}/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>`;
 }
