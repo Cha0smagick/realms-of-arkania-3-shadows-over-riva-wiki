@@ -55,6 +55,10 @@ reconstruction was made from and the only one where the fixes exist as binaries.
 byte for byte — not a rebuild of mine.</p>
 
 <h2 id="install">Installing</h2>
+<div class="note"><strong>You need the game first.</strong> These patches modify the original executables, so
+they are useless without your own copy — and the game is still on sale:
+<a href="https://store.steampowered.com/app/270760/" rel="noopener">Realms of Arkania 3 on Steam</a>.
+Buying it there is what keeps it available.</div>
 <p><strong>By hand.</strong> Copy the executable you want into <code>DSA3\\</code>, next to the original
 <code>RIVA.EXE</code>, without overwriting anything. Either rename it to <code>RIVA.EXE</code> (keep a copy of
 the original first) or launch it directly from the DOSBox profile.</p>

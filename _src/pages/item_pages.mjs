@@ -39,6 +39,7 @@ const pages = links.map(({ it, href }) => ({
 <table>
 <tr><th>Field</th><th>Value</th></tr>
 <tr><td>Name</td><td><strong>${esc(it.name)}</strong> · plural <em>${esc(it.plural)}</em></td></tr>
+<tr><td>German</td><td>${esc(it.de)}${it.de_plural !== it.de ? ` · plural <em>${esc(it.de_plural)}</em>` : ""}</td></tr>
 <tr><td>Price</td><td>${it.price} ${COINS[it.coin] || `(unit ${it.coin})`}</td></tr>
 <tr><td>Weight</td><td>${it.weight} oz.</td></tr>
 <tr><td>Equipment slot</td><td>${it.slot}</td></tr>

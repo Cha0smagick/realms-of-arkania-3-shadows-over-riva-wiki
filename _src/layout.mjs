@@ -102,6 +102,7 @@ export function layout({ title, description, section, body, toc, root = "/" }) {
       Made by fans. Non-profit. Requires a legitimate copy of the game.
     </div>
     <div>
+      <a href="https://store.steampowered.com/app/270760/" rel="noopener"><strong>Buy the game on Steam</strong></a> ·
       <a href="/fuentes/">Sources and credits</a> ·
       <a href="/mods/">Mods</a> ·
       <a href="/tecnico/">Troubleshooting</a>
