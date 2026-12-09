@@ -139,9 +139,11 @@ partida como fuente de verdad para los pasos que hoy son `verify`.
 - [ ] **M10.4** Evaluar determinismo real con **DOSBox-X** (savestates + replay). Documentar si el RNG
       impide un TAS estricto.
       *Evidencia:* nota en `docs/tas.md` con veredicto: TAS determinista sí/no y por qué.
-- [ ] **M10.5** Definir beats por acto (mínimo 8 cada uno): llegada, mercado, templo, cementerio, mina,
-      vagoneta, caudillo, gusano, hoberkianos, torre, pecio, acusación, castillo, cloacas, espejos, reina.
-      *Evidencia:* `docs/beats.md` con coordenadas y condición de captura.
+- [~] **M10.5** Beats por acto. **Medido:** el intro dura **≥ 150 s** en este build y los clics
+      inyectados **no lo avanzan** (probablemente el foco no se cede a un proceso en segundo plano; los
+      splash llegan a TopWare y ahí se quedan). Lo que queda: esperar el intro **una vez** hasta el menú
+      (medir duración real con captura), y a partir del menú hacer todas las capturas con macros.
+      *Evidencia actual:* `capture/beat2.png` y `beat3.png` con TopWare y la cinemática tras 27 clics y 150 s.
 - [ ] **M10.6** Grabar 6 clips (prólogo + actos I–V) a 1080p, `-crf 26 -preset veryfast`.
       *Evidencia:* 6 MP4 con duración declarada y revisados con `ffprobe`.
 - [ ] **M10.7** Extraer 3 frames por beat + una carátula por acto.
