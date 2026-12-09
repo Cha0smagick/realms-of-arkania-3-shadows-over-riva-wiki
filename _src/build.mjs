@@ -33,11 +33,12 @@ import beastPages from "./pages/beast_pages.mjs";
 import spellPages from "./pages/spell_pages.mjs";
 import sound from "./pages/sound.mjs";
 import versions from "./pages/versions.mjs";
+import fixpages from "./pages/fixpages.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const pages = [
   ...home, ...lore, ...guia, ...personajes, ...ciudad, ...mazmorras,
-  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes, ...actos, ...exploits, ...porting, ...antagonists, ...loredeep, ...art, ...walkthrough, ...maps, ...play, ...npcs, ...npcPages, ...beastPages, ...spellPages, ...sound, ...versions,
+  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes, ...actos, ...exploits, ...porting, ...antagonists, ...loredeep, ...art, ...walkthrough, ...maps, ...play, ...npcs, ...npcPages, ...beastPages, ...spellPages, ...sound, ...versions, ...fixpages,
 ];
 
 const seen = new Set();

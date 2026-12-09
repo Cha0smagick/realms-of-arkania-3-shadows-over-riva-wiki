@@ -17,6 +17,7 @@ export const NAV = [
   { id: "fixes",      label: "Fixes",      href: "/fixes/" },
   { id: "versions",   label: "Versions",   href: "/versions/" },
   { id: "mods",       label: "Mods",       href: "/mods/" },
+  { id: "vortex",     label: "Vortex",     href: "/vortex/" },
   { id: "tecnico",    label: "Tech",       href: "/tecnico/" },
   { id: "galeria",    label: "Gallery",    href: "/galeria/" },
   { id: "art",        label: "Art",        href: "/art/" },

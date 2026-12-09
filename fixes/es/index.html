@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixes — Spanish 1997 — Shadows over Riva</title>
+<meta name="description" content="State of the 52 bug fixes in the Spanish 1997 build of Shadows over Riva: 48 functions instruction-identical, two genuinely rewritten, and why no patched executable is published.">
+<meta property="og:title" content="Fixes — Spanish 1997 — Shadows over Riva">
+<meta property="og:description" content="State of the 52 bug fixes in the Spanish 1997 build of Shadows over Riva: 48 functions instruction-identical, two genuinely rewritten, and why no patched executable is published.">
+<meta property="og:type" content="website">
+<meta name="site-root" content="../../">
+<meta name="site-origin" content="https://cha0smagick.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="big">Shadows over Riva</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
+    </div>
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><a href="../../">Home</a><a href="../../lore/">The Game</a><a href="../../guia/">Guide</a><a href="../../actos/">Acts</a><a href="../../walkthrough/">Walkthrough</a><a href="../../personajes/">Characters</a><a href="../../bestiario/">Bestiary</a><a href="../../antagonists/">Villains</a><a href="../../npcs/">NPCs</a><a href="../../ciudad/">Riva</a><a href="../../mazmorras/">Dungeons</a><a href="../../maps/">Maps</a><a href="../../objetos/">Gear</a><a href="../../combate/">Combat</a><a href="../../secretos/">Secrets</a><a href="../../fixes/" aria-current="page">Fixes</a><a href="../../versions/">Versions</a><a href="../../mods/">Mods</a><a href="../../vortex/">Vortex</a><a href="../../tecnico/">Tech</a><a href="../../galeria/">Gallery</a><a href="../../art/">Art</a><a href="../../play/">Play</a><a href="../../sound/">Sound</a><a href="../../fuentes/">Sources</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>Fixes — Spanish 1997</h1>
+    <p class="lead">48 of 52 repairs are valid here, but this is not the 1.12 build translated: it is a later rebuild from another tree.</p>
+  </div>
+  <div class="panel">
+<p class="lead">The Spanish release is a later, independently built version: different source tree, no version
+field, three and a half months younger. It shares the engine — <strong>48 of the 52</strong>
+functions the German fixes touch are instruction-identical — but it rewrote more than the English build did.</p>
+
+<h2 id="verdict">Verdict, fix by fix</h2>
+<table><tr><th>Fix</th><th>Module</th><th>Function (DE)</th><th>Verdict</th></tr>
+<tr>
+<td><code>R001</code></td>
+<td class="small">gz_13bb70_t2</td>
+<td class="muted small"><code>13d5d0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R002</code></td>
+<td class="small">uvesa</td>
+<td class="muted small"><code>13efd0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R003</code></td>
+<td class="small">cdaudio_t1</td>
+<td class="muted small"><code>2ed35</code></td>
+<td><span class="bad">different</span> <span class="muted small">0.27</span></td>
+</tr>
+<tr>
+<td><code>R004</code></td>
+<td class="small">alloc_t1</td>
+<td class="muted small"><code>14540</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R005</code></td>
+<td class="small">alfdisk</td>
+<td class="muted small"><code>137e0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R006</code></td>
+<td class="small">ace_t1</td>
+<td class="muted small"><code>10a90</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R007</code></td>
+<td class="small">ace_t2a1</td>
+<td class="muted small"><code>11730</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R008</code></td>
+<td class="small">import_saveload</td>
+<td class="muted small"><code>160790</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R009</code></td>
+<td class="small">stock_neu</td>
+<td class="muted small"><code>11c760</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R010</code></td>
+<td class="small">smith</td>
+<td class="muted small"><code>10b0c0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R011</code></td>
+<td class="small">poolconv</td>
+<td class="muted small"><code>e0400</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R012</code></td>
+<td class="small">gz_040280</td>
+<td class="muted small"><code>41220</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R013</code></td>
+<td class="small">charact1</td>
+<td class="muted small"><code>44890</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R014</code></td>
+<td class="small">gz_028190</td>
+<td class="muted small"><code>28190</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R015</code></td>
+<td class="small">import</td>
+<td class="muted small"><code>a2e30</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R016</code></td>
+<td class="small">amap_t12</td>
+<td class="muted small"><code>156f0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R017</code></td>
+<td class="small">amap_t345</td>
+<td class="muted small"><code>19fd0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R021</code></td>
+<td class="small">gz_032ab0</td>
+<td class="muted small"><code>32ab0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R025</code></td>
+<td class="small">alchemy</td>
+<td class="muted small"><code>12dd0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">0.99</span></td>
+</tr>
+<tr>
+<td><code>R026</code></td>
+<td class="small">gz_038ba0_t1</td>
+<td class="muted small"><code>39cf0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R027</code></td>
+<td class="small">gz_1099f0_t1</td>
+<td class="muted small"><code>109a50</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R028</code></td>
+<td class="small">shop</td>
+<td class="muted small"><code>1094e0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R029</code></td>
+<td class="small">ch_level_t1</td>
+<td class="muted small"><code>37030</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R030</code></td>
+<td class="small">fi_ini</td>
+<td class="muted small"><code>77760</code></td>
+<td><span class="ok">identical</span> <span class="muted small">0.96</span></td>
+</tr>
+<tr>
+<td><code>R033</code></td>
+<td class="small">gz_13bb70_t1</td>
+<td class="muted small"><code>13bc30</code></td>
+<td><span class="">similar</span> <span class="muted small">0.95</span></td>
+</tr>
+<tr>
+<td><code>R037</code></td>
+<td class="small">shop</td>
+<td class="muted small"><code>1094e0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R038</code></td>
+<td class="small">chest</td>
+<td class="muted small"><code>47420</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R039</code></td>
+<td class="small">fi_g_tar_t1</td>
+<td class="muted small"><code>74680</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R040</code></td>
+<td class="small">fi_ac_co</td>
+<td class="muted small"><code>6bdd0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">0.98</span></td>
+</tr>
+<tr>
+<td><code>R041</code></td>
+<td class="small">spell</td>
+<td class="muted small"><code>10ce80</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R042</code></td>
+<td class="small">spell3_t1</td>
+<td class="muted small"><code>110200</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R043</code></td>
+<td class="small">gz_110d90</td>
+<td class="muted small"><code>111e00</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R044</code></td>
+<td class="small">gz_110d90</td>
+<td class="muted small"><code>111a80</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R045</code></td>
+<td class="small">gz_112590</td>
+<td class="muted small"><code>1127e0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R047</code></td>
+<td class="small">spell3_t1</td>
+<td class="muted small"><code>10fc90</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R049</code></td>
+<td class="small">gz_10d6b0_t1</td>
+<td class="muted small"><code>10dce0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R051</code></td>
+<td class="small">tower1_t2</td>
+<td class="muted small"><code>12ba70</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R052</code></td>
+<td class="small">mine1_t1</td>
+<td class="muted small"><code>c0e30</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R053</code></td>
+<td class="small">char_opt</td>
+<td class="muted small"><code>3f890</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R054</code></td>
+<td class="small">gz_0c9940_t2</td>
+<td class="muted small"><code>cab30</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R055</code></td>
+<td class="small">street</td>
+<td class="muted small"><code>11e500</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R056</code></td>
+<td class="small">castle_t3</td>
+<td class="muted small"><code>2c9a0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R058</code></td>
+<td class="small">ship_t1</td>
+<td class="muted small"><code>fbd80</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R059</code></td>
+<td class="small">final2</td>
+<td class="muted small"><code>8e320</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R068</code></td>
+<td class="small">tower3_t2</td>
+<td class="muted small"><code>130fd0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R071</code></td>
+<td class="small">gz_08cb00</td>
+<td class="muted small"><code>8cd20</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R072</code></td>
+<td class="small">gz_126c40</td>
+<td class="muted small"><code>126f80</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R074</code></td>
+<td class="small">dialog_t1</td>
+<td class="muted small"><code>55650</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R076</code></td>
+<td class="small">gz_0f25c0_t1</td>
+<td class="muted small"><code>f2de0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R077</code></td>
+<td class="small">gz_0dc9a0_ta</td>
+<td class="muted small"><code>dc9a0</code></td>
+<td><span class="ok">identical</span> <span class="muted small">1.00</span></td>
+</tr>
+<tr>
+<td><code>R084</code></td>
+<td class="small">diary</td>
+<td class="muted small"><code>57a00</code></td>
+<td><span class="bad">different</span> <span class="muted small">0.58</span></td>
+</tr>
+<tr>
+<td><code>R092</code></td>
+<td class="small">lang_cze</td>
+<td class="muted small"><code>abc00</code></td>
+<td><span class="">similar</span> <span class="muted small">0.74</span></td>
+</tr></table>
+
+<h2 id="different">The four that are not identical</h2>
+<table>
+<tr><th>Fix</th><th>Function</th><th>Verdict</th><th>What it means</th></tr>
+<tr><td><code>R003</code></td><td><code>cdaudio_t1</code></td>
+<td><span class="bad">different</span> <span class="muted small">0.27</span></td>
+<td>CD-audio handling was rebuilt here (return value initialisation with the drive closed). Read it by hand
+before touching it.</td></tr>
+<tr><td><code>R084</code></td><td><code>diary</code></td>
+<td><span class="bad">different</span> <span class="muted small">0.58</span></td>
+<td>The diary module differs substantially — expected, it is a text module and this build is a translation.</td></tr>
+<tr><td><code>R033</code></td><td><code>gz_13bb70_t1</code></td>
+<td><span>similar</span> <span class="muted small">0.95</span></td>
+<td>A handful of instructions differ; check against the German before porting.</td></tr>
+<tr><td><code>R092</code></td><td><code>lang_cze</code></td>
+<td><span>similar</span> <span class="muted small">0.74</span></td>
+<td>Language module, differs by nature. Low priority for gameplay.</td></tr>
+</table>
+
+<h2 id="why">Why no patched executable</h2>
+<p>The same reason as the English build, and worse: a byte-level transfer of the German patch lands
+<strong>4,885 of 158,179 bytes</strong> (3%) in this build. The Spanish binary moved its data segment one 64 KB
+page higher and its code is 28,416 bytes larger, so almost every absolute reference differs. Only a
+function-level port is sound, and that is the open work.</p>
+
+<p class="small"><a href="../../fixes/de">← German fixes (available)</a> · <a href="../../fixes/en">English</a> ·
+<a href="../../versions/">measurements</a></p>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#verdict">Verdict, fix by fix</a></li><li><a href="#different">The four that are not identical</a></li><li><a href="#why">Why no patched executable</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
+    </div>
+    <div>
+      <a href="../../fuentes/">Sources and credits</a> ·
+      <a href="../../mods/">Mods</a> ·
+      <a href="../../tecnico/">Troubleshooting</a>
+    </div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/@nexusmods/vortex-api/schemas/info.schema.json",
+  "id": "game-roa3",
+  "name": "Game: Realms of Arkania 3",
+  "author": "Adeptus Vinictus II",
+  "version": "1.0.0",
+  "description": "Vortex game support for Realms of Arkania 3: Shadows over Riva (Steam app 270760). Deploys mod archives into the game folder using the roa3-mod.json manifest when present, or by stripping the archive's single root folder.",
+  "contributes": {
+    "games": {
+      "realms-of-arkania-3": {
+        "name": "Realms of Arkania 3: Shadows over Riva"
+      }
+    }
+  }
+}

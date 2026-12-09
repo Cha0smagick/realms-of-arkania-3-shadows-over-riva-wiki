@@ -123,7 +123,11 @@ Programa formal de RE sobre los tres binarios y todos los contenedores. Inventar
       **51 portables a EN, 48 a ES**; 1 "parecido" en EN (`R092`), 2 parecidos y 2 distintos en ES
       (`R003 cdaudio_t1`, `R084 diary`). Queda pendiente re-basar cada parche a su dirección en EN/ES.
       *Evidencia:* `docs/cross-version.md` §5-6, `docs/re/funcverdict.json`, tabla en `/versions/`.
-- [ ] **M13.10** Publicar `/fixes/de`, `/fixes/en`, `/fixes/es` a partir de la tabla de M13.9.
+- [~] **M13.10** Publicar `/fixes/de`, `/fixes/en`, `/fixes/es`.
+      Hecho: `/fixes/de` con los **dos ejecutables alemanes** (MD5 idénticos al proyecto original),
+      `/fixes/en` y `/fixes/es` con el estado medido y el motivo de no publicar binarios (traslado byte a
+      byte falla: 16 % EN, 3 % ES — medido). Añadido `/vortex` con la extensión y los tres mods.
+      **Falta:** el port por función de cada fix para EN/ES.
 
 > Orden: M13.3 → M13.8 → M13.9 → M13.4–M13.6.
 
