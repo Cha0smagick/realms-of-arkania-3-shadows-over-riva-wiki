@@ -110,7 +110,11 @@ Programa formal de RE sobre los tres binarios y todos los contenedores. Inventar
 - [x] **M13.1** Inventario de contenedores: 26 combinaciones extensión→magic con estado.
 - [x] **M13.2** `.ASF` descifrado: audio PCM u8 mono 22.050 Hz, cabecera de 20 B (3 WAV generados).
 - [ ] **M13.3** Extraer los **294 `.ASF`** a WAV y publicar catálogo de sonido.
-- [ ] **M13.4** `.ACE`: portar `AceExtractor` y sacar animaciones por clase/sexo.
+- [~] **M13.4** `.ACE`: **formato descifrado** (cabecera 8 B, tabla de secuencias de 16 B, registros de frame
+      de 14 B, paleta en los últimos 768 B) y **1.476 frames extraídos** de 51 ficheros con página `/ace`.
+      Tres compresores: modo 1 = RLE `7F,count,value` (1.472 frames), modo 2 = PackBits (4), modo 50 = LZW
+      `f_147ef0` (**15.134 frames, 91 %, bloqueado**). Ese mismo decodificador bloquea los retratos `.BOB`.
+      **Falta:** `f_147ef0` desde el binario.
 - [ ] **M13.5** `.MST`/`.MSK`/`.APA`: máscaras de colisión y niebla.
 - [ ] **M13.6** `.MOF`/`.MOV`: objetos colocados en los mapas.
 - [ ] **M13.7** `.BOB`: desensamblar el cargador (bloqueo conocido).
