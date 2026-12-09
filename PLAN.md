@@ -132,7 +132,12 @@ Programa formal de RE sobre los tres binarios y todos los contenedores. Inventar
       Los tres compresores: modo 1 = RLE `7F,count,value` (1.472), modo 2 = PackBits (4) y **modo 50 = LZ propio
       reconstruido del binario (`0x169A33`), 15.134 frames, 15.134/15.134 decodificados exactos**.
       *Evidencia:* `docs/formats.md`, `docs/re/rlz.py`, página `/ace`, zip de 16,1 MB.
-- [ ] **M13.5** `.MST`/`.MSK`/`.APA`: máscaras de colisión y niebla.
+- [~] **M13.5** `.MST`/`.MSK`/`.APA`: **`.MST` descifrado** — cabecera de 16 B (`"MST "`, versión, flags,
+      ancho, alto, tamaño), y **2 bits por celda** con filas de `ceil(ancho/4)` bytes. Verificado en **27 de
+      27** ficheros; la fórmula ingenua `ancho×alto/4` falla en 17. Las 27 máscaras renderizadas en `/maskas`.
+      **Falta:** el significado de los 4 códigos (la correlación con el mapa es compatible con pasabilidad
+      pero no lo prueba); `.MSK` son 16 B sin carga; `.ANN` 18 B con tres enteros; `.APA` (20) sin leer.
+      *Evidencia:* `docs/re/mst.py`, `docs/re/render_masks.py`, `/maskas`.
 - [ ] **M13.6** `.MOF`/`.MOV`: objetos colocados en los mapas.
 - [~] **M13.7** `.BOB`: el compresor **ya no es el muro** — el decodificador VC (`0x15ED20`) llama al mismo
       LZ de M13.4 para `type ≥ 2` (0/1 = memcpy), y con `flag` lee el pie `(tamaño<<8)|salto` **al final del

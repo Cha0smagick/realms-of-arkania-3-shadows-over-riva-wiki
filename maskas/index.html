@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terrain masks (.MST) — Shadows over Riva</title>
+<meta name="description" content="MST terrain masks of Shadows over Riva: format decoded (header, 2 bits per cell, row padding), all 27 maps rendered, and what remains unknown.">
+<meta property="og:title" content="Terrain masks (.MST) — Shadows over Riva">
+<meta property="og:description" content="MST terrain masks of Shadows over Riva: format decoded (header, 2 bits per cell, row padding), all 27 maps rendered, and what remains unknown.">
+<meta property="og:type" content="website">
+<meta name="site-root" content="../">
+<meta name="site-origin" content="https://cha0smagick.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="big">Shadows over Riva</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
+    </div>
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../walkthrough/">Walkthrough</a><a href="../personajes/">Characters</a><a href="../bestiario/">Bestiary</a><a href="../antagonists/">Villains</a><a href="../npcs/">NPCs</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../maps/" aria-current="page">Maps</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/">Secrets</a><a href="../fixes/">Fixes</a><a href="../versions/">Versions</a><a href="../mods/">Mods</a><a href="../vortex/">Vortex</a><a href="../tecnico/">Tech</a><a href="../galeria/">Gallery</a><a href="../art/">Art</a><a href="../ace/">Animations</a><a href="../play/">Play</a><a href="../sound/">Sound</a><a href="../fuentes/">Sources</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>Terrain masks (.MST)</h1>
+    <p class="lead">The engine's own 424×424 grid of Riva, two bits per cell — the plan behind the automap.</p>
+  </div>
+  <div class="panel">
+<p class="lead">The automap is not only an image: every map carries a <code>.MST</code> grid where each cell
+covers 3×3 map pixels. Riva's is <strong>424×424</strong> — exactly a third of the 1272-pixel map.</p>
+
+<h2 id="format">The format</h2>
+<pre><code>0x00  "MST "
+0x04  u16  version   0
+0x06  u16  flags     1
+0x08  u16  width     cells
+0x0A  u16  height    cells
+0x0C  u32  data size
+0x10  rows: height × ceil(width / 4) bytes, <strong>2 bits per cell</strong>, low bits first
+
+    byte = (c0) | (c1 &lt;&lt; 2) | (c2 &lt;&lt; 4) | (c3 &lt;&lt; 6)</code></pre>
+<p>The row length is <code>ceil(width / 4)</code>, not <code>width × height / 4</code>: rows are padded to a
+whole byte. That distinction is what makes all 27 files fit exactly — the naive formula fails on 17 of them.</p>
+
+<h2 id="values">What the four values mean</h2>
+<p><strong>Not established.</strong> Each cell holds 0–3, and in practice three of the four appear. I checked
+the grid against the rendered map: value 1 lands on built ground 95% of the time, value 2 splits 54% water and
+44% structure, value 3 is mostly terrain. That is consistent with a passability map, but it does not prove
+which code is "blocked", "street" or "water" — so no legend is published.</p>
+
+<h2 id="gallery">All 27 masks</h2>
+<div class="grid">
+<a class="card" href="../assets/img/masks/ab1_mask.png">
+<img src="../assets/img/masks/ab1_mask.png" alt="AB1_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>AB1</h3><p>207×127 cells</p></a>
+<a class="card" href="../assets/img/masks/ab2_mask.png">
+<img src="../assets/img/masks/ab2_mask.png" alt="AB2_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>AB2</h3><p>40×80 cells</p></a>
+<a class="card" href="../assets/img/masks/ab3_mask.png">
+<img src="../assets/img/masks/ab3_mask.png" alt="AB3_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>AB3</h3><p>42×62 cells</p></a>
+<a class="card" href="../assets/img/masks/bo1_mask.png">
+<img src="../assets/img/masks/bo1_mask.png" alt="BO1_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>BO1</h3><p>91×95 cells</p></a>
+<a class="card" href="../assets/img/masks/bo2_mask.png">
+<img src="../assets/img/masks/bo2_mask.png" alt="BO2_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>BO2</h3><p>99×99 cells</p></a>
+<a class="card" href="../assets/img/masks/fe_mask.png">
+<img src="../assets/img/masks/fe_mask.png" alt="FE_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>FE</h3><p>209×209 cells</p></a>
+<a class="card" href="../assets/img/masks/fi1_mask.png">
+<img src="../assets/img/masks/fi1_mask.png" alt="FI1_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>FI1</h3><p>100×120 cells</p></a>
+<a class="card" href="../assets/img/masks/fi2_mask.png">
+<img src="../assets/img/masks/fi2_mask.png" alt="FI2_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>FI2</h3><p>200×194 cells</p></a>
+<a class="card" href="../assets/img/masks/fix_mask.png">
+<img src="../assets/img/masks/fix_mask.png" alt="FIX_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>FIX</h3><p>200×182 cells</p></a>
+<a class="card" href="../assets/img/masks/ka1_mask.png">
+<img src="../assets/img/masks/ka1_mask.png" alt="KA1_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>KA1</h3><p>240×240 cells</p></a>
+<a class="card" href="../assets/img/masks/ka2_mask.png">
+<img src="../assets/img/masks/ka2_mask.png" alt="KA2_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>KA2</h3><p>87×150 cells</p></a>
+<a class="card" href="../assets/img/masks/ka3_mask.png">
+<img src="../assets/img/masks/ka3_mask.png" alt="KA3_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>KA3</h3><p>104×94 cells</p></a>
+<a class="card" href="../assets/img/masks/ma1_mask.png">
+<img src="../assets/img/masks/ma1_mask.png" alt="MA1_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>MA1</h3><p>94×74 cells</p></a>
+<a class="card" href="../assets/img/masks/ma2_mask.png">
+<img src="../assets/img/masks/ma2_mask.png" alt="MA2_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>MA2</h3><p>122×122 cells</p></a>
+<a class="card" href="../assets/img/masks/ma3_mask.png">
+<img src="../assets/img/masks/ma3_mask.png" alt="MA3_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>MA3</h3><p>112×112 cells</p></a>
+<a class="card" href="../assets/img/masks/ma4_mask.png">
+<img src="../assets/img/masks/ma4_mask.png" alt="MA4_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>MA4</h3><p>157×170 cells</p></a>
+<a class="card" href="../assets/img/masks/ma5_mask.png">
+<img src="../assets/img/masks/ma5_mask.png" alt="MA5_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>MA5</h3><p>204×167 cells</p></a>
+<a class="card" href="../assets/img/masks/mh_mask.png">
+<img src="../assets/img/masks/mh_mask.png" alt="MH_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>MH</h3><p>35×35 cells</p></a>
+<a class="card" href="../assets/img/masks/na1_mask.png">
+<img src="../assets/img/masks/na1_mask.png" alt="NA1_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>NA1</h3><p>200×200 cells</p></a>
+<a class="card" href="../assets/img/masks/na2_mask.png">
+<img src="../assets/img/masks/na2_mask.png" alt="NA2_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>NA2</h3><p>287×420 cells</p></a>
+<a class="card" href="../assets/img/masks/ri_mask.png">
+<img src="../assets/img/masks/ri_mask.png" alt="RI_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>RI</h3><p>424×424 cells</p></a>
+<a class="card" href="../assets/img/masks/sc1_mask.png">
+<img src="../assets/img/masks/sc1_mask.png" alt="SC1_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>SC1</h3><p>114×65 cells</p></a>
+<a class="card" href="../assets/img/masks/sc2_mask.png">
+<img src="../assets/img/masks/sc2_mask.png" alt="SC2_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>SC2</h3><p>114×65 cells</p></a>
+<a class="card" href="../assets/img/masks/sc3_mask.png">
+<img src="../assets/img/masks/sc3_mask.png" alt="SC3_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>SC3</h3><p>65×65 cells</p></a>
+<a class="card" href="../assets/img/masks/zw1_mask.png">
+<img src="../assets/img/masks/zw1_mask.png" alt="ZW1_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>ZW1</h3><p>154×154 cells</p></a>
+<a class="card" href="../assets/img/masks/zw2_mask.png">
+<img src="../assets/img/masks/zw2_mask.png" alt="ZW2_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>ZW2</h3><p>107×110 cells</p></a>
+<a class="card" href="../assets/img/masks/zw3_mask.png">
+<img src="../assets/img/masks/zw3_mask.png" alt="ZW3_MASK" loading="lazy"
+     style="width:100%;image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+<h3>ZW3</h3><p>87×84 cells</p></a>
+</div>
+
+<h2 id="table">Numbers</h2>
+<table>
+<tr><th>Mask</th><th>W</th><th>H</th><th>Codes used</th><th>Cells per code (0 · 1 · 2 · 3)</th></tr>
+<tr><td><code>AB1_MASK</code></td><td>207</td><td>127</td>
+<td>4</td><td class="muted small">127 · 14602 · 8870 · 2690</td></tr>
+<tr><td><code>AB2_MASK</code></td><td>40</td><td>80</td>
+<td>3</td><td class="muted small">0 · 361 · 959 · 1880</td></tr>
+<tr><td><code>AB3_MASK</code></td><td>42</td><td>62</td>
+<td>3</td><td class="muted small">0 · 633 · 303 · 1668</td></tr>
+<tr><td><code>BO1_MASK</code></td><td>91</td><td>95</td>
+<td>3</td><td class="muted small">0 · 4092 · 1763 · 2790</td></tr>
+<tr><td><code>BO2_MASK</code></td><td>99</td><td>99</td>
+<td>3</td><td class="muted small">0 · 1193 · 399 · 8209</td></tr>
+<tr><td><code>FE_MASK</code></td><td>209</td><td>209</td>
+<td>3</td><td class="muted small">0 · 6060 · 2310 · 35311</td></tr>
+<tr><td><code>FI1_MASK</code></td><td>100</td><td>120</td>
+<td>3</td><td class="muted small">0 · 2458 · 88 · 9454</td></tr>
+<tr><td><code>FI2_MASK</code></td><td>200</td><td>194</td>
+<td>3</td><td class="muted small">0 · 6992 · 163 · 31645</td></tr>
+<tr><td><code>FIX_MASK</code></td><td>200</td><td>182</td>
+<td>2</td><td class="muted small">0 · 10526 · 0 · 25874</td></tr>
+<tr><td><code>KA1_MASK</code></td><td>240</td><td>240</td>
+<td>3</td><td class="muted small">0 · 2129 · 250 · 55221</td></tr>
+<tr><td><code>KA2_MASK</code></td><td>87</td><td>150</td>
+<td>2</td><td class="muted small">0 · 1330 · 0 · 11720</td></tr>
+<tr><td><code>KA3_MASK</code></td><td>104</td><td>94</td>
+<td>3</td><td class="muted small">0 · 1466 · 642 · 7668</td></tr>
+<tr><td><code>MA1_MASK</code></td><td>94</td><td>74</td>
+<td>3</td><td class="muted small">0 · 3677 · 725 · 2554</td></tr>
+<tr><td><code>MA2_MASK</code></td><td>122</td><td>122</td>
+<td>3</td><td class="muted small">0 · 3667 · 449 · 10768</td></tr>
+<tr><td><code>MA3_MASK</code></td><td>112</td><td>112</td>
+<td>3</td><td class="muted small">0 · 2433 · 503 · 9608</td></tr>
+<tr><td><code>MA4_MASK</code></td><td>157</td><td>170</td>
+<td>3</td><td class="muted small">0 · 4356 · 741 · 21593</td></tr>
+<tr><td><code>MA5_MASK</code></td><td>204</td><td>167</td>
+<td>3</td><td class="muted small">0 · 4867 · 389 · 28812</td></tr>
+<tr><td><code>MH_MASK</code></td><td>35</td><td>35</td>
+<td>3</td><td class="muted small">0 · 363 · 164 · 698</td></tr>
+<tr><td><code>NA1_MASK</code></td><td>200</td><td>200</td>
+<td>3</td><td class="muted small">0 · 5309 · 33619 · 1072</td></tr>
+<tr><td><code>NA2_MASK</code></td><td>287</td><td>420</td>
+<td>4</td><td class="muted small">420 · 37017 · 57178 · 25925</td></tr>
+<tr><td><code>RI_MASK</code></td><td>424</td><td>424</td>
+<td>3</td><td class="muted small">0 · 35600 · 62926 · 81250</td></tr>
+<tr><td><code>SC1_MASK</code></td><td>114</td><td>65</td>
+<td>3</td><td class="muted small">1394 · 0 · 4523 · 1493</td></tr>
+<tr><td><code>SC2_MASK</code></td><td>114</td><td>65</td>
+<td>3</td><td class="muted small">40 · 911 · 0 · 6459</td></tr>
+<tr><td><code>SC3_MASK</code></td><td>65</td><td>65</td>
+<td>2</td><td class="muted small">0 · 521 · 0 · 3704</td></tr>
+<tr><td><code>ZW1_MASK</code></td><td>154</td><td>154</td>
+<td>3</td><td class="muted small">0 · 4470 · 1035 · 18211</td></tr>
+<tr><td><code>ZW2_MASK</code></td><td>107</td><td>110</td>
+<td>3</td><td class="muted small">0 · 2314 · 404 · 9052</td></tr>
+<tr><td><code>ZW3_MASK</code></td><td>87</td><td>84</td>
+<td>3</td><td class="muted small">0 · 1255 · 29 · 6024</td></tr>
+</table>
+
+<h2 id="other">The companions</h2>
+<ul>
+  <li><code>.MSK</code> — 16 bytes in all 27 cases: the magic <code>"MSK "</code> and zeros. No payload.</li>
+  <li><code>.ANN</code> — 18 bytes: <code>"ANNO"</code> plus three 32-bit values (12, 18, 18 in Riva's).
+  Looks like an annotation count, not a map.</li>
+  <li><code>.APA</code> — 20 files of 38–254 bytes, still unread.</li>
+</ul>
+
+<p class="small"><a href="../maps/">← maps</a> · <a href="../ciudad/">Riva directory</a></p>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#format">The format</a></li><li><a href="#values">What the four values mean</a></li><li><a href="#gallery">All 27 masks</a></li><li><a href="#table">Numbers</a></li><li><a href="#other">The companions</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
+    </div>
+    <div>
+      <a href="https://store.steampowered.com/app/270760/" rel="noopener"><strong>Buy the game on Steam</strong></a> ·
+      <a href="../fuentes/">Sources and credits</a> ·
+      <a href="../mods/">Mods</a> ·
+      <a href="../descargas/">Downloads</a> ·
+      <a href="../legal/">Legal</a> ·
+      <a href="../tecnico/">Troubleshooting</a>
+    </div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
