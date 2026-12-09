@@ -76,14 +76,35 @@ the <strong>overlay</strong> of the game's own shop coordinates on Riva, and the
 shipped with the game.</p>
 
 <h2 id="riva">Coordinates on the real map of Riva</h2>
-<p>All 31 establishments placed with their engine coordinates over the engine's map of the city, using
+<p>Every establishment placed with its engine coordinates over the engine's map of the city, using
 <strong>the engine's own projection</strong>: <code>raster = (world − origin) / 5</code>, with the map origin
 <code>(-1700, -2195)</code> read from the map table in <code>RIVA.EXE</code> (<code>d_1a0388[0]</code>).
 One pixel is five world units, and every marker lands on built ground: none on water or grass.</p>
-<figure>
-  <a href="/assets/img/maps/riva-overlay.png"><img src="/assets/img/maps/riva-overlay.png" alt="Map of Riva with all establishments plotted" loading="lazy"></a>
-  <figcaption>2544×2544. Click to open at full size. Dots: <a href="/ciudad/">the 31 establishments</a>.</figcaption>
-</figure>
+
+<p>The names are the ones each build stores in its own <code>RIVA.ALF</code>, and they are placed with
+<strong>collision avoidance</strong>: for every point the generator tries 40 label positions and keeps the first
+that touches neither another label nor another marker, with a leader line when the label has to move away.
+The three maps have <strong>zero overlapping labels</strong>.</p>
+
+<h2 id="languages">The same map in three languages</h2>
+<table>
+<tr><th>Version</th><th>Where the names come from</th><th>Open</th></tr>
+<tr><td>German</td><td>the game's own text, from the German <code>RIVA.ALF</code> (1.12)</td>
+<td><a href="/assets/img/maps/riva-overlay-de.png">riva-overlay-de.png</a></td></tr>
+<tr><td>Spanish</td><td>the game's own text, from the Spanish <code>RIVA.ALF</code> (1997)</td>
+<td><a href="/assets/img/maps/riva-overlay-es.png">riva-overlay-es.png</a></td></tr>
+<tr><td>English</td><td class="muted">a translation, not the game's text — the English <code>RIVA.ALF</code> is not available to quote</td>
+<td><a href="/assets/img/maps/riva-overlay-en.png">riva-overlay-en.png</a></td></tr>
+</table>
+<p class="small">The German build also lists the <strong>Field of Boron</strong> (<em>Boronsacker</em>, 670, 3650)
+where the Spanish build lists the <strong>Ruppert-Knorre well</strong> (1730, 1865) — the two tables are not
+identical, so each map shows its own build's places.</p>
+
+<div class="grid" style="grid-template-columns:repeat(3,1fr)">
+  <figure><a href="/assets/img/maps/riva-overlay-de.png"><img src="/assets/img/maps/riva-overlay-de.png" alt="Riva map, German labels" loading="lazy" style="width:100%"></a><figcaption>German</figcaption></figure>
+  <figure><a href="/assets/img/maps/riva-overlay-en.png"><img src="/assets/img/maps/riva-overlay-en.png" alt="Riva map, English labels" loading="lazy" style="width:100%"></a><figcaption>English</figcaption></figure>
+  <figure><a href="/assets/img/maps/riva-overlay-es.png"><img src="/assets/img/maps/riva-overlay-es.png" alt="Riva map, Spanish labels" loading="lazy" style="width:100%"></a><figcaption>Spanish</figcaption></figure>
+</div>
 <p class="muted small">A pure-vector version of the same data is available below, generated from the
 coordinate table with no image at all.</p>
 
