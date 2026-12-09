@@ -12,9 +12,9 @@ Estado de partida: 36 páginas online, mods 1.1/1.0, 52 fixes documentados, atla
 
 ## M1 — Retratos de PNJ (`.BOB`) · máximo valor
 
-- [ ] **M1.1** Leer entero `Quelle/cpp/fz_15ec70_P1.CPP` y anotar el layout `VC {a,dst,src,idx,off,mode,pw,ph}`.
+- [x] **M1.1** Leer entero `Quelle/cpp/fz_15ec70_P1.CPP` y anotar el layout `VC {a,dst,src,idx,off,mode,pw,ph}`.
       *Evidencia:* notas en `docs/bob-format.md` con offsets.
-- [ ] **M1.2** Extraer la firma y el contrato de `f_147ef0` (LZ) del código reconstruido.
+- [x] **M1.2** Extraer la firma y el contrato de `f_147ef0` (LZ) del código reconstruido.
       *Evidencia:* pseudocódigo del descompresor en el mismo doc.
 - [ ] **M1.3** Portar `f_147ef0` + RLE (escape 127) a Python en `tools/bob.py`.
       *Evidencia:* `bob.py DHANA.BOB salida.png` produce un PNG del tamaño declarado por el header.
@@ -130,10 +130,10 @@ partida como fuente de verdad para los pasos que hoy son `verify`.
 
 - [x] **M10.1** Pipeline base probado: `ffmpeg -f gdigrab` graba la partida y `-ss` extrae frames.
       *Evidencia:* `capture/prueba.mp4` (12 s, 11,5 MB) y `capture/frame_09s.png` mostrando el juego en español.
-- [ ] **M10.2** Capturar **por ventana** y recortar el área 4:3:
+- [x] **M10.2** Capturar **por ventana** y recortar el área 4:3:
       `-f gdigrab -i title="RIVA"` + `-vf crop=1440:1080:240:0`.
       *Evidencia:* MP4 de 10 s cuyo frame no contenga escritorio ni navegador.
-- [ ] **M10.3** Driver de entradas por macro: `tools/play.json` = lista `[delay_ms, acción]`
+- [x] **M10.3** Driver de entradas por macro: `tools/play.json` = lista `[delay_ms, acción]`
       (tecla, clic en coordenada, espera). Reutiliza SendInput de `mando-xbox.ps1`.
       *Evidencia:* una macro reproduce el prólogo de forma idéntica dos veces seguidas (comparar 3 frames).
 - [ ] **M10.4** Evaluar determinismo real con **DOSBox-X** (savestates + replay). Documentar si el RNG
