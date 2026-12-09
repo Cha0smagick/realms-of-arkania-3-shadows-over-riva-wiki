@@ -19,6 +19,18 @@ function kindOf(n) {
 }
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const slugify = (s) =>
+  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const npcSet = new Set(
+  JSON.parse(readFileSync(new URL("../data/npc_names.json", import.meta.url), "utf8")).map(slugify)
+);
+const linkOwner = (n) => {
+  const m = n.match(/<([^>]+)>/);
+  if (!m) return esc(n);
+  const hit = m[1].split(/\s+/).find((p) => npcSet.has(slugify(p)));
+  if (!hit) return esc(n);
+  return `${esc(n.slice(0, m.index))}&lt;<a href="/npcs/${slugify(hit)}/">${esc(m[1])}</a>&gt;`;
+};
 
 const lugares = raw
   .filter((l) => l.n && !l.n.includes("!") && !/^Dummy/i.test(l.n))
@@ -28,7 +40,7 @@ const lugares = raw
 const rows = lugares
   .map(
     (l) =>
-      `<tr><td><a href="/ciudad/${byName[l.n] || ""}">${esc(l.n)}</a></td><td><span class="badge">${l.tipo}</span></td><td class="muted">${l.x}, ${l.y}</td></tr>`
+      `<tr><td><a href="/ciudad/${byName[l.n] || ""}">${linkOwner(l.n)}</a></td><td><span class="badge">${l.tipo}</span></td><td class="muted">${l.x}, ${l.y}</td></tr>`
   )
   .join("\n");
 
