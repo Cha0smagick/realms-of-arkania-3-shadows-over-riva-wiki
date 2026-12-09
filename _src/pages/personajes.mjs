@@ -14,6 +14,8 @@ const ATTR = {
   FO: "Strength",
 };
 
+const TRAD = { M: "Magicians", E: "Elves", H: "Witches", D: "Druids" };
+
 function spellTable(letter) {
   const rows = hechizos
     .filter((h) => h.t === letter)
