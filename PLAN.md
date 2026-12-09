@@ -118,10 +118,11 @@ Programa formal de RE sobre los tres binarios y todos los contenedores. Inventar
       **90,0 % del código DE idéntico en EN y 76,0 % en ES** (alineado por anclas), puntos de divergencia
       por módulo, y prueba de que ES se compiló en otro árbol (`p:\riva\source\cpp` vs `\source\cpp`).
       *Evidencia:* `docs/cross-version.md`, `_research/m138b.py`, página `/versions/`.
-- [ ] **M13.9** **Bugs por versión**: los 280 tramos de parche alemanes medidos en EN (76,1 % presentes
-      byte a byte) y ES (73,6 %). **Falta el veredicto por fix**: exige diff a nivel de función (fronteras
-      `CC`/prólogo, opcodes normalizados) → tabla 52 × 2 "portable / cueva / no existe".
-      *Evidencia parcial:* `_research/fix_versions.json`, `/versions/`.
+- [x] **M13.9** **Bugs por versión**, a nivel de función: 6.136 funciones comparadas por esqueleto de
+      opcodes (Capstone, sin inmediatos) → **96,9 % idénticas en EN, 93,6 % en ES**. De los 52 fixes:
+      **51 portables a EN, 48 a ES**; 1 "parecido" en EN (`R092`), 2 parecidos y 2 distintos en ES
+      (`R003 cdaudio_t1`, `R084 diary`). Queda pendiente re-basar cada parche a su dirección en EN/ES.
+      *Evidencia:* `docs/cross-version.md` §5-6, `docs/re/funcverdict.json`, tabla en `/versions/`.
 - [ ] **M13.10** Publicar `/fixes/de`, `/fixes/en`, `/fixes/es` a partir de la tabla de M13.9.
 
 > Orden: M13.3 → M13.8 → M13.9 → M13.4–M13.6.

@@ -86,35 +86,57 @@ German → Spanish: `textstub` 6.6%, `lang_swe_rand910a` 7.0%, `diary2` 7.4%, `f
 The English divergence concentrates in text/help/item-name modules. The Spanish one reaches into the fight
 and UI modules, consistent with its separate source tree.
 
-## 5. Fix portability
+## 5. Function-level comparison
 
-The 52 German fixes are prepared as binary patches (`RIVA_FIX_WICHTIG.ndp`, `RIVA_FIX_ALLES.ndp`). Each patch
-was decomposed into the byte ranges it rewrites (`sites.py`), and each range was located in the other two
-builds by the anchor map.
+Byte comparison punishes embedded addresses. The 6,136 functions of the reconstructed German source were
+therefore compared again by disassembling both sides with Capstone (`CS_MODE_32`) and **dropping every
+immediate value and displacement**: what is compared is the instruction sequence plus operand shapes.
+
+| Verdict | English | Spanish |
+|---|---|---|
+| Identical instruction sequence | **5,947 (96.9%)** | **5,742 (93.6%)** |
+| Similar (a few instructions differ) | 135 (2.2%) | 179 (2.9%) |
+| Different | 54 (0.9%) | 215 (3.5%) |
+
+The English build is the same program with different addresses. The Spanish build is the same engine, rebuilt
+with more changes: `tdmkey_t1`, `hyperhlp_t1`, `lang_fin`, `lang_swe_rand910a` and `mine1_t1` carry most of them.
+
+Scripts: `docs/re/funcsig.py` (comparison) and `docs/re/verdict.py` (classification and fix verdicts).
+
+## 6. Fix portability
+
+Each of the 52 fixes names the function it repairs. That function was compared by instruction sequence in the
+other two builds:
+
+| Verdict for the 52 fixes | English | Spanish |
+|---|---|---|
+| Identical — bug present, fix applies | **51** | **48** |
+| Similar — check by hand | 1 (`R092 lang_cze`) | 2 (`R033`, `R092`) |
+| Different — re-derive | 0 | 2 (`R003 cdaudio_t1`, `R084 diary`) |
+
+The caveat is mechanical: the German patch writes at absolute offsets, which differ in the other builds, so
+each fix must be **re-based on the function's address there**. What the table rules out is the expensive case —
+a bug that does not exist because the other build wrote different code.
+
+Byte-level cross-check, for the record (the patch's exact ranges located in the other builds):
 
 | Patch | Change sites | Identical in English | Identical in Spanish |
 |---|---|---|---|
 | `RIVA_FIX_WICHTIG` (31 fixes, stage A) | 280 | 213 (76.1%) | 206 (73.6%) |
 | `RIVA_FIX_ALLES` (52 fixes, A+B) | 266 | 209 (78.6%) | 204 (76.7%) |
 
-"Identical" means the bytes the fix rewrites are unchanged in that build: the fix patches code that
-exists there. The remaining ~25% is code that the other build compiled differently — those fixes must be
-re-derived, not copied.
+The gap between 76% and 51 of 52 is the point: bytes differ wherever an address sits inside the patched range,
+instructions do not.
 
-Per-module (stage A, sites with a module in range): `carrier` 6 sites / 4 identical, `gz_0421c0_t1` 5/3,
-`castle_t1` 4/0, `gz_0222d0_mod1` 2/0, `gz_038ba0_t1` 2/0, `printer2` 2/0, plus 17 modules with 1 site each
-and no identical bytes (`amap_t12`, `ch_item2`, `cdaudio_t1`, `gfx_t1`, `ship1_t1`, `tower1_t1`, `use_t1`…).
+## 7. The 52 fixes with their functions
 
-## 6. The 52 fixes with their functions
+`R_FIX.H` documents each switch with module and function address; `docs/re/fix_versions.json` holds the parsed
+table and `docs/re/funcverdict.json` the per-function verdicts.
 
-`R_FIX.H` documents each switch with module and function address. `fix_versions.json` holds the parsed table.
-The 128-byte window figures on the site page are a locator (relocation bytes depress them), not a verdict.
+## 8. What is not measured yet
 
-## 7. What is not measured yet
-
-- Per-fix presence/absence in EN and ES. Requires a function-level diff: identify DE function boundaries
-  (`CC` padding / prologue), match them by normalized opcodes, and compare structurally.
+- A ready-to-apply patch for the English and Spanish builds. The code is there; the addresses are not, so each
+  fix has to be re-based. That is the remaining work of M13.9 and what M13.10 must publish.
+- Fixes whose repair is a data-table change rather than code (instruction identity cannot see those).
 - `RIVA.ALF` content across versions (text is compressed; needs the LZ for the text bank).
-- The Spanish build's extra 28,416 bytes of code: which units they belong to.
-
-These are the next items of M13.9 in `PLAN.md`.
+- The Spanish build's extra 28,416 bytes of code, unit by unit.

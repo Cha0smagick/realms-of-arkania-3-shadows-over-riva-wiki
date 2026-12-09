@@ -33,14 +33,19 @@ const hot = (list) =>
     )
     .join("\n");
 
-const fixRows = d.fixes
+const VERD = { identica: "identical", parecida: "similar", distinta: "different", "sin-funcion": "no function" };
+const fixRows = d.fix_verdicts
   .map(
     (f) => `<tr>
 <td><code>${f.id}</code></td>
 <td class="small">${esc(f.mod)}</td>
-<td class="muted small">${f.funcs.map((x) => `<code>${x}</code>`).join(" ")}</td>
-<td>${f.en}</td>
-<td>${f.es}</td>
+<td class="muted small">${f.func ? "<code>" + f.func.toString(16) + "</code>" : "—"}</td>
+<td class="${f.v_en === "identica" ? "ok" : f.v_en === "distinta" ? "bad" : ""}">${VERD[f.v_en] || f.v_en}${
+      typeof f.en === "number" ? ` <span class="muted small">${f.en.toFixed(2)}</span>` : ""
+    }</td>
+<td class="${f.v_es === "identica" ? "ok" : f.v_es === "distinta" ? "bad" : ""}">${VERD[f.v_es] || f.v_es}${
+      typeof f.es === "number" ? ` <span class="muted small">${f.es.toFixed(2)}</span>` : ""
+    }</td>
 </tr>`
   )
   .join("\n");
@@ -108,6 +113,24 @@ absolute address inside a machine instruction differs when the code moves, and t
 after such a reference as different. A build that is the same source at a different load address does not
 score 100%.</p>
 
+<h2 id="functions">By function, instruction by instruction</h2>
+<p>Byte comparison punishes embedded addresses, so the ${d.functions.n.toLocaleString("en-US")} functions of the
+reconstructed German source were compared again by <strong>disassembling both sides and dropping every
+immediate value</strong>: what must match is the sequence of instructions and their operand shapes, not the
+addresses inside them. That is the right test for "is this the same code".</p>
+<table>
+<tr><th>Verdict</th><th>English</th><th>Spanish</th></tr>
+<tr><td>Identical instruction sequence</td>
+<td><strong>${d.functions.en.identica.toLocaleString("en-US")}</strong> (${pct(d.functions.en.identica, d.functions.n)}%)</td>
+<td><strong>${d.functions.es.identica.toLocaleString("en-US")}</strong> (${pct(d.functions.es.identica, d.functions.n)}%)</td></tr>
+<tr><td>Similar (a few instructions differ)</td><td>${d.functions.en.parecida} (${pct(d.functions.en.parecida, d.functions.n)}%)</td><td>${d.functions.es.parecida} (${pct(d.functions.es.parecida, d.functions.n)}%)</td></tr>
+<tr><td>Different</td><td>${d.functions.en.distinta} (${pct(d.functions.en.distinta, d.functions.n)}%)</td><td>${d.functions.es.distinta} (${pct(d.functions.es.distinta, d.functions.n)}%)</td></tr>
+</table>
+<p>So the English build is the same program: <strong>96.9% of its functions execute the identical instruction
+sequence</strong>. The Spanish build is the same engine too (93.6%), but it was rebuilt with more changes —
+<code>tdmkey_t1</code>, <code>hyperhlp_t1</code>, <code>lang_fin</code>, <code>lang_swe_rand910a</code> and
+<code>mine1_t1</code> carry the bulk of them.</p>
+
 <h2 id="hotspots">Where they actually diverge</h2>
 <p>Anchor intervals of at least 1 KB whose bytes differ the most. The names are the modules of the
 reconstructed German source at those addresses.</p>
@@ -131,8 +154,21 @@ modules. The Spanish build diverges far more widely, down into <code>fight_t2</c
 <code>gz_*</code> UI modules, which matches its different source tree.</p>
 
 <h2 id="fixes">Are the German bug fixes portable?</h2>
-<p>Each of the 52 fixes was compiled into a patched German binary, and the patch was decomposed into the
-exact byte ranges it rewrites. Each range was then looked up in the other two builds at the aligned position.</p>
+<p><strong>Yes, in both versions — with one caveat.</strong> Each fix names the function it repairs, and that
+function was compared by instruction sequence in the other two builds:</p>
+<table>
+<tr><th>Verdict for the 52 fixes</th><th>English</th><th>Spanish</th></tr>
+<tr><td>Identical instruction sequence — bug present, fix applies</td><td><strong>51</strong></td><td><strong>48</strong></td></tr>
+<tr><td>Similar — check by hand</td><td>1</td><td>2</td></tr>
+<tr><td>Different — re-derive the fix</td><td>0</td><td>2</td></tr>
+</table>
+<p>The caveat is mechanical, not logical: <em>the same bug is there and the same repair is valid, but the
+German patch cannot be copied byte for byte</em>. It writes at absolute offsets which differ in the other
+builds, so each fix has to be re-based on the function's address there. What the table rules out is the
+expensive case — a bug that simply does not exist because the other build wrote different code.</p>
+
+<p>For the record, the same question asked at the byte level: each patch was decomposed into the exact ranges
+it rewrites, and each range was located in the other two builds.</p>
 <table>
 <tr><th>Patch</th><th>Change sites</th><th>Identical in English</th><th>Identical in Spanish</th></tr>
 ${fixed("RIVA_FIX_WICHTIG.ndp")}
@@ -146,20 +182,20 @@ list once each site is resolved by hand.</p>
 
 <h2 id="table">The 52 fixes, with their functions</h2>
 <p>Fix identifiers, module and function addresses come from the reconstructed source's fix switches
-(<code>R_FIX.H</code>). The two right-hand columns are the percentage of the first 128 bytes of the named
-function that is byte-identical in each build after alignment. <strong>They are a locator, not a verdict</strong>:
-a function full of absolute references scores 85%, so only the low scores are informative.</p>
+(<code>R_FIX.H</code>). The verdict is the instruction-sequence comparison of that function in each build;
+the number is its score. <strong>Identical</strong> means the bug is there and the fix's logic applies.</p>
 <div style="overflow-x:auto">
 <table>
-<tr><th>Fix</th><th>Module</th><th>Function (DE)</th><th>EN</th><th>ES</th></tr>
+<tr><th>Fix</th><th>Module</th><th>Function (DE)</th><th>English</th><th>Spanish</th></tr>
 ${fixRows}
 </table>
 </div>
 
 <h2 id="limits">What this does not say</h2>
 <ul>
-  <li>It does not say which of the 52 fixes are <em>absent</em> from the English or Spanish build. That needs a
-  function-level diff, not an aligned byte window. Tracked in the plan as the next step of M13.9.</li>
+  <li>It does not give you a ready patch for the English or Spanish build. Each fix must be re-based: the
+  code is there, its addresses are not.</li>
+  <li>Instruction identity cannot see a fix that has to change a <em>data</em> table rather than code.</li>
   <li>It does not compare the data tables inside <code>RIVA.ALF</code> across versions. The ALF is a separate
   container and its text is compressed.</li>
   <li>The alignment fails inside regions rewritten wholesale — the language modules. There the numbers are

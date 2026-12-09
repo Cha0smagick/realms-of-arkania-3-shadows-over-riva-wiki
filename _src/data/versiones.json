@@ -746,5 +746,488 @@
    "es": "3%",
    "text": "lang_cze / f_0abc00, f_0abc30 - Nullzeiger-Aufruf strcat(p2, 0) entfernen"
   }
+ ],
+ "functions": {
+  "n": 6136,
+  "en": {
+   "identica": 5947,
+   "parecida": 135,
+   "distinta": 54
+  },
+  "es": {
+   "identica": 5742,
+   "parecida": 179,
+   "distinta": 215
+  }
+ },
+ "fix_verdicts": [
+  {
+   "id": "R001",
+   "mod": "gz_13bb70_t2",
+   "func": 1299920,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R002",
+   "mod": "uvesa",
+   "func": 1306576,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R003",
+   "mod": "cdaudio_t1",
+   "func": 191797,
+   "en": 1.0,
+   "es": 0.267,
+   "v_en": "identica",
+   "v_es": "distinta"
+  },
+  {
+   "id": "R004",
+   "mod": "alloc_t1",
+   "func": 83264,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R005",
+   "mod": "alfdisk",
+   "func": 79840,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R006",
+   "mod": "ace_t1",
+   "func": 68240,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R007",
+   "mod": "ace_t2a1",
+   "func": 71472,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R008",
+   "mod": "import_saveload",
+   "func": 1443728,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R009",
+   "mod": "stock_neu",
+   "func": 1165152,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R010",
+   "mod": "smith",
+   "func": 1093824,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R011",
+   "mod": "poolconv",
+   "func": 918528,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R012",
+   "mod": "gz_040280",
+   "func": 266784,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R013",
+   "mod": "charact1",
+   "func": 280720,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R014",
+   "mod": "gz_028190",
+   "func": 164240,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R015",
+   "mod": "import",
+   "func": 667184,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R016",
+   "mod": "amap_t12",
+   "func": 87792,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R017",
+   "mod": "amap_t345",
+   "func": 106448,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R021",
+   "mod": "gz_032ab0",
+   "func": 207536,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R025",
+   "mod": "alchemy",
+   "func": 77264,
+   "en": 0.989,
+   "es": 0.989,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R026",
+   "mod": "gz_038ba0_t1",
+   "func": 236784,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R027",
+   "mod": "gz_1099f0_t1",
+   "func": 1088080,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R028",
+   "mod": "shop",
+   "func": 1086688,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R029",
+   "mod": "ch_level_t1",
+   "func": 225328,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R030",
+   "mod": "fi_ini",
+   "func": 489312,
+   "en": 1.0,
+   "es": 0.961,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R033",
+   "mod": "gz_13bb70_t1",
+   "func": 1293360,
+   "en": 1.0,
+   "es": 0.948,
+   "v_en": "identica",
+   "v_es": "parecida"
+  },
+  {
+   "id": "R037",
+   "mod": "shop",
+   "func": 1086688,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R038",
+   "mod": "chest",
+   "func": 291872,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R039",
+   "mod": "fi_g_tar_t1",
+   "func": 476800,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R040",
+   "mod": "fi_ac_co",
+   "func": 441808,
+   "en": 1.0,
+   "es": 0.985,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R041",
+   "mod": "spell",
+   "func": 1101440,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R042",
+   "mod": "spell3_t1",
+   "func": 1114624,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R043",
+   "mod": "gz_110d90",
+   "func": 1121792,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R044",
+   "mod": "gz_110d90",
+   "func": 1120896,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R045",
+   "mod": "gz_112590",
+   "func": 1124320,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R047",
+   "mod": "spell3_t1",
+   "func": 1113232,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R049",
+   "mod": "gz_10d6b0_t1",
+   "func": 1105120,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R051",
+   "mod": "tower1_t2",
+   "func": 1227376,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R052",
+   "mod": "mine1_t1",
+   "func": 790064,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R053",
+   "mod": "char_opt",
+   "func": 260240,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R054",
+   "mod": "gz_0c9940_t2",
+   "func": 830256,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R055",
+   "mod": "street",
+   "func": 1172736,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R056",
+   "mod": "castle_t3",
+   "func": 182688,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R058",
+   "mod": "ship_t1",
+   "func": 1031552,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R059",
+   "mod": "final2",
+   "func": 582432,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R068",
+   "mod": "tower3_t2",
+   "func": 1249232,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R071",
+   "mod": "gz_08cb00",
+   "func": 576800,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R072",
+   "mod": "gz_126c40",
+   "func": 1208192,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R074",
+   "mod": "dialog_t1",
+   "func": 349776,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R076",
+   "mod": "gz_0f25c0_t1",
+   "func": 994784,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R077",
+   "mod": "gz_0dc9a0_ta",
+   "func": 903584,
+   "en": 1.0,
+   "es": 1.0,
+   "v_en": "identica",
+   "v_es": "identica"
+  },
+  {
+   "id": "R084",
+   "mod": "diary",
+   "func": 358912,
+   "en": 0.985,
+   "es": 0.579,
+   "v_en": "identica",
+   "v_es": "distinta"
+  },
+  {
+   "id": "R092",
+   "mod": "lang_cze",
+   "func": 703488,
+   "en": 0.816,
+   "es": 0.739,
+   "v_en": "parecida",
+   "v_es": "parecida"
+  }
  ]
 }

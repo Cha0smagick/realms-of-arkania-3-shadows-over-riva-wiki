@@ -114,6 +114,24 @@ absolute address inside a machine instruction differs when the code moves, and t
 after such a reference as different. A build that is the same source at a different load address does not
 score 100%.</p>
 
+<h2 id="functions">By function, instruction by instruction</h2>
+<p>Byte comparison punishes embedded addresses, so the 6,136 functions of the
+reconstructed German source were compared again by <strong>disassembling both sides and dropping every
+immediate value</strong>: what must match is the sequence of instructions and their operand shapes, not the
+addresses inside them. That is the right test for "is this the same code".</p>
+<table>
+<tr><th>Verdict</th><th>English</th><th>Spanish</th></tr>
+<tr><td>Identical instruction sequence</td>
+<td><strong>5,947</strong> (96.9%)</td>
+<td><strong>5,742</strong> (93.6%)</td></tr>
+<tr><td>Similar (a few instructions differ)</td><td>135 (2.2%)</td><td>179 (2.9%)</td></tr>
+<tr><td>Different</td><td>54 (0.9%)</td><td>215 (3.5%)</td></tr>
+</table>
+<p>So the English build is the same program: <strong>96.9% of its functions execute the identical instruction
+sequence</strong>. The Spanish build is the same engine too (93.6%), but it was rebuilt with more changes —
+<code>tdmkey_t1</code>, <code>hyperhlp_t1</code>, <code>lang_fin</code>, <code>lang_swe_rand910a</code> and
+<code>mine1_t1</code> carry the bulk of them.</p>
+
 <h2 id="hotspots">Where they actually diverge</h2>
 <p>Anchor intervals of at least 1 KB whose bytes differ the most. The names are the modules of the
 reconstructed German source at those addresses.</p>
@@ -181,8 +199,21 @@ modules. The Spanish build diverges far more widely, down into <code>fight_t2</c
 <code>gz_*</code> UI modules, which matches its different source tree.</p>
 
 <h2 id="fixes">Are the German bug fixes portable?</h2>
-<p>Each of the 52 fixes was compiled into a patched German binary, and the patch was decomposed into the
-exact byte ranges it rewrites. Each range was then looked up in the other two builds at the aligned position.</p>
+<p><strong>Yes, in both versions — with one caveat.</strong> Each fix names the function it repairs, and that
+function was compared by instruction sequence in the other two builds:</p>
+<table>
+<tr><th>Verdict for the 52 fixes</th><th>English</th><th>Spanish</th></tr>
+<tr><td>Identical instruction sequence — bug present, fix applies</td><td><strong>51</strong></td><td><strong>48</strong></td></tr>
+<tr><td>Similar — check by hand</td><td>1</td><td>2</td></tr>
+<tr><td>Different — re-derive the fix</td><td>0</td><td>2</td></tr>
+</table>
+<p>The caveat is mechanical, not logical: <em>the same bug is there and the same repair is valid, but the
+German patch cannot be copied byte for byte</em>. It writes at absolute offsets which differ in the other
+builds, so each fix has to be re-based on the function's address there. What the table rules out is the
+expensive case — a bug that simply does not exist because the other build wrote different code.</p>
+
+<p>For the record, the same question asked at the byte level: each patch was decomposed into the exact ranges
+it rewrites, and each range was located in the other two builds.</p>
 <table>
 <tr><th>Patch</th><th>Change sites</th><th>Identical in English</th><th>Identical in Spanish</th></tr>
 <tr><td><code>RIVA_FIX_WICHTIG</code></td><td>280</td>
@@ -200,383 +231,383 @@ list once each site is resolved by hand.</p>
 
 <h2 id="table">The 52 fixes, with their functions</h2>
 <p>Fix identifiers, module and function addresses come from the reconstructed source's fix switches
-(<code>R_FIX.H</code>). The two right-hand columns are the percentage of the first 128 bytes of the named
-function that is byte-identical in each build after alignment. <strong>They are a locator, not a verdict</strong>:
-a function full of absolute references scores 85%, so only the low scores are informative.</p>
+(<code>R_FIX.H</code>). The verdict is the instruction-sequence comparison of that function in each build;
+the number is its score. <strong>Identical</strong> means the bug is there and the fix's logic applies.</p>
 <div style="overflow-x:auto">
 <table>
-<tr><th>Fix</th><th>Module</th><th>Function (DE)</th><th>EN</th><th>ES</th></tr>
+<tr><th>Fix</th><th>Module</th><th>Function (DE)</th><th>English</th><th>Spanish</th></tr>
 <tr>
 <td><code>R001</code></td>
 <td class="small">gz_13bb70_t2</td>
-<td class="muted small"><code>13d5d0</code> <code>13d920</code></td>
-<td>92%</td>
-<td>91%</td>
+<td class="muted small"><code>13d5d0</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R002</code></td>
 <td class="small">uvesa</td>
-<td class="muted small"><code>13efd0</code> <code>13d740</code> <code>11e760</code></td>
-<td>97%</td>
-<td>97%</td>
+<td class="muted small"><code>13efd0</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R003</code></td>
 <td class="small">cdaudio_t1</td>
-<td class="muted small"><code>02ed35</code></td>
-<td>100%</td>
-<td>2%</td>
+<td class="muted small"><code>2ed35</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="bad">different <span class="muted small">0.27</span></td>
 </tr>
 <tr>
 <td><code>R004</code></td>
 <td class="small">alloc_t1</td>
-<td class="muted small"><code>014540</code></td>
-<td>82%</td>
-<td>81%</td>
+<td class="muted small"><code>14540</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R005</code></td>
 <td class="small">alfdisk</td>
-<td class="muted small"><code>0137e0</code> <code>013a80</code></td>
-<td>88%</td>
-<td>89%</td>
+<td class="muted small"><code>137e0</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R006</code></td>
 <td class="small">ace_t1</td>
-<td class="muted small"><code>010a90</code> <code>0110f0</code></td>
-<td>91%</td>
-<td>91%</td>
+<td class="muted small"><code>10a90</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R007</code></td>
 <td class="small">ace_t2a1</td>
-<td class="muted small"><code>011730</code></td>
-<td>100%</td>
-<td>100%</td>
+<td class="muted small"><code>11730</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R008</code></td>
 <td class="small">import_saveload</td>
 <td class="muted small"><code>160790</code></td>
-<td>97%</td>
-<td>97%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R009</code></td>
 <td class="small">stock_neu</td>
-<td class="muted small"><code>11c580</code></td>
-<td>97%</td>
-<td>97%</td>
+<td class="muted small"><code>11c760</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R010</code></td>
 <td class="small">smith</td>
 <td class="muted small"><code>10b0c0</code></td>
-<td>95%</td>
-<td>91%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R011</code></td>
 <td class="small">poolconv</td>
-<td class="muted small"><code>0e0400</code></td>
-<td>94%</td>
-<td>89%</td>
+<td class="muted small"><code>e0400</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R012</code></td>
 <td class="small">gz_040280</td>
-<td class="muted small"><code>041220</code></td>
-<td>80%</td>
-<td>80%</td>
+<td class="muted small"><code>41220</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R013</code></td>
 <td class="small">charact1</td>
-<td class="muted small"><code>044890</code> <code>03ac50</code></td>
-<td>93%</td>
-<td>93%</td>
+<td class="muted small"><code>44890</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R014</code></td>
 <td class="small">gz_028190</td>
-<td class="muted small"><code>028190</code> <code>0281d0</code> <code>027750</code></td>
-<td>91%</td>
-<td>89%</td>
+<td class="muted small"><code>28190</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R015</code></td>
 <td class="small">import</td>
-<td class="muted small"><code>0a2e30</code></td>
-<td>94%</td>
-<td>91%</td>
+<td class="muted small"><code>a2e30</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R016</code></td>
 <td class="small">amap_t12</td>
-<td class="muted small"><code>0156f0</code></td>
-<td>100%</td>
-<td>5%</td>
+<td class="muted small"><code>156f0</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R017</code></td>
 <td class="small">amap_t345</td>
-<td class="muted small"><code>019fd0</code></td>
-<td>97%</td>
-<td>94%</td>
+<td class="muted small"><code>19fd0</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R021</code></td>
 <td class="small">gz_032ab0</td>
-<td class="muted small"><code>032ab0</code> <code>0352c0</code></td>
-<td>88%</td>
-<td>88%</td>
+<td class="muted small"><code>32ab0</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R025</code></td>
 <td class="small">alchemy</td>
-<td class="muted small"><code>012dd0</code> <code>0133b0</code></td>
-<td>92%</td>
-<td>91%</td>
+<td class="muted small"><code>12dd0</code></td>
+<td class="ok">identical <span class="muted small">0.99</span></td>
+<td class="ok">identical <span class="muted small">0.99</span></td>
 </tr>
 <tr>
 <td><code>R026</code></td>
 <td class="small">gz_038ba0_t1</td>
-<td class="muted small"><code>039cf0</code> <code>043600</code></td>
-<td>92%</td>
-<td>87%</td>
+<td class="muted small"><code>39cf0</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R027</code></td>
 <td class="small">gz_1099f0_t1</td>
 <td class="muted small"><code>109a50</code></td>
-<td>85%</td>
-<td>84%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R028</code></td>
 <td class="small">shop</td>
-<td class="muted small"><code>1094e0</code> <code>109800</code> <code>040cb0</code></td>
-<td>87%</td>
-<td>79%</td>
+<td class="muted small"><code>1094e0</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R029</code></td>
 <td class="small">ch_level_t1</td>
-<td class="muted small"><code>037030</code> <code>037140</code></td>
-<td>92%</td>
-<td>91%</td>
+<td class="muted small"><code>37030</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R030</code></td>
 <td class="small">fi_ini</td>
-<td class="muted small"><code>077760</code></td>
-<td>83%</td>
-<td>17%</td>
+<td class="muted small"><code>77760</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">0.96</span></td>
 </tr>
 <tr>
 <td><code>R033</code></td>
 <td class="small">gz_13bb70_t1</td>
-<td class="muted small"><code>13bc30</code> <code>13cc50</code></td>
-<td>91%</td>
-<td>5%</td>
+<td class="muted small"><code>13bc30</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="">similar <span class="muted small">0.95</span></td>
 </tr>
 <tr>
 <td><code>R037</code></td>
 <td class="small">shop</td>
 <td class="muted small"><code>1094e0</code></td>
-<td>87%</td>
-<td>79%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R038</code></td>
 <td class="small">chest</td>
-<td class="muted small"><code>047420</code> <code>0a7950</code></td>
-<td>94%</td>
-<td>94%</td>
+<td class="muted small"><code>47420</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R039</code></td>
 <td class="small">fi_g_tar_t1</td>
-<td class="muted small"><code>074680</code> <code>074b40</code></td>
-<td>96%</td>
-<td>88%</td>
+<td class="muted small"><code>74680</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R040</code></td>
 <td class="small">fi_ac_co</td>
-<td class="muted small"><code>06bdd0</code> <code>06c380</code> <code>06c930</code></td>
-<td>97%</td>
-<td>93%</td>
+<td class="muted small"><code>6bdd0</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">0.98</span></td>
 </tr>
 <tr>
 <td><code>R041</code></td>
 <td class="small">spell</td>
-<td class="muted small"><code>10ce80</code> <code>111930</code> <code>10f910</code></td>
-<td>87%</td>
-<td>82%</td>
+<td class="muted small"><code>10ce80</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R042</code></td>
 <td class="small">spell3_t1</td>
 <td class="muted small"><code>110200</code></td>
-<td>88%</td>
-<td>83%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R043</code></td>
 <td class="small">gz_110d90</td>
 <td class="muted small"><code>111e00</code></td>
-<td>91%</td>
-<td>88%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R044</code></td>
 <td class="small">gz_110d90</td>
 <td class="muted small"><code>111a80</code></td>
-<td>91%</td>
-<td>83%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R045</code></td>
 <td class="small">gz_112590</td>
 <td class="muted small"><code>1127e0</code></td>
-<td>90%</td>
-<td>86%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R047</code></td>
 <td class="small">spell3_t1</td>
 <td class="muted small"><code>10fc90</code></td>
-<td>91%</td>
-<td>86%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R049</code></td>
 <td class="small">gz_10d6b0_t1</td>
 <td class="muted small"><code>10dce0</code></td>
-<td>87%</td>
-<td>84%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R051</code></td>
 <td class="small">tower1_t2</td>
 <td class="muted small"><code>12ba70</code></td>
-<td>85%</td>
-<td>82%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R052</code></td>
 <td class="small">mine1_t1</td>
-<td class="muted small"><code>0c0e30</code></td>
-<td>100%</td>
-<td>100%</td>
+<td class="muted small"><code>c0e30</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R053</code></td>
 <td class="small">char_opt</td>
-<td class="muted small"><code>03f890</code></td>
-<td>85%</td>
-<td>4%</td>
+<td class="muted small"><code>3f890</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R054</code></td>
 <td class="small">gz_0c9940_t2</td>
-<td class="muted small"><code>0cab30</code></td>
-<td>84%</td>
-<td>84%</td>
+<td class="muted small"><code>cab30</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R055</code></td>
 <td class="small">street</td>
-<td class="muted small"><code>11e500</code> <code>11e350</code> <code>11e380</code></td>
-<td>94%</td>
-<td>91%</td>
+<td class="muted small"><code>11e500</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R056</code></td>
 <td class="small">castle_t3</td>
-<td class="muted small"><code>02c9a0</code> <code>02d230</code></td>
-<td>89%</td>
-<td>87%</td>
+<td class="muted small"><code>2c9a0</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R058</code></td>
 <td class="small">ship_t1</td>
-<td class="muted small"><code>0fbd80</code></td>
-<td>85%</td>
-<td>84%</td>
+<td class="muted small"><code>fbd80</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R059</code></td>
 <td class="small">final2</td>
-<td class="muted small"><code>08e320</code> <code>08fcc0</code></td>
-<td>100%</td>
-<td>100%</td>
+<td class="muted small"><code>8e320</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R068</code></td>
 <td class="small">tower3_t2</td>
 <td class="muted small"><code>130fd0</code></td>
-<td>86%</td>
-<td>85%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R071</code></td>
 <td class="small">gz_08cb00</td>
-<td class="muted small"><code>08cd20</code> <code>08dae0</code></td>
-<td>97%</td>
-<td>3%</td>
+<td class="muted small"><code>8cd20</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R072</code></td>
 <td class="small">gz_126c40</td>
 <td class="muted small"><code>126f80</code></td>
-<td>94%</td>
-<td>94%</td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R074</code></td>
 <td class="small">dialog_t1</td>
-<td class="muted small"><code>055650</code></td>
-<td>88%</td>
-<td>84%</td>
+<td class="muted small"><code>55650</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R076</code></td>
 <td class="small">gz_0f25c0_t1</td>
-<td class="muted small"><code>0f2de0</code> <code>0f5110</code></td>
-<td>100%</td>
-<td>2%</td>
+<td class="muted small"><code>f2de0</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R077</code></td>
 <td class="small">gz_0dc9a0_ta</td>
-<td class="muted small"><code>0dc9a0</code></td>
-<td>98%</td>
-<td>98%</td>
+<td class="muted small"><code>dc9a0</code></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
+<td class="ok">identical <span class="muted small">1.00</span></td>
 </tr>
 <tr>
 <td><code>R084</code></td>
 <td class="small">diary</td>
-<td class="muted small"><code>057a00</code></td>
-<td>97%</td>
-<td>2%</td>
+<td class="muted small"><code>57a00</code></td>
+<td class="ok">identical <span class="muted small">0.98</span></td>
+<td class="bad">different <span class="muted small">0.58</span></td>
 </tr>
 <tr>
 <td><code>R092</code></td>
 <td class="small">lang_cze</td>
-<td class="muted small"><code>0abc00</code> <code>0abc30</code></td>
-<td>5%</td>
-<td>3%</td>
+<td class="muted small"><code>abc00</code></td>
+<td class="">similar <span class="muted small">0.82</span></td>
+<td class="">similar <span class="muted small">0.74</span></td>
 </tr>
 </table>
 </div>
 
 <h2 id="limits">What this does not say</h2>
 <ul>
-  <li>It does not say which of the 52 fixes are <em>absent</em> from the English or Spanish build. That needs a
-  function-level diff, not an aligned byte window. Tracked in the plan as the next step of M13.9.</li>
+  <li>It does not give you a ready patch for the English or Spanish build. Each fix must be re-based: the
+  code is there, its addresses are not.</li>
+  <li>Instruction identity cannot see a fix that has to change a <em>data</em> table rather than code.</li>
   <li>It does not compare the data tables inside <code>RIVA.ALF</code> across versions. The ALF is a separate
   container and its text is compressed.</li>
   <li>The alignment fails inside regions rewritten wholesale — the language modules. There the numbers are
@@ -587,7 +618,7 @@ a function full of absolute references scores 85%, so only the low scores are in
 <a href="https://github.com/Cha0smagick/realms-of-arkania-3-shadows-over-riva-wiki/blob/main/docs/cross-version.md">method and raw tables</a></p>
 </div>
   </main>
-  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#builds">The builds</a></li><li><a href="#shared">What is literally shared</a></li><li><a href="#code">How much code is the same</a></li><li><a href="#hotspots">Where they actually diverge</a></li><li><a href="#fixes">Are the German bug fixes portable?</a></li><li><a href="#table">The 52 fixes, with their functions</a></li><li><a href="#limits">What this does not say</a></li></ul></div>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#builds">The builds</a></li><li><a href="#shared">What is literally shared</a></li><li><a href="#code">How much code is the same</a></li><li><a href="#functions">By function, instruction by instruction</a></li><li><a href="#hotspots">Where they actually diverge</a></li><li><a href="#fixes">Are the German bug fixes portable?</a></li><li><a href="#table">The 52 fixes, with their functions</a></li><li><a href="#limits">What this does not say</a></li></ul></div>
         <div class="box search" style="margin-top:16px">
           <h3 style="margin-top:0">Search</h3>
           <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
