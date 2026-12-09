@@ -36,11 +36,12 @@ import versions from "./pages/versions.mjs";
 import fixpages from "./pages/fixpages.mjs";
 import acePage from "./pages/ace.mjs";
 import itemPages from "./pages/item_pages.mjs";
+import talentPage from "./pages/talents.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const pages = [
   ...home, ...lore, ...guia, ...personajes, ...ciudad, ...mazmorras,
-  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes, ...actos, ...exploits, ...porting, ...antagonists, ...loredeep, ...art, ...walkthrough, ...maps, ...play, ...npcs, ...npcPages, ...beastPages, ...spellPages, ...sound, ...versions, ...fixpages, ...acePage, ...itemPages,
+  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes, ...actos, ...exploits, ...porting, ...antagonists, ...loredeep, ...art, ...walkthrough, ...maps, ...play, ...npcs, ...npcPages, ...beastPages, ...spellPages, ...sound, ...versions, ...fixpages, ...acePage, ...itemPages, ...talentPage,
 ];
 
 const seen = new Set();

@@ -41,7 +41,12 @@
       `docs/items.md`. Quedan sin identificar `cf`, `c10`, `c12`, `c13`.
       *Evidencia:* `docs/items.md`, `_src/data/objetos.json`, `docs/re/items2.py`, `/assets/img/items/`.
 6. **M12.4** — Clases × sexo (`M_*`/`W_*`) con su página.
-7. **M6.3** — Talentos con sus tres atributos → tabla y páginas.
+- [~] **M6.3** Talentos: **25 talentos** extraídos de la tabla de texto de cada versión, en sus tres bloques
+      (9 cuerpo, 8 sociedad, 8 naturaleza), con nombres **ES y DE** emparejados fila a fila. Página
+      `/talentos` publicada. **Hallazgo:** la versión española traduce `Gassenwissen` y `Lügen` ambos como
+      «Saber popular» — dos talentos distintos con el mismo nombre en la hoja de personaje.
+      **Falta:** las ternas de atributos de cada talento; no son un array plano en el ejecutable (barrido de
+      25 ternas con valores 1–7: 0 candidatos).
 8. **M10.6** — Sesión de captura (tú juegas, yo grabo) y frames reales por beat.
 9. **M11.5** — Contraste de la automapa con el mapa decodificado.
 10. **M8.1–M8.3** — CI de enlaces, SHA-256 de zips, licencia.

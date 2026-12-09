@@ -1,0 +1,127 @@
+[
+ {
+  "es": "Acrobacia",
+  "de": "Akrobatik",
+  "group": "body"
+ },
+ {
+  "es": "Conversión",
+  "de": "Bekehren",
+  "group": "social"
+ },
+ {
+  "es": "Búsqueda de pistas",
+  "de": "Fährtensuchen",
+  "group": "nature"
+ },
+ {
+  "es": "Trepar",
+  "de": "Klettern",
+  "group": "body"
+ },
+ {
+  "es": "Seducción",
+  "de": "Betören",
+  "group": "social"
+ },
+ {
+  "es": "Ataduras",
+  "de": "Fesseln",
+  "group": "nature"
+ },
+ {
+  "es": "Dominio corporal",
+  "de": "Körperbeherrschung",
+  "group": "body"
+ },
+ {
+  "es": "Regateo",
+  "de": "Feilschen",
+  "group": "social"
+ },
+ {
+  "es": "Orientación",
+  "de": "Orientierung",
+  "group": "nature"
+ },
+ {
+  "es": "Cabalgar",
+  "de": "Reiten",
+  "group": "body"
+ },
+ {
+  "es": "Saber popular",
+  "de": "Gassenwissen",
+  "group": "social"
+ },
+ {
+  "es": "Botánica",
+  "de": "Pflanzenkunde",
+  "group": "nature"
+ },
+ {
+  "es": "Deslizarse",
+  "de": "Schleichen",
+  "group": "body"
+ },
+ {
+  "es": "Saber popular",
+  "de": "Lügen",
+  "group": "social"
+ },
+ {
+  "es": "Zoología",
+  "de": "Tierkunde",
+  "group": "nature"
+ },
+ {
+  "es": "Nadar",
+  "de": "Schwimmen",
+  "group": "body"
+ },
+ {
+  "es": "Psicología",
+  "de": "Menschenkenntnis",
+  "group": "social"
+ },
+ {
+  "es": "Tierras incultas",
+  "de": "Wildnisleben",
+  "group": "nature"
+ },
+ {
+  "es": "Autodominio",
+  "de": "Selbstbeherrschung",
+  "group": "body"
+ },
+ {
+  "es": "Calcular",
+  "de": "Schätzen",
+  "group": "social"
+ },
+ {
+  "es": "Ocultarse",
+  "de": "Verstecken",
+  "group": "body"
+ },
+ {
+  "es": "Bailar",
+  "de": "Tanzen",
+  "group": "social"
+ },
+ {
+  "es": "Beber",
+  "de": "Zechen",
+  "group": "body"
+ },
+ {
+  "es": "Sentido del peligro",
+  "de": "Gefahrensinn",
+  "group": "nature"
+ },
+ {
+  "es": "Agudeza sentidos",
+  "de": "Sinnesschärfe",
+  "group": "nature"
+ }
+]
