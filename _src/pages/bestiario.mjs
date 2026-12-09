@@ -74,6 +74,15 @@ appears three times, the worms four, the wolves twice.</p>
 ${atlas.map(sprite).join("\n")}
 </div>
 
+<h2 id="paginas">Every sprite, one page</h2>
+<div class="grid">
+${atlas
+  .map(
+    (i) => `<a class="card" href="/bestiario/criatura-${String(i).padStart(2, "0")}/"><span class="icon">☠</span><h3>Sprite #${i}</h3><p>${VISTOS.some(([k]) => k === i) ? VISTOS.find(([k]) => k === i)[1] : "unidentified"}</p></a>`
+  )
+  .join("\n")}
+</div>
+
 <h2 id="corrupt">The two broken sprites</h2>
 <p>Numbers <strong>63</strong> and <strong>64</strong> decode to magenta noise. Two candidate causes, both
 checkable:</p>
