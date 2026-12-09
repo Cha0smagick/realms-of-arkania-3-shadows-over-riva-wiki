@@ -46,21 +46,34 @@ Entradas:
 > `flag` (bit 7 del primer byte) indica que el tamaño comprimido real está al final del bloque
 > (`ret = *(long*)s;` en `mode 0`).
 
-## 3. Modos de descompresión
+## 3. Modos de descompresión — corregido por desensamblado
 
-- **`mode == 0`**: si `flag`, salta 4 bytes y usa `f_147ef0` (LZ del motor); si no, `memcpy`.
-- **`mode 2..5`**: RLE por líneas.
-  - `code == 127` → siguiente byte = `cnt`, siguiente = `val`; escribe `val` `cnt` veces.
-  - `mode 4/5`: además **espeja horizontalmente** usando el buffer `a` (100 B por fila).
-- Cualquier otro modo: `memmove` (copia de bloque).
+El catálogo decía "2..5 = RLE". **El binario dice otra cosa.** En `0x15ED20`:
 
-Ejemplo del bucle RLE, tal como lo describe el catálogo:
+- `type = src[0] & 0x7F`, `flag = src[0] & 0x80`, `frames = u16(src+1)`.
+- `switch (type)` con tabla de saltos en `0x14ED00` (6 casos) elige el **layout de cabecera**.
+- En `0x15EF74` la decisión de compresor es sobre `type`: **0 y 1 → memcpy; 2..5 → `f_147EF0`, el LZ**.
 
-```
-leer code
-si code == 127: cnt = sig(); val = sig(); repetir val cnt veces
-si no:           emitir code
-```
+Y cuando `flag` está puesto, en `0x15EF4B` se lee el dword **al final del bloque**, se hace `bswap`
+(`call 0x148180`) y `sar eax,8`: es el mismo pie `(tamaño << 8) | salto` del LZ, pero **al final del bloque
+completo, no de cada frame**. Con `flag` a cero, el tamaño es `w*h` calculado en el registro (0x15EF63).
+
+## 3.b Estado real del contenedor (verificado a base de descartar)
+
+Probado sobre `DHANA.BOB`, `BOSPER.BOB`, `SINA.BOB` y `HEADQUAR.BOB`:
+
+| Hipótesis | Resultado |
+|---|---|
+| Pie `(size<<8)\|skip` al final de **cada frame** | 0 aciertos (ni relajando filtros) |
+| Cabecera tipo 2/4 (`w@+3`, `h@+5`, tamaños `i32@+7+i*4`) en cualquier offset 0..48 | 0 |
+| Cabecera tipo 3/5 (`w,h,size` por frame a `i*8+3`) en cualquier offset 0..48 | 0 |
+| `unpack()` del fichero completo | falla |
+
+Conclusión honesta: **el LZ ya no es el muro; el muro es saber dónde empieza y acaba cada bloque.** Eso lo
+calcula el cargador que llama a `f_15ecb0` (fija `src` en obj+8 y `dst` en obj+4), y es lo siguiente que hay
+que leer: buscar los `call 0x15ecb0` y desensamblar su llamador.
+
+Criterio de éxito: reconocer a Dhana en el PNG generado.
 
 ## 4. El contenedor exterior `.BOB`
 

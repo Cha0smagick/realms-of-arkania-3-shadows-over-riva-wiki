@@ -96,6 +96,12 @@
 
 ### M11 — Mapas internos · **HECHO**
 - [x] 27 mapas nativos, overlay sobre Riva, nombres confirmados por el jugador.
+- [x] **M11.4** Overlay con la **proyección del motor** (`raster = (mundo − d_1a0388[0]) / 5`) y **etiquetas
+      sin solape** (40 candidatos por etiqueta, colisión contra etiquetas y marcadores, línea guía;
+      **0 solapes** en las tres). Tres versiones: **ES y DE con el texto del propio ALF**, EN traducido
+      (no existe `RIVA.ALF` inglés — declarado en la página). Las tablas difieren por build: DE tiene
+      `Boronsacker` (670,3650), ES el `Pozo de Ruppert-Knorre` (1730,1865).
+      *Evidencia:* `tools/make_riva_overlay.py`, `docs/re/lugares_lang.py`, `/maps/`.
 
 ### M12 — Una página por entidad
 - [x] M12.1 generador base + M12.2 **90 páginas de PNJ**.
@@ -117,8 +123,11 @@ Programa formal de RE sobre los tres binarios y todos los contenedores. Inventar
       *Evidencia:* `docs/formats.md`, `docs/re/rlz.py`, página `/ace`, zip de 16,1 MB.
 - [ ] **M13.5** `.MST`/`.MSK`/`.APA`: máscaras de colisión y niebla.
 - [ ] **M13.6** `.MOF`/`.MOV`: objetos colocados en los mapas.
-- [~] **M13.7** `.BOB`: el compresor ya no es el muro — el LZ de M13.4 es el mismo. Falta únicamente el
-      contenedor: dónde empieza el bloque comprimido y el pie `(tamaño<<8)|salto` de cada frame.
+- [~] **M13.7** `.BOB`: el compresor **ya no es el muro** — el decodificador VC (`0x15ED20`) llama al mismo
+      LZ de M13.4 para `type ≥ 2` (0/1 = memcpy), y con `flag` lee el pie `(tamaño<<8)|salto` **al final del
+      bloque**, no de cada frame. Descartadas por medición las cabeceras tipo 2/4 y 3/5 en offsets 0..48 de
+      cuatro ficheros. **Falta:** el cargador que llama a `f_15ecb0` (fija `src` en obj+8) para saber dónde
+      empieza y acaba cada bloque.
 - [x] **M13.8** **Análisis cruzado DE/EN/ES**: estructura LE de los tres, runtime compartido byte a byte,
       **90,0 % del código DE idéntico en EN y 76,0 % en ES** (alineado por anclas), puntos de divergencia
       por módulo, y prueba de que ES se compiló en otro árbol (`p:\riva\source\cpp` vs `\source\cpp`).
