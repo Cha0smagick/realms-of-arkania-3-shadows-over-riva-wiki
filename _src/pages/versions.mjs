@@ -66,11 +66,13 @@ texts. This page compares them at the byte level: what is shared, what diverges,
 ${buildRows}
 </table>
 <table>
-<tr><th>Build</th><th>Version string</th><th>Source tree in the data segment</th></tr>
+<tr><th>Build</th><th>Version field (<code>Master</code>)</th><th>Source tree in the data segment</th></tr>
 <tr><td>German</td><td><code>V1.12</code></td><td><code>p:\\riva\\source\\cpp\\</code> (284 paths)</td></tr>
 <tr><td>English</td><td><code>V1.01</code></td><td><code>p:\\riva\\source\\cpp\\</code> (281 paths)</td></tr>
-<tr><td>Spanish</td><td class="muted">no version string</td><td><code>\\source\\cpp\\ACE.CPP</code> — different tree, 287 paths</td></tr>
+<tr><td>Spanish</td><td class="muted">absent</td><td><code>\\source\\cpp\\ACE.CPP</code> — different tree, 287 paths</td></tr>
 </table>
+<p class="small muted">The <code>V0.01</code> present in all three is the save-game format version, and the
+<code>$Id: … 1.12 1995/…</code> lines belong to a bundled third-party library, not to the game.</p>
 
 <p>Two facts follow from those strings and are not interpretation:</p>
 <ul>

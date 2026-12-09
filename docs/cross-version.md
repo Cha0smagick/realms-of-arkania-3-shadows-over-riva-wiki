@@ -11,18 +11,20 @@ reproducible from `docs/re/` — scripts, inputs and raw output, see `docs/re/RE
 | English 1.01 | `RIVA.EXE.en` | 2,464,255 | `26965fbeaa654fbafb56ca90212f3f73` |
 | Spanish 1997 | `RIVA.EXE` | 2,511,703 | `9dc55716d5acafbf5bcb220aa856db51` |
 
-What each binary says about itself, read out of its data segment:
+What each binary says about itself, read out of its data segment. The game's own version field is the
+string that follows the `Master` tag (`Master\0V1.12`); the `V0.01` present in all three is the save-game
+format version, and the `$Id: … 1.12 1995/…` lines belong to a bundled third-party library, not to the game:
 
-| Build | Version string | Source paths |
+| Build | `Master` version | Source paths |
 |---|---|---|
 | German | `V1.12` | `p:\riva\source\cpp\ace.cpp` (284) |
 | English | `V1.01` | `p:\riva\source\cpp\ace.cpp` (281) |
-| Spanish | *(none)* | `\source\cpp\ACE.CPP` (287) |
+| Spanish | **absent** | `\source\cpp\ACE.CPP` (287) |
 
 The German and English builds carry the **same absolute source paths**, so they were compiled on the same
-machine. The Spanish build has a different tree (no drive letter, upper-case names), no version string, and
-a file date of 1997-08-19 against 1997-05-05 for German 1.12. It is an independent later build, not a
-translation of 1.12.
+machine. The Spanish build has a different tree (no drive letter, upper-case names), no `Master` version
+field, and a file date of 1997-08-19 against 1997-05-05 for German 1.12. It is an independent later build,
+not a translation of 1.12.
 
 ## 2. Structure
 
