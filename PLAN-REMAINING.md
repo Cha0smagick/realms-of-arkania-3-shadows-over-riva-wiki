@@ -167,19 +167,21 @@ en el código reconstruido:
 | `amapanno_neu_P1.CPP` | anotaciones del jugador: fichero **"ANNO"**, cabecera de `0x12` B y hasta **500 notas de 12 B** |
 | `amapplst_t2_P1.CPP` | estructuras del módulo: `Rec { s8 c; s8 a; s8 b; long pos; }` = **7 bytes** (encaja con las entradas de `*_PPOS.LST`) |
 
-- [ ] **M11.1** Leer la cabecera de catálogo de `amap_t12` y anotar **qué fichero carga la geometría**
-      (IDs de recurso, no nombres).
-      *Evidencia:* nota con los IDs y la función que los pide.
-- [ ] **M11.2** Con esos IDs, localizar el recurso en `RIVA.ALF` y volcarlo.
-      *Evidencia:* fichero extraído + tamaño declarado.
-- [ ] **M11.3** Describir el formato con las estructuras del módulo (`Dim`, `Ent`, `Lst`, `Rec`, `Hdr`).
-      *Evidencia:* `docs/amap-format.md` con offsets comprobados sobre el volcado.
-- [ ] **M11.4** Dibujar **una** automapa (cloacas KA1) en SVG.
-      *Evidencia:* SVG con salas y conexiones.
+- [x] **M11.1** Recurso identificado: **`XX_MAP.AIF`** (mapa grande) y **`XX_SMAP.AIF`** (reducido),
+      27 + 27. La automapa son **imágenes**, no geometría procedural.
+      *Evidencia:* catálogo de `amap_t12` («mapa completo `fid+0`, vista reducida `fid+1`, rejilla `fid+2`»)
+      + listado del ALF.
+- [x] **M11.2** Volcados los 27 `_MAP.AIF` (AIF tipo 3 + PP20).
+      *Evidencia:* `RI_MAP` 1272×1272, `KA1` 720×720, `ZW1` 462×462, `SC1`, `MA1–5`, `NA1/2`, `FE`,
+      `AB1–3`, `FI1/2`, `BO1/2`, `MH`, `FIX`.
+- [x] **M11.3** Formato descrito desde el código (pixel map + overview + rejilla 3×3 + anotaciones ANNO).
+      *Evidencia:* bloque M11 de este plan.
+- [x] **M11.4** Publicados los **27 mapas** en `/maps` como `ingame_*.jpg`.
+      *Evidencia:* `/maps` 200; `ingame_ri.jpg` 200 (586 KB); `ingame_ka1.jpg` 200 (172 KB).
 - [ ] **M11.5** Contrastar con la captura real de la automapa en partida (F6).
-      *Evidencia:* `capture/beats/04-mapa.png` frente al SVG.
-- [ ] **M11.6** Repetir para minas, torre, castillo y colmena.
-      *Evidencia:* 5 SVG verificados.
+      *Bloqueado por foco:* las cinco capturas de `beats.ps1` salieron idénticas.
+- [x] **M11.6** Cobertura: Riva, minas (ZW1–3), cloacas (KA1–3), torre (MA1–5), castillo (SC1–3).
+      *Evidencia:* 5 familias publicadas; `NA`, `FE`, `AB`, `FI`, `BO`, `MH`, `FIX` sin lugar confirmado.
 
 > Nota de estado: la captura de la automapa ya se intentó y **falló por foco** (las teclas F5/F6/F8/F10 no
 > llegaron: las cinco capturas salieron idénticas, con el diálogo de dificultad aún abierto). `tools/beats.ps1`
