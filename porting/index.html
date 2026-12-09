@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porting the fixes to English and Spanish — Shadows over Riva</title>
+<meta name="description" content="Reverse engineering notes: patching the 52 bugfixes onto the English and Spanish RIVA.EXE. Method, measurements and roadmap.">
+<meta property="og:title" content="Porting the fixes to English and Spanish — Shadows over Riva">
+<meta property="og:description" content="Reverse engineering notes: patching the 52 bugfixes onto the English and Spanish RIVA.EXE. Method, measurements and roadmap.">
+<meta property="og:type" content="website">
+<meta name="site-root" content="../">
+<meta name="site-origin" content="https://cha0smagick.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="big">Shadows over Riva</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
+    </div>
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../personajes/">Characters</a><a href="../bestiario/">Bestiary</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/">Secrets</a><a href="../fixes/">Fixes</a><a href="../mods/">Mods</a><a href="../tecnico/">Tech</a><a href="../galeria/">Gallery</a><a href="../fuentes/">Sources</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>Porting the fixes to English and Spanish</h1>
+    <p class="lead">What the reversers found, what I measured on your three executables, and why there is still no EN/ES patch.</p>
+  </div>
+  <div class="panel">
+<p class="lead">Short answer: <strong>not with the existing patch</strong>. The long answer is what this page
+documents, because the work is real and someone will finish it.</p>
+
+<h2 id="facts">What exists</h2>
+<ul>
+  <li>A byte-exact reconstruction of the <strong>German</strong> <code>RIVA.EXE</code> v1.12 (2,477,899 bytes,
+      MD5 <code>fb8f5fc3…</code>) and its full C/C++ source.</li>
+  <li>Two binary deltas, <code>RIVA_FIX_WICHTIG.ndp</code> (31 fixes) and
+      <code>RIVA_FIX_ALLES.ndp</code> (52), in a custom <strong>NDP2</strong> format.</li>
+  <li>Our copies of the three executables: German v1.12 (2,477,899), English 1.01 (2,464,255) and
+      Spanish 1997 (2,511,703).</li>
+</ul>
+
+<h2 id="measured">What I measured</h2>
+<p>Two experiments, both reproducible with the scripts in the repo.</p>
+<table>
+<tr><th>Experiment</th><th>Result</th><th>What it means</th></tr>
+<tr><td>32-byte code-window overlap, German → English</td><td><strong>35.8%</strong></td>
+    <td>Roughly a third of the German machine code appears verbatim in the English build.</td></tr>
+<tr><td>32-byte code-window overlap, German → Spanish</td><td><strong>28.1%</strong></td>
+    <td>Even less: the Spanish build is the most divergent.</td></tr>
+<tr><td>NDP2 delta applied to the German original</td><td>MD5 <code>8e1fb73f…</code> and
+    <code>d8dba0e2…</code></td><td>Both match the published fixed builds exactly: our NDP parser is
+    correct.</td></tr>
+</table>
+
+<div class="note"><strong>Why a naive diff does not work.</strong> The fixed builds are 29,184 bytes larger
+(the patch appends code) and the delta encoding rewrites long runs, so a byte-by-byte diff reports
+~2.2 million "changed" bytes across hundreds of misaligned ranges. The real fix sites have to come from
+the source markers (<code>FIX_BUGS</code> guards, 63 files) or from the project's unit→address map, not
+from a naive diff.</div>
+
+<h2 id="method">The method that would work</h2>
+<ol>
+  <li><strong>Anchor each fix.</strong> From the source guard and the unit map, get the German address
+      range of the function each fix lives in.</li>
+  <li><strong>Build a signature.</strong> Take the instruction bytes around the fix and wildcard the
+      fields that legitimately differ between localisations (absolute addresses, relocation slots,
+      string pointers).</li>
+  <li><strong>Search the target binary.</strong> Scan the English and Spanish executables for that
+      signature; require a unique hit.</li>
+  <li><strong>Classify the patch.</strong> Local substitutions (bounds checks, immediates, an extra
+      <code>cmp</code>) port by copying bytes. Fixes that jump into the appended code block
+      <em>cannot</em> be copied: they need a new code cave in the target, with its own relocations.</li>
+  <li><strong>Verify in game.</strong> Every ported fix needs a reproduction case (save + action) before
+      it ships. The German project is explicit that its own fix builds are still test versions.</li>
+</ol>
+
+<h2 id="status">Honest status</h2>
+<table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>NDP2 parser and delta applier</td><td class="ok">Done, verified by MD5</td></tr>
+<tr><td>Code overlap measurement</td><td class="ok">Done (35.8% / 28.1%)</td></tr>
+<tr><td>Signature scanner</td><td class="warn">Prototype — needs the unit→address map to be useful</td></tr>
+<tr><td>Any EN/ES binary fix shipped</td><td>None. Not claiming otherwise.</td></tr>
+<tr><td>Crash fix (JEMMEX + memory)</td><td class="ok">Works on all three builds, shipped in the mod</td></tr>
+</table>
+
+<h2 id="first">The one thing worth porting first</h2>
+<p>If someone picks this up, start with <code>R010</code> (the two-smith weapon loss). It is a data-loss
+bug with a clear reproduction, it is a local logic check, and it ruins runs. The mirror crash
+(<code>R030</code> plus the DPMI issue) is already handled at the emulator level for every build, which
+is why the crash is not the priority it looks like.</p>
+
+<h2 id="help">What would make this fast</h2>
+<ul>
+  <li>The unit→address table from the German build (it exists inside the project's build scripts).</li>
+  <li>Three test saves: two smiths with gear, the mirror chamber, and the mine cart.</li>
+  <li>A willingness to test binary patches on disposable installs, not on a main save.</li>
+</ul>
+
+<p class="muted small">Tools: <code>tools/ndp.py</code> (apply a delta) and
+<code>tools/scan_sites.py</code> (signature scan). Both are in the wiki repository and run on plain
+Python 3 with no dependencies.</p>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#facts">What exists</a></li><li><a href="#measured">What I measured</a></li><li><a href="#method">The method that would work</a></li><li><a href="#status">Honest status</a></li><li><a href="#first">The one thing worth porting first</a></li><li><a href="#help">What would make this fast</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
+    </div>
+    <div>
+      <a href="../fuentes/">Sources and credits</a> ·
+      <a href="../mods/">Mods</a> ·
+      <a href="../tecnico/">Troubleshooting</a>
+    </div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

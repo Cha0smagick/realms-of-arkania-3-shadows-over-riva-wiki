@@ -18,11 +18,14 @@ import fuentes from "./pages/fuentes.mjs";
 import bestiario from "./pages/bestiario.mjs";
 import auditoria from "./pages/auditoria.mjs";
 import fixes from "./pages/fixes.mjs";
+import actos from "./pages/actos.mjs";
+import exploits from "./pages/exploits.mjs";
+import porting from "./pages/porting.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const pages = [
   ...home, ...lore, ...guia, ...personajes, ...ciudad, ...mazmorras,
-  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes,
+  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes, ...actos, ...exploits, ...porting,
 ];
 
 const seen = new Set();

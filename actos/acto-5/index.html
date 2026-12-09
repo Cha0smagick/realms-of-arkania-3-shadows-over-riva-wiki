@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Act V — Castle, sewers and the hive — Shadows over Riva</title>
+<meta name="description" content="Act V of Shadows over Riva: the castle, the sewer route, the mirror fight and the final hive queen.">
+<meta property="og:title" content="Act V — Castle, sewers and the hive — Shadows over Riva">
+<meta property="og:description" content="Act V of Shadows over Riva: the castle, the sewer route, the mirror fight and the final hive queen.">
+<meta property="og:type" content="website">
+<meta name="site-root" content="../../">
+<meta name="site-origin" content="https://cha0smagick.github.io">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">
+      <span class="small">Das Schwarze Auge · Attic 1996</span>
+      <span class="big">Shadows over Riva</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
+    </div>
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
+        <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections"><a href="../../">Home</a><a href="../../lore/">The Game</a><a href="../../guia/">Guide</a><a href="../../actos/" aria-current="page">Acts</a><a href="../../personajes/">Characters</a><a href="../../bestiario/">Bestiary</a><a href="../../ciudad/">Riva</a><a href="../../mazmorras/">Dungeons</a><a href="../../objetos/">Gear</a><a href="../../combate/">Combat</a><a href="../../secretos/">Secrets</a><a href="../../fixes/">Fixes</a><a href="../../mods/">Mods</a><a href="../../tecnico/">Tech</a><a href="../../galeria/">Gallery</a><a href="../../fuentes/">Sources</a></nav>
+</header>
+<div class="wrap">
+  <main id="main">
+    <div class="page-head">
+    
+    <h1>Act V — Castle, sewers and the hive</h1>
+    <p class="lead">The last act is a corridor of systems: switches, water, mirrors and a queen.</p>
+  </div>
+  <div class="panel">
+<h2 id="lore">Lore</h2>
+<p>The city has chosen its story and the party is outside it. What remains is to break into the
+institutions that lied — the castle — and then into the organism that made the lie possible. The hive is
+not a dungeon in the architectural sense: it is a body, with a queen whose death kills every child at
+once.</p>
+
+<h2 id="objectives">Objectives</h2>
+<ul>
+  <li>Enter the castle and find what the magistrate is hiding.</li>
+  <li>Use the sewers to move without being seen.</li>
+  <li>Win the mirror fight (mandatory in 1.01/1.12).</li>
+  <li>Reach the queen and kill her. Everything else ends with her.</li>
+</ul>
+
+<h2 id="places">Places</h2>
+<table>
+<tr><th>Place</th><th>Feature</th><th>Note</th></tr>
+<tr><td>Castle</td><td>Stealth + alarms</td><td>Rope/lever switch cannot be toggled back (<code>R056</code>)</td></tr>
+<tr><td>Sewers</td><td>Route</td><td>Chest 0x489 never arms the flood timer (<code>R076</code>)</td></tr>
+<tr><td>Final dungeon</td><td>One-shot events</td><td>Field 0x385 never sets its flag (<code>R059</code>); supply event never fires (<code>R071</code>)</td></tr>
+<tr><td>Mirror chamber</td><td>Mandatory fight</td><td>Uncapped mirror attack (<code>R030</code>) + the famous crash</td></tr>
+<tr><td>Queen's chamber</td><td>Boss</td><td>Children die with her</td></tr>
+</table>
+
+<h2 id="people">People</h2>
+<ul>
+  <li><strong>The magistrate</strong> — the last institutional obstacle.</li>
+  <li><strong>The mirror images</strong> — copies of the party, including the odd seventh figure bug.</li>
+  <li><strong>The hive queen</strong> — the end of the chain.</li>
+</ul>
+
+<h2 id="boss">The mirror fight and the crash</h2>
+<div class="warn"><strong>This is the crash.</strong> The fight dies on a memory-layout bug (DPMI/XMS/EMS),
+sometimes leaving an invincible phantom figure behind. The fix — 64 MB, XMS/EMS/UMB off,
+<code>DSA3\JEMMEX.EXE load noems</code> — is documented and shipped in the
+<a href="../../mods/borderless/">Borderless + Controller mod</a>. Full detail in <a href="../../fixes/">Fixes</a>.</div>
+<p>In the English 1.01 and German 1.12 builds the fight <strong>cannot be skipped</strong>; only the
+bug-ridden German 1.00 allows <em>Visibili</em>/<em>Transversalis</em> bypasses. Save before entering.</p>
+
+<h2 id="bugs">Bugs and warnings</h2>
+<ul>
+  <li><code>R030</code> — mirrors hit at 2× hero level, uncapped.</li>
+  <li><code>R068</code> — the same trap loop can appear in tower-like corridors if the leader falls.</li>
+  <li><code>R059</code>/<code>R071</code> — final-dungeon events that never fire or never reset.</li>
+  <li><code>R076</code> — the flood timer never starts, removing the sewer pressure.</li>
+</ul>
+
+<h2 id="checklist">Checklist</h2>
+<ul>
+  <li>[ ] Memory fix active (JEMMEX + 64 MB).</li>
+  <li>[ ] Save immediately before the mirror chamber.</li>
+  <li>[ ] Party healed, antidotes and potions spent-free.</li>
+  <li>[ ] Queen dead → ending.</li>
+</ul>
+</div>
+  </main>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#lore">Lore</a></li><li><a href="#objectives">Objectives</a></li><li><a href="#places">Places</a></li><li><a href="#people">People</a></li><li><a href="#boss">The mirror fight and the crash</a></li><li><a href="#bugs">Bugs and warnings</a></li><li><a href="#checklist">Checklist</a></li></ul></div>
+        <div class="box search" style="margin-top:16px">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
+          <ul id="search-results"></ul>
+        </div></div></aside>
+</div>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
+    </div>
+    <div>
+      <a href="../../fuentes/">Sources and credits</a> ·
+      <a href="../../mods/">Mods</a> ·
+      <a href="../../tecnico/">Troubleshooting</a>
+    </div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

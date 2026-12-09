@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riva, city and hub — Shadows over Riva</title>
+<meta name="description" content="Riva directory in Shadows over Riva: temples, taverns, inns, shops and buildings with the game's internal map coordinates, extracted from RIVA.ALF.">
+<meta property="og:title" content="Riva, city and hub — Shadows over Riva">
+<meta property="og:description" content="Riva directory in Shadows over Riva: temples, taverns, inns, shops and buildings with the game's internal map coordinates, extracted from RIVA.ALF.">
+<meta property="og:type" content="website">
 <meta name="site-root" content="../">
 <meta name="site-origin" content="https://cha0smagick.github.io">
-<title>Riva, ciudad y hub — La Sombra sobre Riva</title>
-<meta name="description" content="Directorio de Riva en La Sombra sobre Riva: templos, tabernas, albergues, tiendas y edificios con coordenadas del juego, extraídas de RIVA.ALF.">
-<meta property="og:title" content="Riva, ciudad y hub — La Sombra sobre Riva">
-<meta property="og:description" content="Directorio de Riva en La Sombra sobre Riva: templos, tabernas, albergues, tiendas y edificios con coordenadas del juego, extraídas de RIVA.ALF.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
@@ -17,118 +17,119 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="brand">
     <div class="logo">
       <span class="small">Das Schwarze Auge · Attic 1996</span>
-      <span class="big">La Sombra sobre Riva</span>
-      <span class="sub">Wiki definitiva · Realms of Arkania III</span>
+      <span class="big">Shadows over Riva</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
     </div>
-    <div class="header-note">Guía, trasfondo, secretos, mods<br>y la versión española rescatada
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
         <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
-      </div></div>
+      </div>
+    </div>
   </div>
-  <nav class="nav" aria-label="Secciones"><a href="../">Portada</a><a href="../lore/">El juego</a><a href="../guia/">Guía</a><a href="../personajes/">Personajes</a><a href="../bestiario/">Bestiario</a><a href="../ciudad/" aria-current="page">Riva</a><a href="../mazmorras/">Mazmorras</a><a href="../objetos/">Equipo</a><a href="../combate/">Combate</a><a href="../secretos/">Secretos</a><a href="../fixes/">Fixes</a><a href="../mods/">Mods</a><a href="../tecnico/">Técnico</a><a href="../galeria/">Galería</a><a href="../fuentes/">Fuentes</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../personajes/">Characters</a><a href="../bestiario/">Bestiary</a><a href="../ciudad/" aria-current="page">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/">Secrets</a><a href="../fixes/">Fixes</a><a href="../mods/">Mods</a><a href="../tecnico/">Tech</a><a href="../galeria/">Gallery</a><a href="../fuentes/">Sources</a></nav>
 </header>
 <div class="wrap">
   <main id="main">
     <div class="page-head">
     
-    <h1>Riva, ciudad y hub</h1>
-    <p class="lead">El directorio real de la ciudad: templos, tabernas, tiendas y edificios, con las coordenadas del propio juego.</p>
+    <h1>Riva, city and hub</h1>
+    <p class="lead">The city's real directory: temples, taverns, shops and buildings, with the game's own coordinates.</p>
   </div>
   <div class="panel">
-<p class="lead">Riva no es un decorado: es el sistema operativo de la partida. Aquí se compra, se cura,
-se duerme, se interroga y se recibe el próximo encargo. La tabla de abajo sale del propio
-<code>RIVA.ALF</code>: es el directorio de establecimientos que el juego usa para la automapa.</p>
+<p class="lead">Riva is not a backdrop: it is the operating system of the run. Here you buy, heal, sleep,
+interrogate and receive the next commission. The table below comes from <code>RIVA.ALF</code> itself:
+it is the establishment directory the game uses for the automap.</p>
 
-<div class="note"><strong>Cómo usar las coordenadas.</strong> Son las coordenadas internas del mapa
-de Riva (las mismas que maneja la automapa del juego, tecla <strong>F6</strong>). No son una brújula:
-sirven para situar cada edificio respecto a los demás y para orientarse cuando dos calles se parecen.
-El origen está cerca del centro; los valores negativos quedan al oeste y al norte.</div>
+<div class="note"><strong>How to use the coordinates.</strong> They are Riva's internal map coordinates,
+the same ones the automap uses (key <strong>F6</strong>). They are not a compass: they place each
+building relative to the others and help when two streets look alike. The origin sits near the centre;
+negative values lie west and north.</div>
 
-<h2 id="distritos">Cómo está organizada</h2>
+<h2 id="districts">How the city is organised</h2>
 <ul>
-  <li><strong>Puerto y mercado.</strong> La entrada natural de la partida. Tiendas de equipo básico y
-      movimiento constante.</li>
-  <li><strong>Barrio de los templos.</strong> Varios templos repartidos por la ciudad; cada uno cura,
-      vende o informa de cosas distintas.</li>
-  <li><strong>Barrio hoberkiano.</strong> La comunidad de sangre mixta, en la parte pobre. Se abre
-      tras salvarla de la turba.</li>
-  <li><strong>Campo de Boron.</strong> El cementerio, con sus desapariciones de cuerpos.</li>
-  <li><strong>Palacio y juzgado.</strong> El magistrado y la burocracia que niega el problema.</li>
-  <li><strong>Cloacas.</strong> La ciudad de abajo: alternativa a las calles cuando la ciudad te busca.</li>
+  <li><strong>Harbour and market.</strong> The natural entry point. Basic gear shops and constant movement.</li>
+  <li><strong>Temple quarter.</strong> Several temples across the city; each heals, sells or informs
+      about different things.</li>
+  <li><strong>Hoberkian quarter.</strong> The mixed-blood community in the poor part of town. Opens after
+      you save them from the mob.</li>
+  <li><strong>Field of Boron.</strong> The cemetery, with its disappearing bodies.</li>
+  <li><strong>Palace and court.</strong> The magistrate and the bureaucracy that denies the problem.</li>
+  <li><strong>Sewers.</strong> The city below: the alternative to streets once the city is hunting you.</li>
 </ul>
 
-<h2 id="directorio">Directorio de establecimientos</h2>
-<p>13 lugares registrados por el motor (7 edificios, 6 templos).</p>
+<h2 id="directory">Establishment directory</h2>
+<p>13 places registered by the engine. Names are the official Spanish ones from the game
+data (<em>Templo</em> temple, <em>Taberna</em> tavern, <em>Albergue</em> inn, <em>Herrero</em> smith).</p>
 <table>
-<tr><th>Establecimiento</th><th>Tipo</th><th>Coordenadas</th></tr>
-<tr><td>Ayuntamiento de Riva</td><td><span class="badge">Edificio</span></td><td class="muted">1925, 1240</td></tr>
-<tr><td>Balneario público</td><td><span class="badge">Edificio</span></td><td class="muted">2170, -405</td></tr>
-<tr><td>Escuela primaria de Riva</td><td><span class="badge">Edificio</span></td><td class="muted">1585, -325</td></tr>
-<tr><td>Fortaleza de Riva</td><td><span class="badge">Edificio</span></td><td class="muted">-970, -970</td></tr>
-<tr><td>Juzgado general y nacional de Riva</td><td><span class="badge">Edificio</span></td><td class="muted">1860, -365</td></tr>
-<tr><td>Mercado cubierto de Riva</td><td><span class="badge">Edificio</span></td><td class="muted">1535, -65</td></tr>
-<tr><td>Pozo de Ruppert-Knorre</td><td><span class="badge">Edificio</span></td><td class="muted">1730, 1865</td></tr>
-<tr><td>Templo de Eferdo</td><td><span class="badge">Templo</span></td><td class="muted">1190, 260</td></tr>
-<tr><td>Templo de Ferón</td><td><span class="badge">Templo</span></td><td class="muted">1465, 3410</td></tr>
-<tr><td>Templo de Phex</td><td><span class="badge">Templo</span></td><td class="muted">1720, 370</td></tr>
-<tr><td>Templo de Rhaja</td><td><span class="badge">Templo</span></td><td class="muted">3035, 825</td></tr>
-<tr><td>Templo de Travia</td><td><span class="badge">Templo</span></td><td class="muted">-1050, 2440</td></tr>
-<tr><td>Templo de Tsa</td><td><span class="badge">Templo</span></td><td class="muted">3850, 710</td></tr>
+<tr><th>Establishment</th><th>Type</th><th>Coordinates</th></tr>
+<tr><td>Ayuntamiento de Riva</td><td><span class="badge">Building</span></td><td class="muted">1925, 1240</td></tr>
+<tr><td>Balneario público</td><td><span class="badge">Building</span></td><td class="muted">2170, -405</td></tr>
+<tr><td>Escuela primaria de Riva</td><td><span class="badge">Building</span></td><td class="muted">1585, -325</td></tr>
+<tr><td>Fortaleza de Riva</td><td><span class="badge">Building</span></td><td class="muted">-970, -970</td></tr>
+<tr><td>Juzgado general y nacional de Riva</td><td><span class="badge">Building</span></td><td class="muted">1860, -365</td></tr>
+<tr><td>Mercado cubierto de Riva</td><td><span class="badge">Building</span></td><td class="muted">1535, -65</td></tr>
+<tr><td>Pozo de Ruppert-Knorre</td><td><span class="badge">Building</span></td><td class="muted">1730, 1865</td></tr>
+<tr><td>Templo de Eferdo</td><td><span class="badge">Temple</span></td><td class="muted">1190, 260</td></tr>
+<tr><td>Templo de Ferón</td><td><span class="badge">Temple</span></td><td class="muted">1465, 3410</td></tr>
+<tr><td>Templo de Phex</td><td><span class="badge">Temple</span></td><td class="muted">1720, 370</td></tr>
+<tr><td>Templo de Rhaja</td><td><span class="badge">Temple</span></td><td class="muted">3035, 825</td></tr>
+<tr><td>Templo de Travia</td><td><span class="badge">Temple</span></td><td class="muted">-1050, 2440</td></tr>
+<tr><td>Templo de Tsa</td><td><span class="badge">Temple</span></td><td class="muted">3850, 710</td></tr>
 </table>
 
-<h2 id="servicios">Qué hacer en cada tipo</h2>
+<h2 id="services">What each type is for</h2>
 <table>
-<tr><th>Tipo</th><th>Para qué</th><th>Aviso</th></tr>
-<tr><td>Templo</td><td>Curar, bendecir, resucitar, comprar agua bendita y pociones</td><td>No todos los dioses ofrecen lo mismo; pregunta antes de pagar</td></tr>
-<tr><td>Taberna</td><td>Rumores, contactos, contratar PNJ</td><td>Las pistas más útiles están en conversaciones, no en misiones</td></tr>
-<tr><td>Albergue</td><td>Dormir, recuperar, guardar la partida</td><td>Dormir en zona peligrosa no siempre funciona</td></tr>
-<tr><td>Tienda</td><td>Equipo, flechas, hierbas, mapas, empeños</td><td>Los precios se negocian; el carisma importa</td></tr>
-<tr><td>Burdel</td><td>Información y alguna escena peculiar</td><td>No es obligatorio, pero hay un rumor que solo sale ahí</td></tr>
+<tr><th>Type</th><th>What for</th><th>Warning</th></tr>
+<tr><td>Temple</td><td>Heal, bless, resurrect, buy holy water and potions</td><td>Not every god offers the same; ask before paying</td></tr>
+<tr><td>Tavern</td><td>Rumours, contacts, hiring NPCs</td><td>The most useful leads are in conversations, not quests</td></tr>
+<tr><td>Inn</td><td>Sleep, recover, save the game</td><td>Sleeping in a dangerous zone does not always work</td></tr>
+<tr><td>Shop</td><td>Gear, arrows, herbs, maps, pawnbroking</td><td>Prices are negotiable; charisma matters</td></tr>
+<tr><td>Brothel</td><td>Information and the odd scene</td><td>Not mandatory, but one rumour only appears there</td></tr>
 </table>
 
-<h2 id="rutina">Rutina recomendada al llegar</h2>
+<h2 id="routine">Recommended routine on arrival</h2>
 <ol>
-  <li>Albergue: dormir y guardar (partida limpia antes de explorar).</li>
-  <li>Templo: curar heridas y comprar pociones básicas.</li>
-  <li>Tienda: equipo mínimo para los dos primeros actos (armas, flechas, antídoto).</li>
-  <li>Tabernas: escuchar los tres rumores del acto. Anotarlos.</li>
-  <li>Ayuntamiento y juzgado: presentarse. La negativa es parte de la trama.</li>
+  <li>Inn: sleep and save (clean save before exploring).</li>
+  <li>Temple: heal wounds and buy basic potions.</li>
+  <li>Shop: minimum gear for the first two acts (weapons, arrows, antidote).</li>
+  <li>Taverns: listen to the act's three rumours. Write them down.</li>
+  <li>Town hall and court: introduce yourselves. The refusal is part of the plot.</li>
 </ol>
 
 <figure>
-  <img src="../assets/img/menu.jpg" alt="Vista del puerto de Riva al empezar la partida" loading="lazy">
-  <figcaption>El puerto, primera vista de la ciudad. Captura propia.</figcaption>
+  <img src="../assets/img/menu.jpg" alt="View of the harbour of Riva at the start of the game" loading="lazy">
+  <figcaption>The harbour, first view of the city. Own capture.</figcaption>
 </figure>
 
-<p class="muted small">Pendiente (ver PLAN.md): mapa dibujado de Riva con las coordenadas proyectadas,
-horarios de PNJ y precios de cada tienda.</p>
+<p class="muted small">Pending (see PLAN.md): a drawn map of Riva with the coordinates projected, NPC
+schedules and per-shop prices.</p>
 </div>
   </main>
-  <aside><div class="toc"><div class="box"><h3>En esta página</h3><ul><li><a href="#distritos">Cómo está organizada</a></li><li><a href="#directorio">Directorio de establecimientos</a></li><li><a href="#servicios">Qué hacer en cada tipo</a></li><li><a href="#rutina">Rutina recomendada al llegar</a></li></ul></div>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#districts">How the city is organised</a></li><li><a href="#directory">Establishment directory</a></li><li><a href="#services">What each type is for</a></li><li><a href="#routine">Recommended routine on arrival</a></li></ul></div>
         <div class="box search" style="margin-top:16px">
-          <h3 style="margin-top:0">Buscar</h3>
-          <input id="q" type="search" placeholder="hechizo, lugar, PNJ…" aria-label="Buscar en la wiki">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
           <ul id="search-results"></ul>
         </div></div></aside>
 </div>
 <footer class="site-footer">
   <div class="inner">
     <div>
-      <strong style="color:var(--gold-bright)">La Sombra sobre Riva — wiki no oficial</strong><br>
-      Hecha por fans. Sin ánimo de lucro. Requiere copia legítima del juego.
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
     </div>
     <div>
-      <a href="../fuentes/">Fuentes y créditos</a> ·
+      <a href="../fuentes/">Sources and credits</a> ·
       <a href="../mods/">Mods</a> ·
-      <a href="../tecnico/">Problemas técnicos</a>
+      <a href="../tecnico/">Troubleshooting</a>
     </div>
-    <div class="muted small">© 2026 · contenido propio bajo CC BY-SA 4.0<br>Atribuciones a Attic, Sir-Tech, TopWare y fans.</div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
   </div>
 </footer>
 <script src="../assets/js/site.js" defer></script>

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secrets, bugs and oddities — Shadows over Riva</title>
+<meta name="description" content="All 52 documented bugs in Realms of Arkania 3 (riva project), the exploits, engine oddities and internal details.">
+<meta property="og:title" content="Secrets, bugs and oddities — Shadows over Riva">
+<meta property="og:description" content="All 52 documented bugs in Realms of Arkania 3 (riva project), the exploits, engine oddities and internal details.">
+<meta property="og:type" content="website">
 <meta name="site-root" content="../">
 <meta name="site-origin" content="https://cha0smagick.github.io">
-<title>Secretos, bugs y rarezas — La Sombra sobre Riva</title>
-<meta name="description" content="Los 52 bugs documentados de Realms of Arkania 3 (proyecto riva), exploits, rarezas del motor y detalles internos del juego.">
-<meta property="og:title" content="Secretos, bugs y rarezas — La Sombra sobre Riva">
-<meta property="og:description" content="Los 52 bugs documentados de Realms of Arkania 3 (proyecto riva), exploits, rarezas del motor y detalles internos del juego.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
@@ -17,174 +17,166 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0708'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e8c877' font-family='serif'>R</text></svg>">
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="brand">
     <div class="logo">
       <span class="small">Das Schwarze Auge · Attic 1996</span>
-      <span class="big">La Sombra sobre Riva</span>
-      <span class="sub">Wiki definitiva · Realms of Arkania III</span>
+      <span class="big">Shadows over Riva</span>
+      <span class="sub">The definitive wiki · Realms of Arkania III</span>
     </div>
-    <div class="header-note">Guía, trasfondo, secretos, mods<br>y la versión española rescatada
+    <div class="header-note">Guide, lore, secrets, mods<br>and the rescued Spanish release
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" title="English">🇬🇧 EN</button>
         <button type="button" data-lang="es" title="Español">🇪🇸 ES</button>
-      </div></div>
+      </div>
+    </div>
   </div>
-  <nav class="nav" aria-label="Secciones"><a href="../">Portada</a><a href="../lore/">El juego</a><a href="../guia/">Guía</a><a href="../personajes/">Personajes</a><a href="../bestiario/">Bestiario</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Mazmorras</a><a href="../objetos/">Equipo</a><a href="../combate/">Combate</a><a href="../secretos/" aria-current="page">Secretos</a><a href="../fixes/">Fixes</a><a href="../mods/">Mods</a><a href="../tecnico/">Técnico</a><a href="../galeria/">Galería</a><a href="../fuentes/">Fuentes</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="../">Home</a><a href="../lore/">The Game</a><a href="../guia/">Guide</a><a href="../actos/">Acts</a><a href="../personajes/">Characters</a><a href="../bestiario/">Bestiary</a><a href="../ciudad/">Riva</a><a href="../mazmorras/">Dungeons</a><a href="../objetos/">Gear</a><a href="../combate/">Combat</a><a href="../secretos/" aria-current="page">Secrets</a><a href="../fixes/">Fixes</a><a href="../mods/">Mods</a><a href="../tecnico/">Tech</a><a href="../galeria/">Gallery</a><a href="../fuentes/">Sources</a></nav>
 </header>
 <div class="wrap">
   <main id="main">
     <div class="page-head">
     
-    <h1>Secretos, bugs y rarezas</h1>
-    <p class="lead">Los 52 fallos documentados del motor original, los exploits que cambiaron y lo que la reconstrucción del código ha sacado a la luz.</p>
+    <h1>Secrets, bugs and oddities</h1>
+    <p class="lead">The 52 documented defects of the original engine, the exploits they enable, and what the source reconstruction revealed.</p>
   </div>
   <div class="panel">
-<p class="lead">En 2026 se publicó una reconstrucción <em>byte a byte</em> del código de
-<code>RIVA.EXE</code>: el binario recompilado es idéntico al original alemán v1.12, byte por byte.
-Eso permitió listar con número de registro los errores que los jugadores llevaban décadas sufriendo
-sin saber por qué. Son 52, y aquí están todos.</p>
+<p class="lead">In 2026 a <em>byte-exact</em> reconstruction of the <code>RIVA.EXE</code> source was
+published: the rebuilt binary matches the German original v1.12 byte for byte. That made it possible to
+list, with registry numbers, the bugs players had suffered for decades without knowing why. There are 52,
+and all of them are here.</p>
 
-<div class="warn"><strong>Ojo con la versión.</strong> Los parches binarios del proyecto
-<code>riva</code> están hechos para el <strong>ejecutable alemán v1.12</strong>. No se pueden aplicar
-al <code>RIVA.EXE</code> inglés ni al español: cada localización es un binario distinto. Esta página
-documenta los fallos; la corrección solo existe, por ahora, para la versión alemana.</div>
+<div class="warn"><strong>Version warning.</strong> The riva project's binary patches target the
+<strong>German v1.12 executable</strong>. They cannot be applied to the English or Spanish
+<code>RIVA.EXE</code>: each localisation is a different binary (measured overlap with the German code:
+35.8% EN, 28.1% ES). This page documents the defects; the binary fix exists, so far, only for German.</div>
 
-<h2 id="a">Fase A — 31 fallos seguros</h2>
-<p>Cuelgues, bloqueos y pérdidas de datos. Son los que se corrigen en la versión «importante».</p>
+<p>Looking for how to <em>abuse</em> these? That is a separate page:
+<a href="../exploits/">Exploits and speedrun notes</a>.</p>
+
+<h2 id="a">Stage A — 31 safe fixes</h2>
+<p>Crashes, hangs and data loss. These are what the "important" build fixes.</p>
 <table>
-<tr><th>Código</th><th>Zona</th><th>Qué pasa</th></tr>
-<tr><td><code>R001</code></td><td><span class="badge">Arranque</span></td><td>Bloqueo al iniciar por una estructura de registros DPMI sin inicializar.</td></tr>
-<tr><td><code>R002</code></td><td><span class="badge">Vídeo</span></td><td>Pantalla negra o gráficos rotos en tarjetas VESA con dos ventanas de memoria.</td></tr>
-<tr><td><code>R003</code></td><td><span class="badge">CD</span></td><td>Comportamiento aleatorio de la consulta de audio de CD si no hay unidad abierta.</td></tr>
-<tr><td><code>R004</code></td><td><span class="badge">Memoria</span></td><td>Últimos 4 bytes de datos sin inicializar y desbordamiento de tabla en el heap.</td></tr>
-<tr><td><code>R005</code></td><td><span class="badge">Archivos</span></td><td>Búfer de lectura corto e índice obsoleto al cargar desde archivos .ALF.</td></tr>
-<tr><td><code>R006</code></td><td><span class="badge">Animación</span></td><td>Cuelgue por puntero colgante y desbordamiento de array en el motor de animación ACE.</td></tr>
-<tr><td><code>R008</code></td><td><span class="badge">Vídeo</span></td><td>Texturas 3D no cuadradas deformadas y reducción de mipmap incorrecta.</td></tr>
-<tr><td><code>R009</code></td><td><span class="badge">Inventario</span></td><td>Cuelgue al sacar el último objeto de una lista de inventario.</td></tr>
-<tr><td><code>R010</code></td><td><span class="badge">Herrero</span></td><td>Todas las armas entregadas al primer herrero desaparecen al visitar al segundo (¡Espada de Artherion!).</td></tr>
-<tr><td><code>R011</code></td><td><span class="badge">Herrero</span></td><td>Las armas terminadas no se entregan si hay un encargo anterior en curso.</td></tr>
-<tr><td><code>R012</code></td><td><span class="badge">Grupo</span></td><td>Cuelgue al cancelar la división del grupo.</td></tr>
-<tr><td><code>R015</code></td><td><span class="badge">Importación</span></td><td>El Stirnreif (RM +2) importado de El Rastro de las Estrellas cae en la ranura del pecho.</td></tr>
-<tr><td><code>R016</code></td><td><span class="badge">Automapa</span></td><td>Error de acceso a memoria al abrir la automapa sin grupo en el mapa actual.</td></tr>
-<tr><td><code>R021</code></td><td><span class="badge">Proyectiles</span></td><td>Se pierden las cargas de veneno al apilar y el plural del trueque está mal.</td></tr>
-<tr><td><code>R026</code></td><td><span class="badge">Hechizo</span></td><td>Dumpfschädel incurable tras Vientos fuertes: Fortaleza y Porte no vuelven nunca.</td></tr>
-<tr><td><code>R033</code></td><td><span class="badge">Alquimia</span></td><td>Expurgicum daña al lanzador en vez del objetivo y el objeto 0x17 deja una botella de cristal.</td></tr>
-<tr><td><code>R040</code></td><td><span class="badge">Combate</span></td><td>Cuelgue con proyectiles a distancia mínima y desbordamiento con más de 20 unidades.</td></tr>
-<tr><td><code>R042</code></td><td><span class="badge">Exploit</span></td><td>Esputo de bruja cura sin energía astral suficiente.</td></tr>
-<tr><td><code>R043</code></td><td><span class="badge">Exploit</span></td><td>Armatrutz ofrece 1 punto de armadura más de los que la AE puede pagar.</td></tr>
-<tr><td><code>R044</code></td><td><span class="badge">Hechizo</span></td><td>Mensaje de error duplicado y turno perdido con Axxeleratus ya activo.</td></tr>
-<tr><td><code>R045</code></td><td><span class="badge">Hechizo</span></td><td>Valor de pila sin inicializar en hechizo de objeto sin objeto en el inventario.</td></tr>
-<tr><td><code>R049</code></td><td><span class="badge">Hechizo</span></td><td>Destructibo destruye el objeto aunque no haya AE para lanzarlo.</td></tr>
-<tr><td><code>R052</code></td><td><span class="badge">Mina</span></td><td>La vagoneta se salta el combate y la apertura de la barrera si todo el grupo pasa la prueba de Porte.</td></tr>
-<tr><td><code>R054</code></td><td><span class="badge">Trampas</span></td><td>El aviso de Sinnesschärfe aparece en la prueba fallada en vez de la superada.</td></tr>
-<tr><td><code>R055</code></td><td><span class="badge">Ciudad</span></td><td>El encuentro callejero número 20 de Riva no se dispara o no se reinicia nunca.</td></tr>
-<tr><td><code>R056</code></td><td><span class="badge">Castillo</span></td><td>El interruptor de cuerda/palanca de la torre no se puede volver a accionar y lee el índice -1.</td></tr>
-<tr><td><code>R058</code></td><td><span class="badge">Barco</span></td><td>El daño aleatorio del barco disminuye con cada héroe alcanzado.</td></tr>
-<tr><td><code>R068</code></td><td><span class="badge">Torre</span></td><td>Bucle infinito en las trampas del pasillo si solo queda consciente el líder.</td></tr>
-<tr><td><code>R072</code></td><td><span class="badge">Calendario</span></td><td>Desbordamiento de calendario al cambiar de mes o año.</td></tr>
-<tr><td><code>R084</code></td><td><span class="badge">Diario</span></td><td>Las entradas del diario con número de palabra clave ≥ 128 no se encuentran.</td></tr>
-<tr><td><code>R092</code></td><td><span class="badge">Texto</span></td><td>Llamada a puntero nulo sin sentido (strcat(p2, 0)) al formatear texto.</td></tr>
+<tr><th>Code</th><th>Area</th><th>What happens</th></tr>
+<tr id="R001"><td><a href="#R001"><code>R001</code></a></td><td><span class="badge">Startup</span></td><td>Crash on launch from an uninitialised DPMI register structure.</td></tr>
+<tr id="R002"><td><a href="#R002"><code>R002</code></a></td><td><span class="badge">Video</span></td><td>Black screen or broken graphics on VESA cards with two memory windows.</td></tr>
+<tr id="R003"><td><a href="#R003"><code>R003</code></a></td><td><span class="badge">CD</span></td><td>Random behaviour of the CD audio query with no drive open.</td></tr>
+<tr id="R004"><td><a href="#R004"><code>R004</code></a></td><td><span class="badge">Memory</span></td><td>Last 4 payload bytes uninitialised and table underflow in the heap manager.</td></tr>
+<tr id="R005"><td><a href="#R005"><code>R005</code></a></td><td><span class="badge">Files</span></td><td>Read buffer too small and stale index when loading from .ALF archives.</td></tr>
+<tr id="R006"><td><a href="#R006"><code>R006</code></a></td><td><span class="badge">Animation</span></td><td>Hang from a dangling pointer and array overflow in the ACE animation engine.</td></tr>
+<tr id="R008"><td><a href="#R008"><code>R008</code></a></td><td><span class="badge">Video</span></td><td>Distorted non-square 3D textures and wrong mipmap downscaling.</td></tr>
+<tr id="R009"><td><a href="#R009"><code>R009</code></a></td><td><span class="badge">Inventory</span></td><td>Crash when removing the last item from an inventory list.</td></tr>
+<tr id="R010"><td><a href="#R010"><code>R010</code></a></td><td><span class="badge">Smith</span></td><td>All weapons given to the first smith vanish when you visit the second (Artherion's Sword!).</td></tr>
+<tr id="R011"><td><a href="#R011"><code>R011</code></a></td><td><span class="badge">Smith</span></td><td>Finished weapons are not handed over while an earlier order is still running.</td></tr>
+<tr id="R012"><td><a href="#R012"><code>R012</code></a></td><td><span class="badge">Party</span></td><td>Crash when cancelling a party split.</td></tr>
+<tr id="R015"><td><a href="#R015"><code>R015</code></a></td><td><span class="badge">Import</span></td><td>The Stirnreif (MR +2) imported from Star Trail lands in the chest slot.</td></tr>
+<tr id="R016"><td><a href="#R016"><code>R016</code></a></td><td><span class="badge">Automap</span></td><td>Memory access error when opening the automap with no party on the current map.</td></tr>
+<tr id="R021"><td><a href="#R021"><code>R021</code></a></td><td><span class="badge">Missiles</span></td><td>Poison charges lost when stacking projectiles; wrong plural in item exchange.</td></tr>
+<tr id="R026"><td><a href="#R026"><code>R026</code></a></td><td><span class="badge">Spell</span></td><td>Incurable Dumpfschädel after Windsbraut: Strength and Agility never return.</td></tr>
+<tr id="R033"><td><a href="#R033"><code>R033</code></a></td><td><span class="badge">Alchemy</span></td><td>Expurgicum damages the caster instead of the target; item 0x17 leaves a glass bottle.</td></tr>
+<tr id="R040"><td><a href="#R040"><code>R040</code></a></td><td><span class="badge">Combat</span></td><td>Crash with missiles at minimum range; overflow above 20 combat units.</td></tr>
+<tr id="R042"><td><a href="#R042"><code>R042</code></a></td><td><span class="badge">Exploit</span></td><td>Hexenspeichel heals without enough astral energy.</td></tr>
+<tr id="R043"><td><a href="#R043"><code>R043</code></a></td><td><span class="badge">Exploit</span></td><td>Armatrutz offers 1 armour point more than the AE can pay for.</td></tr>
+<tr id="R044"><td><a href="#R044"><code>R044</code></a></td><td><span class="badge">Spell</span></td><td>Duplicate error message and wasted turn with Axxeleratus already active.</td></tr>
+<tr id="R045"><td><a href="#R045"><code>R045</code></a></td><td><span class="badge">Spell</span></td><td>Uninitialised stack value on an item spell with no matching item.</td></tr>
+<tr id="R049"><td><a href="#R049"><code>R049</code></a></td><td><span class="badge">Spell</span></td><td>Destructibo destroys the item even without enough AE.</td></tr>
+<tr id="R052"><td><a href="#R052"><code>R052</code></a></td><td><span class="badge">Mine</span></td><td>The cart skips a fight and a gate if every hero passes the agility test.</td></tr>
+<tr id="R054"><td><a href="#R054"><code>R054</code></a></td><td><span class="badge">Traps</span></td><td>The Sinnesschärfe warning fires on a failed test instead of a passed one.</td></tr>
+<tr id="R055"><td><a href="#R055"><code>R055</code></a></td><td><span class="badge">City</span></td><td>The 20th street encounter in Riva never triggers or never resets.</td></tr>
+<tr id="R056"><td><a href="#R056"><code>R056</code></a></td><td><span class="badge">Castle</span></td><td>The tower rope/lever switch cannot be toggled back and reads index -1.</td></tr>
+<tr id="R058"><td><a href="#R058"><code>R058</code></a></td><td><span class="badge">Ship</span></td><td>Random damage on the ship decreases with every hero hit.</td></tr>
+<tr id="R068"><td><a href="#R068"><code>R068</code></a></td><td><span class="badge">Tower</span></td><td>Infinite loop in the corridor traps when only the leader is conscious.</td></tr>
+<tr id="R072"><td><a href="#R072"><code>R072</code></a></td><td><span class="badge">Calendar</span></td><td>Calendar overflow miscalculates on month and year rollover.</td></tr>
+<tr id="R084"><td><a href="#R084"><code>R084</code></a></td><td><span class="badge">Diary</span></td><td>Diary entries with keyword numbers 128 and above cannot be found.</td></tr>
+<tr id="R092"><td><a href="#R092"><code>R092</code></a></td><td><span class="badge">Text</span></td><td>Pointless null pointer call (strcat(p2, 0)) in text formatting.</td></tr>
 </table>
 
-<h2 id="b">Fase B — 21 fallos de detalle</h2>
-<p>Exactitud de reglas, textos, comercio y casos raros. Cinco son exploits que el parche permite
-desactivar para conservar la «ventaja clásica».</p>
+<h2 id="b">Stage B — 21 detail fixes</h2>
+<p>Rules accuracy, text, trade and edge cases. Five are exploits the patch can leave enabled.</p>
 <table>
-<tr><th>Código</th><th>Zona</th><th>Qué pasa</th></tr>
-<tr><td><code>R007</code></td><td><span class="badge">Animación</span></td><td>Falta comprobación de capacidad en el registro de variables ACE.</td></tr>
-<tr><td><code>R013</code></td><td><span class="badge">Interfaz</span></td><td>Doble comprobación de lugar en la regeneración de LE y en el menú de talentos.</td></tr>
-<tr><td><code>R014</code></td><td><span class="badge">Interfaz</span></td><td>Falta comprobación de límite inferior en las ranuras de retrato y banderas de un solo uso sin reiniciar en el castillo.</td></tr>
-<tr><td><code>R017</code></td><td><span class="badge">Automapa</span></td><td>Una nota nueva de automapa pisa la existente cuando todos los campos vecinos están ocupados.</td></tr>
-<tr><td><code>R025</code></td><td><span class="badge">Alquimia</span></td><td>Duración de elaboración en días en vez de horas, desbordamiento al cancelar y grupo vacío con la receta 0x153.</td></tr>
-<tr><td><code>R027</code></td><td><span class="badge">Comercio</span></td><td>El tendero promete más del 30 % de descuento y recorta las cantidades grandes.</td></tr>
-<tr><td><code>R028</code></td><td><span class="badge">Comercio</span></td><td>Dificultad +1 al regatear aunque pidas 0 % y falta de protección ante precios negativos.</td></tr>
-<tr><td><code>R029</code></td><td><span class="badge">Progresión</span></td><td>Subir talentos o hechizos a mano con valor 18 consume intentos sin efecto.</td></tr>
-<tr><td><code>R030</code></td><td><span class="badge">Combate</span></td><td>Los espejos del mago tienen ataque sin tope (2 × nivel del héroe).</td></tr>
-<tr><td><code>R037</code></td><td><span class="badge">Exploit</span></td><td>Con el inventario lleno en la tienda solo se devuelve la mitad del precio de compra.</td></tr>
-<tr><td><code>R038</code></td><td><span class="badge">Inventario</span></td><td>Los objetos no apilables pierden sus propiedades individuales al juntarlos en cofres.</td></tr>
-<tr><td><code>R039</code></td><td><span class="badge">Combate</span></td><td>Los enemigos de dos casillas buscan camino fuera del tablero de 24×24.</td></tr>
-<tr><td><code>R041</code></td><td><span class="badge">Exploit</span></td><td>Hechizos de coste variable, Karnifilo y hechizos contra no-muertos comprueban la AE de forma incompleta.</td></tr>
-<tr><td><code>R047</code></td><td><span class="badge">Hechizo</span></td><td>Mensaje de error duplicado al lanzar Transversalis en lugares prohibidos.</td></tr>
-<tr><td><code>R051</code></td><td><span class="badge">Torre</span></td><td>El subgrupo dejado en la palanca contraria de la torre no se reúne tras el combate.</td></tr>
-<tr><td><code>R053</code></td><td><span class="badge">Templo</span></td><td>Contador de PNJ obsoleto al despedir a varios miembros del grupo en el templo.</td></tr>
-<tr><td><code>R059</code></td><td><span class="badge">Final</span></td><td>El evento de una sola vez de la casilla 0x385 en la mazmorra final no activa su bandera.</td></tr>
-<tr><td><code>R071</code></td><td><span class="badge">Final</span></td><td>El evento 0x1f41 al agotarse un suministro (0x322 / 0x182) no se dispara nunca.</td></tr>
-<tr><td><code>R074</code></td><td><span class="badge">Diálogos</span></td><td>Error de copia en las condiciones de diálogo case 42 y case 43.</td></tr>
-<tr><td><code>R076</code></td><td><span class="badge">Cloacas</span></td><td>El temporizador de inundación tras abrir el cofre 0x489 no arranca nunca.</td></tr>
-<tr><td><code>R077</code></td><td><span class="badge">Grupo</span></td><td>memcpy solapado y huecos dobles saltados al reordenar las posiciones del grupo.</td></tr>
+<tr><th>Code</th><th>Area</th><th>What happens</th></tr>
+<tr id="R007"><td><a href="#R007"><code>R007</code></a></td><td><span class="badge">Animation</span></td><td>Missing capacity check in the ACE variable register.</td></tr>
+<tr id="R013"><td><a href="#R013"><code>R013</code></a></td><td><span class="badge">UI</span></td><td>Double location check in LE regeneration and in the talent menu.</td></tr>
+<tr id="R014"><td><a href="#R014"><code>R014</code></a></td><td><span class="badge">UI</span></td><td>Missing lower bound check on portrait slots; one-shot flags not reset in the castle.</td></tr>
+<tr id="R017"><td><a href="#R017"><code>R017</code></a></td><td><span class="badge">Automap</span></td><td>A new automap note overwrites an existing one when all neighbours are full.</td></tr>
+<tr id="R025"><td><a href="#R025"><code>R025</code></a></td><td><span class="badge">Alchemy</span></td><td>Brewing time in days instead of hours; underflow on cancel; empty party with recipe 0x153.</td></tr>
+<tr id="R027"><td><a href="#R027"><code>R027</code></a></td><td><span class="badge">Trade</span></td><td>Merchant promises over 30% off and truncates large amounts.</td></tr>
+<tr id="R028"><td><a href="#R028"><code>R028</code></a></td><td><span class="badge">Trade</span></td><td>Haggling difficulty +1 even at 0% discount; no guard against negative prices.</td></tr>
+<tr id="R029"><td><a href="#R029"><code>R029</code></a></td><td><span class="badge">Progress</span></td><td>Raising talents or spells at value 18 wastes the attempt.</td></tr>
+<tr id="R030"><td><a href="#R030"><code>R030</code></a></td><td><span class="badge">Combat</span></td><td>Mirror images have an uncapped attack value (2 x hero level).</td></tr>
+<tr id="R037"><td><a href="#R037"><code>R037</code></a></td><td><span class="badge">Exploit</span></td><td>With a full inventory, shops refund only half the purchase price.</td></tr>
+<tr id="R038"><td><a href="#R038"><code>R038</code></a></td><td><span class="badge">Inventory</span></td><td>Non-stackable items lose their properties when merged in chests.</td></tr>
+<tr id="R039"><td><a href="#R039"><code>R039</code></a></td><td><span class="badge">Combat</span></td><td>Two-tile enemies pathfind outside the 24x24 board.</td></tr>
+<tr id="R041"><td><a href="#R041"><code>R041</code></a></td><td><span class="badge">Exploit</span></td><td>Variable-cost, Karnifilo and undead spells check AE incompletely.</td></tr>
+<tr id="R047"><td><a href="#R047"><code>R047</code></a></td><td><span class="badge">Spell</span></td><td>Duplicate error message with Transversalis in forbidden places.</td></tr>
+<tr id="R051"><td><a href="#R051"><code>R051</code></a></td><td><span class="badge">Tower</span></td><td>The subgroup at the counter lever is not reunited after the fight.</td></tr>
+<tr id="R053"><td><a href="#R053"><code>R053</code></a></td><td><span class="badge">Temple</span></td><td>Stale NPC counter when dismissing several members in the temple.</td></tr>
+<tr id="R059"><td><a href="#R059"><code>R059</code></a></td><td><span class="badge">Endgame</span></td><td>The one-time event on field 0x385 never sets its trigger flag.</td></tr>
+<tr id="R071"><td><a href="#R071"><code>R071</code></a></td><td><span class="badge">Endgame</span></td><td>Follow-up event 0x1f41 when a supply runs out never fires.</td></tr>
+<tr id="R074"><td><a href="#R074"><code>R074</code></a></td><td><span class="badge">Dialogue</span></td><td>Copy error in dialogue conditions case 42 and case 43.</td></tr>
+<tr id="R076"><td><a href="#R076"><code>R076</code></a></td><td><span class="badge">Sewers</span></td><td>The flood timer after opening chest 0x489 never starts.</td></tr>
+<tr id="R077"><td><a href="#R077"><code>R077</code></a></td><td><span class="badge">Party</span></td><td>Overlapping memcpy and skipped gaps when closing party ranks.</td></tr>
 </table>
 
-<h2 id="favoritos">Los cinco que más duelen en una partida</h2>
+<h2 id="worst">The five that hurt most</h2>
 <ol>
-  <li><strong>R010 · El herrero que se queda tus armas.</strong> Entregas equipo al primer herrero,
-      visitas al segundo y lo entregado desaparece. Con la Espada de Artherion de por medio, duele.</li>
-  <li><strong>R026 · El Dumpfschädel eterno.</strong> Un <em>Vientos fuertes</em> mal lanzado deja al
-      héroe con Fortaleza y Porte destrozadas para siempre. No hay cura en el juego original.</li>
-  <li><strong>R068 · El bucle de la torre.</strong> Si el líder cae en las trampas del pasillo y el
-      grupo sigue, el juego puede quedarse dando vueltas para siempre.</li>
-  <li><strong>R052 · La vagoneta que se salta la mina.</strong> Todo el grupo pasa la prueba de Porte y
-      el juego se salta un combate y una barrera: contenido perdido sin avisar.</li>
-  <li><strong>R076 · La inundación que nunca llega.</strong> El temporizador de las cloacas no arranca,
-      así que una escena pensada con prisas se queda en paseo.</li>
+  <li><strong>R010 — the smith who keeps your weapons.</strong> Hand gear to one smith, visit the second,
+      and the first lot disappears. With Artherion's Sword in play, that is a run.</li>
+  <li><strong>R026 — the eternal Dumpfschädel.</strong> A mis-timed <em>Windsbraut</em> permanently wrecks
+      Strength and Agility. The original has no cure.</li>
+  <li><strong>R068 — the tower loop.</strong> Leader down, party alive, corridor traps: the game can spin
+      forever.</li>
+  <li><strong>R052 — the cart that skips the mine.</strong> Everyone passes agility and the engine skips a
+      fight and a barrier: content silently lost.</li>
+  <li><strong>R076 — the flood that never comes.</strong> The sewer timer never starts, so a scene built
+      around pressure becomes a stroll.</li>
 </ol>
 
-<h2 id="exploits">Los exploits (y por qué el parche los deja desactivar)</h2>
-<ul>
-  <li><strong>R042:</strong> curar con Esputo de bruja sin AE suficiente.</li>
-  <li><strong>R043:</strong> Armatrutz dando más armadura de la que pagas.</li>
-  <li><strong>R025:</strong> recetas de alquimia con grupo vacío.</li>
-  <li><strong>R037:</strong> devolución del 100 % al comprar con inventario lleno.</li>
-  <li><strong>R041:</strong> hechizos de coste variable sin comprobar bien la AE.</li>
-</ul>
-<p>Para muchos jugadores, esos «fallos» son parte del juego. La versión corregida permite conservarlos
-con un modificador, y eso es una decisión de diseño tan respetable como la contraria.</p>
-
-<h2 id="motor">Rarezas del motor</h2>
+<h2 id="engine">Engine oddities</h2>
 <table>
-<tr><th>Dato</th><th>Valor</th></tr>
-<tr><td>Compilador original</td><td>Watcom C/C++ 10.6, convención de llamada por registros (watcall)</td></tr>
-<tr><td>Extensor DOS</td><td>DOS/4GW Professional 2.00</td></tr>
-<tr><td>Unidades de compilación</td><td>579 (571 en C/C++ + 8 anclajes en ensamblador)</td></tr>
-<tr><td>Funciones</td><td>6.834, todas comentadas en la reconstrucción</td></tr>
-<tr><td>Segmentos de código</td><td>4 (_TEXT a _TEXT3)</td></tr>
-<tr><td>Tamaño del ejecutable</td><td>2.477.899 bytes (versión alemana v1.12)</td></tr>
+<tr><th>Fact</th><th>Value</th></tr>
+<tr><td>Original compiler</td><td>Watcom C/C++ 10.6, register calling convention (watcall)</td></tr>
+<tr><td>DOS extender</td><td>DOS/4GW Professional 2.00</td></tr>
+<tr><td>Translation units</td><td>579 (571 C/C++ + 8 assembly anchors)</td></tr>
+<tr><td>Functions</td><td>6,834, all annotated in the reconstruction</td></tr>
+<tr><td>Code segments</td><td>4 (_TEXT to _TEXT3)</td></tr>
+<tr><td>Executable size</td><td>2,477,899 bytes (German v1.12)</td></tr>
 </table>
-<p>Que un juego de 1996 se pueda recompilar hoy y salga <em>idéntico</em> es una anomalía histórica.
-Y es la razón por la que esta wiki puede hablar de «el bug R010» y no de «un fallo que leí en un foro».</p>
+<p>That a 1996 game can be recompiled today and come out <em>identical</em> is a historical oddity. It is
+also why this wiki can say "bug R010" instead of "something I read on a forum".</p>
 
-<h2 id="cut">Contenido cortado</h2>
-<p>Con el código en la mano se pueden buscar restos de sistemas que no llegaron al juego final
-(diálogos huérfanos, módulos sin uso, tablas con entradas muertas). Es una línea de investigación
-abierta: la wiki irá publicando hallazgos <strong>solo cuando estén verificados</strong>. No hay
-todavía una lista fiable de contenido cortado, y preferimos no inventarla.</p>
+<h2 id="cut">Cut content</h2>
+<p>With the source in hand it is possible to look for remnants of systems that never shipped: orphan
+dialogue, unused modules, dead table entries. That research is open. This wiki will publish findings
+<strong>only when verified</strong>; there is no reliable list of cut content yet, and we prefer not to
+invent one.</p>
 
-<h2 id="fuentes-bugs">Fuente</h2>
-<p>Proyecto <a href="https://github.com/MeowMuhMuhCow/riva">MeowMuhMuhCow/riva</a>: reconstrucción
-del código, <code>BUGFIXES.md</code> y parches binarios para la versión alemana. Los textos de esta
-página son una traducción y síntesis propia, no una copia.</p>
+<h2 id="source">Source</h2>
+<p><a href="https://github.com/MeowMuhMuhCow/riva">MeowMuhMuhCow/riva</a> — source reconstruction,
+<code>BUGFIXES.md</code> and binary patches for the German build. The text here is our own translation
+and synthesis, not a copy.</p>
 </div>
   </main>
-  <aside><div class="toc"><div class="box"><h3>En esta página</h3><ul><li><a href="#a">Fase A — 31 fallos seguros</a></li><li><a href="#b">Fase B — 21 fallos de detalle</a></li><li><a href="#favoritos">Los cinco que más duelen en una partida</a></li><li><a href="#exploits">Los exploits (y por qué el parche los deja desactivar)</a></li><li><a href="#motor">Rarezas del motor</a></li><li><a href="#cut">Contenido cortado</a></li><li><a href="#fuentes-bugs">Fuente</a></li></ul></div>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#a">Stage A — 31 safe fixes</a></li><li><a href="#b">Stage B — 21 detail fixes</a></li><li><a href="#worst">The five that hurt most</a></li><li><a href="#engine">Engine oddities</a></li><li><a href="#cut">Cut content</a></li><li><a href="#source">Source</a></li></ul></div>
         <div class="box search" style="margin-top:16px">
-          <h3 style="margin-top:0">Buscar</h3>
-          <input id="q" type="search" placeholder="hechizo, lugar, PNJ…" aria-label="Buscar en la wiki">
+          <h3 style="margin-top:0">Search</h3>
+          <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">
           <ul id="search-results"></ul>
         </div></div></aside>
 </div>
 <footer class="site-footer">
   <div class="inner">
     <div>
-      <strong style="color:var(--gold-bright)">La Sombra sobre Riva — wiki no oficial</strong><br>
-      Hecha por fans. Sin ánimo de lucro. Requiere copia legítima del juego.
+      <strong style="color:var(--gold-bright)">Shadows over Riva — unofficial wiki</strong><br>
+      Made by fans. Non-profit. Requires a legitimate copy of the game.
     </div>
     <div>
-      <a href="../fuentes/">Fuentes y créditos</a> ·
+      <a href="../fuentes/">Sources and credits</a> ·
       <a href="../mods/">Mods</a> ·
-      <a href="../tecnico/">Problemas técnicos</a>
+      <a href="../tecnico/">Troubleshooting</a>
     </div>
-    <div class="muted small">© 2026 · contenido propio bajo CC BY-SA 4.0<br>Atribuciones a Attic, Sir-Tech, TopWare y fans.</div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
   </div>
 </footer>
 <script src="../assets/js/site.js" defer></script>

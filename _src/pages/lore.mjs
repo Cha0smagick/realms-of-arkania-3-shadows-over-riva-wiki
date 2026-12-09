@@ -2,152 +2,151 @@
   {
     path: "/lore",
     section: "lore",
-    title: "El juego y su mundo",
-    tagline: "De dónde viene La Sombra sobre Riva, qué cuenta y por qué su ciudad es el verdadero protagonista.",
-    description: "Trasfondo de Realms of Arkania III: la trilogía del Ojo Negro, la ciudad de Riva, la trama de Borbarad y la cronología del juego.",
-    keywords: ["lore", "trasfondo", "Aventuria", "Riva", "Borbarad", "trilogia", "trama", "historia"],
+    title: "The game and its world",
+    tagline: "Where Shadows over Riva comes from, what it tells, and why its city is the real protagonist.",
+    description: "Lore of Realms of Arkania III: the Dark Eye trilogy, the city of Riva, the Borbarad plot and the game's timeline.",
+    keywords: ["lore", "background", "Aventuria", "Riva", "Borbarad", "trilogy", "plot", "history"],
     toc: false,
     body: `
-<h2 id="trilogia">La trilogía del Ojo Negro</h2>
-<p>La Sombra sobre Riva cierra la trilogía que Attic construyó sobre <em>Das Schwarze Auge</em>, el juego de
-rol alemán más popular de Europa. Las tres entregas cuentan una misma historia con el mismo grupo:</p>
+<h2 id="trilogy">The Dark Eye trilogy</h2>
+<p>Shadows over Riva closes the trilogy Attic built on <em>Das Schwarze Auge</em>, the most popular
+German tabletop RPG in Europe. All three games tell one story with the same party:</p>
 <table>
-<tr><th>Año</th><th>Título</th><th>Qué aporta</th></tr>
-<tr><td>1992</td><td><em>La Senda del Destino</em> (Blade of Destiny)</td><td>Un grupo de aventureros debe reunir las piezas de un arma para detener una invasión orca. Mundo abierto y ya con la creación de personajes DSA.</td></tr>
-<tr><td>1994</td><td><em>El Rastro de las Estrellas</em> (Star Trail)</td><td>La alianza entre enanos y elfos. Viaje largo, gestión de suministros y un villano con agenda propia.</td></tr>
-<tr><td>1996</td><td><em>La Sombra sobre Riva</em> (Shadows over Riva)</td><td>La ciudad portuaria, la investigación y el origen de la amenaza. Solo CD-ROM, SVGA y 3D suave.</td></tr>
+<tr><th>Year</th><th>Title</th><th>What it adds</th></tr>
+<tr><td>1992</td><td><em>Blade of Destiny</em> (La Senda del Destino)</td><td>A party must gather the pieces of a weapon to stop an orc invasion. Open world, DSA character creation from day one.</td></tr>
+<tr><td>1994</td><td><em>Star Trail</em> (El Rastro de las Estrellas)</td><td>The dwarf-elf alliance. Long journeys, supply management and a villain with his own agenda.</td></tr>
+<tr><td>1996</td><td><em>Shadows over Riva</em> (La Sombra sobre Riva)</td><td>The harbour city, the investigation and the origin of the threat. CD-ROM only, SVGA, smooth 3D.</td></tr>
 </table>
-<p>Puedes empezar de cero o importar el grupo de <em>El Rastro de las Estrellas</em>. Importar conserva
-nivel, equipo y hechizos, y también algún objeto que da problemas, como el famoso
-<em>Stirnreif</em> que aterriza en la ranura equivocada (ver <a href="/secretos/">secretos</a>).</p>
+<p>You can start fresh or import your party from <em>Star Trail</em>. Importing keeps level, gear and
+spells — and also the occasional problem, like the famous <em>Stirnreif</em> that lands in the wrong
+slot (see <a href="/secretos/">secrets</a>).</p>
 
-<h2 id="riva">Riva, la ciudad que lo es todo</h2>
-<p>Frente a los mapas enormes de las dos primeras partes, aquí el escenario es una sola ciudad y su
-comarca inmediata. Y no es una ciudad decorativa: es el hub de todo el juego, con distritos, tiendas,
-templos, posadas, cloacas, un cementerio y una muralla que mira a un campamento orco.</p>
-<p>La ciudad está asediada. El campo está lleno de orcos y las minas enanas de la comarca han caído.
-Dentro, el <strong>magistrado</strong> se niega a reconocer la amenaza, y en los barrios bajos vive la
-comunidad <strong>hoberkiana</strong> —gente de sangre mixta, medio elfa y medio orca— a la que la
-población culpa de todo. En el <strong>Campo de Boron</strong>, el cementerio, desaparecen cuerpos.</p>
+<h2 id="riva">Riva, the city that is everything</h2>
+<p>Against the huge maps of the first two games, this one is a single city and its immediate
+surroundings. And it is no backdrop: it is the hub of the whole game, with districts, shops, temples,
+inns, sewers, a graveyard and a wall facing an orc camp.</p>
+<p>The city is under siege. The countryside is full of orcs and the dwarven mines of the region have
+fallen. Inside, the <strong>magistrate</strong> refuses to acknowledge the threat, and in the poor
+quarters lives the <strong>Hoberkian</strong> community — people of mixed blood, half elf and half orc —
+whom the population blames for everything. In the <strong>Field of Boron</strong>, the cemetery,
+bodies are disappearing.</p>
 
 <div class="grid" style="margin:22px 0">
-  <a class="card" href="/ciudad/"><span class="icon">⌂</span><h3>La ciudad</h3><p>Distritos, servicios, tiendas y templos.</p></a>
-  <a class="card" href="/mazmorras/"><span class="icon">⛏</span><h3>Fuera de la muralla</h3><p>Minas, cloacas, torre, isla y castillo.</p></a>
-  <a class="card" href="/guia/"><span class="icon">▶</span><h3>La trama</h3><p>Acto por acto, sin destripar más de la cuenta.</p></a>
+  <a class="card" href="/ciudad/"><span class="icon">⌂</span><h3>The city</h3><p>Districts, services, shops and temples.</p></a>
+  <a class="card" href="/mazmorras/"><span class="icon">⛏</span><h3>Beyond the wall</h3><p>Mines, sewers, tower, island and castle.</p></a>
+  <a class="card" href="/guia/"><span class="icon">▶</span><h3>The plot</h3><p>Act by act, without spoiling more than needed.</p></a>
 </div>
 
-<h2 id="trama">La trama, sin rodeos</h2>
-<p><span class="badge">SPOILERS</span> Si solo quieres jugar, salta a la <a href="/guia/">guía</a>.</p>
-<p>Los orcos ya no son tribus descoordinadas: atacan con planificación, y su caudillo resulta ser un
-hechicero. En el fondo de la mina enana, ese caudillo invoca un demonio; al morir, de su cabeza sale
-un <strong>gusano</strong> que escapa. Ese es el hilo.</p>
-<p>Los hoberkianos, que conocen a los orcos mejor que nadie, hablan de un hechicero desaparecido que
-vivía en una isla del pantano. En su torre aparecen notas sobre un tal <strong>Borborad</strong> y sobre
-dos <strong>reinas gusano</strong>: una llegó a su destino; la otra se perdió cuando el barco que la
-transportaba se hundió en el puerto de Riva durante una tormenta. Los gusanos hijos entran en el
-cerebro por la nariz, comparten mente con su reina y no mueren mientras la reina viva. Su colmena
-está protegida por la magia de la reina.</p>
-<p>Cuando el grupo lleva las pruebas al magistrado, este las descarta. Poco después, el grupo es
-<strong>acusado de asesinato</strong>. A partir de ahí, la investigación se convierte en carrera contra
-el tiempo: el puerto, el pecio, las cloacas, el castillo y la colmena final.</p>
+<h2 id="plot">The plot, plainly</h2>
+<p><span class="badge">SPOILERS</span> If you just want to play, jump to the <a href="/guia/">guide</a>.</p>
+<p>The orcs are no longer uncoordinated tribes: they attack with planning, and their chieftain turns
+out to be a sorcerer. At the bottom of the dwarven mine that chieftain summons a demon; when he dies,
+a <strong>worm</strong> crawls out of his head and escapes. That is the thread.</p>
+<p>The Hoberkians, who know the orcs better than anyone, speak of a vanished sorcerer who lived on an
+island in the swamp. His tower holds notes about someone called <strong>Borbarad</strong> and about two
+<strong>worm queens</strong>: one reached its destination; the other was lost when the ship carrying it
+sank in Riva's harbour during a storm. The worm children enter the brain through the nose, share a
+mind with their queen, and cannot die while the queen lives. Her hive is protected by her magic.</p>
+<p>When the party brings the evidence to the magistrate, he dismisses it. Soon after, the party is
+<strong>accused of murder</strong>. From there the investigation becomes a race: the harbour, the wreck,
+the sewers, the castle and the final hive.</p>
 
-<h2 id="cronologia">Cronología de una partida</h2>
+<h2 id="timeline">Timeline of a playthrough</h2>
 <ol>
-  <li><strong>Llegada a Riva.</strong> El grupo entra por el puerto. Primer contacto con el asedio.</li>
-  <li><strong>Las minas.</strong> El caudillo orco, el demonio y el gusano.</li>
-  <li><strong>Los hoberkianos.</strong> Salvarlos de la turba abre su barrio y sus pistas.</li>
-  <li><strong>La torre del mago.</strong> Experimentos, cartas y el nombre de Borborad.</li>
-  <li><strong>El pecio del puerto.</strong> La segunda reina, hundida con el cargamento.</li>
-  <li><strong>La acusación.</strong> El grupo pasa de investigar a huir.</li>
-  <li><strong>El castillo y la colmena.</strong> El cierre: la reina, sus hijos y la ciudad.</li>
+  <li><strong>Arrival in Riva.</strong> The party enters through the harbour. First contact with the siege.</li>
+  <li><strong>The mines.</strong> The orc chieftain, the demon and the worm.</li>
+  <li><strong>The Hoberkians.</strong> Saving them from the mob opens their quarter and their leads.</li>
+  <li><strong>The mage's tower.</strong> Experiments, letters and the name Borbarad.</li>
+  <li><strong>The harbour wreck.</strong> The second queen, sunk with the cargo.</li>
+  <li><strong>The accusation.</strong> The party goes from investigating to fleeing.</li>
+  <li><strong>The castle and the hive.</strong> The close: the queen, her children and the city.</li>
 </ol>
-<p class="muted small">Los capítulos del juego se anuncian con secuencias de vídeo propias
-(<code>CHAPT00S</code>…<code>CHAPT03S</code>), cuatro interludios más el cierre.</p>
+<p class="muted small">Chapters are announced with their own video interludes
+(<code>CHAPT00S</code>…<code>CHAPT03S</code>): four in total, plus the ending.</p>
 
-<h2 id="tono">Por qué merece la pena hoy</h2>
-<p>Porque es un RPG de investigación con reglas duras: el combate es peligroso, las pruebas se fallan,
-los recursos escasean y la ciudad está viva. Y porque su sistema —atributos, talentos, hechizos con
-coste y pruebas de tres dados— sigue siendo una clase magistral de diseño de rol en ordenador.</p>
+<h2 id="why-today">Why it is worth playing today</h2>
+<p>Because it is an investigation RPG with hard rules: combat is dangerous, tests fail, resources are
+scarce and the city is alive. And because its system — attributes, talents, spells with costs and
+three-dice tests — is still a masterclass in computer RPG design.</p>
 
 <figure>
-  <img src="/assets/img/dialogo.jpg" alt="Diálogo con una PNJ en el templo" loading="lazy">
-  <figcaption>Los retratos y los diálogos son la mitad del juego. Captura propia.</figcaption>
+  <img src="/assets/img/dialogo.jpg" alt="Dialogue with an NPC in the temple" loading="lazy">
+  <figcaption>Portraits and dialogue are half the game. Own capture.</figcaption>
 </figure>
 `,
   },
   {
     path: "/lore/das-schwarze-auge",
     section: "lore",
-    title: "El sistema Das Schwarze Auge",
-    tagline: "Siete atributos, pruebas de tres dados, talentos y hechizos: así funciona el motor de reglas que hay debajo del juego.",
-    description: "Cómo funciona Das Schwarze Auge (DSA) en Realms of Arkania: atributos, pruebas de talento, energía astral, combate y rasgos negativos.",
-    keywords: ["DSA", "Das Schwarze Auge", "atributos", "pruebas", "talentos", "hechizos", "reglas"],
+    title: "The Dark Eye rules",
+    tagline: "Seven attributes, three-dice tests, talents and spells: the rule engine underneath the game.",
+    description: "How Das Schwarze Auge (DSA) works in Realms of Arkania: attributes, talent tests, astral energy, combat and negative traits.",
+    keywords: ["DSA", "Das Schwarze Auge", "attributes", "tests", "talents", "spells", "rules"],
     body: `
-<h2 id="atributos">Siete atributos</h2>
-<p>Todo personaje se define por siete valores de 8 a 14 al crearse (pueden subir con la experiencia):</p>
+<h2 id="attributes">Seven attributes</h2>
+<p>Every character is defined by seven values, from 8 to 14 at creation (they rise with experience):</p>
 <table>
-<tr><th>Atributo</th><th>Alemán</th><th>Para qué sirve</th></tr>
-<tr><td>Valor</td><td>Mut</td><td>Moral, resistencia al miedo, pruebas de valor.</td></tr>
-<tr><td>Inteligencia</td><td>Klugheit</td><td>Conocimiento, lectura, razonamiento.</td></tr>
-<tr><td>Intuición</td><td>Intuition</td><td>Percepción, olfato para las trampas y la gente.</td></tr>
-<tr><td>Carisma</td><td>Charisma</td><td>Negociar, mentir, liderar, gustar.</td></tr>
-<tr><td>Destreza</td><td>Fingerfertigkeit</td><td>Manos: cerraduras, hurtos, cirugía.</td></tr>
-<tr><td>Agilidad</td><td>Gewandtheit</td><td>Cuerpo entero: esquivar, trepar, nadar.</td></tr>
-<tr><td>Fuerza</td><td>Körperkraft</td><td>Daño, carga, abrir a la fuerza.</td></tr>
+<tr><th>Attribute</th><th>German</th><th>What it does</th></tr>
+<tr><td>Courage</td><td>Mut</td><td>Morale, resistance to fear, courage tests.</td></tr>
+<tr><td>Intelligence</td><td>Klugheit</td><td>Knowledge, reading, reasoning.</td></tr>
+<tr><td>Intuition</td><td>Intuition</td><td>Perception, a nose for traps and for people.</td></tr>
+<tr><td>Charisma</td><td>Charisma</td><td>Negotiating, lying, leading, being liked.</td></tr>
+<tr><td>Dexterity</td><td>Fingerfertigkeit</td><td>Hands: locks, theft, surgery.</td></tr>
+<tr><td>Agility</td><td>Gewandtheit</td><td>Whole body: dodging, climbing, swimming.</td></tr>
+<tr><td>Strength</td><td>Körperkraft</td><td>Damage, carrying, forcing things open.</td></tr>
 </table>
 
-<h2 id="pruebas">La prueba de tres dados</h2>
-<p>Es la mecánica central y la que más desconcierta al principio. Un talento o hechizo está asociado a
-<strong>tres atributos</strong>. Para resolverlo se tiran <strong>tres d20</strong> y cada dado se compara
-con su atributo:</p>
+<h2 id="tests">The three-dice test</h2>
+<p>This is the core mechanic and the one that confuses newcomers. A talent or spell is tied to
+<strong>three attributes</strong>. You roll <strong>three d20</strong> and compare each die with its
+attribute:</p>
 <ul>
-  <li>Si el dado sale por encima del atributo, hay que <strong>pagar la diferencia</strong> con puntos del
-      talento (o de la energía astral, en hechizos).</li>
-  <li>Si los puntos no alcanzan, la prueba <strong>falla</strong>.</li>
-  <li>Lo que sobra de puntos del talento puede servir para mejorar el resultado (más daño, más duración).</li>
+  <li>If a die rolls above its attribute, you must <strong>pay the difference</strong> with talent points
+      (or astral energy, for spells).</li>
+  <li>If the points run out, the test <strong>fails</strong>.</li>
+  <li>Leftover talent points can improve the result (more damage, longer duration).</li>
 </ul>
-<blockquote>Un talento de 8 no es «un 40 % de éxito»: es un colchón de 8 puntos para tapar los fallos
-de tres dados. Por eso subir un talento de 5 a 10 cambia el juego más que subir un atributo.</blockquote>
+<blockquote>A talent of 8 is not "a 40% chance": it is a buffer of 8 points to cover the failures of
+three dice. That is why raising a talent from 5 to 10 changes the game more than raising an attribute.</blockquote>
 
-<h2 id="recursos">Recursos</h2>
+<h2 id="resources">Resources</h2>
 <table>
-<tr><th>Sigla</th><th>Nombre</th><th>Qué representa</th></tr>
-<tr><td>LE</td><td>Energía vital</td><td>Puntos de golpe. A 0, el héroe cae.</td></tr>
-<tr><td>AE</td><td>Energía astral</td><td>Combustible de la magia. Se gasta al lanzar y al fallar pruebas mágicas.</td></tr>
-<tr><td>AT</td><td>Ataque</td><td>Probabilidad base de acertar en combate.</td></tr>
-<tr><td>PA</td><td>Parada</td><td>Probabilidad de bloquear.</td></tr>
-<tr><td>RS</td><td>Protección</td><td>Armadura: reduce el daño recibido.</td></tr>
-<tr><td>MR</td><td>Resistencia mágica</td><td>Defensa contra hechizos.</td></tr>
+<tr><th>Code</th><th>Name</th><th>What it is</th></tr>
+<tr><td>LE</td><td>Life energy</td><td>Hit points. At 0, the hero falls.</td></tr>
+<tr><td>AE</td><td>Astral energy</td><td>Magic fuel. Spent on casting and on failed magical tests.</td></tr>
+<tr><td>AT</td><td>Attack</td><td>Base chance to hit in combat.</td></tr>
+<tr><td>PA</td><td>Parry</td><td>Chance to block.</td></tr>
+<tr><td>RS</td><td>Armour protection</td><td>Reduces incoming damage.</td></tr>
+<tr><td>MR</td><td>Magic resistance</td><td>Defence against spells.</td></tr>
 </table>
 
-<h2 id="talentos">Talentos</h2>
-<p>Se agrupan por familias y cada uno tiene sus tres atributos:</p>
+<h2 id="talents">Talents</h2>
+<p>Grouped by family, each with its three attributes:</p>
 <ul>
-  <li><strong>Combate:</strong> espada, hacha, lanza, arco, escudo, esquivar…</li>
-  <li><strong>Físicos:</strong> trepar, nadar, saltar, acrobacias, sigilo, forzar cerraduras.</li>
-  <li><strong>Sociales:</strong> persuadir, engañar, negociar, tratar animales, curar.</li>
-  <li><strong>Naturaleza:</strong> orientación, rastrear, supervivencia, herboristería.</li>
-  <li><strong>Saber:</strong> historia, geografía, adivinación, leer runas.</li>
-  <li><strong>Artesanía:</strong> alquimia, herrería, cerrajería.</li>
+  <li><strong>Combat:</strong> sword, axe, spear, bow, shield, dodge…</li>
+  <li><strong>Physical:</strong> climbing, swimming, jumping, acrobatics, stealth, lockpicking.</li>
+  <li><strong>Social:</strong> persuasion, deception, haggling, animal handling, healing.</li>
+  <li><strong>Nature:</strong> orientation, tracking, survival, herb lore.</li>
+  <li><strong>Knowledge:</strong> history, geography, divination, reading runes.</li>
+  <li><strong>Craft:</strong> alchemy, smithing, locksmithing.</li>
 </ul>
-<p>Al subir de nivel se reparten puntos entre talentos y hechizos. La elección importa: no hay
-suficientes para todo y el juego no perdona un grupo sin curandero ni cerrajero.</p>
+<p>On level-up you distribute points between talents and spells. The choice matters: there are never
+enough for everything, and the game does not forgive a party without a healer or a locksmith.</p>
 
-<h2 id="hechizos">Hechizos</h2>
-<p>Cada hechizo tiene tres atributos de prueba, un coste en AE y una duración. Muchos se pueden
-«mantener» pagando AE extra, y algunos tienen variantes (más potencia, más duración). El
-<a href="/personajes/hechizos/">grimorio</a> recoge los que aparecen en el juego.</p>
+<h2 id="spells">Spells</h2>
+<p>Each spell has three test attributes, an AE cost and a duration. Many can be "maintained" by paying
+extra AE, and some have variants (more power, longer duration). The <a href="/personajes/hechizos/">grimoire</a>
+lists the ones in the game, mined from the game's own data.</p>
 
-<h2 id="rasgos">Rasgos negativos</h2>
-<p>Al crear el personaje se eligen defectos que dan puntos a cambio de problemas reales durante la
-partida: avaricia, miedo a las alturas, miedo a los espacios cerrados, superstición, mal genio,
-curiosidad, miedo a los muertos, cleptomanía. El juego los comprueba en momentos concretos y pueden
-costarte una pelea o un objeto.</p>
+<h2 id="traits">Negative traits</h2>
+<p>At creation you pick flaws in exchange for points, and they bite during play: greed, fear of
+heights, claustrophobia, superstition, bad temper, curiosity, fear of the dead, kleptomania. The game
+checks them at specific moments and they can cost you a fight or an item.</p>
 
-<h2 id="niveles">Experiencia</h2>
-<p>No hay «niveles» con nombre: se acumulan puntos de aventura y se gastan en atributos, talentos y
-hechizos. Un grupo bien construido reparte: un especialista por familia (combate, magia, curación,
-cerraduras y trato social) y un par de todoterrenos.</p>
+<h2 id="levels">Experience</h2>
+<p>There are no named levels: you accumulate adventure points and spend them on attributes, talents and
+spells. A well-built party covers one specialist per family — combat, magic, healing, locks and social —
+plus a couple of all-rounders.</p>
 `,
   },
 ];

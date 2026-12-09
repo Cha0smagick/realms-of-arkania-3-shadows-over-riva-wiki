@@ -2,90 +2,82 @@ export default [
   {
     path: "/mazmorras",
     section: "mazmorras",
-    title: "Mazmorras y escenarios",
-    tagline: "Las minas, las cloacas, la torre, el pecio, el castillo y la colmena: qué esperar de cada uno.",
-    description: "Escenarios de Realms of Arkania 3: minas enanas, cloacas de Riva, torre del mago, pecio del puerto, castillo y colmena final.",
-    keywords: ["mazmorras", "minas", "cloacas", "torre", "pecio", "castillo", "colmena", "dungeon"],
+    title: "Dungeons and locations",
+    tagline: "Mines, sewers, tower, wreck, castle and hive: what to expect from each one.",
+    description: "Locations in Realms of Arkania 3: dwarven mines, Riva sewers, mage tower, harbour wreck, castle and final hive.",
+    keywords: ["dungeons", "mines", "sewers", "tower", "wreck", "castle", "hive"],
     body: `
-<p class="lead">El juego alterna la ciudad con seis escenarios cerrados. Cada uno tiene una mecánica
-propia y un tipo de muerte favorito. Aquí van por orden de aparición, con lo que hay que llevar.</p>
+<p class="lead">The game alternates the city with six closed locations. Each has its own mechanic and its
+own favourite way to kill you. Here they are in order of appearance, with what to bring.</p>
 
-<h2 id="minas">Las minas enanas (Zwergenbinge)</h2>
-<p>Primer escenario grande fuera de la muralla. Estructura de galerías con vías de vagoneta, y una
-guarnición orca organizada.</p>
+<h2 id="mines">The dwarven mines (Zwergenbinge)</h2>
+<p>First big location outside the wall. Galleries with mine-cart rails and an organised orc garrison.</p>
 <ul>
-  <li><strong>Qué llevar:</strong> antídoto, vendas, munición, una fuente de luz.</li>
-  <li><strong>Qué vigilar:</strong> trampas de foso, patrullas que se cruzan, y la vagoneta: un tramo
-      pide prueba de agilidad y, si todo el grupo la pasa, el original se salta contenido
-      (<code>R052</code>).</li>
-  <li><strong>Jefe:</strong> el caudillo orco. Combate largo y con invocación. Guarda antes.</li>
+  <li><strong>Bring:</strong> antidote, bandages, ammunition, a light source.</li>
+  <li><strong>Watch for:</strong> pit traps, crossing patrols, and the cart: one stretch requires an
+      agility test, and if the whole party passes, the original skips content (<code>R052</code>).</li>
+  <li><strong>Boss:</strong> the orc chieftain. A long fight with a summon. Save first.</li>
 </ul>
 
-<h2 id="cloacas">Las cloacas de Riva (Kanalisation)</h2>
-<p>La ciudad de abajo. Pasillo húmedo, ratas, contrabandistas y una puerta que se abre con
-palancas.</p>
+<h2 id="sewers">The sewers of Riva (Kanalisation)</h2>
+<p>The city below. Wet corridors, rats, smugglers and a lever-operated door.</p>
 <ul>
-  <li><strong>Qué llevar:</strong> luz, curación, algo contundente para lo que no sangra.</li>
-  <li><strong>Qué vigilar:</strong> el sistema de compuertas. Hay una cámara con temporizador de
-      inundación: si la abres antes de tiempo, el agua te come el turno (<code>R076</code>).</li>
-  <li><strong>Atajo:</strong> es la forma de cruzar la ciudad cuando las calles están vigiladas.</li>
+  <li><strong>Bring:</strong> light, healing, something blunt for what does not bleed.</li>
+  <li><strong>Watch for:</strong> the sluice system. One chamber has a flood timer: open it too early and
+      the water eats your turns (<code>R076</code>).</li>
+  <li><strong>Shortcut:</strong> the way to cross the city when the streets are watched.</li>
 </ul>
 
-<h2 id="torre">La torre del mago (Magierturm)</h2>
-<p>La isla del pantano. Aquí no se viene a pelear: se viene a leer. Pero el mago dejó trampas.</p>
+<h2 id="tower">The mage's tower (Magierturm)</h2>
+<p>The swamp island. You do not come here to fight: you come to read. But the mage left traps.</p>
 <ul>
-  <li><strong>Qué llevar:</strong> percepción alta, cerrajero, y paciencia para las palancas.</li>
-  <li><strong>Qué vigilar:</strong> las trampas de pasillo y el tramo de puertas con palanca. Si el
-      líder cae y el grupo sigue, el original puede entrar en bucle (<code>R068</code>).</li>
-  <li><strong>Qué encontrar:</strong> las notas sobre <strong>Borborad</strong>, las dos reinas y el
-      naufragio del puerto.</li>
+  <li><strong>Bring:</strong> high perception, a locksmith, and patience for levers.</li>
+  <li><strong>Watch for:</strong> corridor traps and the lever-door stretch. If the leader falls while
+      the party lives, the original can loop forever (<code>R068</code>).</li>
+  <li><strong>What you find:</strong> the notes about <strong>Borbarad</strong>, the two queens and the
+      harbour shipwreck.</li>
 </ul>
 
-<h2 id="pecio">El pecio del puerto</h2>
-<p>Bajo el agua, en el puerto. El escenario más corto y el más tenso: oscuridad, agua y turnos
-contados.</p>
+<h2 id="wreck">The harbour wreck</h2>
+<p>Underwater, in the harbour. The shortest location and the tensest: darkness, water and counted turns.</p>
 <ul>
-  <li><strong>Qué llevar:</strong> luz, respiración (o el hechizo adecuado), curación.</li>
-  <li><strong>Qué vigilar:</strong> no quedarse sin aire ni sin luz; el combate bajo el agua es
-      desesperante sin preparación.</li>
-  <li><strong>Qué encontrar:</strong> la segunda reina y la prueba que desmonta la versión oficial.</li>
+  <li><strong>Bring:</strong> light, breathing (or the right spell), healing.</li>
+  <li><strong>Watch for:</strong> running out of air or light; underwater combat is miserable without
+      preparation.</li>
+  <li><strong>What you find:</strong> the second queen and the proof that breaks the official story.</li>
 </ul>
 
-<h2 id="castillo">El castillo (Schloss)</h2>
-<p>El escenario político convertido en laberinto. Guardias, puertas con llave y una escalera de
-servicio que casi nadie encuentra.</p>
+<h2 id="castle">The castle (Schloss)</h2>
+<p>The political scenario turned maze. Guards, locked doors and a service stair almost nobody finds.</p>
 <ul>
-  <li><strong>Qué llevar:</strong> sigilo, carisma (para excusas) y cerraduras.</li>
-  <li><strong>Qué vigilar:</strong> las alarmas; una pelea en el pasillo equivocado llena el castillo
-      de enemigos.</li>
-  <li><strong>Interruptores:</strong> el mecanismo de cuerda/palanca de la torre tiene un índice
-      defectuoso en el original (<code>R056</code>).</li>
+  <li><strong>Bring:</strong> stealth, charisma (for excuses) and lockpicking.</li>
+  <li><strong>Watch for:</strong> alarms; a fight in the wrong corridor fills the castle with enemies.</li>
+  <li><strong>Switches:</strong> the rope/lever mechanism in the tower has a broken index in the
+      original (<code>R056</code>).</li>
 </ul>
 
-<h2 id="colmena">La colmena (Enddungeon)</h2>
-<p>El cierre. Un organismo, no un edificio: túneles, huevos, hijos y la reina.</p>
+<h2 id="hive">The hive (Enddungeon)</h2>
+<p>The close. An organism, not a building: tunnels, eggs, children and the queen.</p>
 <ul>
-  <li><strong>Qué llevar:</strong> todo. Es el momento de gastar pociones y pergaminos.</li>
-  <li><strong>Qué vigilar:</strong> los eventos de una sola vez. Hay un disparador que no se resetea
-      (<code>R059</code>) y un suministro que, al agotarse, debía lanzar un evento que no salta
-      (<code>R071</code>).</li>
-  <li><strong>La regla:</strong> los hijos mueren con la reina. La pelea no se gana matando bichos: se
-      gana llegando a ella con el grupo entero.</li>
+  <li><strong>Bring:</strong> everything. This is the moment to spend potions and scrolls.</li>
+  <li><strong>Watch for:</strong> one-shot events. One trigger never resets (<code>R059</code>) and one
+      supply event never fires when depleted (<code>R071</code>).</li>
+  <li><strong>The rule:</strong> the children die with the queen. The fight is not won by killing bugs:
+      it is won by reaching her with the party intact.</li>
 </ul>
 
-<h2 id="tabla">Resumen</h2>
+<h2 id="table">Summary</h2>
 <table>
-<tr><th>Escenario</th><th>Peligro principal</th><th>Clave</th></tr>
-<tr><td>Minas</td><td>Volumen de combate</td><td>Antídoto y guardado previo</td></tr>
-<tr><td>Cloacas</td><td>Compuertas e inundación</td><td>Orden de palancas</td></tr>
-<tr><td>Torre</td><td>Trampas y bucle de puertas</td><td>Percepción y líder vivo</td></tr>
-<tr><td>Pecio</td><td>Aire, luz y turnos</td><td>Preparación mágica</td></tr>
-<tr><td>Castillo</td><td>Alarmas</td><td>Sigilo y una buena excusa</td></tr>
-<tr><td>Colmena</td><td>Atrición</td><td>Reservas y llegar a la reina</td></tr>
+<tr><th>Location</th><th>Main danger</th><th>Key</th></tr>
+<tr><td>Mines</td><td>Combat volume</td><td>Antidote and a prior save</td></tr>
+<tr><td>Sewers</td><td>Sluices and flooding</td><td>Lever order</td></tr>
+<tr><td>Tower</td><td>Traps and the door loop</td><td>Perception and a living leader</td></tr>
+<tr><td>Wreck</td><td>Air, light and turns</td><td>Magical preparation</td></tr>
+<tr><td>Castle</td><td>Alarms</td><td>Stealth and a good excuse</td></tr>
+<tr><td>Hive</td><td>Attrition</td><td>Reserves, and reaching the queen</td></tr>
 </table>
 
-<p class="muted small">Pendiente (ver PLAN.md): mapas de cada mazmorra con posición de trampas, cofres
-y palancas.</p>
+<p class="muted small">Pending (see PLAN.md): maps of each dungeon with traps, chests and levers marked.</p>
 `,
   },
 ];
