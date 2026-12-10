@@ -48,13 +48,62 @@ const splits100 = [
 const p100 = places100.map(([t, n]) => `<tr><td><code>${t}</code></td><td>${esc(n)}</td></tr>`).join("\n");
 const s100 = splits100.map(([n, t]) => `<tr><td>${esc(n)}</td><td>${t}</td></tr>`).join("\n");
 
+// 100%: las 30 etapas con su tiempo acumulado, leidas del overlay en 8 ventanas del video.
+// † = acumulado deducido del inicio de la etapa siguiente (dos lecturas que encajan al decimo).
+const S100 = [
+  [243.5, "Defeat necromancer", ""],
+  [442.4, "Acquaint Tarik", ""],
+  [639.7, "Guild admittance", ""],
+  [824.3, "Deliver pirate document", ""],
+  [1128.4, "Help Stpen", ""],
+  [1243.0, "Enter dwarven mine", ""],
+  [1507.2, "Enter dwarven mine level 3", ""],
+  [1823.2, "Defeat dwarven mine orc leader", ""],
+  [2291.3, "Enter swamp", "†"],
+  [2469.1, "Enter magician's tower", ""],
+  [2683.4, "Enter magician's tower level 2", ""],
+  [2967.7, "Enter magician's tower level 3", ""],
+  [3358.6, "Enter magician's tower level 4", ""],
+  [3779.4, "Defeat Pengor", ""],
+  [4078.5, "Confront Gorm", ""],
+  [4135.0, "Enter Bride of the Winds", ""],
+  [4878.1, "Win acquittal", "†"],
+  [5126.7, "Defeat Feylamia", ""],
+  [5347.9, "Defeat water dragon", ""],
+  [5645.4, "Release mages", ""],
+  [5775.3, "Retrieve urns", "†"],
+  [5955.2, "Enter wine cellar", ""],
+  [6136.0, "Enter Even Star", ""],
+  [6394.3, "Defeat water elementals", ""],
+  [6594.3, "Deliver runes translation", ""],
+  [6628.8, "Enter edifice of the queen", ""],
+  [6810.8, "Enter chambers of the queen", ""],
+  [7145.1, "Enter labyrinth of the queen", ""],
+  [7249.1, "Exit labyrinth of the queen", ""],
+  [7418.5, "Defeat queen", ""],
+];
+
+const clock = (s) => {
+  const t10 = Math.round(s * 10); // decimas: el overlay las imprime, no las inventamos
+  const h = Math.floor(t10 / 36000);
+  const m = Math.floor((t10 % 36000) / 600);
+  const sec = ((t10 % 600) / 10).toFixed(1).padStart(4, "0");
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${h ? h + ":" : ""}${h ? pad(m) : m}:${sec}`;
+};
+
+const rows100 = S100.map(([cum, name, mark], i) => {
+  const seg = i ? cum - S100[i - 1][0] : cum;
+  return `<tr><td>${i + 1}</td><td>${esc(name)}${mark ? ` <span class="muted">${mark}</span>` : ""}</td><td>${clock(seg)}</td><td>${clock(cum)}</td></tr>`;
+}).join("\n");
+
 export default [
   {
     path: "/speedrun",
     section: "play",
     title: "Speedrun route",
     tagline:
-      "The Any% route read off the runner's own split overlay and the game's location titles: ten stages, eight places, one timestamped line.",
+      "Both recorded categories read off the runner's own split overlay and the game's location titles: ten stages in Any%, thirty in 100%, eight places, one timestamped line.",
     description:
       "Shadows over Riva Any% speedrun route: split names and times from the run's LiveSplit overlay, and the game's location titles with their timestamps, extracted from the video.",
     keywords: ["speedrun", "any%", "ruta", "splits", "record", "amenanthem"],
@@ -63,7 +112,7 @@ export default [
 game's location titles give both halves of that: <strong>ten split stages</strong> and
 <strong>eight places</strong> with the minute they appear.</p>
 
-<h2 id="run">The run</h2>
+<h2 id="run">The Any% run</h2>
 <table>
 <tr><th>Field</th><th>Value</th></tr>
 <tr><td>Category</td><td>Any%</td></tr>
@@ -103,17 +152,25 @@ survives is the shape of the run.</p>
 <tr><th>Field</th><th>Value</th></tr>
 <tr><td>Category</td><td>100%</td></tr>
 <tr><td>Video length</td><td>2:03:57</td></tr>
-<tr><td>Final time on the overlay</td><td><strong>2:03:38.1</strong></td></tr>
+<tr><td>Final time (timer and last split)</td><td><strong>2:03:38.5</strong></td></tr>
+<tr><td>Comparison run it was measured against</td><td>2:12:37.3</td></tr>
 <tr><td>Source</td><td><a href="https://www.youtube.com/watch?v=uTKu2tl71To" rel="noopener">YouTube</a></td></tr>
 </table>
+<p class="small muted">A correction: I first published <code>2:03:38.1</code> as the final time. That number is the
+<em>Best Possible Time</em> field, which LiveSplit prints at the start of the run; the timer and the last split both
+read <strong>2:03:38.5</strong>. The video is 640×360 and the overlay had to be read from a dozen still frames.</p>
 
-<h3 id="splits100">Stages readable in the overlay</h3>
+<h3 id="splits100">All 30 stages</h3>
 <table>
-<tr><th>Split (as OCR read it)</th><th>Time</th></tr>
-${s100}
+<tr><th>#</th><th>Split</th><th>Segment</th><th>Cumulative</th></tr>
+${rows100}
 </table>
-<p class="small">Only the names survived; the segment and cumulative columns are too small at this resolution to
-read reliably, so they are left blank rather than guessed.</p>
+<p class="small">Read from eight still frames of the overlay, each showing a different window of the list, then
+checked against each other: consecutive cumulative times add up to the segment column in every row where both
+were legible. Segment times are differences of the cumulative column. Rows marked <span class="muted">†</span>
+had their cumulative deduced from where the next split starts — two readings that agree to a tenth of a second.</p>
+<p class="small">The 100% is <strong>8:58 faster</strong> than the run it was compared against (2:12:37.3), which is
+what a nearly clean run looks like: the overlay's <em>Possible Time Save</em> sits under a minute for most of it.</p>
 
 <h3 id="places100">Where it goes</h3>
 <table>
@@ -126,7 +183,7 @@ ${p100}
 <table>
 <tr><th></th><th>Any%</th><th>100%</th></tr>
 <tr><td>First splits</td><td>Acquaint Tarik · Guild admittance · Deliver pirate document</td>
-<td>Acquaint Tarik · Guild admittance · <strong>Help Siper</strong> · <strong>Defeat Darvenmine</strong> · <strong>Defeat necromancer</strong></td></tr>
+<td><strong>Defeat necromancer</strong> · Acquaint Tarik · Guild admittance · Deliver pirate document · <strong>Help Stpen</strong></td></tr>
 <tr><td>Tower</td><td>three levels, back to back, minute 14–23</td><td>reached later, after the side content</td></tr>
 <tr><td>Same ending</td><td colspan="2">both finish with <em>Defeat queen</em> in the insect hive</td></tr>
 </table>
