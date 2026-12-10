@@ -1,3 +1,30 @@
+import { readFileSync } from "node:fs";
+
+const walk = JSON.parse(readFileSync(new URL("../data/walk.json", import.meta.url), "utf8"));
+
+const byAct = {};
+for (const f of walk) (byAct[f.act] = byAct[f.act] || []).push(f);
+
+// reparte las capturas de un acto: todas las que hay, o una seleccion si son muchas
+const strip = (act, max = 12) => {
+  const list = (byAct[act] || []).slice().sort((a, b) => a.secs - b.secs);
+  if (!list.length) return "";
+  const step = Math.max(1, Math.floor(list.length / max));
+  const pick = [];
+  for (let i = 0; i < list.length && pick.length < max; i += step) pick.push(list[i]);
+  return `<div class="shots">
+${pick
+  .map(
+    (f) => `<figure><a href="/assets/img/walk/${f.file}" title="Open full size"><img src="/assets/img/walk/${f.file}"
+alt="${act} — ${f.source} run at ${f.t}" loading="lazy"></a>
+<figcaption class="small muted">${f.source} · ${f.t}</figcaption></figure>`
+  )
+  .join("\n")}
+</div>
+<p class="small muted">${pick.length} of ${list.length} frames captured in this act.
+<a href="/galeria-zonas/#${act}">All of them, with their times →</a></p>`;
+};
+
 export default [
   {
     path: "/walkthrough",
@@ -27,6 +54,8 @@ light source, and a save in a fresh slot. Controls: <a href="/tecnico/">Tech</a>
   <li><strong>Save</strong>, then leave the city toward the dwarven mine.</li>
 </ol>
 
+${strip("prologo")}
+
 <h2 id="a1">Act I — Three threads</h2>
 <ol>
   <li><strong>Enter the cemetery (Field of Boron)</strong> and walk it fully. Note the missing graves.</li>
@@ -40,6 +69,8 @@ light source, and a save in a fresh slot. Controls: <a href="/tecnico/">Tech</a>
   <li><strong>Save in a new slot</strong>, then travel to the mine.</li>
 </ol>
 
+${strip("acto-1")}
+
 <h2 id="a2">Act II — The mines</h2>
 <ol>
   <li><strong>Rest before entering</strong> the mine; the first rooms are dense with enemies.</li>
@@ -51,6 +82,8 @@ light source, and a save in a fresh slot. Controls: <a href="/tecnico/">Tech</a>
   <li><strong>Watch the worm leave the body.</strong> That is the act trigger — do not leave without seeing it.</li>
   <li><strong>Return to Riva</strong> and save.</li>
 </ol>
+
+${strip("acto-2")}
 
 <h2 id="a3">Act III — Hoberkians and the tower</h2>
 <ol>
@@ -65,6 +98,8 @@ light source, and a save in a fresh slot. Controls: <a href="/tecnico/">Tech</a>
   <li><strong>Talk to the Hoberkians again</strong> with the notes in hand; the dialogue changes.</li>
 </ol>
 
+${strip("acto-3")}
+
 <h2 id="a4">Act IV — The wreck</h2>
 <ol>
   <li><strong>Ask at the harbour</strong> about the storm and the lost cargo.</li>
@@ -77,6 +112,8 @@ light source, and a save in a fresh slot. Controls: <a href="/tecnico/">Tech</a>
   <li><strong>Take the proof to the magistrate.</strong> The accusation scene fires only with both proofs (tower notes + wreck).</li>
   <li><strong>After the scene, move immediately</strong> to the sewers; do not linger in the streets.</li>
 </ol>
+
+${strip("acto-4")}
 
 <h2 id="a5">Act V — Castle and hive</h2>
 <ol>
@@ -92,6 +129,8 @@ light source, and a save in a fresh slot. Controls: <a href="/tecnico/">Tech</a>
   <li><strong>Kill the queen.</strong> Her children die with her; the fight ends when she does.</li>
   <li><strong>Watch the ending.</strong> The game closes the hive, not the cult.</li>
 </ol>
+
+${strip("acto-5")}
 
 <h2 id="rules">Ten rules that keep a run alive</h2>
 <ol>
