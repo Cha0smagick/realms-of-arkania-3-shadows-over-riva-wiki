@@ -189,7 +189,7 @@
   };
 
   const loadMap = (own) => {
-    const raw = ls.get("roa3-geo");
+    const raw = ls.get("roa3-geo2");
     if (raw) {
       try {
         const c = JSON.parse(raw);
@@ -203,7 +203,7 @@
       const data = {};
       for (const [cc, n] of pairs) if (n > 0) data[cc] = n;
       if (own) data[own] = Math.max(data[own] || 0, 1);
-      try { ls.set("roa3-geo", JSON.stringify({ ts: Date.now(), data })); } catch (e) {}
+      try { ls.set("roa3-geo2", JSON.stringify({ ts: Date.now(), data })); } catch (e) {}
       render(data, own);
     });
   };
