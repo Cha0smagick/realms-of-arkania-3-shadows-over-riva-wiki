@@ -73,6 +73,12 @@ there are, where the frame table starts and how wide a frame is.</p>
 (5,4)</code> — which reads like an animation script: alternate base image and mouth/eye image, five ticks each. After
 that table the payload starts, but no offset in the file matches the unpacker's expected header, and that is exactly
 what is missing.</p>
+<p>And that is now <strong>proven</strong>, not assumed. The unpacker is ported to
+<code>docs/re/bob_dec.py</code> (types 0–5, the 127 RLE, the mirrored modes, the LZ of <code>rlz.py</code>) and was
+pointed at every one of the <strong>90</strong> files, at every offset from 0 to 299, requiring a compressed type,
+portrait-sized dimensions and the last frame ending exactly at the end of the file — the same test that cracked the
+15,134 <code>.ACE</code> frames. Result: <strong>0 headers</strong>. The file on disk is not a VC archive: the loader
+transforms it first, and that transformer is the missing piece.</p>
 
 <h2 id="roster">Portrait roster (90)</h2>
 <p>File names as they appear in <code>RIVA.ALF</code>: each is a character with a portrait in the game. The

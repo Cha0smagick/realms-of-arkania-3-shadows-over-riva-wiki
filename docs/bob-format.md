@@ -194,3 +194,19 @@ Ningún offset de los 90 ficheros satisface esa cabecera. Lo que sí dicen los b
 Ejemplo, ADRAN.BOB: N = 6 y la tabla es (6,1) (5,2) (5,1) (5,3) (5,1) (5,4), que se lee como un guion de
 animación (imagen base / boca-ojos, cinco tics cada una). LISKA.BOB: N = 35 con duraciones 5 y 10. Tras esa tabla
 empieza la carga útil, y ahí se acaba lo que se puede afirmar sin el cargador.
+## Resultado exhaustivo (10/12/2026)
+
+Con el descompresor portado a docs/re/bob_dec.py (tipos 0-5, RLE 127, espejo, LZ de lz.py),
+se probaron las **90** cabeceras posibles en cada uno de los **90** ficheros: para cada offset 0-299 se
+exige tipo comprimido (2-5), dimensiones 16-256 y que el **ultimo frame termine exactamente al final del
+fichero** (el mismo criterio que resolvio los 15.134 frames de .ACE).
+
+    ficheros: 90   cabeceras que cuadran: 0
+
+Conclusion: **el .BOB de disco no es un archivo VC directo**. O el cargador le quita un envoltorio antes de
+entregarlo al descompresor, o el contenido no es un VC. Lo que descarta definitivamente la hipotesis "solo
+falta el compresor": el compresor esta, y aun asi no hay cabecera valida en ningun sitio.
+
+Lo que falta, por tanto, es el **transformador**: el codigo que convierte el fichero en el bloque que
+_15ed20 sabe leer. En el codigo de retratos el puntero de origen sale del global  x1F50C, que se rellena
+en  x0D2B4A y  x0D2E32: ahi empieza la proxima sesion.
