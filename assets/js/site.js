@@ -136,3 +136,48 @@
   box.addEventListener("input", apply);
   apply();
 })();
+
+/* ---------- contador de visitas: una vez por navegador y dia ---------- */
+(function () {
+  const el = document.getElementById("visitcount");
+  if (!el) return;
+
+  const base = "https://abacus.jasoncameron.dev";
+  const show = (j) => {
+    if (j && typeof j.value === "number") {
+      el.textContent = j.value.toLocaleString("en-US");
+      return true;
+    }
+    return false;
+  };
+  const read = () =>
+    fetch(base + "/get/roa3wiki/visits", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j) => {
+        if (!show(j)) el.textContent = "—";
+      })
+      .catch(() => {
+        el.textContent = "—";
+      });
+
+  const today = new Date().toISOString().slice(0, 10);
+  let seen = null;
+  try {
+    seen = localStorage.getItem("roa3-visit-day");
+  } catch (e) {}
+
+  if (seen === today) {
+    read();
+    return;
+  }
+
+  fetch(base + "/hit/roa3wiki/visits", { cache: "no-store" })
+    .then((r) => r.json())
+    .then((j) => {
+      if (!show(j)) read();
+      try {
+        localStorage.setItem("roa3-visit-day", today);
+      } catch (e) {}
+    })
+    .catch(read);
+})();

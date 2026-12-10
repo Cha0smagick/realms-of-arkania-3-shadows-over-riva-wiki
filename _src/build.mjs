@@ -94,6 +94,7 @@ for (const page of pages) {
     body,
     toc: toc && toc.length > 1 ? toc : null,
     root: relOf(page.path),
+    noFootMap: page.noFootMap === true,
   });
 
   // rutas absolutas -> relativas (funciona igual en /, en /repo/ y en localhost)
