@@ -1,0 +1,402 @@
+[
+ {
+  "file": "action-100-defeat-necromancer.jpg",
+  "kind": "action",
+  "label": "Defeat necromancer",
+  "source": "100%",
+  "run_time": "4:04",
+  "video_ts": "4:44",
+  "offset": 40,
+  "kb": 42
+ },
+ {
+  "file": "action-100-acquaint-tarik.jpg",
+  "kind": "action",
+  "label": "Acquaint Tarik",
+  "source": "100%",
+  "run_time": "7:22",
+  "video_ts": "7:22",
+  "offset": 0,
+  "kb": 48
+ },
+ {
+  "file": "action-100-guild-admittance.jpg",
+  "kind": "action",
+  "label": "Guild admittance",
+  "source": "100%",
+  "run_time": "10:40",
+  "video_ts": "10:40",
+  "offset": 0,
+  "kb": 37
+ },
+ {
+  "file": "action-100-deliver-pirate-document.jpg",
+  "kind": "action",
+  "label": "Deliver pirate document",
+  "source": "100%",
+  "run_time": "13:44",
+  "video_ts": "13:44",
+  "offset": 0,
+  "kb": 53
+ },
+ {
+  "file": "action-100-help-stpen.jpg",
+  "kind": "action",
+  "label": "Help Stpen",
+  "source": "100%",
+  "run_time": "18:48",
+  "video_ts": "18:48",
+  "offset": 0,
+  "kb": 38
+ },
+ {
+  "file": "action-100-enter-dwarven-mine.jpg",
+  "kind": "action",
+  "label": "Enter dwarven mine",
+  "source": "100%",
+  "run_time": "20:43",
+  "video_ts": "20:43",
+  "offset": 0,
+  "kb": 48
+ },
+ {
+  "file": "action-100-enter-dwarven-mine-level-3.jpg",
+  "kind": "action",
+  "label": "Enter dwarven mine level 3",
+  "source": "100%",
+  "run_time": "25:07",
+  "video_ts": "25:27",
+  "offset": 20,
+  "kb": 39
+ },
+ {
+  "file": "action-100-defeat-dwarven-mine-orc-leader.jpg",
+  "kind": "action",
+  "label": "Defeat dwarven mine orc leader",
+  "source": "100%",
+  "run_time": "30:23",
+  "video_ts": "30:43",
+  "offset": 20,
+  "kb": 41
+ },
+ {
+  "file": "action-100-enter-swamp.jpg",
+  "kind": "action",
+  "label": "Enter swamp",
+  "source": "100%",
+  "run_time": "38:11",
+  "video_ts": "38:11",
+  "offset": 0,
+  "kb": 44
+ },
+ {
+  "file": "action-100-enter-magician-s-tower.jpg",
+  "kind": "action",
+  "label": "Enter magician's tower",
+  "source": "100%",
+  "run_time": "41:09",
+  "video_ts": "42:09",
+  "offset": 60,
+  "kb": 44
+ },
+ {
+  "file": "action-100-enter-magician-s-tower-level-2.jpg",
+  "kind": "action",
+  "label": "Enter magician's tower level 2",
+  "source": "100%",
+  "run_time": "44:43",
+  "video_ts": "44:43",
+  "offset": 0,
+  "kb": 47
+ },
+ {
+  "file": "action-100-enter-magician-s-tower-level-3.jpg",
+  "kind": "action",
+  "label": "Enter magician's tower level 3",
+  "source": "100%",
+  "run_time": "49:28",
+  "video_ts": "49:28",
+  "offset": 0,
+  "kb": 51
+ },
+ {
+  "file": "action-100-enter-magician-s-tower-level-4.jpg",
+  "kind": "action",
+  "label": "Enter magician's tower level 4",
+  "source": "100%",
+  "run_time": "55:59",
+  "video_ts": "55:59",
+  "offset": 0,
+  "kb": 45
+ },
+ {
+  "file": "action-100-defeat-pengor.jpg",
+  "kind": "action",
+  "label": "Defeat Pengor",
+  "source": "100%",
+  "run_time": "1:02:59",
+  "video_ts": "1:02:59",
+  "offset": 0,
+  "kb": 31
+ },
+ {
+  "file": "action-100-confront-gorm.jpg",
+  "kind": "action",
+  "label": "Confront Gorm",
+  "source": "100%",
+  "run_time": "1:07:58",
+  "video_ts": "1:07:58",
+  "offset": 0,
+  "kb": 45
+ },
+ {
+  "file": "action-100-enter-bride-of-the-winds.jpg",
+  "kind": "action",
+  "label": "Enter Bride of the Winds",
+  "source": "100%",
+  "run_time": "1:08:55",
+  "video_ts": "1:08:55",
+  "offset": 0,
+  "kb": 32
+ },
+ {
+  "file": "action-100-win-acquittal.jpg",
+  "kind": "action",
+  "label": "Win acquittal",
+  "source": "100%",
+  "run_time": "1:21:18",
+  "video_ts": "1:21:18",
+  "offset": 0,
+  "kb": 44
+ },
+ {
+  "file": "action-100-defeat-feylamia.jpg",
+  "kind": "action",
+  "label": "Defeat Feylamia",
+  "source": "100%",
+  "run_time": "1:25:27",
+  "video_ts": "1:25:27",
+  "offset": 0,
+  "kb": 37
+ },
+ {
+  "file": "action-100-defeat-water-dragon.jpg",
+  "kind": "action",
+  "label": "Defeat water dragon",
+  "source": "100%",
+  "run_time": "1:29:08",
+  "video_ts": "1:29:28",
+  "offset": 20,
+  "kb": 42
+ },
+ {
+  "file": "action-100-release-mages.jpg",
+  "kind": "action",
+  "label": "Release mages",
+  "source": "100%",
+  "run_time": "1:34:05",
+  "video_ts": "1:34:05",
+  "offset": 0,
+  "kb": 44
+ },
+ {
+  "file": "action-100-retrieve-urns.jpg",
+  "kind": "action",
+  "label": "Retrieve urns",
+  "source": "100%",
+  "run_time": "1:36:15",
+  "video_ts": "1:36:15",
+  "offset": 0,
+  "kb": 45
+ },
+ {
+  "file": "action-100-enter-wine-cellar.jpg",
+  "kind": "action",
+  "label": "Enter wine cellar",
+  "source": "100%",
+  "run_time": "1:39:15",
+  "video_ts": "1:39:15",
+  "offset": 0,
+  "kb": 45
+ },
+ {
+  "file": "action-100-enter-even-star.jpg",
+  "kind": "action",
+  "label": "Enter Even Star",
+  "source": "100%",
+  "run_time": "1:42:16",
+  "video_ts": "1:42:16",
+  "offset": 0,
+  "kb": 38
+ },
+ {
+  "file": "action-100-defeat-water-elementals.jpg",
+  "kind": "action",
+  "label": "Defeat water elementals",
+  "source": "100%",
+  "run_time": "1:46:34",
+  "video_ts": "1:46:34",
+  "offset": 0,
+  "kb": 38
+ },
+ {
+  "file": "action-100-deliver-runes-translation.jpg",
+  "kind": "action",
+  "label": "Deliver runes translation",
+  "source": "100%",
+  "run_time": "1:49:54",
+  "video_ts": "1:49:54",
+  "offset": 0,
+  "kb": 43
+ },
+ {
+  "file": "action-100-enter-edifice-of-the-queen.jpg",
+  "kind": "action",
+  "label": "Enter edifice of the queen",
+  "source": "100%",
+  "run_time": "1:50:29",
+  "video_ts": "1:50:49",
+  "offset": 20,
+  "kb": 58
+ },
+ {
+  "file": "action-100-enter-chambers-of-the-queen.jpg",
+  "kind": "action",
+  "label": "Enter chambers of the queen",
+  "source": "100%",
+  "run_time": "1:53:31",
+  "video_ts": "1:53:31",
+  "offset": 0,
+  "kb": 46
+ },
+ {
+  "file": "action-100-enter-labyrinth-of-the-queen.jpg",
+  "kind": "action",
+  "label": "Enter labyrinth of the queen",
+  "source": "100%",
+  "run_time": "1:59:05",
+  "video_ts": "1:59:05",
+  "offset": 0,
+  "kb": 52
+ },
+ {
+  "file": "action-100-exit-labyrinth-of-the-queen.jpg",
+  "kind": "action",
+  "label": "Exit labyrinth of the queen",
+  "source": "100%",
+  "run_time": "2:00:49",
+  "video_ts": "2:00:49",
+  "offset": 0,
+  "kb": 29
+ },
+ {
+  "file": "action-100-defeat-queen.jpg",
+  "kind": "action",
+  "label": "Defeat queen",
+  "source": "100%",
+  "run_time": "2:03:38",
+  "video_ts": "2:03:38",
+  "offset": 0,
+  "kb": 16
+ },
+ {
+  "file": "action-acquaint-tarik.jpg",
+  "kind": "action",
+  "label": "Acquaint Tarik",
+  "source": "Any%",
+  "run_time": "3:32",
+  "video_ts": "3:32",
+  "offset": 0,
+  "kb": 42
+ },
+ {
+  "file": "action-guild-admittance.jpg",
+  "kind": "action",
+  "label": "Guild admittance",
+  "source": "Any%",
+  "run_time": "6:56",
+  "video_ts": "6:56",
+  "offset": 0,
+  "kb": 45
+ },
+ {
+  "file": "action-deliver-pirate-document.jpg",
+  "kind": "action",
+  "label": "Deliver pirate document",
+  "source": "Any%",
+  "run_time": "9:27",
+  "video_ts": "9:27",
+  "offset": 0,
+  "kb": 44
+ },
+ {
+  "file": "action-enter-magician-s-tower.jpg",
+  "kind": "action",
+  "label": "Enter magician's tower",
+  "source": "Any%",
+  "run_time": "15:52",
+  "video_ts": "15:52",
+  "offset": 0,
+  "kb": 42
+ },
+ {
+  "file": "action-enter-magician-s-tower-level-2.jpg",
+  "kind": "action",
+  "label": "Enter magician's tower level 2",
+  "source": "Any%",
+  "run_time": "18:40",
+  "video_ts": "18:40",
+  "offset": 0,
+  "kb": 41
+ },
+ {
+  "file": "action-enter-magician-s-tower-level-3.jpg",
+  "kind": "action",
+  "label": "Enter magician's tower level 3",
+  "source": "Any%",
+  "run_time": "23:25",
+  "video_ts": "23:25",
+  "offset": 0,
+  "kb": 35
+ },
+ {
+  "file": "action-defeat-toranor.jpg",
+  "kind": "action",
+  "label": "Defeat Toranor",
+  "source": "Any%",
+  "run_time": "30:17",
+  "video_ts": "30:57",
+  "offset": 40,
+  "kb": 36
+ },
+ {
+  "file": "action-confront-gorm.jpg",
+  "kind": "action",
+  "label": "Confront Gorm",
+  "source": "Any%",
+  "run_time": "36:02",
+  "video_ts": "36:02",
+  "offset": 0,
+  "kb": 50
+ },
+ {
+  "file": "action-defeat-feylamia.jpg",
+  "kind": "action",
+  "label": "Defeat Feylamia",
+  "source": "Any%",
+  "run_time": "42:58",
+  "video_ts": "42:58",
+  "offset": 0,
+  "kb": 38
+ },
+ {
+  "file": "action-defeat-queen.jpg",
+  "kind": "action",
+  "label": "Defeat queen",
+  "source": "Any%",
+  "run_time": "45:45",
+  "video_ts": "46:25",
+  "offset": 40,
+  "kb": 33
+ }
+]

@@ -1,0 +1,114 @@
+[
+ {
+  "file": "place-templo-de-travia.jpg",
+  "kind": "place",
+  "label": "Temple of Travia in Riva",
+  "source": "Any%",
+  "ts": "00:22",
+  "link": "/ciudad/templo-de-travia/"
+ },
+ {
+  "file": "place-puerto-de-riva.jpg",
+  "kind": "place",
+  "label": "Harbor Town of Riva",
+  "source": "Any%",
+  "ts": "00:38",
+  "link": ""
+ },
+ {
+  "file": "place-campo-de-boron.jpg",
+  "kind": "place",
+  "label": "Boron's Field (cemetery)",
+  "source": "Any%",
+  "ts": "01:06",
+  "link": ""
+ },
+ {
+  "file": "place-tumba-bajo-el-cementerio.jpg",
+  "kind": "place",
+  "label": "Tomb under the cemetery",
+  "source": "Any%",
+  "ts": "01:22",
+  "link": ""
+ },
+ {
+  "file": "place-fortaleza-de-riva.jpg",
+  "kind": "place",
+  "label": "Mighty Fortress",
+  "source": "Any%",
+  "ts": "02:50",
+  "link": "/ciudad/fortaleza-de-riva/"
+ },
+ {
+  "file": "place-alcantarillas-de-riva.jpg",
+  "kind": "place",
+  "label": "Sewers of Riva",
+  "source": "Any%",
+  "ts": "03:18",
+  "link": ""
+ },
+ {
+  "file": "place-mercado-cubierto.jpg",
+  "kind": "place",
+  "label": "Market Hall",
+  "source": "Any%",
+  "ts": "10:02",
+  "link": "/ciudad/mercado-cubierto-de-riva/"
+ },
+ {
+  "file": "place-torre-del-mago.jpg",
+  "kind": "place",
+  "label": "Tower of the Magician",
+  "source": "Any%",
+  "ts": "14:58",
+  "link": ""
+ },
+ {
+  "file": "place-100-templo.jpg",
+  "kind": "place",
+  "label": "Temple of Travia in Riva",
+  "source": "100%",
+  "ts": "0:27",
+  "link": "/ciudad/templo-de-travia/"
+ },
+ {
+  "file": "place-100-puerto.jpg",
+  "kind": "place",
+  "label": "Harbor Town of Riva",
+  "source": "100%",
+  "ts": "0:42",
+  "link": ""
+ },
+ {
+  "file": "place-100-campo-de-boron.jpg",
+  "kind": "place",
+  "label": "Boron's Field (cemetery)",
+  "source": "100%",
+  "ts": "1:37",
+  "link": ""
+ },
+ {
+  "file": "place-100-mercado.jpg",
+  "kind": "place",
+  "label": "Market Hall",
+  "source": "100%",
+  "ts": "5:27",
+  "link": "/ciudad/mercado-cubierto-de-riva/"
+ },
+ {
+  "file": "place-100-fortaleza.jpg",
+  "kind": "place",
+  "label": "Mighty Fortress",
+  "source": "100%",
+  "ts": "7:07",
+  "link": "/ciudad/fortaleza-de-riva/"
+ },
+ {
+  "file": "place-100-alcantarillas.jpg",
+  "kind": "place",
+  "label": "Sewers of Riva",
+  "source": "100%",
+  "ts": "7:42",
+  "link": ""
+ }
+]

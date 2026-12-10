@@ -3,6 +3,11 @@ import { readFileSync } from "node:fs";
 const places = JSON.parse(readFileSync(new URL("../data/lugares_slugs.json", import.meta.url), "utf8"));
 const esde = JSON.parse(readFileSync(new URL("../data/lugares_es_de.json", import.meta.url), "utf8"));
 const npcs = JSON.parse(readFileSync(new URL("../data/npc_names.json", import.meta.url), "utf8"));
+const runs = JSON.parse(readFileSync(new URL("../data/runs_places.json", import.meta.url), "utf8"));
+
+// frame de la run para este lugar, si existe (la clave es la ruta de la ficha)
+const frameByPath = {};
+for (const r of runs) if (r.link) frameByPath[r.link.replace(/\/$/, "")] = r;
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const slug = (s) =>
@@ -29,6 +34,7 @@ const owner = (name) => {
 export default places.map((p) => {
   const de = deByCoord[`${p.x},${p.y}`] || "";
   const own = owner(p.name);
+  const frame = frameByPath[`/ciudad/${p.slug}`] || null;
   return {
     path: `/ciudad/${p.slug}`,
     section: "ciudad",
@@ -57,6 +63,15 @@ export default places.map((p) => {
     ${own ? `<p>Owner or keeper: <a href="/npcs/${own.slug}/">${esc(own.label)}</a></p>` : ""}
   </div>
 </div>
+
+${frame ? `<h2 id="frame">In the run</h2>
+<figure style="margin:0">
+  <a href="/assets/img/runs/${frame.file}" title="Open full size"><img src="/assets/img/runs/${frame.file}"
+    alt="${esc(frame.label)}" loading="lazy"
+    style="width:440px;max-width:100%;border:1px solid rgba(201,162,74,.35)"></a>
+  <figcaption class="small muted">${frame.source} run, <code>${frame.ts}</code> — the game's own title for this
+  area, captured in play. Source: <a href="/runs/">frames from the runs</a>.</figcaption>
+</figure>` : ""}
 
 <p class="small"><a href="/ciudad/">← all places in Riva</a> · <a href="/maps/">maps</a></p>
 `,
