@@ -1,3 +1,5 @@
+import { shots } from "../shots.mjs";
+
 export default [
   {
     path: "/guia",
@@ -27,6 +29,8 @@ door. Each has its own section below.</div>
       written down.</li>
 </ul>
 
+${shots(["prologo", "acto-1"], 14, "the prologue and Act I")}
+
 <h2 id="act-1">Act I — Arrival in a besieged city</h2>
 <p>The party enters Riva. The city is the hub: market, temples, inns, guilds and the magistrate's
 palace. The act's objective is not to kill anything, but to <strong>understand the board</strong>.</p>
@@ -46,6 +50,8 @@ palace. The act's objective is not to kill anything, but to <strong>understand t
   <li>The equipment shops: here you buy what must last the first two acts.</li>
 </ul>
 
+${shots("acto-2", 12, "Act II")}
+
 <h2 id="act-2">Act II — The dwarven mines</h2>
 <p>The first serious trip out of the city. The mines are occupied and the orc chieftain is no brute:
 coordinated patrols, traps and a hierarchy.</p>
@@ -62,6 +68,8 @@ coordinated patrols, traps and a hierarchy.</p>
       (<a href="/secretos/">see fixes</a>).</li>
   <li>Fights against large groups are where the original engine strains: save first.</li>
 </ul>
+
+${shots("acto-3", 12, "Act III")}
 
 <h2 id="act-3">Act III — Hoberkians and the mage's tower</h2>
 <p>Back in the city with uncomfortable evidence: a worm. The only people who can read it are the
@@ -82,6 +90,8 @@ Hoberkians, and they are about to be lynched.</p>
       a bug duplicated the message (<code>R047</code>).</li>
 </ul>
 
+${shots("acto-4", 12, "Act IV")}
+
 <h2 id="act-4">Act IV — The wreck and the accusation</h2>
 <p>The second queen went down with a ship in the harbour. Recovering it is the physical objective;
 surviving what follows is the political one.</p>
@@ -95,6 +105,8 @@ surviving what follows is the political one.</p>
 <p>If the magistrate does not react to the evidence, the missing thread is usually in the <strong>tower</strong>
 or in the <strong>cemetery</strong>: the game requires <em>both</em> pieces before the accusation scene
 fires. Talk to the Hoberkians again — their dialogue changes.</p>
+
+${shots("acto-5", 12, "Act V")}
 
 <h2 id="act-5">Act V — Castle, sewers and hive</h2>
 <p>The party moves from investigating to fleeing. The city is played differently: locked doors, guards,

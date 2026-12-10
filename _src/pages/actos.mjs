@@ -1,6 +1,8 @@
+import { shots, actCover } from "../shots.mjs";
+
 const act = (o) => o;
 
-export default [
+const pages = [
   act({
     path: "/actos",
     section: "actos",
@@ -416,3 +418,30 @@ bug-ridden German 1.00 allows <em>Visibili</em>/<em>Transversalis</em> bypasses.
 `,
   }),
 ];
+
+export default pages.map((p) => {
+  const m = p.path.match(/^\/actos\/(prologo|acto-[1-5])$/);
+  if (m) {
+    const label = m[1] === "prologo" ? "the prologue" : "act " + m[1].split("-")[1];
+    return { ...p, body: p.body + shots(m[1], 18, label) };
+  }
+  if (p.path === "/actos") {
+    const covers = [
+      ["prologo", "Prologue - The harbour", "/actos/prologo/"],
+      ["acto-1", "Act I - Three threads", "/actos/acto-1/"],
+      ["acto-2", "Act II - The mines", "/actos/acto-2/"],
+      ["acto-3", "Act III - Hoberkians and the tower", "/actos/acto-3/"],
+      ["acto-4", "Act IV - The wreck and the accusation", "/actos/acto-4/"],
+      ["acto-5", "Act V - Castle, sewers and hive", "/actos/acto-5/"],
+    ]
+      .map(([k, l, h]) => actCover(k, l, h))
+      .join("\n");
+    return {
+      ...p,
+      body:
+        p.body +
+        `\n<h2 id="pictures">The acts, in pictures</h2>\n<p>One frame per act, from the recorded runs; each one opens that act's page.</p>\n<div class="shotgrid">\n${covers}\n</div>\n<p class="small muted">Every captured frame, act by act: <a href="/galeria-zonas/">the zone gallery</a>.</p>\n`,
+    };
+  }
+  return p;
+});
