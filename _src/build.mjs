@@ -1,4 +1,5 @@
 import { writeFile, mkdir } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
@@ -48,12 +49,23 @@ import speedrunPage from "./pages/speedrun.mjs";
 import inventarioPage from "./pages/inventario.mjs";
 import sitemapPage from "./pages/sitemap_page.mjs";
 import runsPage from "./pages/runs.mjs";
+import speedrunOficialPage from "./pages/speedrun_oficial.mjs";
 import visitasPage from "./pages/visitas.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
+
+// posiciones de los paises para el mapa de visitantes (assets/js/worldpos.js)
+{
+  const countries = readFileSync(new URL("./data/countries.json", import.meta.url), "utf8");
+  const pos = {};
+  for (const c of JSON.parse(countries)) pos[c.cc] = [c.lat, c.lon];
+  await writeFile(join(ROOT, "assets", "js", "worldpos.js"),
+    "window.WORLD_POS=" + JSON.stringify(pos) + ";\n", "utf8");
+}
+
 const pages = [
   ...home, ...lore, ...guia, ...personajes, ...ciudad, ...mazmorras,
-  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes, ...actos, ...exploits, ...porting, ...antagonists, ...loredeep, ...art, ...walkthrough, ...maps, ...play, ...npcs, ...npcPages, ...beastPages, ...spellPages, ...sound, ...versions, ...fixpages, ...acePage, ...itemPages, ...talentPage, ...clasePages, ...descargas, ...legal, ...maskas, ...animPages, ...placePages, ...codigoPage, ...speedrunPage, ...inventarioPage, ...sitemapPage, ...runsPage, ...visitasPage,
+  ...objetos, ...secretos, ...mods, ...tecnico, ...fuentes, ...bestiario, ...auditoria, ...fixes, ...actos, ...exploits, ...porting, ...antagonists, ...loredeep, ...art, ...walkthrough, ...maps, ...play, ...npcs, ...npcPages, ...beastPages, ...spellPages, ...sound, ...versions, ...fixpages, ...acePage, ...itemPages, ...talentPage, ...clasePages, ...descargas, ...legal, ...maskas, ...animPages, ...placePages, ...codigoPage, ...speedrunPage, ...inventarioPage, ...sitemapPage, ...runsPage, ...speedrunOficialPage, ...visitasPage,
 ];
 
 const seen = new Set();

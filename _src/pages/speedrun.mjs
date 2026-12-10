@@ -198,6 +198,7 @@ is transcribed from audio.</p>
 typos (the OCR reads “Feylamia” where the game writes “Feylamya”), and OCR has its own errors, which is why the
 location names are shown with their raw spelling in the first column.</p>
 
+<p class="small">The official leaderboard, its rules and the DOSBox fix: <a href="/speedrun-oficial/">official records</a>.</p>
 <p class="small"><a href="/walkthrough/">← walkthrough</a> · <a href="/actos/">acts</a> ·
 <a href="/runs/">frames of every place and split</a></p>
 `,

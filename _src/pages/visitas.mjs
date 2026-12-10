@@ -4,53 +4,45 @@ export default [
     section: "fuentes",
     noFootMap: true,
     title: "Visitors",
-    tagline: "How many people read this wiki and where they come from: a counter that counts once per day, and a live map in the footer of every page.",
+    tagline: "How many visits the wiki counts and which countries they come from — with a counter that counts once per day and a map drawn from those counts.",
     description:
-      "Visit counter and live visitor map for the Shadows over Riva wiki, with what each service sees and what the site itself stores.",
+      "Visit counter and world map of visitors for the Shadows over Riva wiki, with what is stored, where, and how to opt out.",
     keywords: ["visitas", "contador", "mapa", "visitantes", "analytics"],
     body: `
-<p class="lead">The wiki is a static site: no server, no database, nothing that could count a visit by itself. Two free
-services do the counting, both without an account. The number lives in the footer of every page, next to the map.</p>
+<p class="lead">The wiki is a static site: no server, no database, nothing that could count a visit by itself. A small
+counter service does it, and the map on this page — and in the footer of every page — is drawn from those numbers.</p>
 
 <h2 id="counter">The counter</h2>
-<p>The figure next to <em>Visitors</em> in the footer is the number of counted visits. It counts <strong>once per
-browser per day</strong>: open twenty pages today and it goes up once; come back tomorrow and it goes up again. That is
-deliberate — a counter that increments on every page load measures page views, not visitors, and that was the first
-version of this page.</p>
+<p>The figure next to <em>Visitors</em> in the footer counts <strong>once per browser per day</strong>. Open twenty
+pages today and it goes up once; come back tomorrow and it goes up again. The first version of this page used a badge
+image that incremented on every load, which measured page views, not visits — this one does not.</p>
 
 <h2 id="map">Where the visitors come from</h2>
-<p>The map is live: it places the visitors who are on the site right now. It is a world map, so it shows the country
-or region the connection comes from — never a person, an address or a device.</p>
+<p>Each dot is a country with counted visits; the size of the dot is its share, the brightest one is yours. It is
+built from one counter per country, so it moves when people arrive, but it is not a live "who is on the site right
+now" feed:</p>
 
-<div class="footmap" style="display:inline-block;margin:16px 0">
-<script id="_wau_page">var _wau = _wau || []; _wau.push(["map", "iiqsmmbpb7", "xkc", "640", "360", "night", "cross-pink"]);</script>
-<script async src="https://waust.at/m.js"></script>
-</div>
+<div class="footmap visitmap" data-size="640" style="margin:16px 0"></div>
 
-<p class="small">If the map stays empty, nobody is on the site right now, or a script blocker is stopping it. The
-service keeps the history (its pages are its own, they cannot be embedded here):</p>
-<ul class="small">
-  <li><a href="https://whos.amung.us/stats/maps/iiqsmmbpb7/" rel="noopener">Full-screen map</a></li>
-  <li><a href="https://whos.amung.us/stats/history/iiqsmmbpb7/" rel="noopener">History: when people came</a></li>
-  <li><a href="https://whos.amung.us/stats/views/iiqsmmbpb7/" rel="noopener">Views: the running total</a></li>
-  <li><a href="https://whos.amung.us/stats/readers/iiqsmmbpb7/" rel="noopener">Readers: which pages are read</a></li>
-</ul>
+<p class="small muted">The map reads 27 country counters (the ones a wiki in English, Spanish and German is likely to
+see) plus your own. If you are outside that list, your country is added the moment you are counted. The outline is
+Natural Earth 110m, public domain; it is served as a 55 KB SVG and cached.</p>
 
-<h2 id="privacy">What is measured, and what is not</h2>
+<h2 id="privacy">What is measured, where it goes</h2>
 <table>
-<tr><th></th><th>Counter</th><th>Visitor map</th></tr>
-<tr><td>Service</td><td>abacus.jasoncameron.dev</td><td>whos.amung.us</td></tr>
-<tr><td>What it sees</td><td>That a browser asked to be counted</td><td>An approximate location from the connection's IP, the page and the time</td></tr>
-<tr><td>What the wiki stores</td><td colspan="2"><strong>Nothing.</strong> No server, no database. The only thing kept is a date in your own browser's storage, so the counter does not add you again the same day — and it never leaves your machine.</td></tr>
-<tr><td>Can you avoid it</td><td colspan="2">Yes: block the two external requests with any extension, or read the wiki offline from the <a href="/descargas/">repository</a>. Nothing on the site stops working without them.</td></tr>
+<tr><th></th><th>Counter</th><th>Map</th></tr>
+<tr><td>Service</td><td colspan="2">abacus.jasoncameron.dev — a public counter API, no account, no cookies</td></tr>
+<tr><td>What leaves your browser</td><td>Nothing but the count request itself</td><td>The same, plus one call to <a href="https://ipapi.co/privacy/" rel="noopener">ipapi.co</a> to turn your connection's IP into a two-letter country code</td></tr>
+<tr><td>What is kept</td><td>A total, in the service</td><td>One integer per country, in the same service</td></tr>
+<tr><td>What this site stores</td><td colspan="2"><strong>Only in your own browser</strong> (<code>localStorage</code>): the date it last counted you, your country code, and a 10-minute cache of the map numbers. Nothing is sent back to us; there is no server to send it to.</td></tr>
+<tr><td>Opt out</td><td colspan="2">Block the two external requests, or read the wiki offline from the <a href="/descargas/">repository</a>. Every page works without them; the footer then shows a dash and no map.</td></tr>
 </table>
-<p class="small muted">Both are third parties with their own privacy policies; this page lists them because the wiki
-has no other way to know whether anyone reads it. If either disappears, the number shows a dash and the map stops
-loading — the rest of the wiki does not depend on them.</p>
+<p class="small muted">No cookies. No fingerprinting. No individual record of anyone: the country counters are single
+integers, so the map cannot point at a person even if someone wanted it to.</p>
 
 <h2 id="why">Why not a proper analytics suite</h2>
 <p>Because it would need an account, a property, a consent banner and a server-side tag, and this project has none of
-those. A counter and a map are the smallest thing that answers "does anybody use this?" without turning a 1996 game
+those. A counter and a map drawn from it answer "does anybody read this, and from where?" without turning a 1996 game
 wiki into a data collection exercise.</p>
 
 <p class="small"><a href="/">← home</a> · <a href="/legal/">legal</a> · <a href="/fuentes/">sources</a></p>

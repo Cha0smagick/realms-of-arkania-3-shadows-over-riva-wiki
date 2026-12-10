@@ -137,47 +137,116 @@
   apply();
 })();
 
-/* ---------- contador de visitas: una vez por navegador y dia ---------- */
+
+/* ---------- visitas: contador (una vez por dia) y mapa propio desde abacus ---------- */
 (function () {
-  const el = document.getElementById("visitcount");
-  if (!el) return;
+  const totalEl = document.getElementById("visitcount");
+  const maps = Array.from(document.querySelectorAll(".visitmap"));
+  if (!totalEl && !maps.length) return;
 
-  const base = "https://abacus.jasoncameron.dev";
-  const show = (j) => {
-    if (j && typeof j.value === "number") {
-      el.textContent = j.value.toLocaleString("en-US");
-      return true;
-    }
-    return false;
+  const BASE = "https://abacus.jasoncameron.dev";
+  const WORLD = "/assets/img/world.svg";
+  const WORLD_POS = window.WORLD_POS || {};
+  // paises que se consultan: los mas probables para una wiki en ingles/espanol/aleman
+  const TRACK = ["ES", "MX", "AR", "CO", "CL", "PE", "UY", "VE", "US", "CA", "BR",
+                 "DE", "AT", "CH", "GB", "IE", "FR", "IT", "PT", "NL", "BE", "PL",
+                 "SE", "RU", "AU", "JP", "IN"];
+  const DAY = new Date().toISOString().slice(0, 10);
+
+  const getJson = (path) =>
+    fetch(BASE + path, { cache: "no-store" }).then((r) => r.json());
+  const ls = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   };
-  const read = () =>
-    fetch(base + "/get/roa3wiki/visits", { cache: "no-store" })
+
+  const render = (counts, own) => {
+    if (!maps.length) return;
+    for (const box of maps) {
+      const size = parseInt(box.dataset.size || "250", 10);
+      box.style.position = "relative";
+      box.style.width = size + "px";
+      box.style.maxWidth = "100%";
+      box.style.aspectRatio = "2 / 1";
+      box.style.overflow = "hidden";
+      box.style.lineHeight = "0";
+      box.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = WORLD;
+      img.alt = "World map of visitors";
+      img.loading = "lazy";
+      img.style.cssText =
+        "width:100%;height:100%;display:block;opacity:.6;color:#2f1e20;object-fit:contain";
+      box.appendChild(img);
+      for (const k in counts) {
+        const c = counts[k];
+        if (!c || !k || k.length !== 2) continue;
+        const p = WORLD_POS[k];
+        if (!p) continue;
+        const r = Math.min(7, 2.5 + Math.log10(c + 1) * 2.4);
+        const span = document.createElement("span");
+        span.title = k + ": " + c + (k === own ? " (you)" : "");
+        span.style.cssText =
+          "position:absolute;left:" + ((p[1] + 180) / 360 * 100).toFixed(2) + "%;" +
+          "top:" + ((90 - p[0]) / 180 * 100).toFixed(2) + "%;" +
+          "width:" + r * 2 + "px;height:" + r * 2 + "px;margin:-" + r + "px 0 0 -" + r + "px;" +
+          "border-radius:50%;background:" + (k === own ? "#e8c46a" : "#c9a24a") + ";" +
+          "box-shadow:0 0 0 1px rgba(0,0,0,.55);opacity:" + (k === own ? "1" : ".85");
+        box.appendChild(span);
+      }
+    }
+  };
+
+  const loadMap = (own) => {
+    const raw = ls.get("roa3-geo");
+    if (raw) {
+      try {
+        const c = JSON.parse(raw);
+        if (c.ts && Date.now() - c.ts < 10 * 60 * 1000) { render(c.data, own); return; }
+      } catch (e) {}
+    }
+    const list = own && TRACK.indexOf(own) < 0 ? TRACK.concat([own]) : TRACK;
+    Promise.all(list.map((cc) =>
+      getJson("/get/roa3wiki/c-" + cc).then((j) => [cc, (j && j.value) || 0]).catch(() => [cc, 0])
+    )).then((pairs) => {
+      const data = {};
+      for (const [cc, n] of pairs) if (n > 0) data[cc] = n;
+      if (own) data[own] = Math.max(data[own] || 0, 1);
+      try { ls.set("roa3-geo", JSON.stringify({ ts: Date.now(), data })); } catch (e) {}
+      render(data, own);
+    });
+  };
+
+  const show = (j) => {
+    if (totalEl && j && typeof j.value === "number") {
+      totalEl.textContent = j.value.toLocaleString("en-US");
+    }
+  };
+
+  const readTotal = () =>
+    getJson("/get/roa3wiki/visits").then(show).catch(() => {
+      if (totalEl) totalEl.textContent = "—";
+    });
+
+  const geo = () =>
+    fetch("https://ipapi.co/json/", { cache: "no-store" })
       .then((r) => r.json())
-      .then((j) => {
-        if (!show(j)) el.textContent = "—";
-      })
-      .catch(() => {
-        el.textContent = "—";
-      });
+      .then((j) => (j && /^[A-Z]{2}$/.test(j.country_code || "") ? j.country_code : ""))
+      .catch(() => "");
 
-  const today = new Date().toISOString().slice(0, 10);
-  let seen = null;
-  try {
-    seen = localStorage.getItem("roa3-visit-day");
-  } catch (e) {}
-
-  if (seen === today) {
-    read();
+  if (ls.get("roa3-visit-day") === DAY) {
+    readTotal();
+    loadMap(ls.get("roa3-cc"));
     return;
   }
 
-  fetch(base + "/hit/roa3wiki/visits", { cache: "no-store" })
-    .then((r) => r.json())
-    .then((j) => {
-      if (!show(j)) read();
-      try {
-        localStorage.setItem("roa3-visit-day", today);
-      } catch (e) {}
-    })
-    .catch(read);
+  geo().then((cc) => {
+    if (cc) ls.set("roa3-cc", cc);
+    const hits = [getJson("/hit/roa3wiki/visits").then(show).catch(() => {})];
+    if (cc) hits.push(getJson("/hit/roa3wiki/c-" + cc).catch(() => {}));
+    Promise.all(hits).then(() => {
+      ls.set("roa3-visit-day", DAY);
+      loadMap(cc);
+    });
+  });
 })();
