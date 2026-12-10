@@ -1,0 +1,118 @@
+[h1]Qué es esto[/h1]
+
+Una wiki de referencia para [b]Realms of Arkania III: La Sombra sobre Riva[/b] (1996), construida con los ficheros del propio juego: sin arte de fan, sin cifras inventadas y sin rellenar con suposiciones lo que el dato no dice.
+
+[b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/[/b]
+
+Se puede leer entera también en [b]inglés[/b] y [b]alemán[/b] con el selector de idioma.
+
+Cada número sale del dato del juego o del motor reconstruido: precios de objetos, estadísticas de criaturas, la proyección del automapa, el contenedor de animaciones, la lista de bugs. Donde algo no se pudo establecer, la wiki lo dice en vez de taparlo.
+
+[h1]Mapas completos: la parte más fuerte[/h1]
+
+El automapa no es una galería de capturas. Es la proyección del propio motor:
+
+[list]
+[*][b]31 establecimientos de Riva[/b] con sus coordenadas de motor, su posición en el mapa de la ciudad de 1272×1272 y un recorte del mapa alrededor de cada uno.
+[*]La proyección que usa el motor está documentada: [i](mundo − (−1700, −2195)) / 5[/i], así que cualquier coordenada se puede comprobar contra la imagen.
+[*][b]Capas del mapa[/b] en alemán y español, y [b]máscaras de terreno[/b] (los ficheros .MST y .APA que el motor usa para saber por dónde se anda).
+[*]Mazmorras más allá de la muralla: las minas, la torre, el pecio, el castillo y la colmena, cada una con su mapa y sus notas de ruta.
+[/list]
+
+Empieza por aquí: [b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/maps/[/b]
+La ciudad: [b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/ciudad/[/b]
+
+[h1]Dónde encontrar cada cosa[/h1]
+
+[b]Jugar[/b]
+[list]
+[*][b]Guía de progreso[/b]: prólogo y los cinco actos en orden: /guia/
+[*][b]Walkthrough[/b]: acto por acto, qué hacer y qué se rompe: /walkthrough/
+[*][b]Actos[/b]: historia, encuentros y los bugs que viven en cada uno: /actos/
+[/list]
+
+[b]Los datos del juego[/b]
+[list]
+[*][b]Objetos[/b]: los [b]477[/b] registros de ITEMS.DAT con precio, peso, icono, ranura y tipo, en 20 grupos (pociones, espadas, llaves, joyas, documentos, comida…), con buscador en vivo: /objetos/
+[*][b]Índice de objetos[/b]: una página por objeto, con su número de registro: /objetos/lista/
+[*][b]Hechizos[/b]: 84, con coste y efecto.
+[*][b]Talentos[/b]: 25, y cómo los prueba el motor: /talentos/
+[*][b]Clases[/b]: las 10 clases, hombre y mujer, con sus sprites de combate y todas las poses animadas: /clases/
+[*][b]Combate[/b]: iniciativa, AT/PA, armadura, formación, terreno: /combate/
+[/list]
+
+[b]Gente y criaturas[/b]
+[list]
+[*][b]Bestiario[/b]: 65 criaturas con retrato sacado del juego: /bestiario/
+[*][b]PNJ[/b]: 90 nombres, con el lugar al que pertenece cada uno: /npcs/
+[*][b]Villanos[/b]: los que importan: /antagonists/
+[*][b]Diálogos[/b]: el texto que el juego imprime de verdad: /dialogos/
+[/list]
+
+[b]La parte técnica[/b]
+[list]
+[*][b]Inventario del archivo[/b]: los [b]1.304[/b] ficheros de RIVA.ALF con tamaño y magic bytes: /inventario/
+[*][b]Formatos[/b]: animaciones .ACE, máscaras .MST/.APA, cadenas .LXT, retratos .BOB: /codigo/
+[*][b]Mapa del código[/b]: el 77,5% del motor con módulo con nombre, más el [b]desensamblado completo[/b]: 547.437 instrucciones y 6.136 funciones, descargable: /codigo/
+[*][b]Animaciones[/b]: 128 ficheros .ACE, 16.610 fotogramas, 2.725 GIF animados: /ace/ y /animaciones/
+[*][b]Arte[/b] y [b]sonido[/b]: retratos, cabezas, 294 ficheros WAV: /art/ · /sound/
+[*][b]Técnico[/b]: cómo correr un juego de DOS de 1996 en una máquina moderna: /tecnico/
+[/list]
+
+[h1]Bugs conocidos: 52 catalogados con código[/h1]
+
+La wiki mantiene una tabla de 52 bugs del motor, cada uno con su código (R001–R076), su categoría y lo que pasa en realidad. Los que cuestan una partida:
+
+[list]
+[*][b]R001[/b]: cuelgue al arrancar por una estructura DPMI sin inicializar.
+[*][b]R010[/b]: [b]todas las armas dejadas con el primer herrero desaparecen[/b] al visitar al segundo. Incluida la espada de Arterión. El error más caro del juego.
+[*][b]R015[/b]: la cinta de la frente importada de Star Trail acaba en la ranura del pecho en vez de la cabeza.
+[*][b]R021[/b]: las cargas de veneno se pierden al apilar proyectiles: envenena las flechas [i]después[/i] de apilarlas, no antes.
+[*][b]R030[/b]: los espejos atacan a 2× el nivel del héroe sin tope, y el combate final puede tirar el motor.
+[*][b]R037[/b]: comprar con el inventario lleno devuelve solo la mitad.
+[*][b]R040[/b]: los proyectiles a distancia mínima y las batallas de más de 20 unidades desbordan el motor.
+[*][b]R055[/b]: el encuentro callejero número 20 nunca se dispara.
+[*][b]R068[/b]: líder caído más trampas en un pasillo de la torre = bucle infinito.
+[*][b]R076[/b]: el temporizador de la inundación de las alcantarillas nunca arranca.
+[/list]
+
+Lista completa: [b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/fixes/[/b]
+También: [i]Secretos[/i] y [i]Exploits[/i] (/secretos/, /exploits/).
+
+[b]La versión importa.[/b] La [b]1.00[/b] alemana está llena de bugs que cortan la partida; la [b]1.12[/b] es la que hay que jugar. Las inglesas son [b]1.01[/b]. Un ejemplo: en inglés 1.01 y alemán 1.12 el combate de los espejos es obligatorio para llegar a la reina; solo se puede saltar en la 1.00, que es la rota.
+
+[h1]Fixes y mods[/h1]
+
+[list]
+[*][b]Packs de fixes para la 1.12 alemana[/b]: el conjunto de parches de la comunidad, republicado con comprobación MD5 idéntica al proyecto original. Verifican tu ejecutable y no tocan las partidas.
+[*][b]Borderless + mando[/b]: 1920×1080 sin bordes con el 4:3 centrado, Alt-Tab que funciona y soporte de mando de Xbox. Además elimina el cuelgue que algunos sistemas modernos tienen en el jefe final.
+[*][b]Traducción al español[/b]: todo el texto del juego traducido.
+[*][b]Extensión para Vortex[/b]: instala los mods anteriores como haría un gestor.
+[/list]
+
+Descargas, con SHA-256 de cada fichero: [b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/descargas/[/b]
+
+[h1]Speedrun[/h1]
+
+Las dos categorías grabadas, leídas del propio overlay de los corredores:
+
+[list]
+[*][b]Any%[/b]: 10 etapas, de «Acquaint Tarik» a «Defeat queen», con tiempo de segmento y acumulado.
+[*][b]100%[/b]: [b]30 etapas[/b], tiempo final [b]2:03:38.5[/b], comparado con una partida de 2:12:37.3.
+[*][b]54 frames[/b] sacados de las dos partidas: cada título de lugar y cada momento de split, con su minuto.
+[/list]
+
+[b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/speedrun/[/b]
+[b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/runs/[/b]
+
+[h1]Cómo se hizo[/h1]
+
+Ingeniería inversa del binario alemán 1.12 y de la reconstrucción del código fuente alemán: el archivo .ALF, el contenedor de animaciones .ACE con sus tres compresores, la rutina LZ recuperada del binario, la tabla de objetos, la proyección del automapa, las tablas de hechizos y talentos. El 77,5% del código tiene ya módulo con nombre; el resto está en el desensamblado publicado.
+
+[b]Fair use.[/b] Es un proyecto de estudio y preservación: publica datos extraídos para documentar, no el juego. Compra el juego: [b]https://store.steampowered.com/app/270760/[/b]
+
+Créditos, fuentes y nota legal: /fuentes/ · /legal/
+
+[h1]Si solo vas a pulsar un enlace[/h1]
+
+[b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/mapa-del-sitio/[/b]: el mapa del sitio, con cada sección y su número real de páginas, para que nada esté a más de dos clics.

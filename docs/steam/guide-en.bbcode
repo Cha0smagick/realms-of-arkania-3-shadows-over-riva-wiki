@@ -1,0 +1,118 @@
+[h1]What this is[/h1]
+
+A reference wiki for [b]Realms of Arkania III: Shadows over Riva[/b] (1996), built from the game's own files: no fan art, no invented numbers, no guesswork where the data exists.
+
+[b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/[/b]
+
+The whole wiki is also readable in [b]Spanish[/b] and [b]German[/b] through the language switcher.
+
+Every number on it comes from the game data or from the reconstructed engine: item prices, creature stats, the automap projection, the animation container, the bug list. Where something could not be established, the wiki says so instead of filling the hole.
+
+[h1]Complete maps — the strongest part[/h1]
+
+The automap is not a screenshot gallery. It is the engine's own projection:
+
+[list]
+[*][b]31 establishments of Riva[/b] with their engine coordinates, their position on the 1272×1272 city map and a crop of the map around each one.
+[*]The projection the engine uses is documented: [i](world − (−1700, −2195)) / 5[/i], so any coordinate can be checked against the picture.
+[*][b]City map overlays[/b] in German and Spanish, plus [b]terrain masks[/b] (the .MST and .APA files the engine uses for walkability).
+[*]Dungeons beyond the wall: the mines, the tower, the wreck, the castle and the hive, each with its own map and route notes.
+[/list]
+
+Start here: [b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/maps/[/b]
+The city: [b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/ciudad/[/b]
+
+[h1]Where to find what[/h1]
+
+[b]Playing it[/b]
+[list]
+[*][b]Progress guide[/b] — prologue and five acts in order: /guia/
+[*][b]Walkthrough[/b] — act by act, with what to do and what breaks: /walkthrough/
+[*][b]Acts[/b] — story, encounters and the bugs that live in each one: /actos/
+[/list]
+
+[b]The game's data[/b]
+[list]
+[*][b]Items[/b] — all [b]477[/b] records of ITEMS.DAT with price, weight, icon, slot and type, in 20 groups (potions, swords, keys, jewellery, documents, food…), with a live search: /objetos/
+[*][b]Item index[/b] — one page per item, record number included: /objetos/lista/
+[*][b]Spells[/b] — 84, with cost and effect: /hechizos/ (reachable from the characters section)
+[*][b]Talents[/b] — 25, and how the engine tests them: /talentos/
+[*][b]Classes[/b] — the 10 classes, male and female, with their combat sprites and every pose animated: /clases/
+[*][b]Combat[/b] — initiative, AT/PA, armour, formation, terrain: /combate/
+[/list]
+
+[b]People and creatures[/b]
+[list]
+[*][b]Bestiary[/b] — 65 creatures with portraits taken from the game: /bestiario/
+[*][b]NPCs[/b] — 90 names, with the place each one belongs to: /npcs/
+[*][b]Villains[/b] — the ones who matter: /antagonists/
+[*][b]Dialogue[/b] — the text the game actually prints: /dialogos/
+[/list]
+
+[b]The technical side[/b]
+[list]
+[*][b]Archive inventory[/b] — all [b]1,304[/b] files inside RIVA.ALF with size and magic bytes: /inventario/
+[*][b]Formats[/b] — .ACE animations, .MST/.APA masks, .LXT strings, .BOB portraits: /codigo/
+[*][b]Code map[/b] — 77.5% of the engine mapped to named functions, plus the [b]full disassembly[/b]: 547,437 instructions and 6,136 function starts, downloadable: /codigo/
+[*][b]Animations[/b] — 128 .ACE files, 16,610 frames, 2,725 animated GIFs: /ace/ and /animaciones/
+[*][b]Art[/b] and [b]sound[/b] — portraits, heads, 294 WAV files: /art/ · /sound/
+[*][b]Tech / troubleshooting[/b] — running a 1996 DOS game on a modern machine: /tecnico/
+[/list]
+
+[h1]Known bugs — 52 catalogued by code[/h1]
+
+The wiki keeps a table of 52 engine bugs, each with a code (R001–R076), a category and what actually happens. The ones that cost saves:
+
+[list]
+[*][b]R001[/b] — crash on launch from an uninitialised DPMI structure.
+[*][b]R010[/b] — [b]all weapons left at the first smith vanish[/b] when you visit the second. This includes Artherion's Sword. The most expensive mistake in the game.
+[*][b]R015[/b] — the Stirnreif imported from Star Trail lands in the chest slot instead of the head.
+[*][b]R021[/b] — poison charges are lost when you stack projectiles: poison the arrows [i]after[/i] stacking, not before.
+[*][b]R030[/b] — mirror images attack at 2× hero level with no cap, and the final fight can bring the engine down.
+[*][b]R037[/b] — buying with a full inventory refunds only half.
+[*][b]R040[/b] — missiles at minimum range and battles with more than 20 units can overflow the engine.
+[*][b]R055[/b] — the 20th street encounter never fires.
+[*][b]R068[/b] — leader down plus traps in a tower corridor = infinite loop.
+[*][b]R076[/b] — the sewer flood timer never starts.
+[/list]
+
+Full list: [b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/fixes/[/b]
+Also useful: [i]Secrets[/i] and [i]Exploits[/i] (/secretos/, /exploits/).
+
+[b]Version matters.[/b] German [b]1.00[/b] is full of game-stopping bugs; [b]1.12[/b] is the one to play. The English releases are [b]1.01[/b]. One example: in English 1.01 and German 1.12 the mirror fight is mandatory to reach the queen; it can only be skipped in the buggy 1.00.
+
+[h1]Fixes and mods[/h1]
+
+[list]
+[*][b]Fix packs for German 1.12[/b] — the community patch set, republished with MD5 checks that match the original project. They verify your executable and never touch saves.
+[*][b]Borderless + controller[/b] — borderless 1920×1080 with the 4:3 frame centred, working Alt-Tab, and Xbox controller support. It also removes the crash some modern systems hit on the final boss.
+[*][b]Spanish translation[/b] — full text translation of the game.
+[*][b]Vortex extension[/b] — installs the mods above as a mod manager would.
+[/list]
+
+Downloads, with SHA-256 for every file: [b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/descargas/[/b]
+
+[h1]Speedrunning[/h1]
+
+Both recorded categories, read from the runners' own split overlays:
+
+[list]
+[*][b]Any%[/b] — 10 splits, from "Acquaint Tarik" to "Defeat queen", with the segment and cumulative times.
+[*][b]100%[/b] — [b]30 splits[/b], final time [b]2:03:38.5[/b], compared against a 2:12:37.3 run.
+[*][b]54 frames[/b] captured from the two runs: every location title and every split moment, with its timestamp.
+[/list]
+
+[b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/speedrun/[/b]
+[b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/runs/[/b]
+
+[h1]How it was built[/h1]
+
+Reverse engineering of the German 1.12 binary and the German source reconstruction: the .ALF archive, the .ACE animation container with its three compressors, the LZ routine recovered from the binary, the item table, the automap projection, the spell and talent tables. 77.5% of the code now has a named module; the rest is in the published disassembly.
+
+[b]Fair use.[/b] This is a study and preservation project: it publishes extracted data for documentation, not the game. Buy the game: [b]https://store.steampowered.com/app/270760/[/b]
+
+Credits, sources and the legal note: /fuentes/ · /legal/
+
+[h1]If you only click one link[/h1]
+
+[b]https://cha0smagick.github.io/realms-of-arkania-3-shadows-over-riva-wiki/mapa-del-sitio/[/b] — the site map: every section with its real page count, so nothing is more than two clicks away.
