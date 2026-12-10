@@ -17,7 +17,7 @@ const cards = ace
     const g = gif(f.name);
     const stem = f.name.replace(".ACE", "").toLowerCase();
     return `<div class="card" style="display:block">
-<a href="${g || `/assets/img/ace/${f.sheet}.png`}" title="Open the animated GIF">
+<a href="/animaciones/${stem}/" title="Open every sequence, moving">
 <img src="${g || `/assets/img/ace/${f.sheet}.png`}" alt="${esc(f.name)}" loading="lazy" style="width:100%;height:auto;background:#120a0b;border:1px solid rgba(201,162,74,.25)"></a>
 <h3>${esc(f.name.replace(".ACE", ""))}</h3>
 <p>${f.seqs} sequences · ${f.ok} frames</p>

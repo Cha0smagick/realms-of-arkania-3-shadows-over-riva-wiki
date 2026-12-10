@@ -18,8 +18,9 @@ const pages = files.map((f) => {
   const cards = list
     .map(
       (a) => `<figure style="margin:0 0 18px">
+  <a href="/assets/img/anim/${base(f)}_s${String(a.seq).padStart(2, "0")}.gif" title="Open this GIF">
   <img src="/assets/img/anim/${base(f)}_s${String(a.seq).padStart(2, "0")}.gif" alt="sequence ${a.seq}"
-       width="${a.w}" height="${a.h}" style="image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)">
+       width="${a.w}" height="${a.h}" loading="lazy" style="image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)"></a>
   <figcaption class="small muted">Sequence ${a.seq} · ${a.w}×${a.h} · ${a.frames} frames</figcaption>
 </figure>`
     )

@@ -11,6 +11,27 @@ for (const a of anim) {
 }
 const gifOf = (stem) =>
   stem in firstGif ? `/assets/img/anim/${stem}_s${String(firstGif[stem]).padStart(2, "0")}.gif` : null;
+
+// todas las secuencias de un fichero, en orden
+const seqsOf = (stem) =>
+  anim.filter((a) => a.file.replace(".ACE", "").toLowerCase() === stem).sort((a, b) => a.seq - b.seq);
+
+const poseStrip = (stem, max = 8) => {
+  const list = seqsOf(stem);
+  const shown = list.slice(0, max);
+  return `<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start">
+${shown
+  .map((a) => {
+    const src = `/assets/img/anim/${stem}_s${String(a.seq).padStart(2, "0")}.gif`;
+    return `<figure style="margin:0;text-align:center">
+<a href="${src}" title="Open this GIF"><img src="${src}" alt="sequence ${a.seq}" loading="lazy"
+  style="image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.25)"></a>
+<figcaption class="small muted">seq ${a.seq}${a.frames ? ` · ${a.frames} f` : ""}</figcaption></figure>`;
+  })
+  .join("\n")}
+</div>
+<p class="small muted">${shown.length} of ${list.length} sequences, in file order. Each is a different pose.</p>`;
+};
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const slug = (s) =>
   s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -43,21 +64,16 @@ sprite set: there is no separate <code>M_AUELF.ACE</code>. Only the class list d
 </figure>
 
 <h2 id="anim">Animation</h2>
-<p>The same frames, moving: one page per file, one GIF per sequence.</p>
-<div style="display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start">
-  <figure style="margin:0">
-    <a href="${gifOf("m_" + c.ace.toLowerCase()) || "/animaciones/m_" + c.ace.toLowerCase() + "/"}" title="Open the animated GIF">
-      <img src="${gifOf("m_" + c.ace.toLowerCase()) || "/assets/img/ace/m_" + c.ace.toLowerCase() + ".png"}" alt="male animation" loading="lazy"
-           style="image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.3)"></a>
-    <figcaption class="small muted">Male · <a href="/animaciones/m_${c.ace.toLowerCase()}/">all sequences</a></figcaption>
-  </figure>
-  <figure style="margin:0">
-    <a href="${gifOf("w_" + c.ace.toLowerCase()) || "/animaciones/w_" + c.ace.toLowerCase() + "/"}" title="Open the animated GIF">
-      <img src="${gifOf("w_" + c.ace.toLowerCase()) || "/assets/img/ace/w_" + c.ace.toLowerCase() + ".png"}" alt="female animation" loading="lazy"
-           style="image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.3)"></a>
-    <figcaption class="small muted">Female · <a href="/animaciones/w_${c.ace.toLowerCase()}/">all sequences</a></figcaption>
-  </figure>
-</div>
+<p>Every sequence of the file is an animated GIF: the same figures moving, one pose per sequence.
+Each file has dozens — ${seqsOf("m_" + c.ace.toLowerCase()).length} for the male set here.</p>
+
+<h3 id="male-anim">Male — every pose</h3>
+${poseStrip("m_" + c.ace.toLowerCase(), 8)}
+<p class="small"><a href="/animaciones/m_${c.ace.toLowerCase()}/">all ${seqsOf("m_" + c.ace.toLowerCase()).length} sequences, moving</a></p>
+
+<h3 id="female-anim">Female — every pose</h3>
+${poseStrip("w_" + c.ace.toLowerCase(), 8)}
+<p class="small"><a href="/animaciones/w_${c.ace.toLowerCase()}/">all ${seqsOf("w_" + c.ace.toLowerCase()).length} sequences, moving</a></p>
 
 <h2 id="female">Female</h2>
 <figure><a href="/assets/img/ace/w_${c.ace.toLowerCase()}.png">
