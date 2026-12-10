@@ -80,6 +80,19 @@ portrait-sized dimensions and the last frame ending exactly at the end of the fi
 15,134 <code>.ACE</code> frames. Result: <strong>0 headers</strong>. The file on disk is not a VC archive: the loader
 transforms it first, and that transformer is the missing piece.</p>
 
+<figure style="margin:16px 0">
+  <img src="../assets/img/portraits/dialogo-1020.jpg" alt="A dialogue portrait as the game draws it"
+       style="width:304px;max-width:100%;border:1px solid rgba(201,162,74,.35)">
+  <figcaption class="small muted">What the missing file looks like when the game draws it: a dialogue portrait, taken
+  from the 100% record at <code>10:20</code>. The picture is reproducible — it is on screen in the recording — while the
+  container that holds it is not decoded yet.</figcaption>
+</figure>
+
+<p>What the loader does, and where: the portrait path calls <code>0x15F130</code> with a buffer that comes from the
+global <code>0x1F50C</code>. That buffer is filled by <code>0x14540</code> (called at <code>0x0D2E2D</code>) and freed
+at <code>0x0D2B4A</code>, so it is a heap copy, not the file: <code>0x14540</code> reads the resource and converts it.
+That conversion is the piece nobody has reconstructed.</p>
+
 <h2 id="roster">Portrait roster (90)</h2>
 <p>File names as they appear in <code>RIVA.ALF</code>: each is a character with a portrait in the game. The
 <code>.BOB</code> files are extracted and named; what is missing is the container header, not the compressor — the
