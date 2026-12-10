@@ -99,25 +99,40 @@
   }
 })();
 
-/* ---------- filtro de tablas (paginas con <input data-filter="tabla">) ---------- */
+/* ---------- filtro de tablas agrupadas (<input data-filter> + [data-group]) ---------- */
 (function () {
-  const box = document.querySelector('input[data-filter]');
+  const box = document.querySelector("input[data-filter]");
   if (!box) return;
-  const table = document.getElementById(box.dataset.filter);
-  if (!table) return;
-  const rows = Array.from(table.tBodies[0] ? table.tBodies[0].rows : table.rows).slice(1);
-  const counter = document.getElementById("filter-count");
-  const apply = () => {
-    const q = box.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    let shown = 0;
-    for (const r of rows) {
-      const text = r.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      const hit = !q || text.includes(q);
-      r.style.display = hit ? "" : "none";
-      if (hit) shown++;
+
+  const groups = Array.from(document.querySelectorAll("[data-group]"));
+  const rows = [];
+  for (const g of groups) {
+    for (const r of g.querySelectorAll("table tr")) {
+      if (!r.querySelector("th")) rows.push({ row: r, group: g });
     }
-    if (counter) counter.textContent = shown + " / " + rows.length;
+  }
+  const counter = document.getElementById("filter-count");
+  const total = rows.length;
+
+  const norm = (s) =>
+    s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+  const apply = () => {
+    const q = norm(box.value.trim());
+    const shownPerGroup = new Map(groups.map((g) => [g, 0]));
+    let shown = 0;
+    for (const { row, group } of rows) {
+      const hit = !q || norm(row.textContent).includes(q);
+      row.style.display = hit ? "" : "none";
+      if (hit) {
+        shown++;
+        shownPerGroup.set(group, shownPerGroup.get(group) + 1);
+      }
+    }
+    for (const g of groups) g.style.display = shownPerGroup.get(g) ? "" : "none";
+    if (counter) counter.textContent = shown + " / " + total;
   };
+
   box.addEventListener("input", apply);
   apply();
 })();

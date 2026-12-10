@@ -105,12 +105,56 @@ afterwards.</p>
       with a full inventory it refunded only half (<code>R037</code>).</li>
 </ul>
 
+<h2 id="types">By type</h2>
+<p>Twenty groups, 477 items, none left over.
+Potions, swords, keys, jewellery, documents — each group has its own section on the table page.</p>
+<div><a class="card" href="../objetos/lista#tipo-magia" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Quest & magic items</h3><p>13 items</p></a>
+<a class="card" href="../objetos/lista#tipo-llaves" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Keys</h3><p>44 items</p></a>
+<a class="card" href="../objetos/lista#tipo-documentos" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Books, letters & documents</h3><p>62 items</p></a>
+<a class="card" href="../objetos/lista#tipo-pociones" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Potions & elixirs</h3><p>29 items</p></a>
+<a class="card" href="../objetos/lista#tipo-venenos" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Poisons</h3><p>13 items</p></a>
+<a class="card" href="../objetos/lista#tipo-hierbas" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Herbs & reagents</h3><p>34 items</p></a>
+<a class="card" href="../objetos/lista#tipo-comida" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Food & drink</h3><p>26 items</p></a>
+<a class="card" href="../objetos/lista#tipo-espadas" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Swords</h3><p>24 items</p></a>
+<a class="card" href="../objetos/lista#tipo-dagas" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Daggers & knives</h3><p>12 items</p></a>
+<a class="card" href="../objetos/lista#tipo-hachas" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Axes, maces & flails</h3><p>19 items</p></a>
+<a class="card" href="../objetos/lista#tipo-astas" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Polearms & thrown</h3><p>32 items</p></a>
+<a class="card" href="../objetos/lista#tipo-arcos" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Bows, crossbows & ammunition</h3><p>22 items</p></a>
+<a class="card" href="../objetos/lista#tipo-escudos" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Shields</h3><p>4 items</p></a>
+<a class="card" href="../objetos/lista#tipo-armaduras" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Armour</h3><p>11 items</p></a>
+<a class="card" href="../objetos/lista#tipo-yelmos" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Helmets</h3><p>9 items</p></a>
+<a class="card" href="../objetos/lista#tipo-calzado" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Clothing & footwear</h3><p>20 items</p></a>
+<a class="card" href="../objetos/lista#tipo-luz" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Light & containers</h3><p>12 items</p></a>
+<a class="card" href="../objetos/lista#tipo-joyas" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Jewellery & valuables</h3><p>58 items</p></a>
+<a class="card" href="../objetos/lista#tipo-instrumentos" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Instruments</h3><p>7 items</p></a>
+<a class="card" href="../objetos/lista#tipo-herramientas" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>Tools & gear</h3><p>26 items</p></a></div>
+
 <h2 id="all">All 477 items, with their real numbers</h2>
 <p>The engine's item table is decoded: <strong>477 records</strong> in <code>ITEMS.DAT</code>, joined index by
 index to the <strong>477 names</strong> in <code>ITEMNAME.LXT</code>. Each record carries its icon id, flags,
 equipment slot, item class, weight in ounces, base price and the coin multiplier. Every one has its own page.</p>
 <p><a class="card" style="display:inline-block" href="../objetos/lista/"><img class="cardicon" src="../assets/img/anim/ritter_s21.gif" alt="" loading="lazy">
-<h3>All 477 items, with search</h3><p>Filter by name, German name, price or weight</p></a></p>
+<h3>All 477 items, grouped by type, with search</h3><p>Filter by name, German name, price or weight</p></a></p>
 <p>Two that people look for and rarely find: <a href="../objetos/morral-de-pan-magico/">morral de pan (mágico)</a>
 — the bread bag that never empties — and <a href="../objetos/cantimplora-de-agua-magica/">cantimplora de agua
 (mágica)</a>, the water skin behind it. Records <code>#184</code> and <code>#185</code>.</p>
@@ -119,7 +163,7 @@ guesswork: <code>sa</code> weight in ounces, <code>sc</code> base price, <code>c
 See <a href="https://github.com/Cha0smagick/realms-of-arkania-3-shadows-over-riva-wiki/blob/main/docs/items.md">docs/items.md</a>.</p>
 </div>
   </main>
-  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#weapons">Weapons</a></li><li><a href="#armour">Armour</a></li><li><a href="#key">Key items</a></li><li><a href="#alchemy">Alchemy</a></li><li><a href="#poison">Poisons</a></li><li><a href="#economy">Economy</a></li><li><a href="#all">All 477 items, with their real numbers</a></li></ul></div>
+  <aside><div class="toc"><div class="box"><h3>On this page</h3><ul><li><a href="#weapons">Weapons</a></li><li><a href="#armour">Armour</a></li><li><a href="#key">Key items</a></li><li><a href="#alchemy">Alchemy</a></li><li><a href="#poison">Poisons</a></li><li><a href="#economy">Economy</a></li><li><a href="#types">By type</a></li><li><a href="#all">All 477 items, with their real numbers</a></li></ul></div>
         <div class="box search" style="margin-top:16px">
           <h3 style="margin-top:0">Search</h3>
           <input id="q" type="search" placeholder="spell, place, NPC…" aria-label="Search the wiki">

@@ -39,20 +39,20 @@ sprite set: there is no separate <code>M_AUELF.ACE</code>. Only the class list d
 <h2 id="male">Male</h2>
 <figure><a href="/assets/img/ace/m_${c.ace.toLowerCase()}.png">
   <img src="/assets/img/ace/m_${c.ace.toLowerCase()}.png" alt="${esc(c.de_m)} combat frames" loading="lazy"></a>
-  <figcaption>First frame of every sequence in <code>M_${c.ace}.ACE</code>. Click to open full size.</figcaption>
+  <figcaption>Sprite sheet (static), first frame of every sequence in <code>M_${c.ace}.ACE</code>. Click to open full size.</figcaption>
 </figure>
 
 <h2 id="anim">Animation</h2>
 <p>The same frames, moving: one page per file, one GIF per sequence.</p>
 <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start">
   <figure style="margin:0">
-    <a href="/animaciones/m_${c.ace.toLowerCase()}/">
+    <a href="${gifOf("m_" + c.ace.toLowerCase()) || "/animaciones/m_" + c.ace.toLowerCase() + "/"}" title="Open the animated GIF">
       <img src="${gifOf("m_" + c.ace.toLowerCase()) || "/assets/img/ace/m_" + c.ace.toLowerCase() + ".png"}" alt="male animation" loading="lazy"
            style="image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.3)"></a>
     <figcaption class="small muted">Male · <a href="/animaciones/m_${c.ace.toLowerCase()}/">all sequences</a></figcaption>
   </figure>
   <figure style="margin:0">
-    <a href="/animaciones/w_${c.ace.toLowerCase()}/">
+    <a href="${gifOf("w_" + c.ace.toLowerCase()) || "/animaciones/w_" + c.ace.toLowerCase() + "/"}" title="Open the animated GIF">
       <img src="${gifOf("w_" + c.ace.toLowerCase()) || "/assets/img/ace/w_" + c.ace.toLowerCase() + ".png"}" alt="female animation" loading="lazy"
            style="image-rendering:pixelated;background:#120a0b;border:1px solid rgba(201,162,74,.3)"></a>
     <figcaption class="small muted">Female · <a href="/animaciones/w_${c.ace.toLowerCase()}/">all sequences</a></figcaption>
@@ -62,7 +62,7 @@ sprite set: there is no separate <code>M_AUELF.ACE</code>. Only the class list d
 <h2 id="female">Female</h2>
 <figure><a href="/assets/img/ace/w_${c.ace.toLowerCase()}.png">
   <img src="/assets/img/ace/w_${c.ace.toLowerCase()}.png" alt="${esc(c.de_f)} combat frames" loading="lazy"></a>
-  <figcaption>First frame of every sequence in <code>W_${c.ace}.ACE</code>. Click to open full size.</figcaption>
+  <figcaption>Sprite sheet (static), first frame of every sequence in <code>W_${c.ace}.ACE</code>. Click to open full size.</figcaption>
 </figure>
 
 <p class="muted small">Every individual frame is in the <a href="/ace/">animation archive</a> (16,610 PNG).</p>

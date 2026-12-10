@@ -1,3 +1,14 @@
+import { readFileSync } from "node:fs";
+
+const tipos = JSON.parse(readFileSync(new URL("../data/tipos.json", import.meta.url), "utf8"));
+
+const typeCards = tipos.order
+  .map(
+    (k) => `<a class="card" href="/objetos/lista#tipo-${k}" style="display:inline-block;width:200px;vertical-align:top;margin:0 10px 10px 0">
+<h3>${tipos.labels[k]}</h3><p>${tipos.groups[k].length} items</p></a>`
+  )
+  .join("\n");
+
 export default [
   {
     path: "/objetos",
@@ -67,12 +78,17 @@ afterwards.</p>
       with a full inventory it refunded only half (<code>R037</code>).</li>
 </ul>
 
+<h2 id="types">By type</h2>
+<p>Twenty groups, ${Object.values(tipos.groups).reduce((s, g) => s + g.length, 0)} items, none left over.
+Potions, swords, keys, jewellery, documents — each group has its own section on the table page.</p>
+<div>${typeCards}</div>
+
 <h2 id="all">All 477 items, with their real numbers</h2>
 <p>The engine's item table is decoded: <strong>477 records</strong> in <code>ITEMS.DAT</code>, joined index by
 index to the <strong>477 names</strong> in <code>ITEMNAME.LXT</code>. Each record carries its icon id, flags,
 equipment slot, item class, weight in ounces, base price and the coin multiplier. Every one has its own page.</p>
 <p><a class="card" style="display:inline-block" href="/objetos/lista/"><img class="cardicon" src="/assets/img/anim/ritter_s21.gif" alt="" loading="lazy">
-<h3>All 477 items, with search</h3><p>Filter by name, German name, price or weight</p></a></p>
+<h3>All 477 items, grouped by type, with search</h3><p>Filter by name, German name, price or weight</p></a></p>
 <p>Two that people look for and rarely find: <a href="/objetos/morral-de-pan-magico/">morral de pan (mágico)</a>
 — the bread bag that never empties — and <a href="/objetos/cantimplora-de-agua-magica/">cantimplora de agua
 (mágica)</a>, the water skin behind it. Records <code>#184</code> and <code>#185</code>.</p>
