@@ -128,6 +128,7 @@ export function layout({ title, description, section, body, toc, root = "/", noF
       <a href="/mapa-del-sitio/">Site map</a> ·
       <a href="/runs/">Run frames</a> ·
       <a href="/galeria-zonas/">Zone screenshots</a> ·
+      <a href="/arquitectura/">Clone blueprint</a> ·
       <a href="/talentos/">Talents</a> ·
       <a href="/speedrun/">Speedrun route</a> ·
       <a href="/speedrun-oficial/">Official records</a> ·

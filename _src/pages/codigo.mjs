@@ -87,6 +87,7 @@ data that the disassembler renders as instructions where it does not align.</p>
 to disassembly: the LZ decompressor, the <code>.BOB</code> loader and the timer helpers all sit in gaps, which is
 why they had to be recovered from the executable rather than read from the source.</p>
 
+<p class="small"><a href="/arquitectura/">How to clone it →</a></p>
 <p class="small"><a href="/tecnico/">← technical notes</a> · <a href="/versions/">the three builds</a></p>
 `,
   },

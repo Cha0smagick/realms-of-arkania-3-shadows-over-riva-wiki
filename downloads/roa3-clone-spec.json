@@ -1,0 +1,537 @@
+{
+ "game": {
+  "title": "Realms of Arkania III: Schatten über Riva (1996, Attic)",
+  "build_analysed": "German 1.12 (RIVA.EXE, DOS/4GW)",
+  "others": "English 1.01; German 1.00 is the buggy original"
+ },
+ "binary": {
+  "image_bytes": 1627696,
+  "code_with_named_module": 1261581,
+  "coverage_percent": 77.5,
+  "disassembled_instructions": 547437,
+  "known_function_starts": 6136,
+  "architecture": "DOS 32-bit protected mode, overlay-based: the resident core plus overlays swapped per scene",
+  "module_families": [
+   {
+    "prefix": "gz_",
+    "meaning": "funciones sin modulo nombrado",
+    "modules": 217,
+    "examples": [
+     "gz_010010",
+     "gz_012a00",
+     "gz_0132a0",
+     "gz_014df0",
+     "gz_01a470_t1",
+     "gz_01a470_t2"
+    ]
+   },
+   {
+    "prefix": "fz_",
+    "meaning": "funciones sin modulo nombrado (overlay)",
+    "modules": 39,
+    "examples": [
+     "fz_144090_rand910a",
+     "fz_144090_rand910b",
+     "fz_144f88",
+     "fz_145760_t2",
+     "fz_145760_t3",
+     "fz_147cd0"
+    ]
+   },
+   {
+    "prefix": "fi_",
+    "meaning": "render de tablero de combate (field)",
+    "modules": 21,
+    "examples": [
+     "fi_ac_co",
+     "fi_ac_mo",
+     "fi_aceov",
+     "fi_build",
+     "fi_end",
+     "fi_fast"
+    ]
+   },
+   {
+    "prefix": "tower",
+    "meaning": "torre del mago",
+    "modules": 10,
+    "examples": [
+     "tower0_t1",
+     "tower0_t2",
+     "tower1_t1",
+     "tower1_t2",
+     "tower2",
+     "tower3_t1"
+    ]
+   },
+   {
+    "prefix": "lang",
+    "meaning": "idiomas",
+    "modules": 8,
+    "examples": [
+     "lang_cze",
+     "lang_dan",
+     "lang_fin",
+     "lang_nor",
+     "lang_spa",
+     "lang_swe_rand910a"
+    ]
+   },
+   {
+    "prefix": "ch_",
+    "meaning": "hoja de personaje",
+    "modules": 7,
+    "examples": [
+     "ch_fight",
+     "ch_item",
+     "ch_item2",
+     "ch_level_t1",
+     "ch_level_t2",
+     "ch_skill"
+    ]
+   },
+   {
+    "prefix": "star",
+    "meaning": "importacion de partidas (Star Trail)",
+    "modules": 7,
+    "examples": [
+     "star1_t1",
+     "star1_t2",
+     "star1_t3",
+     "star_t1",
+     "star_t2",
+     "star3"
+    ]
+   },
+   {
+    "prefix": "tdm",
+    "meaning": "sistema de mapa/terreno (tdm*)",
+    "modules": 7,
+    "examples": [
+     "tdmalloc_neu",
+     "tdmcolli_neu",
+     "tdminit2",
+     "tdmkey_t1",
+     "tdmkey_t2",
+     "tdmpal"
+    ]
+   },
+   {
+    "prefix": "ace",
+    "meaning": "animaciones .ACE",
+    "modules": 6,
+    "examples": [
+     "ace_t1",
+     "ace_t2a1",
+     "ace_t2a2",
+     "ace_t2b",
+     "ace_t2c",
+     "ace_t3"
+    ]
+   },
+   {
+    "prefix": "ship",
+    "meaning": "pecio / barco",
+    "modules": 6,
+    "examples": [
+     "ship_t1",
+     "ship_t2_gz0fdbd0",
+     "ship1_t1",
+     "ship1_t23",
+     "ship3_t1",
+     "ship3_t2"
+    ]
+   },
+   {
+    "prefix": "fight",
+    "meaning": "resolucion de combate",
+    "modules": 5,
+    "examples": [
+     "fight_t1",
+     "fight_t2",
+     "fight_t3",
+     "fight_t4",
+     "fightovl"
+    ]
+   },
+   {
+    "prefix": "mine",
+    "meaning": "minas enanas",
+    "modules": 5,
+    "examples": [
+     "mine1_t1",
+     "mine1_t23",
+     "mine1_t4",
+     "mine2_t12",
+     "mine3_neu"
+    ]
+   },
+   {
+    "prefix": "pool",
+    "meaning": "memoria/pool de recursos",
+    "modules": 5,
+    "examples": [
+     "pool",
+     "poolconv",
+     "poolgfx_t1",
+     "poolgfx_t2",
+     "poolinit"
+    ]
+   },
+   {
+    "prefix": "amap",
+    "meaning": "automapa",
+    "modules": 4,
+    "examples": [
+     "amap_t12",
+     "amap_t345",
+     "amapanno_neu",
+     "amapplst_t2"
+    ]
+   },
+   {
+    "prefix": "loc_",
+    "meaning": "carga de localizaciones",
+    "modules": 3,
+    "examples": [
+     "loc_acti",
+     "loc_ent2_neu",
+     "loc_entr_neu"
+    ]
+   }
+  ]
+ },
+ "container": {
+  "file": "RIVA.ALF",
+  "entries": 1304,
+  "table_offset_field": "0x0A (int32)",
+  "count_field": "0x0E (int16)",
+  "entry_bytes": 28,
+  "entry_layout": [
+   "0..12  nombre (13 B, ASCIIz)",
+   "14    tamaño (int32)",
+   "18    4 B sin identificar",
+   "22    4 B sin identificar",
+   "24    offset del blob (int32)"
+  ],
+  "blob_prefix": "0x30 bytes de cabecera por entrada antes de los datos"
+ },
+ "formats": [
+  {
+   "ext": "ASF",
+   "n": 294,
+   "state": "decoded",
+   "layout": "20 B cabecera ('ASF ', v, type, 'PITC', rate=22050) + PCM u8 mono"
+  },
+  {
+   "ext": "ACE",
+   "n": 128,
+   "state": "decoded",
+   "layout": "8 B ('ACE\\0', v, secuencias, velocidad) + tabla de secuencias 16 B + frames 14 B + paleta 768 B"
+  },
+  {
+   "ext": "AIF",
+   "n": 119,
+   "state": "decoded",
+   "layout": "imagen tipo 3 comprimida PP20"
+  },
+  {
+   "ext": "XDF",
+   "n": 103,
+   "state": "decoded",
+   "layout": "dialogo: 2.257 lineas extraidas"
+  },
+  {
+   "ext": "MOF/MOV",
+   "n": 194,
+   "state": "unknown",
+   "layout": "objetos de mapa; MOF 68 B fijos, MOV variable"
+  },
+  {
+   "ext": "BOB",
+   "n": 90,
+   "state": "unknown",
+   "layout": "retratos; mismo LZ que .ACE, falta la cabecera"
+  },
+  {
+   "ext": "LXT",
+   "n": 53,
+   "state": "decoded",
+   "layout": "tablas de cadenas (nombres, mensajes, recetas)"
+  },
+  {
+   "ext": "NVF",
+   "n": 92,
+   "state": "decoded",
+   "layout": "2.592 imagenes: tipos 0-5 (sprites, cabezas, monstruos, mapas)"
+  },
+  {
+   "ext": "DAT",
+   "n": 44,
+   "state": "decoded",
+   "layout": "tablas: objetos, hechizos, monstruos, talentos..."
+  },
+  {
+   "ext": "MST/MSK/ANN",
+   "n": 81,
+   "state": "partial",
+   "layout": "rejilla 2 b/celda, ceil(ancho/4) B por fila; semantica de los 4 codigos sin probar"
+  },
+  {
+   "ext": "APA",
+   "n": 20,
+   "state": "partial",
+   "layout": "parches 6x6, 6 u16 por parche, posiciones fuera del fichero"
+  },
+  {
+   "ext": "LST",
+   "n": 22,
+   "state": "decoded",
+   "layout": "listas de posiciones, registros de 7 B"
+  },
+  {
+   "ext": "RAW",
+   "n": 18,
+   "state": "unknown",
+   "layout": "datos crudos de efectos"
+  },
+  {
+   "ext": "NPC",
+   "n": 8,
+   "state": "unknown",
+   "layout": "~1.5 KB por fichero"
+  },
+  {
+   "ext": "HMI",
+   "n": 1,
+   "state": "unknown",
+   "layout": "MIDI Roland"
+  }
+ ],
+ "tables": {
+  "items": {
+   "files": [
+    "ITEMS.DAT",
+    "ITEMNAME.LXT"
+   ],
+   "records": 477,
+   "record_bytes": 16,
+   "name_rule": "ITEMNAME.LXT guarda base.singular.plural; singular = p0+p1, plural = p0+p2",
+   "fields": [
+    {
+     "off": "+0",
+     "name": "c0",
+     "type": "u16",
+     "meaning": "?"
+    },
+    {
+     "off": "+2",
+     "name": "c2",
+     "type": "u16",
+     "meaning": "?"
+    },
+    {
+     "off": "+4",
+     "name": "icon",
+     "type": "u8",
+     "meaning": "indice de icono en ITEMS.NVF",
+     "status": "verified"
+    },
+    {
+     "off": "+6",
+     "name": "flags",
+     "type": "u16",
+     "meaning": "palabra de flags",
+     "status": "verified (16 valores)"
+    },
+    {
+     "off": "+8",
+     "name": "slot",
+     "type": "u8",
+     "meaning": "ranura de equipo (0-14)",
+     "status": "verified"
+    },
+    {
+     "off": "+9",
+     "name": "class",
+     "type": "u8",
+     "meaning": "categoria de objeto",
+     "status": "verified"
+    },
+    {
+     "off": "+10",
+     "name": "weight",
+     "type": "u16",
+     "meaning": "peso en onzas",
+     "status": "verified"
+    },
+    {
+     "off": "+12",
+     "name": "price",
+     "type": "u16",
+     "meaning": "precio base",
+     "status": "verified"
+    },
+    {
+     "off": "+14",
+     "name": "coin",
+     "type": "u8",
+     "meaning": "multiplicador: 1 cobre, 10 plata, 100 oro",
+     "status": "verified"
+    },
+    {
+     "off": "+15",
+     "name": "tbl",
+     "type": "u8",
+     "meaning": "fila en la tabla de armas/armaduras",
+     "status": "verified"
+    }
+   ]
+  },
+  "spells": {
+   "records": 84,
+   "fields": [
+    {
+     "name": "n",
+     "meaning": "nombre"
+    },
+    {
+     "name": "t",
+     "values": {
+      "D": 10,
+      "E": 32,
+      "M": 31,
+      "H": 11
+     },
+     "meaning": "grupo de la tabla (sin documentar)"
+    },
+    {
+     "name": "a",
+     "meaning": "las tres caracteristicas de la prueba de hechizo"
+    }
+   ],
+   "test": "el hechizo se lanza contra 3 caracteristicas; cada una se tira y se descuenta la diferencia"
+  },
+  "talents": {
+   "records": 25,
+   "fields": [
+    {
+     "name": "es"
+    },
+    {
+     "name": "de"
+    },
+    {
+     "name": "group",
+     "values": {
+      "body": 9,
+      "social": 8,
+      "nature": 8
+     }
+    }
+   ],
+   "note": "los valores numericos por clase no se publicaron porque la terna de bytes no se pudo probar"
+  },
+  "creatures": {
+   "records": 65,
+   "fields": [
+    {
+     "name": "n"
+    },
+    {
+     "name": "i",
+     "meaning": "sprite extraido del juego"
+    }
+   ]
+  },
+  "npcs": {
+   "records": 90,
+   "note": "nombres; los ficheros .NPC (8, ~1.5 KB) siguen sin lector"
+  },
+  "places": {
+   "records": 31,
+   "fields": [
+    {
+     "name": "x"
+    },
+    {
+     "name": "y"
+    },
+    {
+     "name": "name"
+    },
+    {
+     "name": "slug"
+    }
+   ]
+  },
+  "animations": {
+   "files": 128,
+   "sequences": 2725,
+   "field_frames": 15210
+  },
+  "sounds": {
+   "files": 294,
+   "rates": [
+    11025,
+    22050
+   ]
+  },
+  "dialogue": {
+   "files": 103,
+   "lines": 2257
+  }
+ },
+ "map": {
+  "world_to_pixel": "(world - (-1700, -2195)) / 5",
+  "riva_map_px": 1272,
+  "mask_cell_px": 3,
+  "mask_dims": {
+   "riva": [
+    424,
+    424
+   ]
+  },
+  "layers": [
+   ".MST rejilla de terreno",
+   ".APA parches 6x6",
+   ".MSK vacio",
+   ".ANN contador de anotaciones"
+  ]
+ },
+ "rules": {
+  "attributes": [
+   "VA Valor",
+   "IN Inteligencia",
+   "IT Intuición",
+   "CA Carisma",
+   "HA Habilidad",
+   "PO Porte",
+   "FO Fortaleza"
+  ],
+  "coins": {
+   "copper": 1,
+   "silver": 10,
+   "gold": 100
+  },
+  "weight_unit": "onza",
+  "spell_test": "3 tiradas de atributo con descuento de diferencia",
+  "combat": {
+   "attack": "AT contra PA, luego armadura (RS) reduce daño",
+   "initiative": "orden por iniciativa, no empieza el jugador",
+   "turns": "movimiento y ataque comparten turno"
+  }
+ },
+ "unknown": [
+  "BOB: cabecera del contenedor (el LZ ya esta resuelto)",
+  "MOF/MOV: estructura interna de los objetos de mapa",
+  "MST/APA: significado de los 4 codigos y posicion de los parches",
+  "talentos: los valores por clase (terna de bytes descartada)",
+  "NPC (8 ficheros) y RAW (18) sin lector"
+ ],
+ "clone_notes": [
+  "Todo lo que un clon necesita esta en datos planos: los .DAT son tablas de registros fijos y el .ALF es un contenedor trivial.",
+  "El motor original es por overlays; un clon no necesita esa restriccion: cada familia de modulos es un sistema.",
+  "La parte que hay que rehacer, no portar: el render VGA y el sonido AdLib; los datos sirven tal cual."
+ ]
+}
