@@ -164,20 +164,10 @@
     if (!maps.length) return;
     for (const box of maps) {
       const size = parseInt(box.dataset.size || "250", 10);
-      box.style.position = "relative";
       box.style.width = size + "px";
       box.style.maxWidth = "100%";
       box.style.aspectRatio = "2 / 1";
-      box.style.overflow = "hidden";
-      box.style.lineHeight = "0";
-      box.innerHTML = "";
-      const img = document.createElement("img");
-      img.src = WORLD;
-      img.alt = "World map of visitors";
-      img.loading = "lazy";
-      img.style.cssText =
-        "width:100%;height:100%;display:block;opacity:.6;color:#2f1e20;object-fit:contain";
-      box.appendChild(img);
+      box.querySelectorAll(".vdot").forEach((e) => e.remove());
       for (const k in counts) {
         const c = counts[k];
         if (!c || !k || k.length !== 2) continue;
@@ -185,13 +175,14 @@
         if (!p) continue;
         const r = Math.min(7, 2.5 + Math.log10(c + 1) * 2.4);
         const span = document.createElement("span");
+        span.className = "vdot";
         span.title = k + ": " + c + (k === own ? " (you)" : "");
         span.style.cssText =
-          "position:absolute;left:" + ((p[1] + 180) / 360 * 100).toFixed(2) + "%;" +
+          "left:" + ((p[1] + 180) / 360 * 100).toFixed(2) + "%;" +
           "top:" + ((90 - p[0]) / 180 * 100).toFixed(2) + "%;" +
           "width:" + r * 2 + "px;height:" + r * 2 + "px;margin:-" + r + "px 0 0 -" + r + "px;" +
-          "border-radius:50%;background:" + (k === own ? "#e8c46a" : "#c9a24a") + ";" +
-          "box-shadow:0 0 0 1px rgba(0,0,0,.55);opacity:" + (k === own ? "1" : ".85");
+          "background:" + (k === own ? "#e8c46a" : "#c9a24a") + ";" +
+          "opacity:" + (k === own ? "1" : ".85");
         box.appendChild(span);
       }
     }

@@ -135,7 +135,7 @@ export function layout({ title, description, section, body, toc, root = "/", noF
     </div>
     <div class="footside">
       <div class="small"><a href="/visitas/">Visitors</a>: <strong id="visitcount">—</strong></div>
-      ${noFootMap ? "" : `<div class="footmap visitmap" data-size="250" title="Where the visitors are"></div>`}
+      ${noFootMap ? "" : `<div class="footmap visitmap" data-size="250" title="Where the visitors are"><img class="vbg" src="/assets/img/world.svg" alt="" loading="lazy"></div>`}
       <a class="small muted" href="/visitas/">where they come from →</a>
     </div>
     <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
