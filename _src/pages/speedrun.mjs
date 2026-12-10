@@ -26,6 +26,28 @@ const placeRows = places
   .map((p) => `<tr><td><code>${p.t}</code></td><td>${esc(p.text.replace(/(Townof|Towerof|under)(?=[A-Z])/g, "$1 "))}</td></tr>`)
   .join("\n");
 
+const places100 = [
+  ["00:27", "Temple of Travia in Riva"],
+  ["00:42", "Harbor Town of Riva"],
+  ["01:37", "Boron's Field (Cemetery)"],
+  ["05:27", "Market Hall"],
+  ["07:07", "Mighty Fortress"],
+  ["07:42", "Sewers of Riva"],
+];
+
+const splits100 = [
+  ["Acquaint Tarik", "—"],
+  ["Guild admittance", "—"],
+  ["Help Siper / Sliper", "—"],
+  ["Defeat Darvenmine", "—"],
+  ["Defeat necromancer", "—"],
+  ["Defeat queen", "—"],
+  ["Final time (overlay)", "2:03:38.1"],
+];
+
+const p100 = places100.map(([t, n]) => `<tr><td><code>${t}</code></td><td>${esc(n)}</td></tr>`).join("\n");
+const s100 = splits100.map(([n, t]) => `<tr><td>${esc(n)}</td><td>${t}</td></tr>`).join("\n");
+
 export default [
   {
     path: "/speedrun",
@@ -72,6 +94,44 @@ ${placeRows}
 </table>
 <p class="small">Timestamps are for the first appearance of each title in the OCR timeline, so they are upper
 bounds on when the runner entered — a title that is on screen for a while is caught at the first sampled frame.</p>
+
+<h2 id="full">The 100% run</h2>
+<p>A second video, 2:03:57 long. Its overlay is the same LiveSplit layout, but the source is only 640×360 and the
+OCR reads it much worse: names come out half-mangled (<em>“Defeatnecromancer”</em>, <em>“Help Stper”</em>). What
+survives is the shape of the run.</p>
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td>Category</td><td>100%</td></tr>
+<tr><td>Video length</td><td>2:03:57</td></tr>
+<tr><td>Final time on the overlay</td><td><strong>2:03:38.1</strong></td></tr>
+<tr><td>Source</td><td><a href="https://www.youtube.com/watch?v=uTKu2tl71To" rel="noopener">YouTube</a></td></tr>
+</table>
+
+<h3 id="splits100">Stages readable in the overlay</h3>
+<table>
+<tr><th>Split (as OCR read it)</th><th>Time</th></tr>
+${s100}
+</table>
+<p class="small">Only the names survived; the segment and cumulative columns are too small at this resolution to
+read reliably, so they are left blank rather than guessed.</p>
+
+<h3 id="places100">Where it goes</h3>
+<table>
+<tr><th>Timestamp</th><th>Location title</th></tr>
+${p100}
+</table>
+
+<h2 id="compare">Any% against 100%</h2>
+<p>The two routes separate in the first minutes, and the difference is exactly what the categories promise:</p>
+<table>
+<tr><th></th><th>Any%</th><th>100%</th></tr>
+<tr><td>First splits</td><td>Acquaint Tarik · Guild admittance · Deliver pirate document</td>
+<td>Acquaint Tarik · Guild admittance · <strong>Help Siper</strong> · <strong>Defeat Darvenmine</strong> · <strong>Defeat necromancer</strong></td></tr>
+<tr><td>Tower</td><td>three levels, back to back, minute 14–23</td><td>reached later, after the side content</td></tr>
+<tr><td>Same ending</td><td colspan="2">both finish with <em>Defeat queen</em> in the insect hive</td></tr>
+</table>
+<p>The 100% adds side quests and optional fights instead of skipping them; the tail of both runs — Gorm, Feylamia,
+the queen — is identical.</p>
 
 <h2 id="method">How this was read</h2>
 <p>Locally, with <code>vidscan</code>: the video is sampled every 4 s, scene cuts and an OCR pass every 20 s feed
