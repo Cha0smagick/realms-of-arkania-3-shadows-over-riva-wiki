@@ -67,7 +67,7 @@ where this wiki had to read the binary by hand.</p>
 <tr><td><code>0x1699CC–0x176F10</code></td><td>53.3 KB</td>
 <td class="small muted">the LZ unpacker at 0x169A33, which we read out of the binary to decode the 15,134 compressed frames</td></tr>
 <tr><td><code>0x15F1B4–0x167F60</code></td><td>35.4 KB</td>
-<td class="small muted">start of the VC/BOB decoder gap — the .BOB container is still unsolved here</td></tr>
+<td class="small muted">right after the VC unpacker (0x15EC70–0x15F1B4): the .BOB &lt;em&gt;loader&lt;/em&gt; that would name its header is what is missing, not the unpacker</td></tr>
 <tr><td><code>0x1957C9–0x19D630</code></td><td>31.6 KB</td>
 <td class="small muted">—</td></tr>
 <tr><td><code>0x18E638–0x194430</code></td><td>23.5 KB</td>

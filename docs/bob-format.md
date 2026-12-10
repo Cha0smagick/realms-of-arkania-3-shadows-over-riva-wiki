@@ -154,3 +154,43 @@ Para `.BOB` queda solo el contenedor: localizar el inicio del bloque comprimido 
 `(tamaño << 8) | salto` de cada frame. Con `rlz.unpack(datos[:pie+4], tamaño)` el resto ya funciona.
 
 Criterio de éxito: reconocer a Dhana en el PNG generado.
+
+
+## Hallazgo: el descompresor está en la fuente (_15ed20)
+
+La unidad Quelle/cpp/fz_15ec70_P1.CPP (0x15EC70-0x15F1B4) es el **descompresor VC** de los archivos de sprites y
+.BOB. Su estructura de trabajo:
+
+`
+struct VC { u8 *a; u8 *dst; u8 *src; short idx; short off; short mode; short *pw; short *ph; }
+`
+
+_15ed20 interpreta **seis tipos de contenedor (0-5)**:
+
+| tipo | cabecera | datos |
+|---|---|---|
+| 0 | , rames, w, h | desde +7, w*h por frame, crudo |
+| 1 | , rames, (w,h) por frame | desde 3+frames*4, crudo |
+| 2, 4 | , rames, w, h, u32[len] por frame | desde 7+frames*4, LZ |
+| 3, 5 | , rames, (w,h,u32 len) por frame | desde 3+frames*8, LZ |
+
+-  = tipo en los 7 bits bajos; bit 0x80 = "el tamaño descomprimido está al final del bloque".
+- mode == 0: si el flag está, el tamaño se lee con _148180(*(u32*)(s+len-4)) >> 8; luego _147ef0 (el LZ ya
+  documentado) o memcpy para tipos 0 y 1.
+- mode 2..5: RLE por filas con escape **127** seguido de cnt y al; los modos 4 y 5 escriben espejado en p->a.
+
+## Lo que sigue sin resolverse: el envoltorio del .BOB
+
+Ningún offset de los 90 ficheros satisface esa cabecera. Lo que sí dicen los bytes, en los 90:
+
+`
+0x00  "BOB" 0x01
+0x04  01 02 0a 01
+0x08  8 bytes a cero
+0x10  u8 0 | u8 N | u8 M | u8 0
+0x14  N entradas de 4 bytes (imagen, duración)
+`
+
+Ejemplo, ADRAN.BOB: N = 6 y la tabla es (6,1) (5,2) (5,1) (5,3) (5,1) (5,4), que se lee como un guion de
+animación (imagen base / boca-ojos, cinco tics cada una). LISKA.BOB: N = 35 con duraciones 5 y 10. Tras esa tabla
+empieza la carga útil, y ahí se acaba lo que se puede afirmar sin el cargador.

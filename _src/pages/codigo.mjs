@@ -10,7 +10,7 @@ const pct = (100 * m.covered) / m.total;
 // lo que sabemos que vive dentro de cada hueco grande
 const KNOWN = [
   [0x1699cc, "the LZ unpacker at 0x169A33, which we read out of the binary to decode the 15,134 compressed frames"],
-  [0x15f1b4, "start of the VC/BOB decoder gap — the .BOB container is still unsolved here"],
+  [0x15f1b4, "right after the VC unpacker (0x15EC70–0x15F1B4): the .BOB <em>loader</em> that would name its header is what is missing, not the unpacker"],
   [0x149caa, "watchdog and timer helpers, unreconstructed"],
 ];
 

@@ -167,8 +167,12 @@ masks</td><td><code>.DAT</code>, <code>.LXT</code>, <code>.MST</code>, <code>.XD
 <h2 id="muros">What is still unknown, and how a clone gets past it</h2>
 <table>
 <tr><th>Wall</th><th>State</th><th>Workaround for a clone</th></tr>
-<tr><td><code>.BOB</code> portraits</td><td>The compressor is decoded (same LZ as <code>.ACE</code>); only the container
-header is missing</td><td>Use the 2,592 <code>.NVF</code> images already extracted, or define a new portrait format</td></tr>
+<tr><td><code>.BOB</code> portraits</td><td>The <strong>VC unpacker is recovered</strong> (<code>f_15ed20</code>: types 0–5,
+row RLE with escape 127, mirroring) and the LZ is the same as <code>.ACE</code>. Missing: the file wrapper — the
+byte that says how many frames and where the table starts. The 90 files show a <code>BOB</code> magic, an
+<code>N/M</code> pair at <code>0x10</code> and an N-entry <code>(image, duration)</code> table at <code>0x14</code>,
+but no offset matches the unpacker's expected header</td><td>Use the 2,592 <code>.NVF</code> images already
+extracted, or define a new portrait format</td></tr>
 <tr><td><code>.MOF</code>/<code>.MOV</code> map objects</td><td>68-byte records, semantics unknown</td><td>Author maps in
 a modern editor; the original layout is not needed to reproduce the game's <em>rules</em></td></tr>
 <tr><td><code>.MST</code>/<code>.APA</code></td><td>Geometry decoded, the four 2-bit codes unproven</td><td>Re-derive

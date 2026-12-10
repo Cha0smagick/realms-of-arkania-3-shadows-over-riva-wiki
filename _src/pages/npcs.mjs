@@ -49,19 +49,37 @@ export default [
     body: `
 <p class="lead">Two separate things live in the game files: <strong>90 portrait resources</strong>
 (<code>*.BOB</code>) and <strong>103 dialogue scenes</strong> (<code>*.XDF</code>). The text is extracted and
-published; the portraits are named but not yet decoded.</p>
+published. The portraits are extracted as files and named, but the <em>container</em> that wraps them is still
+unidentified — see below, because it is not the compressor.</p>
 
 <h2 id="numeros">The numbers</h2>
 <table>
 <tr><th>What</th><th>Count</th><th>State</th></tr>
-<tr><td>Portrait resources <code>*.BOB</code></td><td>${retratos.length}</td><td class="warn">Named, not decoded</td></tr>
+<tr><td>Portrait resources <code>*.BOB</code></td><td>${retratos.length}</td><td class="warn">Extracted, container unidentified</td></tr>
 <tr><td>Dialogue scenes <code>*.XDF</code></td><td>${indice.length}</td><td class="ok">Extracted</td></tr>
 <tr><td>Dialogue lines</td><td>${totalLineas}</td><td class="ok">Extracted</td></tr>
 </table>
 
+<h2 id="porque">Why the portraits are still not pictures</h2>
+<p>Not because of the compression. The decompressor was recovered from the reconstructed source — it is
+<code>f_15ed20</code>, a VC unpacker that handles <strong>six layout types (0–5)</strong>, a row-wise RLE with escape
+<code>127</code>, and horizontal mirroring. The wall is the <em>wrapper</em>: which four bytes say how many frames
+there are, where the frame table starts and how wide a frame is.</p>
+<p>What the bytes do say, in every one of the 90 files:</p>
+<pre><code>0x00  "BOB" 0x01
+0x04  01 02 0a 01
+0x08  8 bytes a cero
+0x10  u8 0 · u8 N · u8 M · u8 0
+0x14  N entradas de 4 bytes: (imagen, duración)</code></pre>
+<p>For example <code>ADRAN.BOB</code> carries <code>N = 6</code> steps — <code>(6,1) (5,2) (5,1) (5,3) (5,1)
+(5,4)</code> — which reads like an animation script: alternate base image and mouth/eye image, five ticks each. After
+that table the payload starts, but no offset in the file matches the unpacker's expected header, and that is exactly
+what is missing.</p>
+
 <h2 id="roster">Portrait roster (${retratos.length})</h2>
-<p>File names as they appear in <code>RIVA.ALF</code>: each is a character with a portrait in the game.
-The <code>.BOB</code> body is still compressed with an undecoded LZ, so these are names, not pictures.</p>
+<p>File names as they appear in <code>RIVA.ALF</code>: each is a character with a portrait in the game. The
+<code>.BOB</code> files are extracted and named; what is missing is the container header, not the compressor — the
+reasoning is in <a href="#porque">the section above</a>.</p>
 <div class="tags">${roster}</div>
 
 <h2 id="paginas">Every NPC, one page</h2>

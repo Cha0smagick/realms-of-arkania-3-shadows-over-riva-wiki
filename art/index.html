@@ -233,10 +233,11 @@ study, at the size it ships in; not redrawn, upscaled or recoloured.</p>
 
 <h2 id="pending">What is still locked</h2>
 <ul>
-  <li><strong>Large dialogue portraits:</strong> not in the NVF or AIF sets. They live in the
-  <code>.BOB</code> / <code>.ACE</code> / <code>.ASF</code> containers, still undecoded.</li>
-  <li><strong>Animation frames:</strong> <code>.ACE</code> holds animated combat sequences; the sprites here
-  are static poses.</li>
+  <li><strong>Large dialogue portraits:</strong> not in the NVF or AIF sets. They live in the <code>.BOB</code>
+  files: the compressor is decoded (the same LZ as <code>.ACE</code>, plus a recovered VC unpacker), but the file
+  wrapper that says how many frames there are is not. Reasoning on <a href="../npcs/#porque">the NPC page</a>.</li>
+  <li><strong>Animation frames:</strong> they are not missing — the 2,725 animated GIFs are in
+  <a href="../ace/">Animations</a>. What the still plates here do not show is motion.</li>
   <li><strong>The 71 remaining heads</strong> and the 103 remaining AIF plates: decoded and on disk, just
   not published yet.</li>
 </ul>
