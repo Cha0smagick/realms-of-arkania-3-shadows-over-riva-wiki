@@ -16,7 +16,7 @@ const strip = (act, max = 12) => {
 ${pick
   .map(
     (f) => `<figure><a href="/assets/img/walk/${f.file}" title="Open full size"><img src="/assets/img/walk/${f.file}"
-alt="${act} — ${f.source} run at ${f.t}" loading="lazy"></a>
+alt="${act} — ${f.source} run at ${f.t}"></a>
 <figcaption class="small muted">${f.source} · ${f.t}</figcaption></figure>`
   )
   .join("\n")}

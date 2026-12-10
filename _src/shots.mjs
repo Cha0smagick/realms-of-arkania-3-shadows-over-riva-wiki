@@ -22,7 +22,7 @@ export function shots(acts, max = 12, label = "") {  const keys = Array.isArray(
   const figs = pick
     .map(
       (f) => `<figure><a href="/assets/img/walk/${f.file}" title="Open full size"><img
-src="/assets/img/walk/${f.file}" alt="${label || f.act} — ${f.source} run at ${f.t}" loading="lazy"></a>
+src="/assets/img/walk/${f.file}" alt="${label || f.act} — ${f.source} run at ${f.t}"></a>
 <figcaption class="small muted">${f.source} · ${f.t}</figcaption></figure>`
     )
     .join("\n");
@@ -39,6 +39,6 @@ export function actCover(act, label, href) {
   const list = byAct[act] || [];
   if (!list.length) return "";
   const f = list[Math.floor(list.length / 2)];
-  return `<figure class="cover"><a href="${href}"><img src="/assets/img/walk/${f.file}" alt="${label}" loading="lazy"></a>
+  return `<figure class="cover"><a href="${href}"><img src="/assets/img/walk/${f.file}" alt="${label}"></a>
 <figcaption class="small"><a href="${href}">${label}</a> <span class="muted">· ${list.length} frames</span></figcaption></figure>`;
 }
