@@ -3,12 +3,12 @@ import { readFileSync } from "node:fs";
 const walk = JSON.parse(readFileSync(new URL("../data/walk.json", import.meta.url), "utf8"));
 
 const ACTS = [
-  ["prologo", "Prologue — arrival"],
-  ["acto-1", "Act I — Three threads"],
-  ["acto-2", "Act II — The mines"],
-  ["acto-3", "Act III — Hoberkians and the tower"],
-  ["acto-4", "Act IV — The wreck"],
-  ["acto-5", "Act V — Castle and hive"],
+  ["prologo", "Prologue, arrival"],
+  ["acto-1", "Act I. Three threads"],
+  ["acto-2", "Act II. The mines"],
+  ["acto-3", "Act III. Hoberkians and the tower"],
+  ["acto-4", "Act IV. The wreck"],
+  ["acto-5", "Act V. Castle and hive"],
 ];
 
 const byAct = {};

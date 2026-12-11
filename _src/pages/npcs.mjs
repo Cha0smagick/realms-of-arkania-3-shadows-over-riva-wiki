@@ -43,14 +43,14 @@ export default [
     path: "/npcs",
     section: "npcs",
     title: "NPCs and dialogue",
-    tagline: "The 90 portrait files, the 103 dialogue scenes and who speaks in each — extracted from the game's own data.",
+    tagline: "The 90 portrait files, the 103 dialogue scenes and who speaks in each, extracted from the game's own data.",
     description: "NPCs of Shadows over Riva: 90 portrait resources, 103 dialogue scenes and 2,257 extracted lines, with the speaker of each scene.",
     keywords: ["npc", "personajes", "dialogos", "conversaciones", "retratos", "xdf", "hablantes"],
     body: `
 <p class="lead">Two separate things live in the game files: <strong>90 portrait resources</strong>
 (<code>*.BOB</code>) and <strong>103 dialogue scenes</strong> (<code>*.XDF</code>). The text is extracted and
 published. The portraits are extracted as files and named, but the <em>container</em> that wraps them is still
-unidentified — see below, because it is not the compressor.</p>
+unidentified, see below, because it is not the compressor.</p>
 
 <h2 id="numeros">The numbers</h2>
 <table>
@@ -92,7 +92,7 @@ resource, converts it, and hands over the result. That conversion is the missing
 
 <h2 id="roster">Portrait roster (${retratos.length})</h2>
 <p>File names as they appear in <code>RIVA.ALF</code>: each is a character with a portrait in the game. The
-<code>.BOB</code> files are extracted and named; what is missing is the container header, not the compressor — the
+<code>.BOB</code> files are extracted and named; what is missing is the container header, not the compressor, the
 reasoning is in <a href="#porque">the section above</a>.</p>
 <div class="tags">${roster}</div>
 
@@ -128,7 +128,7 @@ ${tablaHab}
 ${muestra}
 
 <h2 id="completo">Full text</h2>
-<p>The complete extraction — all ${totalLineas} lines across ${indice.length} scenes — is published in
+<p>The complete extraction, all ${totalLineas} lines across ${indice.length} scenes, is published in
 <a href="/dialogos/">Dialogue corpus</a>, grouped by scene and collapsible.</p>
 
 <h2 id="metodo">How it was extracted</h2>

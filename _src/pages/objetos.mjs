@@ -80,7 +80,7 @@ afterwards.</p>
 
 <h2 id="types">By type</h2>
 <p>Twenty groups, ${Object.values(tipos.groups).reduce((s, g) => s + g.length, 0)} items, none left over.
-Potions, swords, keys, jewellery, documents — each group has its own section on the table page.</p>
+Potions, swords, keys, jewellery, documents, each group has its own section on the table page.</p>
 <div>${typeCards}</div>
 
 <h2 id="all">All 477 items, with their real numbers</h2>
@@ -89,8 +89,8 @@ index to the <strong>477 names</strong> in <code>ITEMNAME.LXT</code>. Each recor
 equipment slot, item class, weight in ounces, base price and the coin multiplier. Every one has its own page.</p>
 <p><a class="card" style="display:inline-block" href="/objetos/lista/"><img class="cardicon" src="/assets/img/anim/ritter_s21.gif" alt="" loading="lazy">
 <h3>All 477 items, grouped by type, with search</h3><p>Filter by name, German name, price or weight</p></a></p>
-<p>Two that people look for and rarely find: <a href="/objetos/morral-de-pan-magico/">morral de pan (mágico)</a>
-— the bread bag that never empties — and <a href="/objetos/cantimplora-de-agua-magica/">cantimplora de agua
+<p>Two that people look for and rarely find: <a href="/objetos/morral-de-pan-magico/">morral de pan (mágico)</a>,
+the bread bag that never empties, and <a href="/objetos/cantimplora-de-agua-magica/">cantimplora de agua
 (mágica)</a>, the water skin behind it. Records <code>#184</code> and <code>#185</code>.</p>
 <p class="muted small">The field meanings come from the reconstructed source's own accessors, not from
 guesswork: <code>sa</code> weight in ounces, <code>sc</code> base price, <code>ce</code> coin multiplier.

@@ -76,7 +76,7 @@ the second one by one.</p>
 <h2 id="crash">The crash before the final boss</h2>
 <div class="warn"><strong>Symptom.</strong> You enter the mirror fight in the queen's hive (and, in some
 runs, the queen's chamber itself) and the game dies instantly after the message box, or freezes.
-Sometimes a phantom seventh figure appears — an invincible dwarf or ogre that cannot be killed.</div>
+Sometimes a phantom seventh figure appears, an invincible dwarf or ogre that cannot be killed.</div>
 
 <p>It is not a corrupted save and it is not your party. It is a memory-layout bug: the fight assumes a
 DPMI/extended-memory arrangement that the bundled DOSBox does not provide by default. The community fix
@@ -115,7 +115,7 @@ Extended (XMS)       64,448K         164K      64,284K</code></pre>
       releases are 1.01.</li>
 </ul>
 
-<h2 id="patched">What the 52 fixes are — and are not</h2>
+<h2 id="patched">What the 52 fixes are, and are not</h2>
 <p>In 2026 the <a href="https://github.com/MeowMuhMuhCow/riva">riva project</a> reconstructed the full
 C/C++ source of the German <code>RIVA.EXE</code> v1.12 and rebuilt it byte-identically. From that source
 they produced two patched executables: <strong>Stage A</strong> (31 safe fixes) and <strong>Stage B</strong>
@@ -140,15 +140,15 @@ ${B.map((f) => row(f)).join("\n")}
 
 <h2 id="worst">The five that hurt a playthrough most</h2>
 <ol>
-  <li><strong>R010 — the smith that keeps your weapons.</strong> Hand gear to one smith, visit the second,
+  <li><strong>R010, the smith that keeps your weapons.</strong> Hand gear to one smith, visit the second,
       and the first lot is gone. With Artherion's Sword in the mix, that is a run.</li>
-  <li><strong>R026 — the eternal Dumpfschädel.</strong> A mis-timed <em>Windsbraut</em> permanently wrecks
+  <li><strong>R026, the eternal Dumpfschädel.</strong> A mis-timed <em>Windsbraut</em> permanently wrecks
       Strength and Agility. The original has no cure.</li>
-  <li><strong>R068 — the tower loop.</strong> Leader down, party alive, corridor traps: the game can spin
+  <li><strong>R068, the tower loop.</strong> Leader down, party alive, corridor traps: the game can spin
       forever.</li>
-  <li><strong>R052 — the cart that skips the mine.</strong> Everyone passes the agility test and the
+  <li><strong>R052, the cart that skips the mine.</strong> Everyone passes the agility test and the
       engine skips a fight and a gate: content silently lost.</li>
-  <li><strong>R076 — the flood that never comes.</strong> The sewer timer never starts, so a scene built
+  <li><strong>R076, the flood that never comes.</strong> The sewer timer never starts, so a scene built
       around pressure becomes a stroll.</li>
 </ol>
 

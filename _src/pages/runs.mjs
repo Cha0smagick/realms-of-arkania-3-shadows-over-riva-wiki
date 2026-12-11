@@ -40,7 +40,7 @@ export default [
     path: "/runs",
     section: "galeria",
     title: "Frames from the runs",
-    tagline: `${places.length} places and ${actions.length} split moments, captured from the two recorded runs of the game — real footage, not artwork.`,
+    tagline: `${places.length} places and ${actions.length} split moments, captured from the two recorded runs of the game, real footage, not artwork.`,
     description:
       "Screenshots taken from two full recorded runs of Shadows over Riva: every location title and every split moment, with timestamp and source video.",
     keywords: ["frames", "capturas", "speedrun", "imagenes", "lugares", "run"],

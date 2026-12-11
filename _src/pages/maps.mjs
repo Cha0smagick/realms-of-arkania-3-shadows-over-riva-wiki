@@ -23,28 +23,28 @@ const dots = lugares
 const svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic map of Riva from engine coordinates">
   <rect width="${W}" height="${H}" fill="#120a0b"/>
   <rect x="8" y="8" width="${W - 16}" height="${H - 16}" fill="none" stroke="#8a6d2c" stroke-width="1"/>
-  <text x="24" y="30" font-size="14" fill="#e8c877">Riva — schematic from the engine's own coordinates (${lugares.length} places)</text>
+  <text x="24" y="30" font-size="14" fill="#e8c877">Riva, schematic from the engine's own coordinates (${lugares.length} places)</text>
   ${dots}
 </svg>`;
 
 const MAPAS = [
-  ["ri", "Riva (city)", "1272×1272 — harbour, walls, streets, water"],
+  ["ri", "Riva (city)", "1272×1272, harbour, walls, streets, water"],
   ["fe", "Castle of Riva", "the city castle (not the ships)"],
-  ["sc1", "Ship I — sea mission", "SC1"],
-  ["sc2", "Ship II — sea mission", "SC2"],
-  ["sc3", "Ship III — sea mission", "SC3"],
-  ["ma1", "Mage tower — level 1", "MA1"],
-  ["ma2", "Mage tower — level 2", "MA2"],
-  ["ma3", "Mage tower — level 3", "level number unconfirmed"],
-  ["ma4", "Mage tower — level 4", "level number unconfirmed"],
-  ["ma5", "Mage tower — level 5", "level number unconfirmed"],
-  ["ab1", "Underwater mission — extreme level", "AB1"],
-  ["ab2", "Sunken ship", "AB2 — the wreck"],
+  ["sc1", "Ship I, sea mission", "SC1"],
+  ["sc2", "Ship II, sea mission", "SC2"],
+  ["sc3", "Ship III, sea mission", "SC3"],
+  ["ma1", "Mage tower, level 1", "MA1"],
+  ["ma2", "Mage tower, level 2", "MA2"],
+  ["ma3", "Mage tower, level 3", "level number unconfirmed"],
+  ["ma4", "Mage tower, level 4", "level number unconfirmed"],
+  ["ma5", "Mage tower, level 5", "level number unconfirmed"],
+  ["ab1", "Underwater mission, extreme level", "AB1"],
+  ["ab2", "Sunken ship", "AB2, the wreck"],
   ["ab3", "Wine cellar of the underwater level", "AB3"],
-  ["fi1", "Final hive — level 1", "FI1"],
-  ["fi2", "Final hive — level 2", "FI2"],
-  ["fix", "Final hive — final map", "FIX"],
-  ["bo1", "Cemetery", "BO1 — the Field of Boron"],
+  ["fi1", "Final hive, level 1", "FI1"],
+  ["fi2", "Final hive, level 2", "FI2"],
+  ["fix", "Final hive, final map", "FIX"],
+  ["bo1", "Cemetery", "BO1, the Field of Boron"],
   ["bo2", "Cemetery catacombs", "BO2"],
   ["zw1", "Dwarven mines I", "ZW1"],
   ["zw2", "Dwarven mines II", "ZW2"],
@@ -59,7 +59,7 @@ const MAPAS = [
 
 const galeria = MAPAS.map(
   ([code, title, note]) =>
-    `<figure><a href="/assets/img/maps/hd/${code}.png"><img src="/assets/img/maps/hd/${code}.png" alt="${esc(title)} — in-game map" loading="lazy"></a><figcaption><strong>${esc(title)}</strong><br><span class="muted small">${esc(note)}</span></figcaption></figure>`
+    `<figure><a href="/assets/img/maps/hd/${code}.png"><img src="/assets/img/maps/hd/${code}.png" alt="${esc(title)}, in-game map" loading="lazy"></a><figcaption><strong>${esc(title)}</strong><br><span class="muted small">${esc(note)}</span></figcaption></figure>`
 ).join("\n");
 
 export default [
@@ -93,11 +93,11 @@ The three maps have <strong>zero overlapping labels</strong>.</p>
 <td><a href="/assets/img/maps/riva-overlay-de.png">riva-overlay-de.png</a></td></tr>
 <tr><td>Spanish</td><td>the game's own text, from the Spanish <code>RIVA.ALF</code> (1997)</td>
 <td><a href="/assets/img/maps/riva-overlay-es.png">riva-overlay-es.png</a></td></tr>
-<tr><td>English</td><td class="muted">a translation, not the game's text — the English <code>RIVA.ALF</code> is not available to quote</td>
+<tr><td>English</td><td class="muted">a translation, not the game's text, the English <code>RIVA.ALF</code> is not available to quote</td>
 <td><a href="/assets/img/maps/riva-overlay-en.png">riva-overlay-en.png</a></td></tr>
 </table>
 <p class="small">The German build also lists the <strong>Field of Boron</strong> (<em>Boronsacker</em>, 670, 3650)
-where the Spanish build lists the <strong>Ruppert-Knorre well</strong> (1730, 1865) — the two tables are not
+where the Spanish build lists the <strong>Ruppert-Knorre well</strong> (1730, 1865), the two tables are not
 identical, so each map shows its own build's places.</p>
 
 <p><a class="card" style="display:inline-block" href="/maskas/"><img class="cardicon" src="/assets/img/anim/schlinge_s22.gif" alt="" loading="lazy">
@@ -135,7 +135,7 @@ full resolution.</p>
 
 <figure>
   <img src="/assets/img/maps/map_nivesenland.jpg" alt="Map of the western Nivesenland including the Gulf of Riva" loading="lazy">
-  <figcaption><strong>Das westliche Nivesenland</strong> — the Gulf of Riva, the Kvill and the city in the
+  <figcaption><strong>Das westliche Nivesenland</strong>, the Gulf of Riva, the Kvill and the city in the
   lower left.</figcaption>
 </figure>
 <figure>

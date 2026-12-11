@@ -16,12 +16,12 @@ page with the same structure: what the story is doing, what the game asks of you
 is there, what can break, and a checklist to close it.</p>
 
 <div class="grid" style="margin:24px 0">
-  <a class="card" href="/actos/prologo/"><img class="cardicon" src="/assets/img/anim/ritter_s21.gif" alt="" loading="lazy"><h3>Prologue — The harbour</h3><p>Arrival, the siege, the first refusal.</p></a>
-  <a class="card" href="/actos/acto-1/"><img class="cardicon" src="/assets/img/anim/priester_s21.gif" alt="" loading="lazy"><h3>Act I — Three threads</h3><p>City, cemetery, guild. Learning the board.</p></a>
-  <a class="card" href="/actos/acto-2/"><img class="cardicon" src="/assets/img/anim/sailor_s21.gif" alt="" loading="lazy"><h3>Act II — The mines</h3><p>The chieftain, the demon and the worm.</p></a>
-  <a class="card" href="/actos/acto-3/"><img class="cardicon" src="/assets/img/anim/grimwolf_s20.gif" alt="" loading="lazy"><h3>Act III — Hoberkians and the tower</h3><p>Scapegoats, an island and Borbarad.</p></a>
-  <a class="card" href="/actos/acto-4/"><img class="cardicon" src="/assets/img/anim/troll_s17.gif" alt="" loading="lazy"><h3>Act IV — The wreck</h3><p>The second queen and the accusation.</p></a>
-  <a class="card" href="/actos/acto-5/"><img class="cardicon" src="/assets/img/anim/daemon_s21.gif" alt="" loading="lazy"><h3>Act V — Castle and hive</h3><p>Sewers, mirrors, the queen.</p></a>
+  <a class="card" href="/actos/prologo/"><img class="cardicon" src="/assets/img/anim/ritter_s21.gif" alt="" loading="lazy"><h3>Prologue. The harbour</h3><p>Arrival, the siege, the first refusal.</p></a>
+  <a class="card" href="/actos/acto-1/"><img class="cardicon" src="/assets/img/anim/priester_s21.gif" alt="" loading="lazy"><h3>Act I. Three threads</h3><p>City, cemetery, guild. Learning the board.</p></a>
+  <a class="card" href="/actos/acto-2/"><img class="cardicon" src="/assets/img/anim/sailor_s21.gif" alt="" loading="lazy"><h3>Act II. The mines</h3><p>The chieftain, the demon and the worm.</p></a>
+  <a class="card" href="/actos/acto-3/"><img class="cardicon" src="/assets/img/anim/grimwolf_s20.gif" alt="" loading="lazy"><h3>Act III. Hoberkians and the tower</h3><p>Scapegoats, an island and Borbarad.</p></a>
+  <a class="card" href="/actos/acto-4/"><img class="cardicon" src="/assets/img/anim/troll_s17.gif" alt="" loading="lazy"><h3>Act IV. The wreck</h3><p>The second queen and the accusation.</p></a>
+  <a class="card" href="/actos/acto-5/"><img class="cardicon" src="/assets/img/anim/daemon_s21.gif" alt="" loading="lazy"><h3>Act V. Castle and hive</h3><p>Sewers, mirrors, the queen.</p></a>
 </div>
 
 <h2 id="structure">How to read an act page</h2>
@@ -43,7 +43,7 @@ ending); the act names are ours, because the game does not label them.</p>
   act({
     path: "/actos/prologo",
     section: "actos",
-    title: "Prologue — The harbour",
+    title: "Prologue. The harbour",
     tagline: "You arrive in a city that is already at war and does not want to admit it.",
     description: "Prologue of Shadows over Riva: arrival in Riva, the siege, character creation and the magistrate's first refusal.",
     keywords: ["prologue", "arrival", "harbour", "riva", "magistrate", "creation"],
@@ -80,20 +80,20 @@ canon name is Rupert-Knorre.</p>
 
 <h2 id="people">People</h2>
 <ul>
-  <li><strong>Leta Notjes</strong> — priestess at the Temple of Travia; one of the first faces the party
+  <li><strong>Leta Notjes</strong>: priestess at the Temple of Travia; one of the first faces the party
       meets and a recurring source of temple services.</li>
-  <li><strong>Dhana Ghune</strong> — city information office; the game's own flavour source for Riva's
+  <li><strong>Dhana Ghune</strong>: city information office; the game's own flavour source for Riva's
       founding date.</li>
-  <li><strong>The magistrate</strong> — the wall between the party and the truth, for four acts.</li>
+  <li><strong>The magistrate</strong>: the wall between the party and the truth, for four acts.</li>
 </ul>
 
 <h2 id="bugs">Bugs and warnings</h2>
 <ul>
-  <li><code>R001</code> — crash on launch from an uninitialised DPMI structure. Fixed by the community
+  <li><code>R001</code>: Crash on launch from an uninitialised DPMI structure. Fixed by the community
       patch; the memory profile in <a href="/fixes/">Fixes</a> also stabilises startup.</li>
-  <li><code>R003</code> — the CD audio query misbehaves if no drive is open: mount the CD image, do not
+  <li><code>R003</code>: The CD audio query misbehaves if no drive is open: mount the CD image, do not
       launch without it.</li>
-  <li><code>R072</code> — calendar overflow at month/year rollover; harmless early, annoying later.</li>
+  <li><code>R072</code>: Calendar overflow at month/year rollover; harmless early, annoying later.</li>
 </ul>
 
 <h2 id="checklist">Checklist</h2>
@@ -110,16 +110,16 @@ canon name is Rupert-Knorre.</p>
   act({
     path: "/actos/acto-1",
     section: "actos",
-    title: "Act I — Three threads",
+    title: "Act I. Three threads",
     tagline: "The city teaches you its three problems, and none of them has a quest marker.",
     description: "Act I of Shadows over Riva: Riva's districts, the Field of Boron, the guild, the first leads.",
     keywords: ["act 1", "city", "cemetery", "field of boron", "guild", "investigation"],
     body: `
 <h2 id="lore">Lore</h2>
-<p>Riva is a free port with the institutions of one: a council, a court, guilds, temples to Efferd,
-Firun, Phex, Tsa and Travia — and, in the game's own Spanish naming, <em>Eferdo</em>, <em>Ferón</em> and
-<em>Rhaja</em> for the first three. The city lives off trade and lives in fear; the siege has made the
-streets suspicious and the authorities brittle.</p>
+<p>Riva is a free port with the institutions of one: a council, a court, guilds, temples to Efferd, Firun,
+Phex, Tsa and Travia. The Spanish build renames the first three: <em>Eferdo</em>, <em>Ferón</em> and
+<em>Rhaja</em>. The city lives off trade and lives in fear; the siege has made the streets suspicious and the
+authorities brittle.</p>
 <p>The act is built on three questions that turn out to be one: why the orcs are coordinated, why bodies
 vanish from the Field of Boron, and why the city needs the Hoberkians to be guilty.</p>
 
@@ -144,24 +144,24 @@ vanish from the Field of Boron, and why the city needs the Hoberkians to be guil
 
 <h2 id="people">People</h2>
 <ul>
-  <li><strong>Burian Rodebrecht</strong> — helmet smith (1920, 590). Weapons left here are safe only if
+  <li><strong>Burian Rodebrecht</strong>: helmet smith (1920, 590). Weapons left here are safe only if
       you never visit a second smith (see <code>R010</code>).</li>
-  <li><strong>Caya Ascidia</strong> — bowyer (1800, −760).</li>
-  <li><strong>Yeto Orbegast</strong> — tailor (2055, 3430).</li>
-  <li><strong>Jette Hafgebel</strong> — rope maker (725, 1385).</li>
-  <li><strong>Belona Huisdorn</strong> — herbalist (2075, 1810). Antidotes before the mines.</li>
-  <li><strong>Quenya Polvo de estrella</strong> — fortune teller (2880, −1190).</li>
-  <li><strong>Isida Ingstrok</strong> and <strong>Gorm Doldrecht</strong> — pawnbrokers (1495, 225 ·
+  <li><strong>Caya Ascidia</strong>: bowyer (1800, −760).</li>
+  <li><strong>Yeto Orbegast</strong>: tailor (2055, 3430).</li>
+  <li><strong>Jette Hafgebel</strong>: rope maker (725, 1385).</li>
+  <li><strong>Belona Huisdorn</strong>: herbalist (2075, 1810). Antidotes before the mines.</li>
+  <li><strong>Quenya Polvo de estrella</strong>: fortune teller (2880, −1190).</li>
+  <li><strong>Isida Ingstrok</strong> and <strong>Gorm Doldrecht</strong>, pawnbrokers (1495, 225 ·
       1500, 850).</li>
 </ul>
 
 <h2 id="bugs">Bugs and warnings</h2>
 <ul>
-  <li><code>R010</code> — the two-smith weapon loss. The single most expensive mistake in the act.</li>
-  <li><code>R055</code> — the 20th street encounter never fires: late-act streets are quieter than
+  <li><code>R010</code>: The two-smith weapon loss. The single most expensive mistake in the act.</li>
+  <li><code>R055</code>: The 20th street encounter never fires: late-act streets are quieter than
       intended.</li>
-  <li><code>R037</code> — buying with a full inventory refunds only half; empty your pack before trading.</li>
-  <li><code>R027</code>/<code>R028</code> — haggling text promises more than it gives; do not trust the
+  <li><code>R037</code>: Buying with a full inventory refunds only half; empty your pack before trading.</li>
+  <li><code>R027</code>/<code>R028</code>: Haggling text promises more than it gives; do not trust the
       discount line.</li>
 </ul>
 
@@ -178,7 +178,7 @@ vanish from the Field of Boron, and why the city needs the Hoberkians to be guil
   act({
     path: "/actos/acto-2",
     section: "actos",
-    title: "Act II — The mines",
+    title: "Act II. The mines",
     tagline: "The first real dungeon, and the first proof that the orcs have a mind behind them.",
     description: "Act II of Shadows over Riva: the dwarven mines, the cart, the orc chieftain, the demon and the worm.",
     keywords: ["act 2", "mines", "zwergenbinge", "orc", "chieftain", "demon", "worm"],
@@ -186,7 +186,7 @@ vanish from the Field of Boron, and why the city needs the Hoberkians to be guil
 <h2 id="lore">Lore</h2>
 <p>The dwarven mine of the region has fallen, and not to a horde: to a plan. Ore still moves, patrols
 rotate, and the chieftain at the bottom is a sorcerer. When he dies, a <strong>worm</strong> leaves his
-head — the first hard evidence that something else is wearing the orcs as a tool.</p>
+head, the first hard evidence that something else is wearing the orcs as a tool.</p>
 
 <h2 id="objectives">Objectives</h2>
 <ul>
@@ -207,19 +207,19 @@ head — the first hard evidence that something else is wearing the orcs as a to
 
 <h2 id="people">People</h2>
 <ul>
-  <li><strong>The orc chieftain</strong> — sorcerer, summoner, host of the first worm.</li>
-  <li><strong>The demon</strong> — summoned in the chieftain's last phase.</li>
-  <li><strong>The worm</strong> — not an enemy; the clue. It escapes and sets the whole plot.</li>
+  <li><strong>The orc chieftain</strong>: sorcerer, summoner, host of the first worm.</li>
+  <li><strong>The demon</strong>: summoned in the chieftain's last phase.</li>
+  <li><strong>The worm</strong>: not an enemy; the clue. It escapes and sets the whole plot.</li>
 </ul>
 
 <h2 id="bugs">Bugs and warnings</h2>
 <ul>
-  <li><code>R052</code> — the cart skip: free time, lost loot.</li>
-  <li><code>R040</code> — missiles at minimum range and large battles can crash the engine. Save before
+  <li><code>R052</code>: The cart skip: free time, lost loot.</li>
+  <li><code>R040</code>: Missiles at minimum range and large battles can crash the engine. Save before
       big rooms.</li>
-  <li><code>R026</code> — if you use <em>Windsbraut</em> here, a failed cast can permanently cripple a
+  <li><code>R026</code>: If you use <em>Windsbraut</em> here, a failed cast can permanently cripple a
       hero. Avoid it in a dungeon.</li>
-  <li><code>R021</code> — stack arrows before poisoning them, not after.</li>
+  <li><code>R021</code>: Stack arrows before poisoning them, not after.</li>
 </ul>
 
 <h2 id="checklist">Checklist</h2>
@@ -235,7 +235,7 @@ head — the first hard evidence that something else is wearing the orcs as a to
   act({
     path: "/actos/acto-3",
     section: "actos",
-    title: "Act III — Hoberkians and the tower",
+    title: "Act III. Hoberkians and the tower",
     tagline: "The city's scapegoats hold the key, and an island holds the notes.",
     description: "Act III of Shadows over Riva: the Hoberkian community, the swamp island, the mage tower and the name Borbarad.",
     keywords: ["act 3", "hoberkians", "island", "mage tower", "magierturm", "borbarad"],
@@ -250,7 +250,7 @@ worm queens, a lost cargo and a shipwreck in Riva's harbour.</p>
 
 <h2 id="objectives">Objectives</h2>
 <ul>
-  <li>Save the Hoberkian from the mob — that opens the community.</li>
+  <li>Save the Hoberkian from the mob, that opens the community.</li>
   <li>Hear their account and the island lead.</li>
   <li>Travel to the island and search the tower: notes, letters, experiments.</li>
   <li>Come back knowing about the two queens and the harbour wreck.</li>
@@ -268,20 +268,20 @@ worm queens, a lost cargo and a shipwreck in Riva's harbour.</p>
 
 <h2 id="people">People</h2>
 <ul>
-  <li><strong>The Hoberkian</strong> — the rescue that unlocks a whole act.</li>
-  <li><strong>Rohezal de Amboß</strong> — scholar of anti-magic, self-described rival of borbaradism;
+  <li><strong>The Hoberkian</strong>: the rescue that unlocks a whole act.</li>
+  <li><strong>Rohezal de Amboß</strong>: scholar of anti-magic, self-described rival of borbaradism;
       the game's own link between the plot and the wider DSA world.</li>
-  <li><strong>The vanished sorcerer</strong> — owner of the tower; his notes are the antagonist's paper
+  <li><strong>The vanished sorcerer</strong>: owner of the tower; his notes are the antagonist's paper
       trail.</li>
 </ul>
 
 <h2 id="bugs">Bugs and warnings</h2>
 <ul>
-  <li><code>R068</code> — the tower loop. Keep the leader alive or keep the party together.</li>
-  <li><code>R047</code> — Transversalis in forbidden places duplicates the error; harmless but noisy.</li>
-  <li><code>R051</code> — the subgroup at the counter lever is not reunited after the fight: check the
+  <li><code>R068</code>: The tower loop. Keep the leader alive or keep the party together.</li>
+  <li><code>R047</code>: Transversalis in forbidden places duplicates the error; harmless but noisy.</li>
+  <li><code>R051</code>: The subgroup at the counter lever is not reunited after the fight: check the
       party before moving on.</li>
-  <li><code>R056</code> — the rope/lever switch cannot be toggled back (castle, same mechanic family).</li>
+  <li><code>R056</code>: The rope/lever switch cannot be toggled back (castle, same mechanic family).</li>
 </ul>
 
 <h2 id="checklist">Checklist</h2>
@@ -297,7 +297,7 @@ worm queens, a lost cargo and a shipwreck in Riva's harbour.</p>
   act({
     path: "/actos/acto-4",
     section: "actos",
-    title: "Act IV — The wreck and the accusation",
+    title: "Act IV. The wreck and the accusation",
     tagline: "The proof is under water; the trap is on dry land.",
     description: "Act IV of Shadows over Riva: the harbour wreck, the second worm queen and the murder accusation.",
     keywords: ["act 4", "wreck", "harbour", "queen", "accusation", "murder"],
@@ -326,17 +326,17 @@ is what follows: the city does not want the proof, it wants a culprit, and the p
 
 <h2 id="people">People</h2>
 <ul>
-  <li><strong>The magistrate</strong> — denies the evidence, then weaponises it.</li>
-  <li><strong>The harbour crews</strong> — sailors and dockers who remember the storm and the cargo.</li>
-  <li><strong>The second queen</strong> — not a character but an object with consequences.</li>
+  <li><strong>The magistrate</strong>: denies the evidence, then weaponises it.</li>
+  <li><strong>The harbour crews</strong>: sailors and dockers who remember the storm and the cargo.</li>
+  <li><strong>The second queen</strong>: not a character but an object with consequences.</li>
 </ul>
 
 <h2 id="bugs">Bugs and warnings</h2>
 <ul>
-  <li><code>R058</code> — ship damage scales down as heroes get hit; counter-intuitive but exploitable
+  <li><code>R058</code>: Ship damage scales down as heroes get hit; counter-intuitive but exploitable
       for a safer dive.</li>
-  <li><code>R037</code> — with a full pack, shops refund half; sell before buying dive gear.</li>
-  <li><code>R055</code> — street encounters stop firing late in the game, which makes the escape easier.</li>
+  <li><code>R037</code>: With a full pack, shops refund half; sell before buying dive gear.</li>
+  <li><code>R055</code>: Street encounters stop firing late in the game, which makes the escape easier.</li>
 </ul>
 
 <h3 id="stall">If the accusation never fires</h3>
@@ -356,14 +356,14 @@ the Hoberkians again; their dialogue changes once you hold both.</p>
   act({
     path: "/actos/acto-5",
     section: "actos",
-    title: "Act V — Castle, sewers and the hive",
+    title: "Act V. Castle, sewers and the hive",
     tagline: "The last act is a corridor of systems: switches, water, mirrors and a queen.",
     description: "Act V of Shadows over Riva: the castle, the sewer route, the mirror fight and the final hive queen.",
     keywords: ["act 5", "castle", "sewers", "mirror fight", "hive", "queen", "ending"],
     body: `
 <h2 id="lore">Lore</h2>
 <p>The city has chosen its story and the party is outside it. What remains is to break into the
-institutions that lied — the castle — and then into the organism that made the lie possible. The hive is
+institutions that lied, the castle, and then into the organism that made the lie possible. The hive is
 not a dungeon in the architectural sense: it is a body, with a queen whose death kills every child at
 once.</p>
 
@@ -387,25 +387,25 @@ once.</p>
 
 <h2 id="people">People</h2>
 <ul>
-  <li><strong>The magistrate</strong> — the last institutional obstacle.</li>
-  <li><strong>The mirror images</strong> — copies of the party, including the odd seventh figure bug.</li>
-  <li><strong>The hive queen</strong> — the end of the chain.</li>
+  <li><strong>The magistrate</strong>: the last institutional obstacle.</li>
+  <li><strong>The mirror images</strong>: copies of the party, including the odd seventh figure bug.</li>
+  <li><strong>The hive queen</strong>: the end of the chain.</li>
 </ul>
 
 <h2 id="boss">The mirror fight and the crash</h2>
 <div class="warn"><strong>This is the crash.</strong> The fight dies on a memory-layout bug (DPMI/XMS/EMS),
-sometimes leaving an invincible phantom figure behind. The fix — 64 MB, XMS/EMS/UMB off,
-<code>DSA3\\JEMMEX.EXE load noems</code> — is documented and shipped in the
+sometimes leaving an invincible phantom figure behind. The fix: 64 MB, XMS/EMS/UMB off,
+<code>DSA3\\JEMMEX.EXE load noems</code>, is documented and shipped in the
 <a href="/mods/borderless/">Borderless + Controller mod</a>. Full detail in <a href="/fixes/">Fixes</a>.</div>
 <p>In the English 1.01 and German 1.12 builds the fight <strong>cannot be skipped</strong>; only the
 bug-ridden German 1.00 allows <em>Visibili</em>/<em>Transversalis</em> bypasses. Save before entering.</p>
 
 <h2 id="bugs">Bugs and warnings</h2>
 <ul>
-  <li><code>R030</code> — mirrors hit at 2× hero level, uncapped.</li>
-  <li><code>R068</code> — the same trap loop can appear in tower-like corridors if the leader falls.</li>
-  <li><code>R059</code>/<code>R071</code> — final-dungeon events that never fire or never reset.</li>
-  <li><code>R076</code> — the flood timer never starts, removing the sewer pressure.</li>
+  <li><code>R030</code>: Mirrors hit at 2× hero level, uncapped.</li>
+  <li><code>R068</code>: The same trap loop can appear in tower-like corridors if the leader falls.</li>
+  <li><code>R059</code>/<code>R071</code>: Final-dungeon events that never fire or never reset.</li>
+  <li><code>R076</code>: The flood timer never starts, removing the sewer pressure.</li>
 </ul>
 
 <h2 id="checklist">Checklist</h2>

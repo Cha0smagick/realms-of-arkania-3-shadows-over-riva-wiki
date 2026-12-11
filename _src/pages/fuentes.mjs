@@ -69,16 +69,16 @@ Music: Guido Henkel. Cover art: Ugurcan Yüce. <i>Das Schwarze Auge</i> is the p
 
 <h2 id="community">Community and preservation</h2>
 <ul>
-  <li><strong>MeowMuhMuhCow/riva</strong> — byte-exact source reconstruction and <code>BUGFIXES.md</code>
+  <li><strong>MeowMuhMuhCow/riva</strong>, byte-exact source reconstruction and <code>BUGFIXES.md</code>
       with the 52 documented defects (base of the <a href="/secretos/">secrets</a> page).</li>
-  <li><strong>romatthe/OpenShadows</strong> — engine reimplementation; the ALF and NVF decoders came from
+  <li><strong>romatthe/OpenShadows</strong>, engine reimplementation; the ALF and NVF decoders came from
       here.</li>
-  <li><strong>Wiki Aventurica</strong> — DSA canon: Riva's founding, temples, geography.</li>
-  <li><strong>crystals-dsa-foren.de</strong> — mirror-fight crash, JEMMEX and CSDPMI threads.</li>
-  <li><strong>speedrun.com</strong> — Steam version notes and the loading-screen behaviour.</li>
-  <li><strong>Stefan Schatzl</strong> — the 1997 FAQ, context of the era.</li>
-  <li><strong>PCGamingWiki</strong> — technical and release data.</li>
-  <li><strong>Abandonsocios</strong> and <strong>Internet Archive</strong> — preservation of the Spanish
+  <li><strong>Wiki Aventurica</strong>. DSA canon: Riva's founding, temples, geography.</li>
+  <li><strong>crystals-dsa-foren.de</strong>, mirror-fight crash, JEMMEX and CSDPMI threads.</li>
+  <li><strong>speedrun.com</strong>. Steam version notes and the loading-screen behaviour.</li>
+  <li><strong>Stefan Schatzl</strong>, the 1997 FAQ, context of the era.</li>
+  <li><strong>PCGamingWiki</strong>, technical and release data.</li>
+  <li><strong>Abandonsocios</strong> and <strong>Internet Archive</strong>, preservation of the Spanish
       edition.</li>
 </ul>
 
@@ -88,7 +88,7 @@ described changes, and require a legitimate copy. Captures are our own. Texts ar
 the cited sources; translations of German material are our own.</p>
 
 <h2 id="contact">Corrections</h2>
-<p>If you find an error — a fact, a name, a price, a coordinate — open an
+<p>If you find an error, a fact, a name, a price, a coordinate, open an
 <a href="https://github.com/Cha0smagick/realms-of-arkania-3-shadows-over-riva-wiki/issues">issue</a> in the
 repository. The wiki is corrected with sources, not with memory.</p>
 `,

@@ -28,14 +28,14 @@ export default [
   {
     path: "/fixes/de",
     section: "fixes",
-    title: "Fixes — German 1.12",
+    title: "Fixes. German 1.12",
     tagline: "The 52 known bugs, fixed and compiled: two ready executables, verified against the upstream checksums.",
     description:
       "Downloadable fixed executables for Realms of Arkania 3 (German 1.12): 31 crash and mechanics fixes, or all 52, with checksums, manual install and Vortex install.",
     keywords: ["fixes", "bugs", "patch", "german", "download", "vortex"],
     body: `
 <p class="lead">Two patched executables, already built. No compiler, no patching tool: copy one file and play.
-They fix the cuelgues and the broken mechanics of the German 1.12 release — the version the code
+They fix the cuelgues and the broken mechanics of the German 1.12 release, the version the code
 reconstruction was made from and the only one where the fixes exist as binaries.</p>
 
 <h2 id="download">Download</h2>
@@ -49,17 +49,17 @@ release and published the 52 fixes. This site distributes their builds with the 
 </table>
 <table>
 <tr><th>Executable</th><th>Fixes</th><th>Bytes</th><th>MD5</th></tr>
-<tr><td><code>RIVA_FIX_WICHTIG.EXE</code></td><td>31 — crashes, hangs, broken mechanics (2 exploit fixes optional)</td>
+<tr><td><code>RIVA_FIX_WICHTIG.EXE</code></td><td>31, crashes, hangs, broken mechanics (2 exploit fixes optional)</td>
 <td>2,507,083</td><td class="muted small"><code>8e1fb73fcf6cad374aa6d4076f13a64d</code></td></tr>
-<tr><td><code>RIVA_FIX_ALLES.EXE</code></td><td>52 — the 31 plus 21 logic, display and edge-case fixes</td>
+<tr><td><code>RIVA_FIX_ALLES.EXE</code></td><td>52, the 31 plus 21 logic, display and edge-case fixes</td>
 <td>2,507,083</td><td class="muted small"><code>d8dba0e2ecb2ced9b380ea708b8be25f</code></td></tr>
 </table>
 <p>Both checksums match the ones published by the reconstruction project, so these are their builds
-byte for byte — not a rebuild of mine.</p>
+byte for byte, not a rebuild of mine.</p>
 
 <h2 id="install">Installing</h2>
 <div class="note"><strong>You need the game first.</strong> These patches modify the original executables, so
-they are useless without your own copy — and the game is still on sale:
+they are useless without your own copy, and the game is still on sale:
 <a href="https://store.steampowered.com/app/270760/" rel="noopener">Realms of Arkania 3 on Steam</a>.
 Buying it there is what keeps it available.</div>
 <p><strong>By hand.</strong> Copy the executable you want into <code>DSA3\\</code>, next to the original
@@ -76,7 +76,7 @@ player-facing summary on <a href="/fixes/">Fixes</a>.</p>
 
 <h2 id="other">The English and Spanish builds</h2>
 <p>Same code, same bugs: <strong>${n("identica", "en")} of 52</strong> affected functions are instruction-identical
-in English and <strong>${n("identica", "es")} of 52</strong> in Spanish. The fixes are valid there — but the German
+in English and <strong>${n("identica", "es")} of 52</strong> in Spanish. The fixes are valid there, but the German
 patch writes at absolute addresses that do not match, so each one has to be re-based. Status and measurements:
 <a href="/fixes/en">English</a> · <a href="/fixes/es">Spanish</a>.</p>
 `,
@@ -84,7 +84,7 @@ patch writes at absolute addresses that do not match, so each one has to be re-b
   {
     path: "/fixes/en",
     section: "fixes",
-    title: "Fixes — English 1.01",
+    title: "Fixes. English 1.01",
     tagline: "The bugs are there and the repairs are valid. What is missing is the address re-basing, and this page says exactly why.",
     description:
       "State of the 52 bug fixes in the English build of Shadows over Riva: which functions are instruction-identical, which differ, and why a patched executable is not published yet.",
@@ -105,7 +105,7 @@ ${table("en")}
 decomposed into the bytes it modifies and each byte looked up in this build at the aligned position:
 <strong>25,365 of 158,179 bytes land</strong> (16%) for the stage-A patch and <strong>25,507 of 167,298</strong>
 (15%) for the full one. The rest belong to relocation adjustments and code caves that the patch stream carries
-along — data that has no meaning outside the German build.</p>
+along, data that has no meaning outside the German build.</p>
 <p>Publishing those results would be publishing a broken executable. So the honest state is: the logic is
 known, the addresses are not.</p>
 
@@ -125,15 +125,15 @@ M13.10 in the plan.</p>
   {
     path: "/fixes/es",
     section: "fixes",
-    title: "Fixes — Spanish 1997",
+    title: "Fixes. Spanish 1997",
     tagline: "48 of 52 repairs are valid here, but this is not the 1.12 build translated: it is a later rebuild from another tree.",
     description:
       "State of the 52 bug fixes in the Spanish 1997 build of Shadows over Riva: 48 functions instruction-identical, two genuinely rewritten, and why no patched executable is published.",
     keywords: ["fixes", "spanish", "1997", "bugs", "port"],
     body: `
 <p class="lead">The Spanish release is a later, independently built version: different source tree, no version
-field, three and a half months younger. It shares the engine — <strong>${n("identica", "es")} of the 52</strong>
-functions the German fixes touch are instruction-identical — but it rewrote more than the English build did.</p>
+field, three and a half months younger. It shares the engine: <strong>${n("identica", "es")} of the 52</strong>
+functions the German fixes touch are instruction-identical, but it rewrote more than the English build did.</p>
 
 <h2 id="verdict">Verdict, fix by fix</h2>
 ${table("es")}
@@ -147,7 +147,7 @@ ${table("es")}
 before touching it.</td></tr>
 <tr><td><code>R084</code></td><td><code>diary</code></td>
 <td><span class="bad">different</span> <span class="muted small">0.58</span></td>
-<td>The diary module differs substantially — expected, it is a text module and this build is a translation.</td></tr>
+<td>The diary module differs substantially, expected, it is a text module and this build is a translation.</td></tr>
 <tr><td><code>R033</code></td><td><code>gz_13bb70_t1</code></td>
 <td><span>similar</span> <span class="muted small">0.95</span></td>
 <td>A handful of instructions differ; check against the German before porting.</td></tr>
@@ -191,13 +191,13 @@ is, and how to read the mod archives.</p>
 <table>
 <tr><th>Mod</th><th>Deploys</th><th>Download</th></tr>
 <tr><td>Borderless + Xbox gamepad</td>
-<td><code>RoA3-Borderless\\</code> — DOSBox Staging profile, launcher, gamepad mapper</td>
+<td><code>RoA3-Borderless\\</code>. DOSBox Staging profile, launcher, gamepad mapper</td>
 <td><a href="/downloads/RoA3-Borderless-1.1-vortex.zip">RoA3-Borderless-1.1-vortex.zip</a></td></tr>
 <tr><td>Spanish translation (1997)</td>
-<td><code>RIVA.EXE</code> and <code>DATA\\*</code> — the game's own Spanish files</td>
+<td><code>RIVA.EXE</code> and <code>DATA\\*</code>, the game's own Spanish files</td>
 <td><a href="/downloads/Sombra-Sobre-Riva-ES-1.0-vortex.zip">Sombra-Sobre-Riva-ES-1.0-vortex.zip</a></td></tr>
 <tr><td>German fixes (52)</td>
-<td><code>DSA3\\RIVA_FIX_WICHTIG.EXE</code>, <code>DSA3\\RIVA_FIX_ALLES.EXE</code> — never overwrites your original</td>
+<td><code>DSA3\\RIVA_FIX_WICHTIG.EXE</code>, <code>DSA3\\RIVA_FIX_ALLES.EXE</code>, never overwrites your original</td>
 <td><a href="/downloads/RoA3-Fix-DE-1.0.zip">RoA3-Fix-DE-1.0.zip</a></td></tr>
 </table>
 <p>Install the zip with <em>Mod manager download</em> or <em>Install from file</em>. Vortex unpacks it, shows
@@ -222,7 +222,7 @@ rest to the game root, which is what most hand-made zips need anyway.</p>
 <h2 id="limits">What was verified and what was not</h2>
 <ul>
   <li><strong>Verified:</strong> the extension loads, registers the game with Steam app 270760, and produces the
-  right deploy instructions for all three archives — run against the real files with the Vortex API stubbed.</li>
+  right deploy instructions for all three archives, run against the real files with the Vortex API stubbed.</li>
   <li><strong>Not verified:</strong> a full install inside Vortex itself. I did not modify your Vortex profile,
   and I cannot click through its UI. If the game does not appear after restarting, the extension is the first
   thing to look at.</li>

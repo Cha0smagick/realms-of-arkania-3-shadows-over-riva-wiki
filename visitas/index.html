@@ -42,16 +42,16 @@
     <div class="page-head">
     
     <h1>Visitors</h1>
-    <p class="lead">How many visits the wiki counts and which countries they come from — with a counter that counts once per day and a map drawn from those counts.</p>
+    <p class="lead">How many visits the wiki counts and which countries they come from, with a counter that counts once per day and a map drawn from those counts.</p>
   </div>
   <div class="panel">
 <p class="lead">The wiki is a static site: no server, no database, nothing that could count a visit by itself. A small
-counter service does it, and the map on this page — and in the footer of every page — is drawn from those numbers.</p>
+counter service does it, and the map on this page, and in the footer of every page, is drawn from those numbers.</p>
 
 <h2 id="counter">The counter</h2>
 <p>The figure next to <em>Visitors</em> in the footer counts <strong>once per browser per day</strong>. Open twenty
 pages today and it goes up once; come back tomorrow and it goes up again. The first version of this page used a badge
-image that incremented on every load, which measured page views, not visits — this one does not.</p>
+image that incremented on every load, which measured page views, not visits, this one does not.</p>
 
 <h2 id="map">Where the visitors come from</h2>
 <p>Each dot is a country with counted visits; the size of the dot is its share, the brightest one is yours. It is
@@ -67,7 +67,7 @@ Natural Earth 110m, public domain; it is served as a 55 KB SVG and cached.</p>
 <h2 id="privacy">What is measured, where it goes</h2>
 <table>
 <tr><th></th><th>Counter</th><th>Map</th></tr>
-<tr><td>Service</td><td colspan="2">abacus.jasoncameron.dev — a public counter API, no account, no cookies</td></tr>
+<tr><td>Service</td><td colspan="2">abacus.jasoncameron.dev, a public counter API, no account, no cookies</td></tr>
 <tr><td>What leaves your browser</td><td>Nothing but the count request itself</td><td>The same, plus one call to <a href="https://ipapi.co/privacy/" rel="noopener">ipapi.co</a> to turn your connection's IP into a two-letter country code</td></tr>
 <tr><td>What is kept</td><td>A total, in the service</td><td>One integer per country, in the same service</td></tr>
 <tr><td>What this site stores</td><td colspan="2"><strong>Only in your own browser</strong> (<code>localStorage</code>): the date it last counted you, your country code, and a 10-minute cache of the map numbers. Nothing is sent back to us; there is no server to send it to.</td></tr>

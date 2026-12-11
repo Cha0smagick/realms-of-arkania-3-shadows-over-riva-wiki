@@ -8,7 +8,7 @@ export default [
     keywords: ["antagonists", "villains", "borbarad", "worm queen", "orc chieftain", "magistrate", "cult"],
     body: `
 <p class="lead">The game hides its villain the way a good investigation does: you meet the muscle first,
-the middleman second, and the buyer last — and the buyer never appears on screen. This page orders the
+the middleman second, and the buyer last, and the buyer never appears on screen. This page orders the
 chain and separates what the game states from what it only implies.</p>
 
 <div class="note"><strong>Evidence tags.</strong> <span class="badge">game</span> stated in the game's own
@@ -31,7 +31,7 @@ our interpretation, explicitly not a fact.</div>
 <p><strong>Game.</strong> The name is not decoration. The dungeon loot includes an <em>egg of Borbarad</em>
 (<code>huevo de Borbarad</code>), and a scholar the party meets defines himself as a rival of
 <em>borbaradism</em>. The tower letters describe a shipment of two queens ordered by that name. Note the
-spelling: the game writes <strong>Borbarad</strong>, not the "Borborad" that some summaries repeat — the
+spelling: the game writes <strong>Borbarad</strong>, not the "Borborad" that some summaries repeat, the
 primary text is unambiguous (see the <a href="/auditoria/">audit</a>).</p>
 <p><strong>Canon.</strong> In Das Schwarze Auge, Borbarad is the great demonologist of Aventurian history,
 a figure whose name anchors a whole current of forbidden magic and a cult that outlives him.</p>
@@ -51,7 +51,7 @@ the true exposition dungeon.</p>
 
 <h2 id="queens">The two worm queens</h2>
 <p><strong>Game.</strong> Two were shipped. One reached its destination and became the hive's heart. The
-other went down with a ship in Riva's harbour during a storm — and that wreck is the proof the party needs
+other went down with a ship in Riva's harbour during a storm, and that wreck is the proof the party needs
 in Act IV. The queens are the only real boss: kill the queen and every child dies with her.</p>
 <p><strong>Read.</strong> Two queens is a plot device with a cost: it doubles the evidence and gives the
 game a physical objective (dive) and a political one (present it). It also means the hive the party
@@ -59,7 +59,7 @@ finally enters is not the only hive that could exist.</p>
 
 <h2 id="worms">The children</h2>
 <p><strong>Game.</strong> They enter a host through the nose, take the brain, and share a mind with the
-queen: telepathic, obedient, and unkillable while she lives. The chieftain is the proof — kill him and the
+queen: telepathic, obedient, and unkillable while she lives. The chieftain is the proof, kill him and the
 worm leaves his head looking for another way out.</p>
 <p><strong>Read.</strong> This is the game's answer to "why is the city blind?": possession explains
 institutional denial without making every official a traitor.</p>
@@ -80,7 +80,7 @@ is the same. The game leaves the question open, and that ambiguity is better tha
 
 <h2 id="cult">The cult and the muscle</h2>
 <p><strong>Game data.</strong> The monster table includes cultists, priests, a high priest, a guard
-captain, pirate captains, mercenaries and a "combat magician" — exactly the profile of an operation that
+captain, pirate captains, mercenaries and a "combat magician", exactly the profile of an operation that
 needs hands inside a city and crews on the water.</p>
 <p><strong>Read.</strong> The cult is the antagonist the player actually fights for most of the game: the
 hive is the last room, the cult is the campaign.</p>

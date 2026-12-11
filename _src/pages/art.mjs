@@ -18,7 +18,7 @@ the NVF image containers and the hint CD's bitmaps.</p>
 <tr><td>PP20</td><td>Backwards bit-stream compression; decompressor ported from OpenShadows</td></tr>
 <tr><td>Palette</td><td>6-bit VGA entries: <code>(byte &amp; 0x3F) * 4</code></td></tr>
 <tr><td>AIF</td><td>Background format: header, palette at the end, PP20 body</td></tr>
-<tr><td>BMP</td><td>The hint CD ships plain Windows bitmaps — no decoding needed</td></tr>
+<tr><td>BMP</td><td>The hint CD ships plain Windows bitmaps, no decoding needed</td></tr>
 </table>
 
 <h2 id="sprites">Combat sprites (65)</h2>
@@ -40,7 +40,7 @@ ${Array.from({ length: 48 }, (_, i) =>
 
 <h2 id="scenes">Scene backdrops (16 of 119)</h2>
 <p>The game's own environment plates from the <code>.AIF</code> files, at 2× with nearest-neighbour. The
-names are the internal file names — no invented locations.</p>
+names are the internal file names, no invented locations.</p>
 <div class="gallery">
 ${["ri_bck","zw_back1","zw2_bck","ma_bck1","ma2_bck1","ka1_back","sc1_bck","na1_back","fe_back","ab1_back","playcity","playdung","talkmask","options","id_mask","poolmask"]
   .map((n) => `<figure><img src="/assets/img/art/scene_${n}.jpg" alt="Backdrop ${n}" loading="lazy"><figcaption>${n}</figcaption></figure>`)
@@ -48,7 +48,7 @@ ${["ri_bck","zw_back1","zw2_bck","ma_bck1","ma2_bck1","ka1_back","sc1_bck","na1_
 </div>
 
 <h2 id="bmp">Hint CD artwork (8)</h2>
-<p>These are real bitmaps shipped on the hint CD — the only art in the package that needs no decoder at
+<p>These are real bitmaps shipped on the hint CD, the only art in the package that needs no decoder at
 all.</p>
 <div class="gallery">
 ${["attic","fanpro","halle","magic","riva01","riva02","tisch","vorgartn"]
@@ -57,7 +57,7 @@ ${["attic","fanpro","halle","magic","riva01","riva02","tisch","vorgartn"]
 </div>
 
 <h2 id="brand">The official cover</h2>
-<p>The game ships its own cover art as <code>game.ico</code> in the installation folder — the GOG release's
+<p>The game ships its own cover art as <code>game.ico</code> in the installation folder, the GOG release's
 icon, 171×241. It is the only official brand art that comes with the files we have, so it is the one used in
 the header, unmodified.</p>
 <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start">
@@ -73,7 +73,7 @@ study, at the size it ships in; not redrawn, upscaled or recoloured.</p>
   <li><strong>Large dialogue portraits:</strong> not in the NVF or AIF sets. They live in the <code>.BOB</code>
   files: the compressor is decoded (the same LZ as <code>.ACE</code>, plus a recovered VC unpacker), but the file
   wrapper that says how many frames there are is not. Reasoning on <a href="/npcs/#porque">the NPC page</a>.</li>
-  <li><strong>Animation frames:</strong> they are not missing — the 2,725 animated GIFs are in
+  <li><strong>Animation frames:</strong> they are not missing, the 2,725 animated GIFs are in
   <a href="/ace/">Animations</a>. What the still plates here do not show is motion.</li>
   <li><strong>The 71 remaining heads</strong> and the 103 remaining AIF plates: decoded and on disk, just
   not published yet.</li>

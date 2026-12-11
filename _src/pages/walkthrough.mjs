@@ -48,7 +48,7 @@ runs, with his four split tables taken from the same recordings.</p>
 light source, and a save in a fresh slot. Controls: <a href="/tecnico/">Tech</a>. Crash fix installed:
 <a href="/fixes/">Fixes</a>.</div>
 
-<h2 id="p">Prologue — arrival</h2>
+<h2 id="p">Prologue, arrival</h2>
 <ol>
   <li><strong>Create or import the party.</strong> Import keeps level and gear; new characters give you control of the build.</li>
   <li><strong>Buy gear at the harbour market</strong> (market coordinates 1535, −65): weapons, arrows, two antidotes.</li>
@@ -57,27 +57,27 @@ light source, and a save in a fresh slot. Controls: <a href="/tecnico/">Tech</a>
   <li><strong>Walk the market again</strong> and talk to everyone. Collect three rumours.</li>
   <li><strong>Go to the town hall</strong> (1925, 1240) and present yourself to the magistrate. He refuses; that is the plot.</li>
   <li><strong>Visit the court</strong> (1860, −365) and the guild for a permit or commission that takes you outside the wall.</li>
-  <li><strong>Save</strong>, then leave the city toward the dwarven mine.</li>
+  <li><strong>Save</strong>: then leave the city toward the dwarven mine.</li>
 </ol>
 
 ${strip("prologo")}
 
-<h2 id="a1">Act I — Three threads</h2>
+<h2 id="a1">Act I. Three threads</h2>
 <ol>
   <li><strong>Enter the cemetery (Field of Boron)</strong> and walk it fully. Note the missing graves.</li>
   <li><strong>Ask at the temple of Boron</strong> <span class="badge">verify</span> about the disappearances.</li>
   <li><strong>Talk to the guard captain</strong> near the market; the siege is his problem and he says so.</li>
   <li><strong>Visit the taverns</strong> (2285, 1230 · 1195, −45 · −935, 3375): listen, do not buy.</li>
   <li><strong>Check the pawnbrokers</strong> (1495, 225 · 1500, 850) for cheap gear.</li>
-  <li><strong>Deliver any weapon to the smith Burian Rodebrecht</strong> (1920, 590) only if you will not visit a second smith — see <code>R010</code>.</li>
+  <li><strong>Deliver any weapon to the smith Burian Rodebrecht</strong> (1920, 590) only if you will not visit a second smith, see <code>R010</code>.</li>
   <li><strong>Buy antidotes from Belona Huisdorn</strong> (2075, 1810). Two, minimum.</li>
   <li><strong>Return to the guild</strong> and insist until the mine commission appears <span class="badge">verify</span>.</li>
-  <li><strong>Save in a new slot</strong>, then travel to the mine.</li>
+  <li><strong>Save in a new slot</strong>: then travel to the mine.</li>
 </ol>
 
 ${strip("acto-1")}
 
-<h2 id="a2">Act II — The mines</h2>
+<h2 id="a2">Act II. The mines</h2>
 <ol>
   <li><strong>Rest before entering</strong> the mine; the first rooms are dense with enemies.</li>
   <li><strong>Clear the entrance rooms</strong> using corridors: one enemy at a time.</li>
@@ -85,28 +85,28 @@ ${strip("acto-1")}
   <li><strong>Loot the side galleries</strong> before descending. <span class="badge">verify</span> chest contents.</li>
   <li><strong>Save</strong> immediately before the big chamber.</li>
   <li><strong>Fight the orc chieftain.</strong> Antidote on the tank, healing on standby; expect a summon.</li>
-  <li><strong>Watch the worm leave the body.</strong> That is the act trigger — do not leave without seeing it.</li>
+  <li><strong>Watch the worm leave the body.</strong> That is the act trigger, do not leave without seeing it.</li>
   <li><strong>Return to Riva</strong> and save.</li>
 </ol>
 
 ${strip("acto-2")}
 
-<h2 id="a3">Act III — Hoberkians and the tower</h2>
+<h2 id="a3">Act III. Hoberkians and the tower</h2>
 <ol>
   <li><strong>Find the mob scene</strong> in the poor quarter <span class="badge">verify</span> and save the Hoberkian.</li>
   <li><strong>Talk to the Hoberkians twice.</strong> The second conversation is the one with the island lead.</li>
   <li><strong>Prepare</strong> light, curing and perception before the island.</li>
   <li><strong>Enter the tower</strong> and move slowly: traps punish running.</li>
-  <li><strong>Keep the leader alive</strong> — if he falls with the party standing, the original can loop (<code>R068</code>).</li>
+  <li><strong>Keep the leader alive</strong>, if he falls with the party standing, the original can loop (<code>R068</code>).</li>
   <li><strong>Throw every lever twice</strong> and check the party after each one (<code>R051</code>).</li>
   <li><strong>Read the study.</strong> You need the notes about the two queens and the shipwreck.</li>
-  <li><strong>Save</strong>, leave the island, return to Riva.</li>
+  <li><strong>Save</strong>: leave the island, return to Riva.</li>
   <li><strong>Talk to the Hoberkians again</strong> with the notes in hand; the dialogue changes.</li>
 </ol>
 
 ${strip("acto-3")}
 
-<h2 id="a4">Act IV — The wreck</h2>
+<h2 id="a4">Act IV. The wreck</h2>
 <ol>
   <li><strong>Ask at the harbour</strong> about the storm and the lost cargo.</li>
   <li><strong>Sell surplus gear</strong> first: a full pack makes shops refund half (<code>R037</code>).</li>
@@ -121,10 +121,10 @@ ${strip("acto-3")}
 
 ${strip("acto-4")}
 
-<h2 id="a5">Act V — Castle and hive</h2>
+<h2 id="a5">Act V. Castle and hive</h2>
 <ol>
   <li><strong>Enter the sewer network</strong> and use it to reach the castle side.</li>
-  <li><strong>Open chest <code>0x489</code></strong> knowing the flood timer never arms (<code>R076</code>) — free time.</li>
+  <li><strong>Open chest <code>0x489</code></strong> knowing the flood timer never arms (<code>R076</code>), free time.</li>
   <li><strong>Enter the castle</strong> with stealth and a good excuse. Avoid alarms.</li>
   <li><strong>Search the magistrate's rooms</strong> for what he hid.</li>
   <li><strong>Save in a new slot</strong> before the final dungeon.</li>

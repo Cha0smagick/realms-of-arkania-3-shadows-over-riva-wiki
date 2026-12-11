@@ -74,7 +74,7 @@ ${buildRows}
 <tr><th>Build</th><th>Version field (<code>Master</code>)</th><th>Source tree in the data segment</th></tr>
 <tr><td>German</td><td><code>V1.12</code></td><td><code>p:\\riva\\source\\cpp\\</code> (284 paths)</td></tr>
 <tr><td>English</td><td><code>V1.01</code></td><td><code>p:\\riva\\source\\cpp\\</code> (281 paths)</td></tr>
-<tr><td>Spanish</td><td class="muted">absent</td><td><code>\\source\\cpp\\ACE.CPP</code> — different tree, 287 paths</td></tr>
+<tr><td>Spanish</td><td class="muted">absent</td><td><code>\\source\\cpp\\ACE.CPP</code>, different tree, 287 paths</td></tr>
 </table>
 <p class="small muted">The <code>V0.01</code> present in all three is the save-game format version, and the
 <code>$Id: … 1.12 1995/…</code> lines belong to a bundled third-party library, not to the game.</p>
@@ -98,8 +98,8 @@ ${buildRows}
 </table>
 
 <h2 id="code">How much code is the same</h2>
-<p>The code segment of each build was aligned to the German one by content anchors — 32-byte windows taken
-every 512 bytes that occur exactly once in the other file — and then compared byte by byte inside each
+<p>The code segment of each build was aligned to the German one by content anchors: 32-byte windows taken
+every 512 bytes that occur exactly once in the other file, and then compared byte by byte inside each
 anchor interval, where the file-to-file offset is constant.</p>
 <table>
 <tr><th>Pair</th><th>Code bytes compared</th><th>Byte-identical</th></tr>
@@ -149,23 +149,23 @@ ${hot(d.hotspots.es)}
 </div>
 </div>
 <p>The list is the expected shape: <code>lang_fin</code>, <code>lang_swe_rand910a</code>, <code>textstub</code>,
-<code>diary2</code>, <code>hyperhlp_t1</code>, <code>itemdist_t1</code> — the text, diary, help and item-name
+<code>diary2</code>, <code>hyperhlp_t1</code>, <code>itemdist_t1</code>, the text, diary, help and item-name
 modules. The Spanish build diverges far more widely, down into <code>fight_t2</code> and the
 <code>gz_*</code> UI modules, which matches its different source tree.</p>
 
 <h2 id="fixes">Are the German bug fixes portable?</h2>
-<p><strong>Yes, in both versions — with one caveat.</strong> Each fix names the function it repairs, and that
+<p><strong>Yes, in both versions, with one caveat.</strong> Each fix names the function it repairs, and that
 function was compared by instruction sequence in the other two builds:</p>
 <table>
 <tr><th>Verdict for the 52 fixes</th><th>English</th><th>Spanish</th></tr>
-<tr><td>Identical instruction sequence — bug present, fix applies</td><td><strong>51</strong></td><td><strong>48</strong></td></tr>
-<tr><td>Similar — check by hand</td><td>1</td><td>2</td></tr>
-<tr><td>Different — re-derive the fix</td><td>0</td><td>2</td></tr>
+<tr><td>Identical instruction sequence, bug present, fix applies</td><td><strong>51</strong></td><td><strong>48</strong></td></tr>
+<tr><td>Similar, check by hand</td><td>1</td><td>2</td></tr>
+<tr><td>Different, re-derive the fix</td><td>0</td><td>2</td></tr>
 </table>
 <p>The caveat is mechanical, not logical: <em>the same bug is there and the same repair is valid, but the
 German patch cannot be copied byte for byte</em>. It writes at absolute offsets which differ in the other
 builds, so each fix has to be re-based on the function's address there. What the table rules out is the
-expensive case — a bug that simply does not exist because the other build wrote different code.</p>
+expensive case, a bug that simply does not exist because the other build wrote different code.</p>
 
 <p>For the record, the same question asked at the byte level: each patch was decomposed into the exact ranges
 it rewrites, and each range was located in the other two builds.</p>
@@ -175,7 +175,7 @@ ${fixed("RIVA_FIX_WICHTIG.ndp")}
 ${fixed("RIVA_FIX_ALLES.ndp")}
 </table>
 <p><strong>Read it as: the bytes the German fix rewrites are still there, unchanged, in the other build.</strong>
-Where they are identical, the fix is directly portable — it patches code that exists. Where they are not,
+Where they are identical, the fix is directly portable, it patches code that exists. Where they are not,
 the other build already compiled that code differently, and the fix has to be re-derived rather than copied.
 That second group is the actual work, and it is what <code>/fixes/en</code> and <code>/fixes/es</code> will
 list once each site is resolved by hand.</p>
@@ -198,7 +198,7 @@ ${fixRows}
   <li>Instruction identity cannot see a fix that has to change a <em>data</em> table rather than code.</li>
   <li>It does not compare the data tables inside <code>RIVA.ALF</code> across versions. The ALF is a separate
   container and its text is compressed.</li>
-  <li>The alignment fails inside regions rewritten wholesale — the language modules. There the numbers are
+  <li>The alignment fails inside regions rewritten wholesale, the language modules. There the numbers are
   "different", which is the honest answer, not a bug.</li>
 </ul>
 

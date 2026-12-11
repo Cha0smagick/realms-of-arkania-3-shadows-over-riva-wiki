@@ -97,15 +97,15 @@ ${B.map(row).join("\n")}
 
 <h2 id="worst">The five that hurt most</h2>
 <ol>
-  <li><strong>R010 — the smith who keeps your weapons.</strong> Hand gear to one smith, visit the second,
+  <li><strong>R010, the smith who keeps your weapons.</strong> Hand gear to one smith, visit the second,
       and the first lot disappears. With Artherion's Sword in play, that is a run.</li>
-  <li><strong>R026 — the eternal Dumpfschädel.</strong> A mis-timed <em>Windsbraut</em> permanently wrecks
+  <li><strong>R026, the eternal Dumpfschädel.</strong> A mis-timed <em>Windsbraut</em> permanently wrecks
       Strength and Agility. The original has no cure.</li>
-  <li><strong>R068 — the tower loop.</strong> Leader down, party alive, corridor traps: the game can spin
+  <li><strong>R068, the tower loop.</strong> Leader down, party alive, corridor traps: the game can spin
       forever.</li>
-  <li><strong>R052 — the cart that skips the mine.</strong> Everyone passes agility and the engine skips a
+  <li><strong>R052, the cart that skips the mine.</strong> Everyone passes agility and the engine skips a
       fight and a barrier: content silently lost.</li>
-  <li><strong>R076 — the flood that never comes.</strong> The sewer timer never starts, so a scene built
+  <li><strong>R076, the flood that never comes.</strong> The sewer timer never starts, so a scene built
       around pressure becomes a stroll.</li>
 </ol>
 
@@ -129,7 +129,7 @@ dialogue, unused modules, dead table entries. That research is open. This wiki w
 invent one.</p>
 
 <h2 id="source">Source</h2>
-<p><a href="https://github.com/MeowMuhMuhCow/riva">MeowMuhMuhCow/riva</a> — source reconstruction,
+<p><a href="https://github.com/MeowMuhMuhCow/riva">MeowMuhMuhCow/riva</a>, source reconstruction,
 <code>BUGFIXES.md</code> and binary patches for the German build. The text here is our own translation
 and synthesis, not a copy.</p>
 `,

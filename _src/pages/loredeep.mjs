@@ -3,12 +3,12 @@ export default [
     path: "/lore/riva-canon",
     section: "lore",
     title: "Riva in canon",
-    tagline: "The city as Das Schwarze Auge describes it — and where Attic's Riva quietly diverges.",
+    tagline: "The city as Das Schwarze Auge describes it, and where Attic's Riva quietly diverges.",
     description: "Canon Riva: founding on Hjalmefjord, 432 BF, the Kvill, districts, temples, trade and landmarks, compared with the game's city.",
     keywords: ["Riva", "canon", "Hjalmefjord", "Kvill", "Aventuria", "temples", "districts", "history"],
     body: `
 <p class="lead">Attic did not invent Riva, but they did rebuild it. This page gives the canonical city from
-Aventurian sources, then marks what the game changes — because knowing which is which is the difference
+Aventurian sources, then marks what the game changes, because knowing which is which is the difference
 between lore and fan fiction.</p>
 
 <h2 id="geography">Geography</h2>
@@ -34,16 +34,16 @@ conversation at the city information office, uses <strong>432</strong>.</p>
 <ul>
   <li><strong>Government:</strong> a free city with a council; no feudal lord. That is precisely the
       structure the game's magistrate exploits.</li>
-  <li><strong>Efferd</strong> — holy hall of the steady flood watch; the sea god of a port.</li>
-  <li><strong>Firun</strong> — the north, winter and the hunt; the harshest of the Twelve.</li>
-  <li><strong>Phex</strong> — trade, thieves, merchants: the god a harbour city actually lives by.</li>
-  <li><strong>Tsa</strong> — birth and renewal; the northern light house.</li>
-  <li><strong>Travia</strong> — hospitality and the hearth; the temple the party meets first.</li>
-  <li><strong>Rahja</strong> — beauty and pleasure; present in older sources, and in the game as
+  <li><strong>Efferd</strong>, holy hall of the steady flood watch; the sea god of a port.</li>
+  <li><strong>Firun</strong>, the north, winter and the hunt; the harshest of the Twelve.</li>
+  <li><strong>Phex</strong>, trade, thieves, merchants: the god a harbour city actually lives by.</li>
+  <li><strong>Tsa</strong>, birth and renewal; the northern light house.</li>
+  <li><strong>Travia</strong>, hospitality and the hearth; the temple the party meets first.</li>
+  <li><strong>Rahja</strong>, beauty and pleasure; present in older sources, and in the game as
       <em>Rhaja</em>.</li>
 </ul>
 <p>The game's Spanish localisation transliterates three of them: <em>Eferdo</em> (Efferd), <em>Ferón</em>
-(Firun) and <em>Rhaja</em> (Rahja). That is a translation artefact, not a different pantheon — see the
+(Firun) and <em>Rhaja</em> (Rahja). That is a translation artefact, not a different pantheon, see the
 <a href="/auditoria/">audit</a>.</p>
 
 <h2 id="districts">Districts</h2>
@@ -59,17 +59,17 @@ conversation at the city information office, uses <strong>432</strong>.</p>
 
 <h2 id="landmarks">Landmarks that survive into the game</h2>
 <ul>
-  <li><strong>Rupert-Knorre well</strong> — in the game's Spanish data, <em>Pozo de Ruppert-Knorre</em>
+  <li><strong>Rupert-Knorre well</strong>, in the game's Spanish data, <em>Pozo de Ruppert-Knorre</em>
       (1730, 1865). A duplicated R, nothing more.</li>
-  <li><strong>Town hall and court</strong> — the magistrate's stage.</li>
-  <li><strong>Market hall</strong> — the covered market of the game (1535, −65).</li>
-  <li><strong>Guild room</strong> — where permits and commissions come from.</li>
-  <li><strong>Kvill bridge</strong> — the city's two halves, joined.</li>
+  <li><strong>Town hall and court</strong>, the magistrate's stage.</li>
+  <li><strong>Market hall</strong>, the covered market of the game (1535, −65).</li>
+  <li><strong>Guild room</strong>, where permits and commissions come from.</li>
+  <li><strong>Kvill bridge</strong>, the city's two halves, joined.</li>
 </ul>
 
 <h2 id="economy">Economy</h2>
 <p>Furs, salt, dried fish, wool, amber and mother-of-pearl; a trade fair at the end of winter that pulls
-caravans from the Svellt league and the Bornland. Whaling is banned under Thorwalian influence — and
+caravans from the Svellt league and the Bornland. Whaling is banned under Thorwalian influence, and
 smuggling of whale goods is a known local vice. A city like this does not want a war: it wants the
 caravans to keep coming. That single sentence explains the magistrate better than any villain monologue.</p>
 
@@ -89,7 +89,7 @@ table. Classification of game-vs-canon is ours and marked as such.</p>
     path: "/lore/borbarad",
     section: "lore",
     title: "Borbarad and borbaradism",
-    tagline: "The name the game uses for its unseen buyer — and the historical figure behind it.",
+    tagline: "The name the game uses for its unseen buyer, and the historical figure behind it.",
     description: "Borbarad in Shadows over Riva and in DSA canon: game evidence, spelling correction (not Borborad) and what borbaradism means.",
     keywords: ["Borbarad", "borbaradism", "demonologist", "cult", "antagonist", "canon"],
     body: `
@@ -104,7 +104,7 @@ game's own text uses it twice, unambiguously. Several summaries online say "Borb
 <tr><td>Dialogue</td><td>A scholar introduces himself as a rival of <em>borbaradismo</em></td>
     <td>Borbaradism is an organised current with experts who study it.</td></tr>
 <tr><td>Tower letters</td><td>The shipment of two worm queens is ordered under that name</td>
-    <td>The buyer of the queens is Borbarad — or someone acting in his name.</td></tr>
+    <td>The buyer of the queens is Borbarad, or someone acting in his name.</td></tr>
 </table>
 
 <h2 id="canon">Who Borbarad is in canon</h2>
@@ -124,8 +124,8 @@ the game never got.</p>
 <h2 id="spelling">The spelling problem</h2>
 <p>Two different things are being confused in circulation:</p>
 <ul>
-  <li><strong>Borbarad</strong> — canonical name, and the one in the game's data files.</li>
-  <li><strong>"Borborad"</strong> — an error that appears in some summaries and has propagated.</li>
+  <li><strong>Borbarad</strong>, canonical name, and the one in the game's data files.</li>
+  <li><strong>"Borborad"</strong>, an error that appears in some summaries and has propagated.</li>
 </ul>
 <p>This wiki uses <strong>Borbarad</strong> everywhere, with the in-game quotations above as evidence. The
 correction is logged in the <a href="/auditoria/">audit</a>.</p>
@@ -154,7 +154,7 @@ being a mystery and becomes a system.</p>
 <ol>
   <li><strong>The children enter through the nose</strong> and take the brain. That is possession, not
       infection: the host keeps walking, talking and signing orders.</li>
-  <li><strong>They share a mind with their queen.</strong> Telepathy, obedience, coordination — the reason
+  <li><strong>They share a mind with their queen.</strong> Telepathy, obedience, coordination, the reason
       an orc army suddenly fights like a staff headquarters.</li>
   <li><strong>They cannot die while the queen lives.</strong> Kill the host and the worm leaves; kill the
       queen and every child dies where it stands.</li>
@@ -174,7 +174,7 @@ the party to go underwater. One queen would have given it a single thread; two g
 <h2 id="hosts">What possession explains</h2>
 <ul>
   <li><strong>The orc chieftain:</strong> a strategist where orcs have none. When he dies, the worm leaves
-      his head — the first proof on screen.</li>
+      his head, the first proof on screen.</li>
   <li><strong>The city's denial:</strong> an institution that insists nothing is happening is easier to
       explain if someone inside it is not entirely himself.</li>
   <li><strong>The disappearing bodies:</strong> a hive needs material.</li>
@@ -194,7 +194,7 @@ never shows the magistrate possessed.</p>
 <h2 id="design">Why this antagonist works</h2>
 <p>Because it scales an institution instead of a monster. A dragon can be killed by a hero; a shipping
 order cannot. The game forces the party to become investigators, couriers and burglars before it lets them
-be soldiers — and when the fight finally comes, it is short, ugly and decided by preparation.</p>
+be soldiers, and when the fight finally comes, it is short, ugly and decided by preparation.</p>
 `,
   },
 ];

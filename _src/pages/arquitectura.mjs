@@ -2,7 +2,7 @@ export default [
   {
     path: "/arquitectura",
     section: "codigo",
-    title: "How the game is built — and how to clone it",
+    title: "How the game is built, and how to clone it",
     tagline:
       "The engine's own module map, the record layout of every decoded table, and the rules as the data stores them: a blueprint for a clone with the same structure.",
     description:
@@ -11,14 +11,14 @@ export default [
     body: `
 <p class="lead">Everything below comes from the game itself: the module map recovered from the reconstructed source, the
 record layouts taken from the decoded tables, and the rules read off the data. It is the specification a clone would be
-built from — not a copy of the original's code, but the structure it implements.</p>
+built from, not a copy of the original's code, but the structure it implements.</p>
 
 <p><a class="card" style="display:inline-block" href="/downloads/roa3-clone-spec.json"><span class="icon">⬇</span>
 <h3>roa3-clone-spec.json</h3><p>Machine-readable: formats, table fields, module families, constants, unknowns · 10 KB</p></a></p>
 
 <h2 id="motor">The shape of the engine</h2>
 <p>A DOS 32-bit protected-mode program, built out of <strong>overlays</strong>: a resident core that swaps a module in
-when a scene needs it. That is why the same address space holds the fight code, the tower, the mine and the ship — they
+when a scene needs it. That is why the same address space holds the fight code, the tower, the mine and the ship, they
 are never resident at the same time.</p>
 
 <table>
@@ -54,13 +54,13 @@ are never resident at the same time.</p>
 <tr><td><code>time</code>, <code>timeovl</code>, <code>deity</code>, <code>temple</code>, <code>diary</code></td>
 <td>Calendar and day/night, temples, the diary</td><td>6</td></tr>
 <tr><td><code>tower0..4</code>, <code>mine1..3</code>, <code>ship_t1</code>, <code>ship1</code>, <code>ship3</code>, <code>castle*</code></td>
-<td>One overlay per dungeon — the level data lives with the level's code</td><td>15</td></tr>
+<td>One overlay per dungeon, the level data lives with the level's code</td><td>15</td></tr>
 <tr><td><code>menu</code>, <code>options</code>, <code>shop*</code>, <code>selector</code>, <code>numinput</code>, <code>popup</code></td>
 <td>UI: menus, options, list selectors, number entry, popups</td><td>8</td></tr>
 <tr><td><code>tdmkey</code>, <code>mouse</code>, <code>interupt</code>, <code>startup</code>, <code>zmain</code></td>
 <td>Input, interrupts, the entry point</td><td>5</td></tr>
 <tr><td><code>lang_cze</code>, <code>lang_dan</code>, <code>lang_fin</code>, <code>lang_nor</code>, <code>lang_spa</code>, <code>lang_swe</code></td>
-<td>Localisation — the game shipped in several languages and the text tables are data</td><td>8</td></tr>
+<td>Localisation, the game shipped in several languages and the text tables are data</td><td>8</td></tr>
 </table>
 
 <p class="small muted">217 of the addresses still have a generated name (<code>gz_*</code>) and 39 belong to unnamed
@@ -68,8 +68,8 @@ overlays (<code>fz_*</code>): they are code without a documented purpose, not co
 the <a href="/codigo/">code map</a> and in the disassembly.</p>
 
 <h2 id="datos">The data layer</h2>
-<p>One container, one table convention. Everything the game knows — items, spells, talents, monsters, dialogue, maps —
-is either a fixed-size record in a <code>.DAT</code> or a string table in a <code>.LXT</code>, inside a single archive.</p>
+<p>One container, one convention. Everything the game knows is either a fixed-size record in a
+<code>.DAT</code> or a string table in a <code>.LXT</code>, and both live in the same archive.</p>
 
 <h3 id="alf">RIVA.ALF</h3>
 <pre><code>0x0A  i32  offset de la tabla
@@ -155,7 +155,7 @@ masks</td><td><code>.DAT</code>, <code>.LXT</code>, <code>.MST</code>, <code>.XD
 <ol>
   <li><strong>Tables first.</strong> Load the 477 items, 84 spells and 25 talents into the clone's store and render a
   character sheet from them. If the sheet is right, the data pipeline is right.</li>
-  <li><strong>Rules without graphics.</strong> Talent and spell tests, XP, level-ups, prices — console output is
+  <li><strong>Rules without graphics.</strong> Talent and spell tests, XP, level-ups, prices, console output is
   enough, and it is where the balance lives.</li>
   <li><strong>Combat board.</strong> The largest single system, and the one that needs the sprite pipeline
   (<code>.ACE</code>) to look like the game.</li>
@@ -168,7 +168,7 @@ masks</td><td><code>.DAT</code>, <code>.LXT</code>, <code>.MST</code>, <code>.XD
 <table>
 <tr><th>Wall</th><th>State</th><th>Workaround for a clone</th></tr>
 <tr><td><code>.BOB</code> portraits</td><td>The <strong>VC unpacker is recovered</strong> (<code>f_15ed20</code>: types 0–5,
-row RLE with escape 127, mirroring) and the LZ is the same as <code>.ACE</code>. Missing: the file wrapper — the
+row RLE with escape 127, mirroring) and the LZ is the same as <code>.ACE</code>. Missing: the file wrapper, the
 byte that says how many frames and where the table starts. The 90 files show a <code>BOB</code> magic, an
 <code>N/M</code> pair at <code>0x10</code> and an N-entry <code>(image, duration)</code> table at <code>0x14</code>,
 but no offset matches the unpacker's expected header</td><td>Use the 2,592 <code>.NVF</code> images already

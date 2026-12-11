@@ -38,7 +38,7 @@ export default [
     path: "/codigo",
     section: "tecnico",
     title: "Code map",
-    tagline: `${pct.toFixed(1)}% of the executable's code segment is reconstructed, in ${m.runs.length} contiguous runs — and the gaps are where the hard parts live.`,
+    tagline: `${pct.toFixed(1)}% of the executable's code segment is reconstructed, in ${m.runs.length} contiguous runs, and the gaps are where the hard parts live.`,
     description:
       "Address map of the reconstructed Shadows over Riva source: 508 modules over the 1.6 MB code segment, coverage per run, and the biggest unreconstructed gaps.",
     keywords: ["codigo", "desensamblado", "modulos", "direcciones", "cobertura"],

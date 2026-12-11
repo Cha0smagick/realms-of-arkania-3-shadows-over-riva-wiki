@@ -7,10 +7,10 @@ export default [
     description: "Playthrough captures of Shadows over Riva: real frames taken from a live session with an occlusion-proof window capture.",
     keywords: ["playthrough", "captures", "frames", "tas", "screenshots", "temple"],
     body: `
-<p class="lead">Every image on this page comes from a live session on this machine — not from a gallery, not
+<p class="lead">Every image on this page comes from a live session on this machine, not from a gallery, not
 from a video site. The capture method is the interesting part: it works even with the game window covered.</p>
 
-<h2 id="temple">Temple of Travia — first in-game screen</h2>
+<h2 id="temple">Temple of Travia, first in-game screen</h2>
 <figure>
   <img src="/assets/img/play/templo-01.jpg" alt="Temple of Travia in Riva, with the difficulty dialogue" loading="lazy">
   <figcaption>Reached by scripted input: launch, force focus, 55 clicks through the intro, choose the
@@ -30,10 +30,10 @@ and the capture still shows the game</td></tr>
 
 <p>Tools, in <code>tools/</code>:</p>
 <ul>
-  <li><code>record.ps1</code> — polls mouse and keys at 100 Hz into a JSONL session (tested: 23 events).</li>
-  <li><code>replay.ps1</code> — replays that session with exact timings (tested: 23 events in 5,027 ms).</li>
-  <li><code>shots.ps1</code> — captures the emulator window by handle, occluded or not.</li>
-  <li><code>tas.ps1</code> — orchestrates game + recorder + video.</li>
+  <li><code>record.ps1</code>, polls mouse and keys at 100 Hz into a JSONL session (tested: 23 events).</li>
+  <li><code>replay.ps1</code>, replays that session with exact timings (tested: 23 events in 5,027 ms).</li>
+  <li><code>shots.ps1</code>, captures the emulator window by handle, occluded or not.</li>
+  <li><code>tas.ps1</code>, orchestrates game + recorder + video.</li>
 </ul>
 
 <h2 id="limits">Honest limits</h2>

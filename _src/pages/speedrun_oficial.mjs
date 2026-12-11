@@ -44,14 +44,14 @@ people who were running the game at the time:</p>
 of the run if your install has them.</td></tr>
 <tr><td>When does the timer start?</td><td>When the <code>newgame.sav</code> file is loaded.</td></tr>
 <tr><td>When does it end?</td><td>On the queen's death. Ending on the black screen after the amulet is an open
-question that was never settled — the queen kill stands.</td></tr>
+question that was never settled, the queen kill stands.</td></tr>
 <tr><td>Can you save and reload?</td><td><strong>Yes.</strong> Some points are unwinnable without it.</td></tr>
 <tr><td>What about crashes?</td><td>The game has two known crash points (below). The DOSBox fix prevents most of
 them, but the fix itself can cause others, so <strong>saving and reloading is allowed</strong>. The rule caps a run at
 <strong>two glitches</strong>; a third one is considered unsafe for the save's integrity and the run should be
 restarted.</td></tr>
-<tr><td>Can you import characters?</td><td><strong>No.</strong> New characters may be created before the run — that is
-only a time save — but importing from the previous games is not allowed.</td></tr>
+<tr><td>Can you import characters?</td><td><strong>No.</strong> New characters may be created before the run, that is
+only a time save, but importing from the previous games is not allowed.</td></tr>
 </table>
 
 <h2 id="crashes">The two crash points, and the fix the runners use</h2>
@@ -106,18 +106,18 @@ route's progress check: if the number does not appear, the step did not register
 
 <h3 id="skeleton">The skeleton both routes share</h3>
 <ol class="small">
-  <li><strong>Riva</strong> — pickpockets from Calissa to Gorm, weeds from Norat, rebuild the party, Firun Temple
+  <li><strong>Riva</strong>, pickpockets from Calissa to Gorm, weeds from Norat, rebuild the party, Firun Temple
       quest.</li>
-  <li><strong>Boron's Field</strong> — the middle grave, the chests, the hidden way next to the entrance.</li>
-  <li><strong>New sewers ×3</strong> — rat catcher's house, the murder cutscene, the assassination, the warehouse by
+  <li><strong>Boron's Field</strong>, the middle grave, the chests, the hidden way next to the entrance.</li>
+  <li><strong>New sewers ×3</strong>, rat catcher's house, the murder cutscene, the assassination, the warehouse by
       the Efferd temple.</li>
-  <li><strong>Pirate</strong> — split the party to the dwarf, follow the pirate, take the document, give it to
+  <li><strong>Pirate</strong>, split the party to the dwarf, follow the pirate, take the document, give it to
       Tarik.</li>
-  <li><strong>Stipen</strong> — the three horns (weeping willows, north gate, boots in the wall).</li>
-  <li><strong>Dwarven mine</strong> — cart, orc interrogation (no, no, yes, yes, no), the demon, the book.</li>
-  <li><strong>Magician's tower</strong> — swamp, garden, then the levels; the diamonds open the last doors.</li>
-  <li><strong>Wreck and castle</strong> — the urns, the wine cellar, the Bride of the Winds.</li>
-  <li><strong>Hive</strong> — edifice, chambers, labyrinth, the fake queen, the mirrors, the queen.</li>
+  <li><strong>Stipen</strong>, the three horns (weeping willows, north gate, boots in the wall).</li>
+  <li><strong>Dwarven mine</strong>, cart, orc interrogation (no, no, yes, yes, no), the demon, the book.</li>
+  <li><strong>Magician's tower</strong>, swamp, garden, then the levels; the diamonds open the last doors.</li>
+  <li><strong>Wreck and castle</strong>, the urns, the wine cellar, the Bride of the Winds.</li>
+  <li><strong>Hive</strong>, edifice, chambers, labyrinth, the fake queen, the mirrors, the queen.</li>
 </ol>
 <p class="small muted">A summary, not a replacement: the published guides carry the exact door-by-door order, and they
 are the ones to follow.</p>
@@ -125,11 +125,11 @@ are the ones to follow.</p>
 <h2 id="resources">The resources</h2>
 <ul>
   <li><a href="https://www.speedrun.com/realms_of_arkania_shadows_over_riva/resources/j2fjt" rel="noopener">AmenAnthem's
-  Any% splits</a> — a LiveSplit <code>.lss</code> file.</li>
+  Any% splits</a>, a LiveSplit <code>.lss</code> file.</li>
   <li><a href="https://www.speedrun.com/realms_of_arkania_shadows_over_riva/resources/lwq6c" rel="noopener">AmenAnthem's
-  100% splits</a> — same format, 41 segments.</li>
+  100% splits</a>, same format, 41 segments.</li>
   <li><a href="https://www.speedrun.com/realms_of_arkania_shadows_over_riva/resources/8en8v" rel="noopener">AmenAnthem's
-  Character Data</a> — the party the runs use.</li>
+  Character Data</a>, the party the runs use.</li>
 </ul>
 
 <h2 id="wiki">What this wiki adds</h2>
