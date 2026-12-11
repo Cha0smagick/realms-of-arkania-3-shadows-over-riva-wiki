@@ -22,7 +22,7 @@ export function shots(acts, max = 12, label = "") {  const keys = Array.isArray(
   const figs = pick
     .map(
       (f) => `<figure><a href="/assets/img/walk/${f.file}" title="Open full size"><img
-src="/assets/img/walk/${f.file}" alt="${label || f.act} — ${f.source} run at ${f.t}"></a>
+src="/assets/img/walk/${f.file}" alt="${label || f.act}, ${f.source} run at ${f.t}"></a>
 <figcaption class="small muted">${f.source} · ${f.t}</figcaption></figure>`
     )
     .join("\n");
