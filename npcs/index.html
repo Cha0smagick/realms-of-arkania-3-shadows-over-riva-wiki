@@ -59,39 +59,34 @@ unidentified — see below, because it is not the compressor.</p>
 </table>
 
 <h2 id="porque">Why the portraits are still not pictures</h2>
-<p>Not because of the compression. The decompressor was recovered from the reconstructed source — it is
-<code>f_15ed20</code>, a VC unpacker that handles <strong>six layout types (0–5)</strong>, a row-wise RLE with escape
-<code>127</code>, and horizontal mirroring. The wall is the <em>wrapper</em>: which four bytes say how many frames
-there are, where the frame table starts and how wide a frame is.</p>
-<p>What the bytes do say, in every one of the 90 files:</p>
+<p>The compression is not the problem, and it never was. The decompressor sits in the reconstructed source as
+<code>f_15ed20</code>: six layout types, a row RLE that escapes with <code>127</code>, mirrored modes, and the same
+LZ that already decodes the <code>.ACE</code> frames.</p>
+<p>The problem is the file around it. All 90 begin the same way:</p>
 <pre><code>0x00  "BOB" 0x01
 0x04  01 02 0a 01
 0x08  8 bytes a cero
 0x10  u8 0 · u8 N · u8 M · u8 0
 0x14  N entradas de 4 bytes: (imagen, duración)</code></pre>
-<p>For example <code>ADRAN.BOB</code> carries <code>N = 6</code> steps — <code>(6,1) (5,2) (5,1) (5,3) (5,1)
-(5,4)</code> — which reads like an animation script: alternate base image and mouth/eye image, five ticks each. After
-that table the payload starts, but no offset in the file matches the unpacker's expected header, and that is exactly
-what is missing.</p>
-<p>And that is now <strong>proven</strong>, not assumed. The unpacker is ported to
-<code>docs/re/bob_dec.py</code> (types 0–5, the 127 RLE, the mirrored modes, the LZ of <code>rlz.py</code>) and was
-pointed at every one of the <strong>90</strong> files, at every offset from 0 to 299, requiring a compressed type,
-portrait-sized dimensions and the last frame ending exactly at the end of the file — the same test that cracked the
-15,134 <code>.ACE</code> frames. Result: <strong>0 headers</strong>. The file on disk is not a VC archive: the loader
-transforms it first, and that transformer is the missing piece.</p>
+<p><code>ADRAN.BOB</code> carries six steps: <code>(6,1) (5,2) (5,1) (5,3) (5,1) (5,4)</code>. Alternate the base
+face with a mouth image every five ticks and you have a talking head, which is what a portrait is. After that table
+the payload starts, and no offset in the file matches the header the unpacker wants.</p>
+<p>I checked that instead of guessing it. The unpacker is ported to <code>docs/re/bob_dec.py</code> and pointed at all
+90 files, at every offset from 0 to 299, with the same criterion that cracked the 15,134 <code>.ACE</code> frames: a
+compressed type, a portrait-sized frame, and the last frame ending exactly at the end of the file. Zero hits. So the
+file on disk is not a VC archive: something converts it first.</p>
 
 <figure style="margin:16px 0">
   <img src="../assets/img/portraits/dialogo-1020.jpg" alt="A dialogue portrait as the game draws it"
        style="width:304px;max-width:100%;border:1px solid rgba(201,162,74,.35)">
-  <figcaption class="small muted">What the missing file looks like when the game draws it: a dialogue portrait, taken
-  from the 100% record at <code>10:20</code>. The picture is reproducible — it is on screen in the recording — while the
-  container that holds it is not decoded yet.</figcaption>
+  <figcaption class="small muted">The portrait the game draws, at <code>10:20</code> of AmenAnthem's 100% run. Frame
+  by him, crop by us.</figcaption>
 </figure>
 
-<p>What the loader does, and where: the portrait path calls <code>0x15F130</code> with a buffer that comes from the
-global <code>0x1F50C</code>. That buffer is filled by <code>0x14540</code> (called at <code>0x0D2E2D</code>) and freed
-at <code>0x0D2B4A</code>, so it is a heap copy, not the file: <code>0x14540</code> reads the resource and converts it.
-That conversion is the piece nobody has reconstructed.</p>
+<p>That converter has an address. The portrait path calls <code>0x15F130</code> with a buffer held in the global
+<code>0x1F50C</code>; the buffer is created by <code>0x14540</code> (at <code>0x0D2E2D</code>) and freed at
+<code>0x0D2B4A</code>. It lives on the heap, so it is not the file being unpacked: <code>0x14540</code> reads the
+resource, converts it, and hands over the result. That conversion is the missing piece.</p>
 
 <h2 id="roster">Portrait roster (90)</h2>
 <p>File names as they appear in <code>RIVA.ALF</code>: each is a character with a portrait in the game. The
@@ -632,7 +627,9 @@ the samples checked (Dhana Ghune, Eboreus Arsteener, Elaja Karbeck), but a scene
         <a class="muted" href="../visitas/">where they come from →</a></div>
       <div class="footmap visitmap" data-size="250" title="Where the visitors are"><img class="vbg" src="../assets/img/world.svg" alt="" loading="lazy"></div>
     </div>
-    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>Attribution to Attic, Sir-Tech, TopWare and fans.</div>
+    <div class="muted small">© 2026 · own content under CC BY-SA 4.0<br>
+      Game screenshots and frames come from <strong>AmenAnthem</strong>'s Any% and 100% runs, used with credit.<br>
+      Attribution to Attic, Sir-Tech, TopWare and fans.</div>
   </div>
 </footer>
 <script src="../assets/js/worldpos.js" defer></script>

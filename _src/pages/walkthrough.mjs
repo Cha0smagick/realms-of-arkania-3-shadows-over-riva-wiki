@@ -34,11 +34,17 @@ export default [
     description: "Atomic step-by-step walkthrough for Shadows over Riva: numbered actions for the prologue and the five acts, with saves, items and warnings.",
     keywords: ["walkthrough", "step by step", "guide", "checklist", "acts", "objectives"],
     body: `
-<p class="lead">The act pages explain <em>why</em>; this one tells you <em>what to do next</em>. Each step is an
-action you can finish before moving to the next line. Steps marked <span class="badge">verify</span> depend
-on a fight or a random element and may need a retry.</p>
+<p class="lead">This is the order that works, written as steps you can finish before reading the next line. It
+is deliberately blunt: no lore, no detached commentary, just what to do in the game and what will go wrong if you
+do it in the wrong order.</p>
 
-<div class="note"><strong>Before step one.</strong> Party with healer + locksmith, antidote on two heroes,
+<p style="font-size:.95em"><span class="badge">verify</span> marks a step that depends on a fight or a dice roll,
+so you may have to try it twice.</p>
+
+<p class="muted small">The screenshots between acts are frames from <strong>AmenAnthem</strong>'s Any% and 100%
+runs, with his four split tables taken from the same recordings.</p>
+
+<div class="note"><strong>Before step one.</strong> Party with a healer and a locksmith, antidotes on two heroes, a
 light source, and a save in a fresh slot. Controls: <a href="/tecnico/">Tech</a>. Crash fix installed:
 <a href="/fixes/">Fixes</a>.</div>
 

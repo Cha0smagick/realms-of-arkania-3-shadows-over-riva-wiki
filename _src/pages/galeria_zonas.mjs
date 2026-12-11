@@ -48,13 +48,13 @@ export default [
       "Screenshot gallery of Shadows over Riva by act, captured from two full runs: every zone of the campaign with the time it appears in the recording.",
     keywords: ["capturas", "galeria", "zonas", "screenshots", "walkthrough"],
     body: `
-<p class="lead">The walkthrough is a list of things to do. This is what those places look like when someone is actually
-doing them: <strong>${total} frames</strong> taken from the two recorded runs, one every twenty seconds, with the
-loading screens and black frames dropped.</p>
+<p class="lead">The walkthrough is a list of things to do. This is what those places look like while someone is
+doing them: <strong>${total} frames</strong> from the two runs of <strong>AmenAnthem</strong>, one every twenty
+seconds, loading screens and black frames dropped.</p>
 
-<p class="small muted">Nothing here is retouched or posed. Each frame carries the run and the minute it comes from, so
-any of them can be checked against the video. The acts are cut at the run's own split times, which is why a frame can
-sit a minute before or after the exact moment a section describes.</p>
+<p class="small muted">Nothing here is posed. Each frame carries the run and the minute it comes from, so you can
+check any of them against the video. The acts are cut at the run's own split times, which is why a frame can sit a
+minute before or after the section that describes it.</p>
 
 <div style="margin:18px 0 6px">${index}</div>
 

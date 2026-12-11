@@ -45,13 +45,17 @@ export default [
       "Screenshots taken from two full recorded runs of Shadows over Riva: every location title and every split moment, with timestamp and source video.",
     keywords: ["frames", "capturas", "speedrun", "imagenes", "lugares", "run"],
     body: `
-<p class="lead">Two recorded runs — one Any%, one 100% — give what no screenshot gallery can: the game's own
-location titles and the exact moment each split fires. <strong>${places.length} places</strong> and
-<strong>${actions.length} split moments</strong>, taken from the video by timestamp.</p>
+<p class="lead">These frames come from two runs by <strong>AmenAnthem</strong>: the Any% and the 100% on
+speedrun.com. He recorded them, he routed them, and the credit is his. What they give us is a picture of the game
+doing things: <strong>${places.length} places</strong> as their names appear on screen, and
+<strong>${actions.length} split moments</strong> with the run timer still visible in the corner.</p>
+
+<div class="note"><strong>Credit.</strong> Runs and routes by <a href="https://www.speedrun.com/realms_of_arkania_shadows_over_riva" rel="noopener">AmenAnthem</a>.
+The recordings are his; the timestamps, crops and captions are ours.</div>
 
 <h2 id="places">Places</h2>
-<p>Each frame is the moment the game prints the area name as you enter it, so the caption is the game's own
-text and the timestamp is where it happens in the run.</p>
+<p>Each frame is the moment the game prints the area name as you walk in, so what you read in the caption is the
+game's own text, not a label we invented.</p>
 
 <h3 id="places-any">Any%</h3>
 ${placesAny.map(placeFig).join("\n")}
@@ -60,8 +64,8 @@ ${placesAny.map(placeFig).join("\n")}
 ${places100.map(placeFig).join("\n")}
 
 <h2 id="actions">Split moments</h2>
-<p>A split usually fires on a loading screen, so the frame is the first moment after it where the game is back
-in play — within a few seconds of the split, which the run timer in the corner of each image shows.</p>
+<p>Splits tend to fire on a loading screen, so the picture is the first second of play after it. You can check any
+of them against the timer printed in the image.</p>
 
 <h3 id="actions-any">Any%</h3>
 ${actGrid(actionsAny)}
@@ -77,17 +81,16 @@ ${byPlace}
 
 <h2 id="method">How these were taken</h2>
 <ul>
-  <li><strong>Source:</strong> the two runs listed on <a href="/speedrun/">the speedrun page</a>, downloaded
-  once and sampled locally.</li>
-  <li><strong>Places:</strong> the timestamps come from an OCR pass over the video, so the frame is the
-  moment the title was last read on screen.</li>
-  <li><strong>Actions:</strong> the split names and times come from the run's own overlay, read frame by
-  frame; the picture is taken from the seconds after the split.</li>
-  <li><strong>No retouching:</strong> the frames are the stream as recorded, including the overlay, the
-  streamer's keyboard overlay and the party portraits. The game window is the part that is not UI.</li>
+  <li><strong>Source:</strong> the two recordings, downloaded once and sampled on this machine.</li>
+  <li><strong>Places:</strong> an OCR pass over the video gives the timestamps, so each frame is the moment the
+  title was read on screen.</li>
+  <li><strong>Splits:</strong> the names and times come from the run's own overlay, read frame by frame. The
+  picture follows a few seconds later because the split itself lands on a load.</li>
+  <li><strong>No retouching:</strong> the overlay, the keyboard and the party bar are all in the shots because
+  they are in the stream.</li>
 </ul>
-<p class="small muted">Everything on this page is data from a video, not from the game files. Where the two
-disagree, the game files win: the wiki's location and item pages are built from <code>RIVA.ALF</code>.</p>
+<p class="small muted">Titles and places on this page come from a video. The wiki's own place and item pages come
+from <code>RIVA.ALF</code>, and where the two disagree the files win.</p>
 
 <p class="small"><a href="/speedrun/">← speedrun route</a> · <a href="/galeria/">gallery</a> ·
 <a href="/maps/">maps</a></p>

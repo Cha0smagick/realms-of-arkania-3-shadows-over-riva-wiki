@@ -9,128 +9,83 @@ export default [
     description: "Realms of Arkania III guide by acts: arrival in Riva, the mines, the Hoberkians, the mage tower, the wreck, the castle and the final hive.",
     keywords: ["guide", "walkthrough", "acts", "mines", "hoberkians", "tower", "wreck", "castle", "ending"],
     body: `
-<p class="lead">Shadows over Riva is not explored through corridors: it is investigated. The structure is
-a list of threads that open and close, and the game expects you to carry several at once. This guide
-orders those threads without spoiling what is better discovered.</p>
+<p class="lead">You will spend most of this game walking a city and asking questions. There are dungeons, and
+some of them are long, but the thing that stops people is almost never a fight. It is not knowing which of the
+twelve conversations in front of them was the one that mattered.</p>
 
-<div class="warn"><strong>Stuck-point warning:</strong> three places stop most players, and not through
-their own fault — the city guild (if you miss the right person), the harbour wreck, and the castle
-door. Each has its own section below.</div>
+<p>What follows is the order that works. It names the three places that stall most players and the bugs that make
+those places worse, because a 1996 game will happily let you walk into both.</p>
 
 <h2 id="before">Before you start</h2>
+<p>Four things, and the first one is not optional.</p>
 <ul>
-  <li><strong>Save often, in different slots.</strong> The game allows few mistakes and some decisions
-      close doors.</li>
-  <li><strong>Bring a locksmith and a healer.</strong> Without lockpicking and healing, this is a
-      different (and worse) game.</li>
-  <li><strong>Talk to everyone twice.</strong> NPCs change their conversation with progress. A topic
-      only appears after you have heard another.</li>
-  <li><strong>Take notes.</strong> The automatic diary records little; the real leads are remembered or
-      written down.</li>
+  <li><strong>Save in rotation.</strong> Not one slot, not two. Some decisions close doors and the game does not
+  warn you when you make them.</li>
+  <li><strong>Bring a locksmith and a healer.</strong> Without lockpicking you skip content; without healing the
+  mines will kill you on the way back.</li>
+  <li><strong>Talk to people twice.</strong> NPCs rewrite their conversations as the acts advance. A topic often
+  appears only after you have heard a different one, sometimes from a different person.</li>
+  <li><strong>Keep notes outside the game.</strong> The diary records almost nothing.</li>
 </ul>
 
 ${shots(["prologo", "acto-1"], 14, "the prologue and Act I")}
 
-<h2 id="act-1">Act I — Arrival in a besieged city</h2>
-<p>The party enters Riva. The city is the hub: market, temples, inns, guilds and the magistrate's
-palace. The act's objective is not to kill anything, but to <strong>understand the board</strong>.</p>
-<h3>Objectives</h3>
-<ul>
-  <li>Settle in: lodging, basic gear and supplies.</li>
-  <li>Hear all three versions of the problem: the orc siege, the cemetery disappearances, and the
-      resentment against the Hoberkians.</li>
-  <li>Present yourself to the magistrate. His refusal is not a bug: it is the plot.</li>
-  <li>Get the first permit or commission that takes you outside the wall: the <strong>dwarven
-      mines</strong>.</li>
-</ul>
-<h3>Do not skip</h3>
-<ul>
-  <li>The <strong>Field of Boron</strong> (cemetery). It gates several leads and a night scene many
-      players miss.</li>
-  <li>The equipment shops: here you buy what must last the first two acts.</li>
-</ul>
+<h2 id="act-1">Act I: arrival in a besieged city</h2>
+<p>The party walks into Riva and stays there for a while. Market, temples, inns, the guild, the magistrate's
+palace. Nothing in this act needs killing; what it needs is that you understand who is lying to whom.</p>
+<p>Hear the three versions of the problem before you commit to any of them: the orcs at the wall, the bodies
+disappearing from the cemetery, and the city's grudge against the Hoberkians. Present yourself to the magistrate
+and let him refuse you. That refusal is the plot, not a dead end.</p>
+<p>Then go to the cemetery. The Field of Boron gates several leads and one night scene that most players never
+see, and the equipment shops are where you buy the gear that has to last two acts. Finish by getting the
+commission that takes you outside the wall: the dwarven mines.</p>
 
 ${shots("acto-2", 12, "Act II")}
 
-<h2 id="act-2">Act II — The dwarven mines</h2>
-<p>The first serious trip out of the city. The mines are occupied and the orc chieftain is no brute:
-coordinated patrols, traps and a hierarchy.</p>
-<h3>Objectives</h3>
-<ul>
-  <li>Enter the mine and push to the bottom.</li>
-  <li>Face the chieftain. Bring antidote, healing and ammunition: it is a long fight.</li>
-  <li>Witness the act's ending: the summoned demon and the worm that leaves the dead chieftain.</li>
-</ul>
-<h3>Warnings</h3>
-<ul>
-  <li>The mine <strong>cart</strong> has an agility-test stretch. If the whole party passes, the
-      original game skips a fight and a gate opening; documented as bug <code>R052</code>
-      (<a href="/secretos/">see fixes</a>).</li>
-  <li>Fights against large groups are where the original engine strains: save first.</li>
-</ul>
+<h2 id="act-2">Act II: the dwarven mines</h2>
+<p>First real trip out of the city. The mine is occupied, and the orcs in it are not a rabble: patrols, traps,
+a chain of command. Take antidotes, take ammunition, and rest before you go in.</p>
+<p>About halfway down there is a stretch of mine cart. If the whole party passes the agility test, the original
+game skips a fight and a gate (bug <code>R052</code>). If you want the loot, fail it on purpose.</p>
+<p>Fights with large groups are where the engine starts to strain. Save before the big chamber, not after. The act
+ends with the chieftain, a summoned demon, and a worm that leaves the body.</p>
 
 ${shots("acto-3", 12, "Act III")}
 
-<h2 id="act-3">Act III — Hoberkians and the mage's tower</h2>
-<p>Back in the city with uncomfortable evidence: a worm. The only people who can read it are the
-Hoberkians, and they are about to be lynched.</p>
-<h3>Objectives</h3>
-<ul>
-  <li>Save the Hoberkian from the mob. That switch opens their quarter and their trust.</li>
-  <li>Hear their account of the orc change and the name of the <strong>sorcerer on the island</strong>.</li>
-  <li>Travel to the swamp island and search his <strong>tower</strong>: notes, letters, the name
-      Borbarad.</li>
-  <li>Return with the information about the two <strong>worm queens</strong>.</li>
-</ul>
-<h3>Warnings</h3>
-<ul>
-  <li>The tower has corridor traps and a lever-door stretch. If the party is left with only the leader
-      conscious, the original can loop forever (<code>R068</code>).</li>
-  <li><strong>Transversalis</strong> (teleport) does not work in certain places: the game warns you, and
-      a bug duplicated the message (<code>R047</code>).</li>
-</ul>
+<h2 id="act-3">Act III: Hoberkians and the mage's tower</h2>
+<p>You come back with a worm nobody can read. The only people who can are the Hoberkians, and the city is about to
+lynch them. Step in. That single decision opens their quarter, their trust and the name of the sorcerer on the
+island.</p>
+<p>Then the tower. It has corridor traps and a lever-door stretch, and if the party ends up with only the leader
+standing, the original game can loop forever (<code>R068</code>). Keep everyone upright, or keep them together.
+<em>Transversalis</em> does not work in some rooms and the game says so twice (<code>R047</code>).</p>
+<p>What you are looking for is paper: notes, letters, and the name Borbarad. Bring back the count of queens.</p>
 
 ${shots("acto-4", 12, "Act IV")}
 
-<h2 id="act-4">Act IV — The wreck and the accusation</h2>
-<p>The second queen went down with a ship in the harbour. Recovering it is the physical objective;
-surviving what follows is the political one.</p>
-<h3>Objectives</h3>
-<ul>
-  <li>Locate the wreck and dive. Water, darkness and limited turns are the enemy.</li>
-  <li>Recover the missing proof.</li>
-  <li>Take it to the magistrate… and discover the murder charge.</li>
-</ul>
-<h3>The classic stall</h3>
-<p>If the magistrate does not react to the evidence, the missing thread is usually in the <strong>tower</strong>
-or in the <strong>cemetery</strong>: the game requires <em>both</em> pieces before the accusation scene
-fires. Talk to the Hoberkians again — their dialogue changes.</p>
+<h2 id="act-4">Act IV: the wreck and the accusation</h2>
+<p>The second queen went down with a ship in the harbour. Diving for it is the physical part: water, darkness,
+limited turns. Surviving the magistrate afterwards is the other part.</p>
+<p>If he does not react to the evidence, you are missing a piece, and it is almost always in the tower or the
+cemetery. The game wants both before the accusation scene fires. Talk to the Hoberkians again; their dialogue
+changes once you have the second thread.</p>
 
 ${shots("acto-5", 12, "Act V")}
 
-<h2 id="act-5">Act V — Castle, sewers and hive</h2>
-<p>The party moves from investigating to fleeing. The city is played differently: locked doors, guards,
-and the sewers as a highway.</p>
-<h3>Objectives</h3>
-<ul>
-  <li>Enter the <strong>castle</strong> and find what the magistrate is hiding.</li>
-  <li>Use the <strong>sewers</strong> to move unseen.</li>
-  <li>Reach the <strong>hive</strong> and kill the queen. Without a queen, her children die.</li>
-</ul>
-<h3>Warnings</h3>
-<ul>
-  <li>The final dungeon has one-shot events and a flood timer: open the wrong chamber early and it gets
-      worse (<code>R059</code>, <code>R076</code>).</li>
-  <li>The mage's mirrors have an uncapped attack in the original (<code>R030</code>): fight with sturdy
-      front-liners.</li>
-</ul>
+<h2 id="act-5">Act V: castle, sewers and hive</h2>
+<p>The party stops investigating and starts running. Riva plays differently now: locked doors, guards, and the
+sewers as a road. Get into the castle, find what the magistrate buried, and use the tunnels to move without being
+seen.</p>
+<p>In the hive, two things will hurt you. The flood timer and the one-shot events are easy to trigger early
+(<code>R059</code>, <code>R076</code>), and the mirrors hit harder than anything else in the game because their
+attack is not capped (<code>R030</code>). Put your sturdiest fighters in front and leave the mage at the back.</p>
 
 <h2 id="ending">The ending</h2>
-<p>The final fight is a race: the queen, her children and the clock. The game does not ask for a perfect
-party, it asks for an <strong>intact</strong> one: arrive with healing, antidotes and everyone alive.</p>
-<p class="muted small">There is a scene before the final battle (the mirrors) that can block the original
-game. In practice it is avoided by not triggering the encounter; documented in
-<a href="/secretos/">secrets</a> and fixed in <a href="/fixes/">Fixes</a>.</p>
+<p>The last fight is a race against the queen and her brood. You do not need a perfect party, you need an intact
+one: healing, antidotes, everybody alive when the door opens.</p>
+<p class="muted small">The mirror scene before it can block the original game outright. You can walk around it by
+not triggering the encounter; it is listed in <a href="/secretos/">secrets</a> and solved in
+<a href="/fixes/">Fixes</a>.</p>
 
 <h2 id="classic-errors">Classic errors that cost a run</h2>
 <table>

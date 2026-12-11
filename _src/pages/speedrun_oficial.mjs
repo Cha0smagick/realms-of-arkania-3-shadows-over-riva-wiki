@@ -9,12 +9,13 @@ export default [
       "Realms of Arkania: Shadows over Riva on speedrun.com: Any% and 100% categories, world records, rules, the three community routes, the three bottlenecks and the Steam/JEMMEX fix.",
     keywords: ["speedrun", "leaderboard", "récord", "any%", "100%", "jemmex", "rules"],
     body: `
-<p class="lead">The game has an official leaderboard on speedrun.com, small and well documented. It is where the
-numbers on <a href="/speedrun/">the route page</a> come from, and it is also where the two things every runner here
-needs live: the rules and the DOSBox fix.</p>
+<p class="lead">The game has an official leaderboard on speedrun.com, small and well kept. It is where the numbers
+on <a href="/speedrun/">the route page</a> come from, and where the two things a runner here actually needs live:
+the rules and the DOSBox fix.</p>
 
 <p><a href="https://www.speedrun.com/realms_of_arkania_shadows_over_riva" rel="noopener"><strong>speedrun.com/realms_of_arkania_shadows_over_riva</strong></a>
-— 14 runs, 2 players, 2 categories, 3 guides, 3 resources, 1 forum thread.</p>
+— 14 runs, 2 players, 2 categories, 3 guides, 3 resources, 1 forum thread. Everything on that page was written by
+<strong>AmenAnthem</strong>, who also holds both records.</p>
 
 <h2 id="records">The records</h2>
 <table>
@@ -25,13 +26,13 @@ needs live: the rules and the DOSBox fix.</p>
 <td><a href="https://www.youtube.com/watch?v=uTKu2tl71To" rel="noopener">the run I analysed</a></td></tr>
 <tr><td>Any% (second place)</td><td>5:06:38</td><td>Cha0smagick</td><td>5 years</td><td>—</td></tr>
 </table>
-<p class="small">Two details worth knowing before you compare numbers:</p>
+<p class="small">Two things to keep in mind before you compare numbers.</p>
 <ul class="small">
-  <li>The <strong>100% record is the video I indexed</strong>: 2:03:38 on the leaderboard, 2:03:38.51 on the timer of
-  the recording. The 30 split times on <a href="/speedrun/">/speedrun</a> are that record.</li>
-  <li>The <strong>Any% video is an older run</strong>. It ends at 1:22:28.8 on its own timer, while the leaderboard has
-  held <strong>1:20:44</strong> for three years — 1:44 faster, and not the recording I had. The ten Any% splits on
-  /speedrun are real, but they are the 1:22:28 run, not the current record.</li>
+  <li>The <strong>100% record is the video I indexed</strong>: 2:03:38 on the leaderboard, 2:03:38.51 on the timer
+  of the recording. The 30 split times on <a href="/speedrun/">/speedrun</a> are that record.</li>
+  <li>The <strong>Any% video is an older run</strong>. It ends at 1:22:28.8 on its own timer, and the leaderboard has
+  held <strong>1:20:44</strong> for three years. That is 1:44 faster and not the recording I had. The ten Any% splits
+  on /speedrun are real, but they belong to the 1:22:28 run.</li>
 </ul>
 
 <h2 id="rules">The rules, as the moderators clarified them</h2>
